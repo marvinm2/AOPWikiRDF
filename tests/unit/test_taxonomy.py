@@ -157,3 +157,83 @@ def test_flag_off_output_is_unchanged(tmp_path):
 def test_cli_flag():
     assert build_config(['--normalise-taxa']).normalise_taxa is True
     assert build_config([]).normalise_taxa is False
+
+
+# ---- life stages (#154) ----
+
+from aopwiki_rdf.parser.taxonomy import is_human_age_band, life_stage_report  # noqa: E402
+
+
+def _stages(*names):
+    return [['High', n] for n in names]
+
+
+def _parsed_life_stages():
+    taxdict = _taxdict()
+    taxdict['t-mouse'] = {'dc:source': 'NCBI', 'dc:title': 'Mus musculus', 'dc:identifier': 'ncbitaxon:10090'}
+    return types.SimpleNamespace(
+        taxdict=taxdict,
+        aopdict={
+            # human age band, human + mouse: flagged
+            'a1': {'dc:identifier': 'aop:1', 'aopo:LifeStageContext': _stages('1 to < 3 months', 'Adult'),
+                   'ncbitaxon:131567': _appl(taxdict, 't-hs', 't-mouse')},
+            # human age band, human only (two spellings of human): not flagged
+            'a2': {'dc:identifier': 'aop:2', 'aopo:LifeStageContext': _stages('Birth to < 1 month'),
+                   'ncbitaxon:131567': _appl(taxdict, 't-hs', 't-human')},
+            # cross-species stage with zebrafish: not a human age band
+            'a3': {'dc:identifier': 'aop:3', 'aopo:LifeStageContext': _stages('Adult', 'Juvenile'),
+                   'ncbitaxon:131567': _appl(taxdict, 't-zf')},
+        },
+        kedict={
+            # human age band with only an unresolved group ("all species"): not flagged
+            'k1': {'dc:identifier': 'aop.events:1', 'aopo:LifeStageContext': _stages('Nursing Child'),
+                   'ncbitaxon:131567': _appl(taxdict, 't-wu')},
+        },
+        kerdict={
+            # human age band with zebrafish (WCS taxid) and an unresolved group: flagged
+            'r1': {'dc:identifier': 'aop.relationships:1', 'aopo:LifeStageContext': _stages('Prepubertal'),
+                   'ncbitaxon:131567': _appl(taxdict, 't-zf', 't-wu')},
+        },
+    )
+
+
+def test_human_age_bands_are_recognised():
+    for stage in ('Birth to < 1 month', '1 to < 3 months', '6 to < 11 years', '1 to < 2 years',
+                  'Nursing Child', 'Prepubertal'):
+        assert is_human_age_band(stage), stage
+    for stage in ('Adult', 'Juvenile', 'Embryo', 'Larvae', 'During development and at adulthood', '', None):
+        assert not is_human_age_band(stage), stage
+
+
+def test_life_stage_values_are_counted_per_record_kind():
+    report = life_stage_report(_parsed_life_stages())
+    by_stage = {v['stage']: v for v in report['values']}
+    assert by_stage['Adult'] == {'stage': 'Adult', 'human_age_band': False, 'total': 2,
+                                 'aop': 2, 'key_event': 0, 'ker': 0}
+    assert by_stage['Prepubertal']['ker'] == 1 and by_stage['Prepubertal']['human_age_band']
+    assert report['values'][0]['stage'] == 'Adult'   # most used first
+    assert report['records_with_a_human_age_band'] == 4
+
+
+def test_only_records_with_a_specific_non_human_species_are_flagged():
+    flagged = life_stage_report(_parsed_life_stages())['human_age_band_records']
+    assert [(r['kind'], r['id']) for r in flagged] == [('aop', 'aop:1'), ('ker', 'aop.relationships:1')]
+    assert flagged[0]['non_human_taxa'] == ['Mus musculus (ncbitaxon:10090)']
+    assert flagged[0]['human_age_bands'] == ['1 to < 3 months']
+    assert flagged[1]['non_human_taxa'] == ['zebrafish (ncbitaxon:7955)']
+    assert flagged[1]['unresolved_taxa'] == ['all species']
+
+
+def test_flagging_survives_taxon_normalisation():
+    parsed = _parsed_life_stages()
+    normalise_taxa(parsed)
+    flagged = life_stage_report(parsed)['human_age_band_records']
+    assert [(r['kind'], r['id']) for r in flagged] == [('aop', 'aop:1'), ('ker', 'aop.relationships:1')]
+
+
+def test_taxonomy_report_includes_the_life_stage_section(tmp_path):
+    path = tmp_path / 'taxonomy-report.json'
+    taxonomy_report(_parsed_life_stages(), report_path=str(path))
+    data = json.loads(path.read_text())
+    assert len(data['life_stages']['human_age_band_records']) == 2
+    assert set(data) >= {'references', 'total', 'wiki_user_terms', 'life_stages'}
