@@ -359,6 +359,56 @@ def _date_literal(value, typed, fallbacks=None):
     return '"' + value + '"'
 
 
+# Per-AOP KER assessment (#152, behind ``ker_assessments``). Names follow the
+# AOP Ontology draft terms key_event_relationship_assessment (AOPO:0000245),
+# has_key_event_relationship_assessment (AOPO:0100069),
+# assesses_key_event_relationship (AOPO:0100078), has_evidence (AOPO:0100027),
+# has_quantitative_understanding_level (AOPO:0100071) and has_adjacency
+# (AOPO:0100070); they stay in the aopo: namespace until those IDs are final.
+KER_ASSESSMENT_CLASS = 'aopo:KeyEventRelationshipAssessment'
+KER_ASSESSMENT_LINK = 'aopo:has_key_event_relationship_assessment'
+KER_ASSESSMENT_KER = 'aopo:assesses_key_event_relationship'
+# parser key -> predicate, in the order they are written
+KER_ASSESSMENT_VALUES = {
+    'aopo:has_evidence': 'aopo:has_evidence',
+    'quantitative-understanding-value': 'aopo:has_quantitative_understanding_level',
+    'adjacency': 'aopo:has_adjacency',
+}
+KER_ASSESSMENT_LABELS = {
+    KER_ASSESSMENT_CLASS: 'key event relationship assessment',
+    KER_ASSESSMENT_LINK: 'has key event relationship assessment',
+    KER_ASSESSMENT_KER: 'assesses key event relationship',
+    'aopo:has_quantitative_understanding_level': 'has quantitative understanding level',
+    'aopo:has_adjacency': 'has adjacency',
+}
+
+
+def ker_assessment_iri(aop_identifier, ker_identifier):
+    """IRI of the assessment of one KER within one AOP (#152).
+
+    A hash IRI on the AOP, e.g. ``https://identifiers.org/aop/241#ker_1629``:
+    one node per AOP-KER pair, and it resolves to the AOP's AOP-Wiki page.
+    """
+    return (f'<https://identifiers.org/aop/{aop_identifier.split(":")[1]}'
+            f'#ker_{ker_identifier.split(":")[1]}>')
+
+
+def _ker_assessment_block(aop_identifier, entry):
+    """Turtle block for one AOP-KER assessment node; empty values are skipped."""
+    lines = [
+        ker_assessment_iri(aop_identifier, entry['dc:identifier']),
+        f'\ta\t{KER_ASSESSMENT_CLASS} ;',
+        f'\t{KER_ASSESSMENT_KER}\t{entry["dc:identifier"]} ;',
+        f'\tdcterms:isPartOf\t{aop_identifier}',
+    ]
+    for key, predicate in KER_ASSESSMENT_VALUES.items():
+        value = (entry.get(key) or '').strip()
+        if value:
+            lines[-1] += ' ;'
+            lines.append(f'\t{predicate}\t"{_turtle_escape(value)}"')
+    return '\n'.join(lines) + ' .\n\n'
+
+
 def _write_multivalue_triple(fh, predicate, values, quote=False, first=False):
     """Write multiple values for a single predicate."""
     if not values:
@@ -499,6 +549,9 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
     date_fallbacks = []
     # Taxon normalisation (#145): one node per taxon IRI. Off -> unchanged loop.
     normalise_taxa = bool(config and getattr(config, 'normalise_taxa', False))
+    # Per-AOP KER assessments (#152). Off -> no node, no link, byte-identical.
+    ker_assessments = bool(config and getattr(config, 'ker_assessments', False))
+    ker_assessment_blocks = []
     chem_label_by_iri = entities.get('chem_label_by_iri', {})
     gene_label_by_iri = entities.get('gene_label_by_iri', {})
 
@@ -556,6 +609,12 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
 
             _write_multivalue_triple(g, 'aopo:has_key_event', [aopdict[aop]['aopo:has_key_event'][ke]['dc:identifier'] for ke in aopdict[aop].get('aopo:has_key_event', {})])
             _write_multivalue_triple(g, 'aopo:has_key_event_relationship', [aopdict[aop]['aopo:has_key_event_relationship'][ker]['dc:identifier'] for ker in aopdict[aop].get('aopo:has_key_event_relationship', {})])
+            if ker_assessments:
+                aop_kers = aopdict[aop].get('aopo:has_key_event_relationship', {}).values()
+                _write_multivalue_triple(g, KER_ASSESSMENT_LINK, [
+                    ker_assessment_iri(aopdict[aop]['dc:identifier'], entry['dc:identifier']) for entry in aop_kers])
+                ker_assessment_blocks.extend(
+                    _ker_assessment_block(aopdict[aop]['dc:identifier'], entry) for entry in aop_kers)
             _write_multivalue_triple(g, 'aopo:has_molecular_initiating_event', [aopdict[aop]['aopo:has_molecular_initiating_event'][mie]['dc:identifier'] for mie in aopdict[aop].get('aopo:has_molecular_initiating_event', {})])
             _write_multivalue_triple(g, 'aopo:has_adverse_outcome', [aopdict[aop]['aopo:has_adverse_outcome'][ao]['dc:identifier'] for ao in aopdict[aop].get('aopo:has_adverse_outcome', {})])
             _write_multivalue_triple(g, 'nci:C54571', [aopdict[aop]['nci:C54571'][s]['dc:identifier'] for s in aopdict[aop].get('nci:C54571', {})])
@@ -718,6 +777,12 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
             g.write(' .\n\n')
 
         logger.info("Section completed")
+
+        # --- Per-AOP KER assessments (#152) ---
+        for block in ker_assessment_blocks:
+            g.write(block)
+        if ker_assessments:
+            logger.info(f"KER assessments: {len(ker_assessment_blocks)} AOP-KER nodes written")
 
         # --- Taxonomy triples ---
         if normalise_taxa:
@@ -976,6 +1041,10 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
                 already_labelled=already_labelled, class_terms=class_terms,
                 extra_comments=extra_comments,
             ))
+            if emit_labels and ker_assessments:
+                g.write('\n' + '\n'.join(
+                    f'{term}\trdfs:label\t"{label}" .' for term, label in KER_ASSESSMENT_LABELS.items()))
+                g.write(f'\n{KER_ASSESSMENT_CLASS}\ta\towl:Class .')
 
     if typed_dates:
         if date_fallbacks:

@@ -170,6 +170,40 @@ Together these files provide a complete semantic web representation of AOP-Wiki 
 | `aopo:LifeStageContext` | Literal | 0..n | Life stage applicability |
 | `ncbitaxon:131567` | URI or Literal | 0..n | Taxonomic applicability (NCBITaxon IRI; plain string for non-NCBI AOP-Wiki terms, see Taxonomy below) |
 
+### KER within an AOP (`aopo:KeyEventRelationshipAssessment`, with `--ker-assessments`)
+
+**File:** `AOPWikiRDF.ttl`
+**Subject pattern:** `<https://identifiers.org/aop/{aop}#ker_{ker}>` (e.g., `<https://identifiers.org/aop/241#ker_1629>`)
+
+AOP-Wiki rates a KER's weight of evidence, quantitative understanding and adjacency in each AOP that
+uses it, and a KER reused across AOPs can get different calls (on the 2026-12-02 export: 3,300 AOP-KER
+pairs; of the 441 KERs used in more than one AOP, 170 have different evidence calls and 17 different
+adjacency). With `--ker-assessments` each pair gets its own node; the AOP keeps its plain
+`aopo:has_key_event_relationship` link as well. The names mirror the AOP Ontology draft terms
+(`key_event_relationship_assessment` and its properties) and will move with them (#152).
+
+| Property | Type | Cardinality | Description |
+|----------|------|-------------|-------------|
+| `aopo:assesses_key_event_relationship` | URI | 1 | The KER (`aop.relationships:{id}`) |
+| `dcterms:isPartOf` | URI | 1 | The AOP the calls belong to |
+| `aopo:has_evidence` | Literal | 0..1 | Weight of evidence in this AOP: High, Moderate, Low, Not Specified |
+| `aopo:has_quantitative_understanding_level` | Literal | 0..1 | Quantitative understanding in this AOP: High, Moderate, Low, Not Specified |
+| `aopo:has_adjacency` | Literal | 0..1 | `adjacent` or `non-adjacent` in this AOP |
+
+On the AOP: `aopo:has_key_event_relationship_assessment` (URI, 0..n) points at its nodes.
+
+```sparql
+PREFIX aopo: <http://aopkb.org/aop_ontology#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+SELECT ?aop ?evidence ?qu ?adjacency WHERE {
+  ?a aopo:assesses_key_event_relationship <https://identifiers.org/aop.relationships/2009> ;
+     dcterms:isPartOf ?aop .
+  OPTIONAL { ?a aopo:has_evidence ?evidence }
+  OPTIONAL { ?a aopo:has_quantitative_understanding_level ?qu }
+  OPTIONAL { ?a aopo:has_adjacency ?adjacency }
+}
+```
+
 ### Stressor (`nci:C54571`)
 
 **File:** `AOPWikiRDF.ttl`
