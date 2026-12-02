@@ -344,21 +344,6 @@ def _taxon_values(applicability, normalise):
 _XSD_DATETIME = re.compile(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}')
 
 
-def _date_literal(value, typed, fallbacks=None):
-    """Turtle literal for an XML-sourced creation/modification timestamp.
-
-    Untyped (the default) gives the plain quoted string, byte-identical to the
-    earlier output. Typed gives ``"..."^^xsd:dateTime`` when the value is
-    ``YYYY-MM-DDThh:mm:ss`` and the plain string otherwise; each such fallback
-    is appended to ``fallbacks`` so the run can report them.
-    """
-    if typed and _XSD_DATETIME.fullmatch(value):
-        return '"' + value + '"^^xsd:dateTime'
-    if typed and fallbacks is not None:
-        fallbacks.append(value)
-    return '"' + value + '"'
-
-
 # Per-AOP KER assessment (#152, behind ``ker_assessments``). Names follow the
 # AOP Ontology draft terms key_event_relationship_assessment (AOPO:0000245),
 # has_key_event_relationship_assessment (AOPO:0100069),
@@ -407,6 +392,21 @@ def _ker_assessment_block(aop_identifier, entry):
             lines[-1] += ' ;'
             lines.append(f'\t{predicate}\t"{_turtle_escape(value)}"')
     return '\n'.join(lines) + ' .\n\n'
+
+
+def _date_literal(value, typed, fallbacks=None):
+    """Turtle literal for an XML-sourced creation/modification timestamp.
+
+    Untyped (the default) gives the plain quoted string, byte-identical to the
+    earlier output. Typed gives ``"..."^^xsd:dateTime`` when the value is
+    ``YYYY-MM-DDThh:mm:ss`` and the plain string otherwise; each such fallback
+    is appended to ``fallbacks`` so the run can report them.
+    """
+    if typed and _XSD_DATETIME.fullmatch(value):
+        return '"' + value + '"^^xsd:dateTime'
+    if typed and fallbacks is not None:
+        fallbacks.append(value)
+    return '"' + value + '"'
 
 
 def _write_multivalue_triple(fh, predicate, values, quote=False, first=False):
