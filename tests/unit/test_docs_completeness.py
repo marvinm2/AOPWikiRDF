@@ -110,3 +110,28 @@ class TestConversionDocumentation:
         assert examples_found >= 3, (
             f"Must contain at least 3 concrete gene examples, found {examples_found}"
         )
+
+
+class TestSchemaDocsMatchWriter:
+    """docs/schema.md must describe the AOP text fields the way the parser fills them (#155)."""
+
+    def _row(self, predicate):
+        with open(os.path.join(DOCS_DIR, 'schema.md'), encoding='utf-8') as fh:
+            for line in fh:
+                if line.startswith('| `' + predicate + '`'):
+                    return line.lower()
+        raise AssertionError(f'{predicate} is not documented')
+
+    def test_overall_assessment(self):
+        row = self._row('nci:C25217')
+        assert 'overall assessment' in row and 'oecd status is' in row
+
+    def test_key_event_essentiality(self):
+        assert 'essentiality' in self._row('nci:C48192')
+
+    def test_potential_applications(self):
+        row = self._row('nci:C25725')
+        assert 'potential applications' in row and 'essentiality' not in row
+
+    def test_domain_of_applicability(self):
+        assert 'applicability' in self._row('aopo:AopContext')

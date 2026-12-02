@@ -102,12 +102,12 @@ Together these files provide a complete semantic web representation of AOP-Wiki 
 | `aopo:has_molecular_initiating_event` | URI | 0..n | Molecular initiating events |
 | `aopo:has_adverse_outcome` | URI | 0..n | Adverse outcomes |
 | `nci:C54571` | URI | 0..n | Associated stressors |
-| `nci:C25217` | Literal | 0..1 | OECD status |
-| `nci:C48192` | Literal | 0..1 | Applicability |
-| `aopo:AopContext` | Literal | 0..1 | AOP context |
+| `nci:C25217` | Literal | 0..1 | Overall assessment (text of `<overall-assessment><description>`). The OECD status is `nci:C25688` |
+| `nci:C48192` | Literal | 0..1 | Essentiality of the key events (`<key-event-essentiality-summary>`) |
+| `aopo:AopContext` | Literal | 0..1 | Domain of applicability (`<overall-assessment><applicability>`) |
 | `aopo:has_evidence` | Literal | 0..1 | Overall evidence assessment |
 | `edam:operation_3799` | Literal | 0..1 | Quantitative considerations (on KERs: quantitative understanding) |
-| `nci:C25725` | Literal | 0..1 | Essentiality of KEs |
+| `nci:C25725` | Literal | 0..1 | Potential applications of the AOP (`<potential-applications>`) |
 | `dc:creator` | Literal | 0..1 | Author(s) |
 | `dcterms:accessRights` | Literal | 0..1 | Access rights |
 | `dcterms:abstract` | Literal | 0..1 | Abstract |
