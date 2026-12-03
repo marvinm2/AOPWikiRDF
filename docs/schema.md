@@ -181,6 +181,7 @@ pairs; of the 441 KERs used in more than one AOP, 170 have different evidence ca
 adjacency). With `--ker-assessments` each pair gets its own node; the AOP keeps its plain
 `aopo:has_key_event_relationship` link as well. The names mirror the AOP Ontology draft terms
 (`key_event_relationship_assessment` and its properties) and will move with them (#152).
+The weekly build runs with the flag from the 2026-12-05 release on.
 
 | Property | Type | Cardinality | Description |
 |----------|------|-------------|-------------|

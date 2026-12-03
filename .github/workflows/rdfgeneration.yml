@@ -66,8 +66,9 @@ jobs:
           # hit the network, so the weekly run stays within the time budget.
           # --typed-dates (#143) writes created/modified as xsd:dateTime;
           # --normalise-taxa (#145) writes WCS_/NCBI-URL taxonomy terms as
-          # NCBITaxon IRIs. Keep test-python-conversion.yml in step.
-          python run_conversion.py --output-dir data/ --log-level INFO --enable-bern2 --enable-iri-labels --typed-dates --normalise-taxa
+          # NCBITaxon IRIs; --ker-assessments (#152) writes the per-AOP KER
+          # calls on one node per AOP-KER pair. Keep test-python-conversion.yml in step.
+          python run_conversion.py --output-dir data/ --log-level INFO --enable-bern2 --enable-iri-labels --typed-dates --normalise-taxa --ker-assessments
           
           echo "End time: $(date -u)"
           echo "Generated files:"
