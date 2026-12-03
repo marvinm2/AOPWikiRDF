@@ -87,6 +87,13 @@ class PipelineConfig:
     # (COMPAT-01); the taxonomy count in data/taxonomy-report.json runs always.
     normalise_taxa: bool = False
 
+    # Per-AOP KER assessments (#152). AOP-Wiki rates a KER's weight of evidence,
+    # quantitative understanding and adjacency per AOP, and the same KER gets
+    # different calls in different AOPs. When True, the writer emits one
+    # aopo:KeyEventRelationshipAssessment node per AOP-KER pair carrying the
+    # three calls. Default False keeps the output unchanged (COMPAT-01).
+    ker_assessments: bool = False
+
     # Pinned-snapshot knob (COMPAT-01). When set, _stage_parse reads this XML
     # file (gunzip if .gz) instead of downloading config.aopwiki_xml_url, so the
     # COMPAT gate can regenerate the pipeline deterministically against a

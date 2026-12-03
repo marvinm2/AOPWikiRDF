@@ -74,6 +74,16 @@ def build_config(argv=None):
         ),
     )
     parser.add_argument(
+        "--ker-assessments",
+        action="store_true",
+        help=(
+            "Write the per-AOP calls on each key event relationship (weight of "
+            "evidence, quantitative understanding, adjacency) on one "
+            "aopo:KeyEventRelationshipAssessment node per AOP-KER pair. "
+            "OFF by default."
+        ),
+    )
+    parser.add_argument(
         "--xml-file",
         default=None,
         help=(
@@ -94,6 +104,7 @@ def build_config(argv=None):
         enable_iri_labels=args.enable_iri_labels,
         typed_dates=args.typed_dates,
         normalise_taxa=args.normalise_taxa,
+        ker_assessments=args.ker_assessments,
         xml_file=Path(args.xml_file) if args.xml_file else None,
     )
 
