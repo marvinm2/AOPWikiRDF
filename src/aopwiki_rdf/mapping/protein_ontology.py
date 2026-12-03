@@ -10,12 +10,42 @@ Ontology terms that appear in the AOP-Wiki biological objects.
 import datetime
 import logging
 import os
+import shutil
 import stat
 import time
 import urllib.request
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
+
+# Seconds a single socket read may wait. urllib has no timeout by default, so a
+# server that accepts the connection and then sends nothing blocks forever: no
+# exception, so neither the retries nor the local fallback ever run. This is a
+# per-read limit, not a total one, so a large file on a slow link still loads.
+DEFAULT_DOWNLOAD_TIMEOUT = 60
+
+
+def fetch_to_file(url, dest, timeout=DEFAULT_DOWNLOAD_TIMEOUT):
+    """Download ``url`` to ``dest`` with a read timeout, all or nothing.
+
+    The data goes to ``dest + '.part'`` and is renamed only when the transfer
+    is complete, so a failed or interrupted download never leaves a truncated
+    ``dest`` behind (the output-dir copy is the first fallback tried). A
+    transfer shorter than its Content-Length (the server closed early) fails too.
+    """
+    part = str(dest) + ".part"
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as response, open(part, "wb") as fh:
+            shutil.copyfileobj(response, fh, 1 << 20)
+            expected = response.headers.get("Content-Length") if response.headers else None
+        received = os.path.getsize(part)
+        if expected is not None and expected.isdigit() and int(expected) != received:
+            raise OSError(f"incomplete download of {url}: {received} of {expected} bytes")
+        os.replace(part, dest)
+    except BaseException:
+        if os.path.exists(part):
+            os.remove(part)
+        raise
 
 
 def download_and_parse_promapping(
@@ -24,6 +54,7 @@ def download_and_parse_promapping(
     prolist: list,
     max_retries: int = 3,
     fallback_paths: list | None = None,
+    timeout: float = DEFAULT_DOWNLOAD_TIMEOUT,
 ) -> dict:
     """Download promapping.txt and parse protein-to-identifier mappings.
 
@@ -48,6 +79,8 @@ def download_and_parse_promapping(
         in the repository. The output-dir copy (a cached prior download) is
         always tried first. Only when no usable local copy exists does the run
         hard-fail.
+    timeout:
+        Seconds a single read may wait before the attempt counts as failed.
 
     Returns
     -------
@@ -87,7 +120,7 @@ def download_and_parse_promapping(
                 attempt,
                 max(1, max_retries),
             )
-            urllib.request.urlretrieve(promapping_url, filepath)
+            fetch_to_file(promapping_url, filepath, timeout)
             logger.info("Successfully downloaded %s", pro_filename)
             downloaded = True
             break

@@ -256,6 +256,7 @@ def _stage_protein_ontology(config, context):
         promapping_url=config.promapping_url,
         data_dir=config.data_dir,
         prolist=prolist,
+        timeout=max(config.request_timeout, 60),
     )
     context["pro_result"] = pro_result
 

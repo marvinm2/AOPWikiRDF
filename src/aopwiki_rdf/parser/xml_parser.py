@@ -11,7 +11,6 @@ import os
 import re
 import stat
 import time
-import urllib.request
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 from xml.etree.ElementTree import parse
@@ -495,8 +494,9 @@ def parse_aopwiki_xml(xml_path: str, config: PipelineConfig = None) -> ParsedEnt
     if prolist and promapping_url is not None and filepath is not None:
         pro = "promapping.txt"
         try:
+            from aopwiki_rdf.mapping.protein_ontology import fetch_to_file
             logger.info("Downloading protein mapping file")
-            urllib.request.urlretrieve(promapping_url, filepath + pro)
+            fetch_to_file(promapping_url, filepath + pro)
             logger.info(f"Successfully downloaded {pro}")
         except Exception as e:
             logger.error(f"Failed to download protein mapping file: {e}")
