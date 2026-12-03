@@ -349,6 +349,14 @@ kind (`ncbi`, `normalised`, `ncbi_resolvable`, `wiki_user`, `other`) and the Wik
 their use counts. On the 2026-11-16 export, 2,061 of 4,048 references are NCBI IRIs without the
 flag and 3,463 with it; the remaining 585 are WikiUser terms.
 
+Its `life_stages` section (#154) lists every `aopo:LifeStageContext` value with the number of AOPs,
+KEs and KERs using it, and flags human age bands (the US EPA childhood age groups such as "1 to < 3
+months", plus "Nursing Child" and "Prepubertal"). AOP-Wiki keeps life stage and taxonomy as separate
+lists, so `human_age_band_records` lists the records that give a human age band while also listing
+a species with a non-human NCBI taxid; groups without a taxid ("mammals") are shown but not counted.
+On the 2026-12-02 export: 30 values, 9 of them human age bands, on 31 records, 20 of which also list
+a non-human species.
+
 ## Entity Relationship Diagram
 
 ```mermaid

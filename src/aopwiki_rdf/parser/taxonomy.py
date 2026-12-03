@@ -12,7 +12,10 @@ plain strings. Two of the other sources still carry an NCBI taxid:
 users without an external identifier ("mammals", "rodents", "human, mouse,
 rat"), so they stay strings; with normalisation the string is the term's name
 instead of its bare id (#149). ``taxonomy_report`` counts the applicability
-references by kind on every run, flag or not.
+references by kind on every run, flag or not. Its ``life_stages`` section
+(#154) lists the life-stage values and the records that give a human age band
+("1 to < 3 months") while also listing a non-human species: AOP-Wiki keeps life
+stage and taxonomy as independent lists, so nothing says whose months are meant.
 """
 
 import json
@@ -28,6 +31,12 @@ _WIKI_USER = re.compile(r'WikiUser_\d+')
 _NCBI_BROWSER = re.compile(r'ncbi\.nlm\.nih\.gov/Taxonomy/Browser/\S*[?&]id=(\d+)')
 
 KINDS = ('ncbi', 'normalised', 'ncbi_resolvable', 'wiki_user', 'other')
+
+LIFE_STAGE_PREDICATE = 'aopo:LifeStageContext'
+HUMAN_TAXID = '9606'
+# Human age bands as AOP-Wiki uses them: the US EPA childhood age groups
+# ("Birth to < 1 month", "6 to < 11 years") plus "Nursing Child" and "Prepubertal".
+_HUMAN_AGE_BAND = re.compile(r'\d+\s*(month|year)s?\b|nursing child|prepubertal', re.IGNORECASE)
 
 
 def _source_id(entry):
@@ -112,6 +121,68 @@ def normalise_taxa(entities):
     return len(rewritten)
 
 
+def is_human_age_band(stage):
+    """True for life-stage values that only make sense for humans."""
+    return bool(_HUMAN_AGE_BAND.search(stage or ''))
+
+
+def _taxon_ncbi_id(entry):
+    """NCBI taxid of a taxdict entry (before or after normalisation), or None."""
+    identifier = entry.get('dc:identifier') or ''
+    if identifier.startswith('ncbitaxon:'):
+        return identifier.split(':', 1)[1]
+    return ncbi_taxid(entry.get('dc:source'), entry.get('_normalised_from') or _source_id(entry))
+
+
+def life_stage_report(entities):
+    """Life-stage values with their use counts, and human age bands on non-human records.
+
+    ``values``: every distinct life stage with the number of AOPs, KEs and KERs
+    using it. ``human_age_band_records``: records with a human age band that also
+    list a taxon with an NCBI taxid other than human (9606); taxa without a taxid
+    ("mammals", "all species") are listed under ``unresolved_taxa`` but don't
+    count, since they may include humans.
+    """
+    taxdict = entities.taxdict
+    uses = {}
+    flagged = []
+    for kind, entity_dict in _entity_dicts(entities).items():
+        for entity in entity_dict.values():
+            stages = sorted({(pair[1] or '').strip() for pair in entity.get(LIFE_STAGE_PREDICATE, [])} - {''})
+            for stage in stages:
+                uses.setdefault(stage, Counter({k: 0 for k in ('aop', 'key_event', 'ker')}))[kind] += 1
+            bands = [stage for stage in stages if is_human_age_band(stage)]
+            if not bands:
+                continue
+            non_human, unresolved = set(), set()
+            for applicability in entity.get(TAXON_PREDICATE, []):
+                entry = taxdict.get(applicability[0], {})
+                taxid = _taxon_ncbi_id(entry)
+                if taxid is None:
+                    unresolved.add(entry.get('dc:title') or applicability[0])
+                elif taxid != HUMAN_TAXID:
+                    non_human.add(f"{entry.get('dc:title')} (ncbitaxon:{taxid})")
+            if non_human:
+                flagged.append({
+                    'kind': kind, 'id': entity.get('dc:identifier'),
+                    'human_age_bands': bands,
+                    'non_human_taxa': sorted(non_human), 'unresolved_taxa': sorted(unresolved),
+                })
+    values = [
+        dict(stage=stage, human_age_band=is_human_age_band(stage), total=sum(counts.values()), **counts)
+        for stage, counts in uses.items()
+    ]
+    values.sort(key=lambda v: (-v['total'], v['stage']))
+    flagged.sort(key=lambda r: (r['kind'], str(r['id'])))
+    return {
+        'values': values,
+        'records_with_a_human_age_band': sum(
+            1 for kind, entity_dict in _entity_dicts(entities).items() for entity in entity_dict.values()
+            if any(is_human_age_band((pair[1] or '').strip()) for pair in entity.get(LIFE_STAGE_PREDICATE, []))),
+        'human_age_band_records': flagged,
+    }
+
+
 def taxonomy_report(entities, report_path=None):
     """Count taxonomic-applicability references by kind; optionally write JSON.
 
@@ -144,8 +215,13 @@ def taxonomy_report(entities, report_path=None):
              'name': taxdict[tax_id].get('dc:title'), 'uses': uses}
             for tax_id, uses in sorted(wiki_user_uses.items(), key=lambda item: (-item[1], item[0]))
         ],
+        'life_stages': life_stage_report(entities),
     }
     logger.info('Taxonomy references: %s', ', '.join(f'{k} {totals[k]}' for k in KINDS))
+    logger.info('Life stages: %d values; %d records with a human age band, %d of them also '
+                'listing a non-human species', len(report['life_stages']['values']),
+                report['life_stages']['records_with_a_human_age_band'],
+                len(report['life_stages']['human_age_band_records']))
     if report_path:
         with open(report_path, 'w', encoding='utf-8') as fh:
             json.dump(report, fh, indent=2, sort_keys=False)
