@@ -359,6 +359,18 @@ def _date_literal(value, typed, fallbacks=None):
     return '"' + value + '"'
 
 
+def bioevent_iri(ke_identifier, idx):
+    """Absolute IRI of the idx-th biological event of a key event (#153).
+
+    A hash IRI on the key event's identifiers.org IRI, e.g.
+    ``https://identifiers.org/aop.events/756#bioevent_0``: stable, scoped to its
+    key event, and it resolves to the key event's AOP-Wiki page. It used to be
+    the relative ``<756_bioevent_0>``, which every consumer resolved against
+    its own base.
+    """
+    return f'<https://identifiers.org/aop.events/{ke_identifier.split(":")[1]}#bioevent_{idx}>'
+
+
 def _write_multivalue_triple(fh, predicate, values, quote=False, first=False):
     """Write multiple values for a single predicate."""
     if not values:
@@ -630,7 +642,7 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
             if 'biological-events' in kedict[ke]:
                 bioevent_uris = []
                 for idx, be in enumerate(kedict[ke]['biological-events']):
-                    be_uri = f'<{kedict[ke]["dc:identifier"].split(":")[1]}_bioevent_{idx}>'
+                    be_uri = bioevent_iri(kedict[ke]["dc:identifier"], idx)
                     bioevent_uris.append(be_uri)
 
                     triples = [f'{be_uri} a aopo:BiologicalEvent']

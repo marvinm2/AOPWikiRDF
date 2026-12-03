@@ -1449,7 +1449,7 @@ def main(config: PipelineConfig | None = None) -> None:
         if 'biological-events' in kedict[ke]:
             bioevent_uris = []
             for idx, be in enumerate(kedict[ke]['biological-events']):
-                be_uri = f'<{kedict[ke]["dc:identifier"].split(":")[1]}_bioevent_{idx}>'
+                be_uri = f'<https://identifiers.org/aop.events/{kedict[ke]["dc:identifier"].split(":")[1]}#bioevent_{idx}>'  # same as writer.bioevent_iri (#153)
                 bioevent_uris.append(be_uri)
 
                 triples = [f'{be_uri} a aopo:BiologicalEvent']
