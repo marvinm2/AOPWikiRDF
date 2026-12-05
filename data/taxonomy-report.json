@@ -31,166 +31,689 @@
   },
   "wiki_user_terms": [
     {
-      "taxonomy_id": "8cc5295e-f0a0-4b65-9e52-b83e32f937ac",
+      "taxonomy_id": "e612b2cd-8be1-45e0-936b-5cf5e065dc07",
       "source_id": "WikiUser_17",
       "name": "mammals",
       "uses": 182
     },
     {
-      "taxonomy_id": "d781c1ca-fe1d-4fe9-ac98-cc3e3b65681a",
+      "taxonomy_id": "b28ffde6-55c5-4570-9277-17bd8582bc7c",
       "source_id": "WikiUser_28",
       "name": "Vertebrates",
       "uses": 99
     },
     {
-      "taxonomy_id": "6789631a-f45a-4278-9285-d98159a4400e",
+      "taxonomy_id": "4a065ef2-d4a4-4332-b81d-1c084532e068",
       "source_id": "WikiUser_6",
       "name": "fish",
       "uses": 85
     },
     {
-      "taxonomy_id": "69e211ab-8c60-4988-859f-6d4aca49fee7",
+      "taxonomy_id": "fac31da7-c4df-4a79-a3f1-cd214306ecea",
       "source_id": "WikiUser_15",
       "name": "Sprague-Dawley",
       "uses": 35
     },
     {
-      "taxonomy_id": "ec61de4f-d33a-43c5-8519-89a99c3c8902",
+      "taxonomy_id": "55d91380-32c6-4a11-a985-bdb9a7e49ec0",
       "source_id": "WikiUser_25",
       "name": "human and other cells in culture",
       "uses": 34
     },
     {
-      "taxonomy_id": "412efb4d-6fe9-4188-a39e-d107d61fe564",
+      "taxonomy_id": "50c90b04-d099-453f-bc9a-f61bf2639348",
       "source_id": "WikiUser_26",
       "name": "rodents",
       "uses": 33
     },
     {
-      "taxonomy_id": "a3f72140-d9f0-47c1-8f5f-7616db4f96e7",
+      "taxonomy_id": "e5f54c72-0cfb-4016-a358-6483b41af253",
       "source_id": "WikiUser_4",
       "name": "Human, rat, mouse",
       "uses": 16
     },
     {
-      "taxonomy_id": "52c6e60c-9f76-4e42-95dc-5231af8459f9",
+      "taxonomy_id": "108f33cb-1f4b-43f6-9c11-e19e5f9195ed",
       "source_id": "WikiUser_1",
       "name": "human, mouse, rat",
       "uses": 14
     },
     {
-      "taxonomy_id": "cbdb849f-ac29-4484-8ce0-aee543b0a478",
+      "taxonomy_id": "385dadc8-c5b5-470b-b772-ea0be6d4ed23",
       "source_id": "WikiUser_29",
       "name": "Invertebrates",
       "uses": 14
     },
     {
-      "taxonomy_id": "3687f4f8-cacb-49a8-b00d-58e4106aa077",
+      "taxonomy_id": "8109dc6b-5822-4b14-ad6b-0e6dfdbced03",
       "source_id": "WikiUser_2",
       "name": "Honey bee",
       "uses": 13
     },
     {
-      "taxonomy_id": "2a74ff38-4208-4feb-8000-a0e8be1ff059",
+      "taxonomy_id": "3d9f6fd3-c5b6-4bc9-8d5e-87f78cb1fe11",
       "source_id": "WikiUser_14",
       "name": "Monkey",
       "uses": 11
     },
     {
-      "taxonomy_id": "ed1f5ba3-7808-40ec-b70b-e94c04f713a3",
+      "taxonomy_id": "8c3b1865-85b7-48c2-9b32-a138b02f3282",
       "source_id": "WikiUser_24",
       "name": "Pig",
       "uses": 11
     },
     {
-      "taxonomy_id": "b8e550f2-32d0-4ef7-9d1d-ce52252d16d4",
+      "taxonomy_id": "9b5fb3d3-d3b0-4648-a8ea-ed21a0bfcedb",
       "source_id": "WikiUser_19",
       "name": "rodentia",
       "uses": 8
     },
     {
-      "taxonomy_id": "007f7548-416e-4f1e-81b2-9a5660e83f6a",
-      "source_id": "WikiUser_5",
-      "name": "insects",
-      "uses": 6
-    },
-    {
-      "taxonomy_id": "0382e7d2-5a7e-41b0-a709-4a966b0f67f0",
-      "source_id": "WikiUser_22",
-      "name": "all species",
-      "uses": 6
-    },
-    {
-      "taxonomy_id": "9a178530-5dff-4d82-b6fb-4fbbd779b043",
+      "taxonomy_id": "1124d7d8-a138-45ef-9e8f-2a627c9ac83d",
       "source_id": "WikiUser_9",
       "name": "Hamster",
       "uses": 6
     },
     {
-      "taxonomy_id": "870cd8a7-cf04-494c-be2e-896c94574142",
+      "taxonomy_id": "4715ac8d-7e31-480b-ac52-74d1c67d5a16",
+      "source_id": "WikiUser_5",
+      "name": "insects",
+      "uses": 6
+    },
+    {
+      "taxonomy_id": "8c5702e5-6a9f-4461-9a0e-5c21776a19a3",
+      "source_id": "WikiUser_22",
+      "name": "all species",
+      "uses": 6
+    },
+    {
+      "taxonomy_id": "14961a77-6740-49dd-8cae-acfd40b1e398",
       "source_id": "WikiUser_8",
       "name": "Melibe leonine",
       "uses": 2
     },
     {
-      "taxonomy_id": "ccdf5f6a-647a-461f-9425-4fa7a1a4715e",
+      "taxonomy_id": "e607a292-4da4-40a2-a8af-9dc772d2416c",
       "source_id": "WikiUser_20",
       "name": "Double-crested cormorant",
       "uses": 2
     },
     {
-      "taxonomy_id": "1d346423-e679-4857-bf27-59623653bedc",
-      "source_id": "WikiUser_7",
-      "name": "tritonea diomedea",
-      "uses": 1
-    },
-    {
-      "taxonomy_id": "2f8de62a-8e4d-4928-aa22-0433579ceb0a",
-      "source_id": "WikiUser_11",
-      "name": "hymenoptera",
-      "uses": 1
-    },
-    {
-      "taxonomy_id": "91052ae4-e49b-43a6-86da-2c38b049c8ed",
-      "source_id": "WikiUser_13",
-      "name": "orius isidiosus",
-      "uses": 1
-    },
-    {
-      "taxonomy_id": "9d7dc453-73cd-4984-8f76-aecac16d7129",
-      "source_id": "WikiUser_21",
-      "name": "Eastern bluebird",
-      "uses": 1
-    },
-    {
-      "taxonomy_id": "a76a99b2-14de-48e9-9553-eac41eb131be",
-      "source_id": "WikiUser_3",
-      "name": "hydra",
-      "uses": 1
-    },
-    {
-      "taxonomy_id": "ce68cf4d-983e-4ec6-b809-356ad1e95deb",
-      "source_id": "WikiUser_10",
-      "name": "chaetanaphothrips orchidii",
-      "uses": 1
-    },
-    {
-      "taxonomy_id": "e51082e4-8225-4c6a-82a8-93c23cdd77d7",
-      "source_id": "WikiUser_23",
-      "name": "chickens, ducks, turkeys",
-      "uses": 1
-    },
-    {
-      "taxonomy_id": "ebcbbb59-5fed-4e4b-8a31-45a1271f8e95",
+      "taxonomy_id": "091c76d3-5d08-4ddb-80d1-55535d384f53",
       "source_id": "WikiUser_12",
       "name": "lepidoptera",
       "uses": 1
     },
     {
-      "taxonomy_id": "ff568fb3-bbaf-4ee0-840b-9c3578743f35",
+      "taxonomy_id": "31a73662-18bb-45c9-a161-a55fa2035649",
+      "source_id": "WikiUser_23",
+      "name": "chickens, ducks, turkeys",
+      "uses": 1
+    },
+    {
+      "taxonomy_id": "4d1412da-9772-497e-8e88-297716869866",
+      "source_id": "WikiUser_21",
+      "name": "Eastern bluebird",
+      "uses": 1
+    },
+    {
+      "taxonomy_id": "6cce5a1c-29e5-4090-b8e5-1d20932728fd",
+      "source_id": "WikiUser_7",
+      "name": "tritonea diomedea",
+      "uses": 1
+    },
+    {
+      "taxonomy_id": "8c4cc996-df56-443d-9638-0c1cba0f1565",
+      "source_id": "WikiUser_11",
+      "name": "hymenoptera",
+      "uses": 1
+    },
+    {
+      "taxonomy_id": "8d8afa12-1b0a-4c15-9139-6bcf941d73ae",
       "source_id": "WikiUser_16",
       "name": "Common Starling",
       "uses": 1
+    },
+    {
+      "taxonomy_id": "937a5bf5-fff4-480f-8e73-ada55646e1b1",
+      "source_id": "WikiUser_10",
+      "name": "chaetanaphothrips orchidii",
+      "uses": 1
+    },
+    {
+      "taxonomy_id": "bb19a649-75e2-4e1e-8127-19aa58c37d43",
+      "source_id": "WikiUser_13",
+      "name": "orius isidiosus",
+      "uses": 1
+    },
+    {
+      "taxonomy_id": "e3e49f7b-5696-42ca-8e53-16df412543ab",
+      "source_id": "WikiUser_3",
+      "name": "hydra",
+      "uses": 1
     }
-  ]
+  ],
+  "life_stages": {
+    "values": [
+      {
+        "stage": "All life stages",
+        "human_age_band": false,
+        "total": 541,
+        "aop": 79,
+        "key_event": 218,
+        "ker": 244
+      },
+      {
+        "stage": "Adult",
+        "human_age_band": false,
+        "total": 176,
+        "aop": 32,
+        "key_event": 61,
+        "ker": 83
+      },
+      {
+        "stage": "Adult, reproductively mature",
+        "human_age_band": false,
+        "total": 175,
+        "aop": 58,
+        "key_event": 47,
+        "ker": 70
+      },
+      {
+        "stage": "Juvenile",
+        "human_age_band": false,
+        "total": 150,
+        "aop": 32,
+        "key_event": 44,
+        "ker": 74
+      },
+      {
+        "stage": "Embryo",
+        "human_age_band": false,
+        "total": 125,
+        "aop": 24,
+        "key_event": 43,
+        "ker": 58
+      },
+      {
+        "stage": "Development",
+        "human_age_band": false,
+        "total": 73,
+        "aop": 23,
+        "key_event": 22,
+        "ker": 28
+      },
+      {
+        "stage": "Not Otherwise Specified",
+        "human_age_band": false,
+        "total": 64,
+        "aop": 20,
+        "key_event": 21,
+        "ker": 23
+      },
+      {
+        "stage": "Adults",
+        "human_age_band": false,
+        "total": 62,
+        "aop": 20,
+        "key_event": 18,
+        "ker": 24
+      },
+      {
+        "stage": "During brain development",
+        "human_age_band": false,
+        "total": 61,
+        "aop": 17,
+        "key_event": 17,
+        "ker": 27
+      },
+      {
+        "stage": "During development and at adulthood",
+        "human_age_band": false,
+        "total": 47,
+        "aop": 7,
+        "key_event": 25,
+        "ker": 15
+      },
+      {
+        "stage": "Foetal",
+        "human_age_band": false,
+        "total": 41,
+        "aop": 20,
+        "key_event": 7,
+        "ker": 14
+      },
+      {
+        "stage": "Larvae",
+        "human_age_band": false,
+        "total": 39,
+        "aop": 8,
+        "key_event": 15,
+        "ker": 16
+      },
+      {
+        "stage": "Fetal",
+        "human_age_band": false,
+        "total": 23,
+        "aop": 7,
+        "key_event": 8,
+        "ker": 8
+      },
+      {
+        "stage": "Birth to < 1 month",
+        "human_age_band": true,
+        "total": 19,
+        "aop": 6,
+        "key_event": 8,
+        "ker": 5
+      },
+      {
+        "stage": "During brain development, adulthood and aging",
+        "human_age_band": false,
+        "total": 14,
+        "aop": 1,
+        "key_event": 7,
+        "ker": 6
+      },
+      {
+        "stage": "Old Age",
+        "human_age_band": false,
+        "total": 10,
+        "aop": 4,
+        "key_event": 4,
+        "ker": 2
+      },
+      {
+        "stage": "Pregnancy",
+        "human_age_band": false,
+        "total": 10,
+        "aop": 5,
+        "key_event": 4,
+        "ker": 1
+      },
+      {
+        "stage": "Fetal to Parturition",
+        "human_age_band": false,
+        "total": 9,
+        "aop": 2,
+        "key_event": 3,
+        "ker": 4
+      },
+      {
+        "stage": "Perinatal",
+        "human_age_band": false,
+        "total": 8,
+        "aop": 5,
+        "key_event": 1,
+        "ker": 2
+      },
+      {
+        "stage": "Conception to < Fetal",
+        "human_age_band": false,
+        "total": 7,
+        "aop": 5,
+        "key_event": 2,
+        "ker": 0
+      },
+      {
+        "stage": "1 to < 3 months",
+        "human_age_band": true,
+        "total": 5,
+        "aop": 2,
+        "key_event": 1,
+        "ker": 2
+      },
+      {
+        "stage": "3 to < 6 months",
+        "human_age_band": true,
+        "total": 3,
+        "aop": 2,
+        "key_event": 0,
+        "ker": 1
+      },
+      {
+        "stage": "Nursing Child",
+        "human_age_band": true,
+        "total": 3,
+        "aop": 3,
+        "key_event": 0,
+        "ker": 0
+      },
+      {
+        "stage": "1 to < 2 years",
+        "human_age_band": true,
+        "total": 2,
+        "aop": 0,
+        "key_event": 0,
+        "ker": 2
+      },
+      {
+        "stage": "3 to < 6 years",
+        "human_age_band": true,
+        "total": 2,
+        "aop": 0,
+        "key_event": 1,
+        "ker": 1
+      },
+      {
+        "stage": "6 to < 11 years",
+        "human_age_band": true,
+        "total": 2,
+        "aop": 0,
+        "key_event": 1,
+        "ker": 1
+      },
+      {
+        "stage": "6 to < 12 months",
+        "human_age_band": true,
+        "total": 2,
+        "aop": 0,
+        "key_event": 0,
+        "ker": 2
+      },
+      {
+        "stage": "Larval development",
+        "human_age_band": false,
+        "total": 2,
+        "aop": 1,
+        "key_event": 1,
+        "ker": 0
+      },
+      {
+        "stage": "Prepubertal",
+        "human_age_band": true,
+        "total": 2,
+        "aop": 1,
+        "key_event": 0,
+        "ker": 1
+      },
+      {
+        "stage": "before or during gonadal sex differentiation",
+        "human_age_band": false,
+        "total": 2,
+        "aop": 0,
+        "key_event": 0,
+        "ker": 2
+      }
+    ],
+    "records_with_a_human_age_band": 31,
+    "human_age_band_records": [
+      {
+        "kind": "aop",
+        "id": "aop:113",
+        "human_age_bands": [
+          "Birth to < 1 month"
+        ],
+        "non_human_taxa": [
+          "Acyrthosiphon kondoi (ncbitaxon:34664)",
+          "Bombus impatiens (ncbitaxon:132113)",
+          "Daphnia magna (ncbitaxon:35525)",
+          "Helicoverpa zea (ncbitaxon:7113)",
+          "Liriomyza trifolii (ncbitaxon:198433)",
+          "Orius insidiosus (ncbitaxon:83647)",
+          "Radopholus similis (ncbitaxon:46012)"
+        ],
+        "unresolved_taxa": [
+          "chaetanaphothrips orchidii",
+          "hymenoptera",
+          "lepidoptera",
+          "orius isidiosus"
+        ]
+      },
+      {
+        "kind": "aop",
+        "id": "aop:322",
+        "human_age_bands": [
+          "Prepubertal"
+        ],
+        "non_human_taxa": [
+          "Macaca mulatta (ncbitaxon:9544)",
+          "mouse (ncbitaxon:10090)",
+          "rat (ncbitaxon:10116)"
+        ],
+        "unresolved_taxa": []
+      },
+      {
+        "kind": "aop",
+        "id": "aop:405",
+        "human_age_bands": [
+          "Nursing Child"
+        ],
+        "non_human_taxa": [
+          "Mus musculus (ncbitaxon:10090)",
+          "Rattus norvegicus (ncbitaxon:10116)"
+        ],
+        "unresolved_taxa": []
+      },
+      {
+        "kind": "aop",
+        "id": "aop:458",
+        "human_age_bands": [
+          "Birth to < 1 month"
+        ],
+        "non_human_taxa": [
+          "mouse (ncbitaxon:10090)",
+          "rat (ncbitaxon:10116)"
+        ],
+        "unresolved_taxa": [
+          "Monkey"
+        ]
+      },
+      {
+        "kind": "aop",
+        "id": "aop:459",
+        "human_age_bands": [
+          "Birth to < 1 month"
+        ],
+        "non_human_taxa": [
+          "mouse (ncbitaxon:10090)",
+          "rat (ncbitaxon:10116)"
+        ],
+        "unresolved_taxa": []
+      },
+      {
+        "kind": "aop",
+        "id": "aop:535",
+        "human_age_bands": [
+          "Nursing Child"
+        ],
+        "non_human_taxa": [
+          "mouse (ncbitaxon:10090)"
+        ],
+        "unresolved_taxa": []
+      },
+      {
+        "kind": "aop",
+        "id": "aop:8",
+        "human_age_bands": [
+          "Nursing Child"
+        ],
+        "non_human_taxa": [
+          "rat (ncbitaxon:10116)"
+        ],
+        "unresolved_taxa": []
+      },
+      {
+        "kind": "ker",
+        "id": "aop.relationships:2942",
+        "human_age_bands": [
+          "1 to < 3 months",
+          "Birth to < 1 month"
+        ],
+        "non_human_taxa": [
+          "Mus musculus (ncbitaxon:10090)",
+          "Rattus norvegicus (ncbitaxon:10116)"
+        ],
+        "unresolved_taxa": []
+      },
+      {
+        "kind": "ker",
+        "id": "aop.relationships:3561",
+        "human_age_bands": [
+          "1 to < 2 years",
+          "3 to < 6 months",
+          "6 to < 12 months",
+          "Birth to < 1 month"
+        ],
+        "non_human_taxa": [
+          "mouse (ncbitaxon:10090)"
+        ],
+        "unresolved_taxa": [
+          "Vertebrates"
+        ]
+      },
+      {
+        "kind": "ker",
+        "id": "aop.relationships:3626",
+        "human_age_bands": [
+          "1 to < 2 years",
+          "1 to < 3 months",
+          "6 to < 12 months",
+          "Birth to < 1 month"
+        ],
+        "non_human_taxa": [
+          "Mus musculus (ncbitaxon:10090)"
+        ],
+        "unresolved_taxa": []
+      },
+      {
+        "kind": "ker",
+        "id": "aop.relationships:3708",
+        "human_age_bands": [
+          "3 to < 6 years",
+          "6 to < 11 years"
+        ],
+        "non_human_taxa": [
+          "Mus musculus (ncbitaxon:10090)",
+          "Rattus norvegicus (ncbitaxon:10116)"
+        ],
+        "unresolved_taxa": [
+          "rodentia"
+        ]
+      },
+      {
+        "kind": "ker",
+        "id": "aop.relationships:3802",
+        "human_age_bands": [
+          "Prepubertal"
+        ],
+        "non_human_taxa": [
+          "mouse (ncbitaxon:10090)",
+          "rat (ncbitaxon:10116)"
+        ],
+        "unresolved_taxa": []
+      },
+      {
+        "kind": "ker",
+        "id": "aop.relationships:444",
+        "human_age_bands": [
+          "Birth to < 1 month"
+        ],
+        "non_human_taxa": [
+          "mouse (ncbitaxon:10090)",
+          "rat (ncbitaxon:10116)"
+        ],
+        "unresolved_taxa": []
+      },
+      {
+        "kind": "key_event",
+        "id": "aop.events:1339",
+        "human_age_bands": [
+          "Birth to < 1 month"
+        ],
+        "non_human_taxa": [
+          "Rattus norvegicus (ncbitaxon:10116)"
+        ],
+        "unresolved_taxa": []
+      },
+      {
+        "kind": "key_event",
+        "id": "aop.events:1786",
+        "human_age_bands": [
+          "Birth to < 1 month"
+        ],
+        "non_human_taxa": [
+          "mouse (ncbitaxon:10090)",
+          "rats (ncbitaxon:10116)"
+        ],
+        "unresolved_taxa": []
+      },
+      {
+        "kind": "key_event",
+        "id": "aop.events:1848",
+        "human_age_bands": [
+          "Birth to < 1 month"
+        ],
+        "non_human_taxa": [
+          "mice (ncbitaxon:10095)"
+        ],
+        "unresolved_taxa": [
+          "all species"
+        ]
+      },
+      {
+        "kind": "key_event",
+        "id": "aop.events:2151",
+        "human_age_bands": [
+          "Birth to < 1 month"
+        ],
+        "non_human_taxa": [
+          "Mus musculus (ncbitaxon:10090)",
+          "Rattus norvegicus (ncbitaxon:10116)"
+        ],
+        "unresolved_taxa": []
+      },
+      {
+        "kind": "key_event",
+        "id": "aop.events:2401",
+        "human_age_bands": [
+          "1 to < 3 months"
+        ],
+        "non_human_taxa": [
+          "Mus musculus (ncbitaxon:10090)",
+          "Rattus norvegicus (ncbitaxon:10116)"
+        ],
+        "unresolved_taxa": [
+          "mammals"
+        ]
+      },
+      {
+        "kind": "key_event",
+        "id": "aop.events:424",
+        "human_age_bands": [
+          "Birth to < 1 month"
+        ],
+        "non_human_taxa": [
+          "African clawed frog (ncbitaxon:8355)",
+          "Amphibia (ncbitaxon:8292)",
+          "Xenopus (Silurana) epitropicalis (ncbitaxon:224340)",
+          "mouse (ncbitaxon:10090)",
+          "rat (ncbitaxon:10116)",
+          "zebra fish (ncbitaxon:7955)"
+        ],
+        "unresolved_taxa": [
+          "Pig",
+          "fish",
+          "mammals"
+        ]
+      },
+      {
+        "kind": "key_event",
+        "id": "aop.events:425",
+        "human_age_bands": [
+          "Birth to < 1 month"
+        ],
+        "non_human_taxa": [
+          "African clawed frog (ncbitaxon:8355)",
+          "Xenopus (Silurana) n. sp. tetraploid-1 (ncbitaxon:451443)",
+          "mouse (ncbitaxon:10090)",
+          "rat (ncbitaxon:10116)",
+          "zebra fish (ncbitaxon:7955)"
+        ],
+        "unresolved_taxa": [
+          "Pig"
+        ]
+      }
+    ]
+  }
 }

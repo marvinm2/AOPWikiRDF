@@ -20429,12 +20429,10 @@ hgnc:16865	a	edam:data_2298, edam:data_1025 ;
 	owl:sameAs	ncbigene:9796,ensembl:ENSG00000168490,uniprot:E5RHN5,uniprot:Q92561.
 
 hgnc:16951	a	edam:data_2298, edam:data_1025 ;
-	rdfs:label	"IVNS1ABP" ;
+	rdfs:label	"KLHL39" ;
 	edam:data_2298	"16951" ;
 	dc:identifier	"hgnc:16951" ;
-	dc:source	"HGNC" ;
-	skos:exactMatch	ncbigene:10625,ensembl:ENSG00000116679,uniprot:H0Y5Y2,uniprot:Q9Y6Y0,uniprot:X6R674 ;
-	owl:sameAs	ncbigene:10625,ensembl:ENSG00000116679,uniprot:H0Y5Y2,uniprot:Q9Y6Y0,uniprot:X6R674.
+	dc:source	"HGNC".
 
 hgnc:30076	a	edam:data_2298, edam:data_1025 ;
 	rdfs:label	"POLR3C" ;
@@ -38554,12 +38552,6 @@ ncbigene:9796	a	edam:data_1027, edam:data_1025 ;
 	dc:source	"Entrez Gene" ;
 	rdfs:label	"PHYHIP".
 
-ncbigene:10625	a	edam:data_1027, edam:data_1025 ;
-	edam:data_1027	"10625";
-	dc:identifier	"ncbigene:10625";
-	dc:source	"Entrez Gene" ;
-	rdfs:label	"IVNS1ABP".
-
 ncbigene:10623	a	edam:data_1027, edam:data_1025 ;
 	edam:data_1027	"10623";
 	dc:identifier	"ncbigene:10623";
@@ -55113,12 +55105,6 @@ ensembl:ENSG00000168490	a	edam:data_1033, edam:data_1025 ;
 	dc:identifier	"ensembl:ENSG00000168490";
 	dc:source	"Ensembl" ;
 	rdfs:label	"PHYHIP".
-
-ensembl:ENSG00000116679	a	edam:data_1033, edam:data_1025 ;
-	edam:data_1033	"ENSG00000116679";
-	dc:identifier	"ensembl:ENSG00000116679";
-	dc:source	"Ensembl" ;
-	rdfs:label	"IVNS1ABP".
 
 ensembl:ENSG00000186141	a	edam:data_1033, edam:data_1025 ;
 	edam:data_1033	"ENSG00000186141";
@@ -121287,24 +121273,6 @@ uniprot:Q92561	a	edam:data_2291, edam:data_1025 ;
 	dc:identifier	"uniprot:Q92561";
 	dc:source	"UniProt" ;
 	rdfs:label	"PHYHIP".
-
-uniprot:H0Y5Y2	a	edam:data_2291, edam:data_1025 ;
-	edam:data_2291	"H0Y5Y2";
-	dc:identifier	"uniprot:H0Y5Y2";
-	dc:source	"UniProt" ;
-	rdfs:label	"IVNS1ABP".
-
-uniprot:Q9Y6Y0	a	edam:data_2291, edam:data_1025 ;
-	edam:data_2291	"Q9Y6Y0";
-	dc:identifier	"uniprot:Q9Y6Y0";
-	dc:source	"UniProt" ;
-	rdfs:label	"IVNS1ABP".
-
-uniprot:X6R674	a	edam:data_2291, edam:data_1025 ;
-	edam:data_2291	"X6R674";
-	dc:identifier	"uniprot:X6R674";
-	dc:source	"UniProt" ;
-	rdfs:label	"IVNS1ABP".
 
 uniprot:Q9BUI4	a	edam:data_2291, edam:data_1025 ;
 	edam:data_2291	"Q9BUI4";
