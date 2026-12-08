@@ -87,7 +87,7 @@ def _plain_text(text, keep_links=False):
 # values are plain text and are escaped when written.
 _AOPO_TEXT_FIELDS = {
     'aop': (('references', '_references'), ('development-strategy', '_development_strategy'),
-            ('oecd-project', '_oecd_project'), ('handbook-version', '_handbook_version'),
+            ('point-of-contact', '_point_of_contact'), ('oecd-project', '_oecd_project'), ('handbook-version', '_handbook_version'),
             ('overall-assessment/known-modulating-factors', '_known_modulating_factors')),
     'key-event': (('references', '_references'), ('creation-timestamp', '_created'),
                   ('last-modification-timestamp', '_modified')),
@@ -109,6 +109,10 @@ def _add_aopo_text_fields(root, aopxml, records):
                 value = _plain_text(found.text, keep_links=key == '_references') if found is not None else None
                 if value:
                     record[key] = value
+            if tag == 'aop':
+                coaches = [_plain_text(c.text) for c in elem.iter(aopxml + 'coach')]
+                if any(coaches):
+                    record['_coaches'] = list(dict.fromkeys(filter(None, coaches)))
             if tag == 'stressor':
                 terms = [(c.get('user-term') or '').strip() for c in elem.iter(aopxml + 'chemical-initiator')]
                 if any(terms):

@@ -513,14 +513,16 @@ already has keeps that predicate, so one query covers every record; the rest use
 | AOP | `nci:C68821` (known modulating factors, as on KERs) | 270 |
 | AOP | `aopo:development_strategy` | 136 |
 | AOP | `aopo:oecd_project` | 140 |
+| AOP | `aopo:point_of_contact` | 577 |
+| AOP | `aopo:coach` (one value per coach) | 128 |
 | AOP | `aopo:handbook_version` | 604 |
 | Stressor | `aopo:user_term` (the name the developer typed for a chemical) | 458 |
 | Stressor | `aopo:exposure_characterization` | 10 |
 
 References are one text per record, as in AOP-Wiki, without HTML. A web link that exists only in the HTML
 is written after its text, in parentheses, so DOIs and PubMed links stay. References account for most of
-the added size. Point of contact and coaches are personal data and are not written; external links are
-not written yet.
+the added size (8.3 MB: about 36,000 lines, 220 bytes each on average). Point of contact and coach are
+names only, as AOP-Wiki publishes them. External links are not written yet.
 
 ### Free-text fields: mapped once, not duplicated
 

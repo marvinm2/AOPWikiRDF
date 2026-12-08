@@ -855,6 +855,7 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
                 _write_multivalue_triple(g, 'ncbitaxon:131567', _taxon_values(aopdict[aop]['ncbitaxon:131567'], normalise_taxa))
             _write_aopo_texts(g, aopo_reg, aopdict[aop], {
                 '_references': aopo.REFERENCES, '_development_strategy': aopo.DEVELOPMENT_STRATEGY,
+                '_point_of_contact': aopo.POINT_OF_CONTACT, '_coaches': aopo.COACH,
                 '_oecd_project': aopo.OECD_PROJECT, '_handbook_version': aopo.HANDBOOK_VERSION,
                 '_known_modulating_factors': 'nci:C68821'})
             _write_aopo_applicability(g, aopo_reg, aopdict[aop], aopo_node_blocks)

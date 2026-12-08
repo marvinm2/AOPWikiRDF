@@ -104,9 +104,9 @@ AOPO:0200035	data_property	applicability_description	applicability_description	h
 AOPO:0200036	data_property	background	background		http://purl.obolibrary.org/obo/AOPO_0200036				not_emitted		
 AOPO:0200037	data_property	development_strategy	development_strategy	http://aopkb.org/aop_ontology#development_strategy	http://purl.obolibrary.org/obo/AOPO_0200037				new		
 AOPO:0200038	data_property	potential_applications	potential_applications		http://purl.obolibrary.org/obo/AOPO_0200038			nci:C25725	mapping-related		
-AOPO:0200039	data_property	point_of_contact	point_of_contact		http://purl.obolibrary.org/obo/AOPO_0200039				not_emitted		
+AOPO:0200039	data_property	point_of_contact	point_of_contact	http://aopkb.org/aop_ontology#point_of_contact	http://purl.obolibrary.org/obo/AOPO_0200039				new		
 AOPO:0200040	data_property	authors	authors		http://purl.obolibrary.org/obo/AOPO_0200040				not_emitted		
-AOPO:0200041	data_property	coach	coach		http://purl.obolibrary.org/obo/AOPO_0200041				not_emitted		
+AOPO:0200041	data_property	coach	coach	http://aopkb.org/aop_ontology#coach	http://purl.obolibrary.org/obo/AOPO_0200041				new		
 AOPO:0200042	data_property	oecd_project	oecd_project	http://aopkb.org/aop_ontology#oecd_project	http://purl.obolibrary.org/obo/AOPO_0200042				new		
 AOPO:0200043	data_property	handbook_version	handbook_version	http://aopkb.org/aop_ontology#handbook_version	http://purl.obolibrary.org/obo/AOPO_0200043				new		
 AOPO:0200044	data_property	url	url		http://purl.obolibrary.org/obo/AOPO_0200044				not_emitted		

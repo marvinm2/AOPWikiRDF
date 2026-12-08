@@ -264,6 +264,7 @@ def _with_texts():
     entities = _entities()
     entities['aopdict']['1'].update({
         '_references': 'Smith "J" 2020 (https://doi.org/10.1/x)', '_oecd_project': '1.23',
+        '_point_of_contact': 'A. Person', '_coaches': ['B. Person', 'C. Person'],
         '_handbook_version': '2.6', '_development_strategy': 'Literature search.',
         '_known_modulating_factors': 'Diet.'})
     entities['kedict']['1'].update({'_references': 'Jones 2019', '_created': '2016-11-29T18:41:23',
@@ -275,6 +276,8 @@ def test_unwritten_fields_are_written_with_the_flag():
     g, _ = _graph(_with_texts(), aopo_terms=True)
     assert (AOP1, AOPO.references, Literal('Smith "J" 2020 (https://doi.org/10.1/x)')) in g
     assert (AOP1, AOPO.oecd_project, Literal('1.23')) in g
+    assert (AOP1, AOPO.point_of_contact, Literal('A. Person')) in g
+    assert set(g.objects(AOP1, AOPO.coach)) == {Literal('B. Person'), Literal('C. Person')}
     assert (AOP1, AOPO.handbook_version, Literal('2.6')) in g
     assert (AOP1, AOPO.development_strategy, Literal('Literature search.')) in g
     # the predicate the KERs already use for this field
