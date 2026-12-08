@@ -6,6 +6,7 @@ Parses AOP-Wiki XML into typed entity dictionaries.
 No module-level side effects. No logging.basicConfig(). No network calls at import.
 """
 
+import html
 import logging
 import os
 import re
@@ -57,6 +58,62 @@ class ParsedEntities:
 
 
 # --- Main parser function ---
+
+_HREF_PATTERN = re.compile(r'<a\b[^>]*?\bhref="([^"]+)"[^>]*>(.*?)</a>', re.IGNORECASE | re.DOTALL)
+
+
+def _plain_text(text, keep_links=False):
+    """Text of an HTML field without its tags, or None when nothing is left.
+
+    ``keep_links`` writes a link target after its anchor text when the text does
+    not already show it: many DOIs and PubMed links in AOP-Wiki reference lists
+    exist only in the ``href``. In-page anchors (``#...``) are left out.
+    """
+    if text is None:
+        return None
+    if keep_links:
+        def with_target(match):
+            target, anchor = match.group(1), match.group(2)
+            shown = html.unescape(HTML_TAG_PATTERN.sub('', anchor))
+            if '://' not in target or html.unescape(target) in shown:
+                return anchor
+            return f'{anchor} ({target})'
+        text = _HREF_PATTERN.sub(with_target, text)
+    return HTML_TAG_PATTERN.sub('', text).strip() or None
+
+
+# XML fields read for --aopo-terms only: record -> (XML path, key). The keys start
+# with an underscore because nothing else in the writer may pick them up; the
+# values are plain text and are escaped when written.
+_AOPO_TEXT_FIELDS = {
+    'aop': (('references', '_references'), ('development-strategy', '_development_strategy'),
+            ('oecd-project', '_oecd_project'), ('handbook-version', '_handbook_version'),
+            ('overall-assessment/known-modulating-factors', '_known_modulating_factors')),
+    'key-event': (('references', '_references'), ('creation-timestamp', '_created'),
+                  ('last-modification-timestamp', '_modified')),
+    'key-event-relationship': (('references', '_references'), ('source', '_source'),
+                               ('weight-of-evidence/value', '_weight_of_evidence_value')),
+    'stressor': (('exposure-characterization', '_exposure_characterization'),),
+}
+
+
+def _add_aopo_text_fields(root, aopxml, records):
+    """Add the fields of ``_AOPO_TEXT_FIELDS`` to the parsed records."""
+    for tag, fields in _AOPO_TEXT_FIELDS.items():
+        for elem in root.findall(aopxml + tag):
+            record = records[tag].get(elem.get('id'))
+            if record is None:
+                continue
+            for path, key in fields:
+                found = elem.find('/'.join(aopxml + step for step in path.split('/')))
+                value = _plain_text(found.text, keep_links=key == '_references') if found is not None else None
+                if value:
+                    record[key] = value
+            if tag == 'stressor':
+                terms = [(c.get('user-term') or '').strip() for c in elem.iter(aopxml + 'chemical-initiator')]
+                if any(terms):
+                    record['_user_terms'] = list(dict.fromkeys(filter(None, terms)))
+
 
 def parse_aopwiki_xml(xml_path: str, config: PipelineConfig = None) -> ParsedEntities:
     """Parse AOP-Wiki XML file and return all entity dictionaries.
@@ -710,6 +767,9 @@ def parse_aopwiki_xml(xml_path: str, config: PipelineConfig = None) -> ParsedEnt
     # ---------------------------------------------------------------
     # Return ParsedEntities
     # ---------------------------------------------------------------
+    _add_aopo_text_fields(root, aopxml, {
+        'aop': aopdict, 'key-event': kedict, 'key-event-relationship': kerdict, 'stressor': strdict})
+
     return ParsedEntities(
         refs=refs,
         aopdict=aopdict,

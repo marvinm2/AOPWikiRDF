@@ -499,6 +499,29 @@ SELECT DISTINCT ?ke WHERE {
 }
 ```
 
+### Fields that had no predicate
+
+These AOP-Wiki fields were not in the RDF at all. With the flag they are. A field another record type
+already has keeps that predicate, so one query covers every record; the rest use their AOPO term.
+
+| Subject | Predicate | Values (2026-12-08) |
+|---------|-----------|--------------------:|
+| AOP, KE, KER | `aopo:references` | 295, 613, 742 |
+| KE | `dcterms:created`, `dcterms:modified` | 1,611 each |
+| KER | `dc:source` | 2,393 |
+| KER | `aopo:weight_of_evidence_value` | 295 |
+| AOP | `nci:C68821` (known modulating factors, as on KERs) | 270 |
+| AOP | `aopo:development_strategy` | 136 |
+| AOP | `aopo:oecd_project` | 140 |
+| AOP | `aopo:handbook_version` | 604 |
+| Stressor | `aopo:user_term` (the name the developer typed for a chemical) | 458 |
+| Stressor | `aopo:exposure_characterization` | 10 |
+
+References are one text per record, as in AOP-Wiki, without HTML. A web link that exists only in the HTML
+is written after its text, in parentheses, so DOIs and PubMed links stay. References account for most of
+the added size. Point of contact and coaches are personal data and are not written; external links are
+not written yet.
+
 ### Free-text fields: mapped once, not duplicated
 
 Fourteen AOP-specific free-text fields are written on IRIs borrowed from NCIt, EDAM and MMO. Those
@@ -555,7 +578,7 @@ On the 2026-12-08 export, with the weekly build's flags plus `--aopo-terms`: 152
 `aopo:has_quantitative_understanding_level` individuals, 11,558 `aopo:has_evidence` individuals (3,300
 KER assessments, 7,360 applicability statements, 898 stressor associations), 219
 `aopo:weight_of_evidence_summary`, 175 `aopo:quantitative_considerations` and 437
-`aopo:quantitative_understanding_description`. The main file grows from 22.0 MB to 27.7 MB (+26%),
+`aopo:quantitative_understanding_description`. The main file grows from 22.0 MB to 37.0 MB (+68%),
 measured without gene labels.
 
 ```sparql

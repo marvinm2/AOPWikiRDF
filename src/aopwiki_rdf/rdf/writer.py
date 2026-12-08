@@ -568,6 +568,22 @@ def _write_aopo_mirror(fh, registry, aopo_id, objects):
     fh.write(f' ;\n\t{registry.curie(aopo_id)}\t' + ', '.join(objects))
 
 
+def _write_aopo_texts(fh, registry, record, terms):
+    """Write fields that had no predicate at all. ``terms``: key -> AOPO id or CURIE.
+
+    A CURIE is used where the other record types already have a predicate for the
+    same field (dcterms:created, dc:source, nci:C68821), so one query covers all.
+    """
+    if registry is None:
+        return
+    for key, term in terms.items():
+        values = record.get(key)
+        if values:
+            predicate = registry.curie(term) if term.startswith('AOPO:') else term
+            values = [values] if isinstance(values, str) else values
+            fh.write(f' ;\n\t{predicate}\t' + ', '.join(f'"{_turtle_escape(v)}"' for v in values))
+
+
 def _aopo_object_line(registry, aopo_id, obj):
     """Indented Turtle line for an AOPO term inside a block, or None.
 
@@ -837,6 +853,10 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
                 _write_multivalue_triple(g, 'aopo:LifeStageContext', [stage[1] for stage in aopdict[aop]['aopo:LifeStageContext']], quote=True)
             if 'ncbitaxon:131567' in aopdict[aop]:
                 _write_multivalue_triple(g, 'ncbitaxon:131567', _taxon_values(aopdict[aop]['ncbitaxon:131567'], normalise_taxa))
+            _write_aopo_texts(g, aopo_reg, aopdict[aop], {
+                '_references': aopo.REFERENCES, '_development_strategy': aopo.DEVELOPMENT_STRATEGY,
+                '_oecd_project': aopo.OECD_PROJECT, '_handbook_version': aopo.HANDBOOK_VERSION,
+                '_known_modulating_factors': 'nci:C68821'})
             _write_aopo_applicability(g, aopo_reg, aopdict[aop], aopo_node_blocks)
             _write_aopo_stressors(g, aopo_reg, aopdict[aop], aopo_node_blocks)
 
@@ -882,6 +902,11 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
                 _write_multivalue_triple(g, 'aopo:LifeStageContext', [stage[1] for stage in kedict[ke]['aopo:LifeStageContext']], quote=True)
             if 'ncbitaxon:131567' in kedict[ke]:
                 _write_multivalue_triple(g, 'ncbitaxon:131567', _taxon_values(kedict[ke]['ncbitaxon:131567'], normalise_taxa))
+            if aopo_reg is not None:
+                for key, predicate in (('_created', 'dcterms:created'), ('_modified', 'dcterms:modified')):
+                    if key in kedict[ke]:
+                        g.write(f' ;\n\t{predicate}\t' + _date_literal(kedict[ke][key], typed_dates, date_fallbacks))
+            _write_aopo_texts(g, aopo_reg, kedict[ke], {'_references': aopo.REFERENCES})
             _write_aopo_applicability(g, aopo_reg, kedict[ke], aopo_node_blocks)
             _write_aopo_stressors(g, aopo_reg, kedict[ke], aopo_node_blocks)
             if 'nci:C54571' in kedict[ke]:
@@ -1005,6 +1030,9 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
                 _write_multivalue_triple(g, 'aopo:LifeStageContext', [stage[1] for stage in kerdict[ker]['aopo:LifeStageContext']], quote=True)
             if 'ncbitaxon:131567' in kerdict[ker]:
                 _write_multivalue_triple(g, 'ncbitaxon:131567', _taxon_values(kerdict[ker]['ncbitaxon:131567'], normalise_taxa))
+            _write_aopo_texts(g, aopo_reg, kerdict[ker], {
+                '_references': aopo.REFERENCES, '_source': 'dc:source',
+                '_weight_of_evidence_value': aopo.WEIGHT_OF_EVIDENCE_VALUE})
             _write_aopo_applicability(g, aopo_reg, kerdict[ker], aopo_node_blocks)
 
             aop_links = [
@@ -1056,6 +1084,8 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
 
             if 'dc:description' in strdict[stressor]:
                 g.write(' ;\n\tdc:description\t' + strdict[stressor]['dc:description'])
+            _write_aopo_texts(g, aopo_reg, strdict[stressor], {
+                '_exposure_characterization': aopo.EXPOSURE_CHARACTERIZATION, '_user_terms': aopo.USER_TERM})
 
             _write_multivalue_triple(g, 'aopo:has_chemical_entity', [chedict[chem]['dc:identifier'] for chem in strdict[stressor].get('linktochemical', [])])
 

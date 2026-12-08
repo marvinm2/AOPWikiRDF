@@ -73,15 +73,15 @@ AOPO:0200004	data_property	title	title		http://purl.obolibrary.org/obo/AOPO_0200
 AOPO:0200005	data_property	short_name	short_name		http://purl.obolibrary.org/obo/AOPO_0200005				not_emitted		
 AOPO:0200006	data_property	description	description		http://purl.obolibrary.org/obo/AOPO_0200006				not_emitted		
 AOPO:0200007	data_property	abstract	abstract		http://purl.obolibrary.org/obo/AOPO_0200007				not_emitted		
-AOPO:0200008	data_property	references	references		http://purl.obolibrary.org/obo/AOPO_0200008				not_emitted		
+AOPO:0200008	data_property	references	references	http://aopkb.org/aop_ontology#references	http://purl.obolibrary.org/obo/AOPO_0200008				new		
 AOPO:0200009	data_property	creation_timestamp	creation_timestamp		http://purl.obolibrary.org/obo/AOPO_0200009				not_emitted		
 AOPO:0200010	data_property	last_modification_timestamp	last_modification_timestamp		http://purl.obolibrary.org/obo/AOPO_0200010				not_emitted		
 AOPO:0200011	data_property	casrn	casrn		http://purl.obolibrary.org/obo/AOPO_0200011				not_emitted		
 AOPO:0200012	data_property	inchikey	inchikey		http://purl.obolibrary.org/obo/AOPO_0200012				not_emitted		
 AOPO:0200013	data_property	dsstox_id	dsstox_id		http://purl.obolibrary.org/obo/AOPO_0200013				not_emitted		
 AOPO:0200014	data_property	preferred_name	preferred_name		http://purl.obolibrary.org/obo/AOPO_0200014				not_emitted		
-AOPO:0200015	data_property	user_term	user_term		http://purl.obolibrary.org/obo/AOPO_0200015				not_emitted		
-AOPO:0200016	data_property	exposure_characterization	exposure_characterization		http://purl.obolibrary.org/obo/AOPO_0200016				not_emitted		
+AOPO:0200015	data_property	user_term	user_term	http://aopkb.org/aop_ontology#user_term	http://purl.obolibrary.org/obo/AOPO_0200015				new		
+AOPO:0200016	data_property	exposure_characterization	exposure_characterization	http://aopkb.org/aop_ontology#exposure_characterization	http://purl.obolibrary.org/obo/AOPO_0200016				new		
 AOPO:0200017	data_property	measurement_methodology	measurement_methodology		http://purl.obolibrary.org/obo/AOPO_0200017			mmo:0000000	mapping-close		
 AOPO:0200018	data_property	evidence_supporting_taxonomic_applicability	evidence_supporting_taxonomic_applicability		http://purl.obolibrary.org/obo/AOPO_0200018			nci:C17469	mapping-related		
 AOPO:0200019	data_property	associated_tests	associated_tests		http://purl.obolibrary.org/obo/AOPO_0200019				not_emitted		
@@ -90,7 +90,7 @@ AOPO:0200021	data_property	examples	examples		http://purl.obolibrary.org/obo/AOP
 AOPO:0200022	data_property	regulatory_relevance	regulatory_relevance		http://purl.obolibrary.org/obo/AOPO_0200022				not_emitted		
 AOPO:0200023	data_property	evidence_collection_strategy	evidence_collection_strategy		http://purl.obolibrary.org/obo/AOPO_0200023			nci:C103159	mapping-close		
 AOPO:0200024	data_property	known_modulating_factors	known_modulating_factors		http://purl.obolibrary.org/obo/AOPO_0200024			nci:C68821	mapping-related		
-AOPO:0200025	data_property	weight_of_evidence_value	weight_of_evidence_value		http://purl.obolibrary.org/obo/AOPO_0200025				not_emitted		
+AOPO:0200025	data_property	weight_of_evidence_value	weight_of_evidence_value	http://aopkb.org/aop_ontology#weight_of_evidence_value	http://purl.obolibrary.org/obo/AOPO_0200025				new		
 AOPO:0200026	data_property	biological_plausibility	biological_plausibility		http://purl.obolibrary.org/obo/AOPO_0200026			nci:C80263	mapping-close		
 AOPO:0200027	data_property	empirical_support	empirical_support		http://purl.obolibrary.org/obo/AOPO_0200027			edam:data_2042	mapping-close		
 AOPO:0200028	data_property	uncertainties_or_inconsistencies	uncertainties_or_inconsistencies		http://purl.obolibrary.org/obo/AOPO_0200028			nci:C71478	mapping-close		
@@ -102,13 +102,13 @@ AOPO:0200033	data_property	weight_of_evidence_summary	weight_of_evidence_summary
 AOPO:0200034	data_property	quantitative_considerations	quantitative_considerations	http://aopkb.org/aop_ontology#quantitative_considerations	http://purl.obolibrary.org/obo/AOPO_0200034			edam:operation_3799	new		
 AOPO:0200035	data_property	applicability_description	applicability_description	http://aopkb.org/aop_ontology#applicability_description	http://purl.obolibrary.org/obo/AOPO_0200035			aopo:AopContext	new		
 AOPO:0200036	data_property	background	background		http://purl.obolibrary.org/obo/AOPO_0200036				not_emitted		
-AOPO:0200037	data_property	development_strategy	development_strategy		http://purl.obolibrary.org/obo/AOPO_0200037				not_emitted		
+AOPO:0200037	data_property	development_strategy	development_strategy	http://aopkb.org/aop_ontology#development_strategy	http://purl.obolibrary.org/obo/AOPO_0200037				new		
 AOPO:0200038	data_property	potential_applications	potential_applications		http://purl.obolibrary.org/obo/AOPO_0200038			nci:C25725	mapping-related		
 AOPO:0200039	data_property	point_of_contact	point_of_contact		http://purl.obolibrary.org/obo/AOPO_0200039				not_emitted		
 AOPO:0200040	data_property	authors	authors		http://purl.obolibrary.org/obo/AOPO_0200040				not_emitted		
 AOPO:0200041	data_property	coach	coach		http://purl.obolibrary.org/obo/AOPO_0200041				not_emitted		
-AOPO:0200042	data_property	oecd_project	oecd_project		http://purl.obolibrary.org/obo/AOPO_0200042				not_emitted		
-AOPO:0200043	data_property	handbook_version	handbook_version		http://purl.obolibrary.org/obo/AOPO_0200043				not_emitted		
+AOPO:0200042	data_property	oecd_project	oecd_project	http://aopkb.org/aop_ontology#oecd_project	http://purl.obolibrary.org/obo/AOPO_0200042				new		
+AOPO:0200043	data_property	handbook_version	handbook_version	http://aopkb.org/aop_ontology#handbook_version	http://purl.obolibrary.org/obo/AOPO_0200043				new		
 AOPO:0200044	data_property	url	url		http://purl.obolibrary.org/obo/AOPO_0200044				not_emitted		
 AOPO:0200045	data_property	link_source	link_source		http://purl.obolibrary.org/obo/AOPO_0200045				not_emitted		
 AOPO:0200046	data_property	overall_assessment_description	overall_assessment_description		http://purl.obolibrary.org/obo/AOPO_0200046			nci:C25217	mapping-close	agreed 2026-12-08; not in aopo.owl yet	

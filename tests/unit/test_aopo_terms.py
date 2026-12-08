@@ -10,9 +10,10 @@ import os
 import tempfile
 
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import OWL, RDF, RDFS
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS
 
 from aopwiki_rdf.config import PipelineConfig
+from aopwiki_rdf.parser.xml_parser import _plain_text
 from aopwiki_rdf.rdf import aopo
 from aopwiki_rdf.rdf.writer import write_aop_rdf
 from run_conversion import build_config
@@ -255,6 +256,47 @@ def test_life_stages_cover_the_clean_values_and_report_the_rest():
     assert set(g.objects(None, AOPO.applies_to_life_stage)) == {AOPOV.adult}
     assert set(g.objects(AOP1, AOPO.LifeStageContext)) == {
         Literal('Adult'), Literal('Adults'), Literal('During brain development')}
+
+
+# --- flag on: fields that had no predicate ------------------------------------
+
+def _with_texts():
+    entities = _entities()
+    entities['aopdict']['1'].update({
+        '_references': 'Smith "J" 2020 (https://doi.org/10.1/x)', '_oecd_project': '1.23',
+        '_handbook_version': '2.6', '_development_strategy': 'Literature search.',
+        '_known_modulating_factors': 'Diet.'})
+    entities['kedict']['1'].update({'_references': 'Jones 2019', '_created': '2016-11-29T18:41:23',
+                                    '_modified': '2017-09-16T10:14:15'})
+    return entities
+
+
+def test_unwritten_fields_are_written_with_the_flag():
+    g, _ = _graph(_with_texts(), aopo_terms=True)
+    assert (AOP1, AOPO.references, Literal('Smith "J" 2020 (https://doi.org/10.1/x)')) in g
+    assert (AOP1, AOPO.oecd_project, Literal('1.23')) in g
+    assert (AOP1, AOPO.handbook_version, Literal('2.6')) in g
+    assert (AOP1, AOPO.development_strategy, Literal('Literature search.')) in g
+    # the predicate the KERs already use for this field
+    assert (AOP1, NCI['C68821'], Literal('Diet.')) in g
+    assert (KE1, AOPO.references, Literal('Jones 2019')) in g
+    assert (KE1, DCTERMS.created, Literal('2016-11-29T18:41:23')) in g
+    assert (KE1, DCTERMS.modified, Literal('2017-09-16T10:14:15')) in g
+
+
+def test_unwritten_fields_stay_out_without_the_flag():
+    _, with_texts = _graph(_with_texts())
+    _, without = _graph()
+    assert with_texts == without
+
+
+def test_reference_links_survive_the_tag_stripping():
+    text = ('<p>Smith 2020 <a class="x" href="https://doi.org/10.1/a?b&amp;c">doi</a>, '
+            '<a href="https://e.org/1">https://e.org/1</a>, <a href="#top">up</a></p>')
+    assert _plain_text(text, keep_links=True) == (
+        'Smith 2020 doi (https://doi.org/10.1/a?b&amp;c), https://e.org/1, up')
+    assert _plain_text(text) == 'Smith 2020 doi, https://e.org/1, up'
+    assert _plain_text('<ul><li></li></ul>') is None
 
 
 # --- flag on: rated applicability and stressors -------------------------------
