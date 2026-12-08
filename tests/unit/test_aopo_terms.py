@@ -62,6 +62,8 @@ def _entities():
                      'NCBI', 'Homo sapiens'],
                     ['WCS_1', 'Low', '"Daphnia magna"', 'AOP-Wiki', 'Daphnia magna'],
                 ],
+                'nci:C54571': {'s1': {'dc:identifier': 'aop.stressor:7',
+                                      'aopo:has_evidence': 'Moderate'}},
                 'aopo:has_key_event': {'1': {'dc:identifier': 'aop.events:1'}},
                 'aopo:has_key_event_relationship': {
                     '10': {'dc:identifier': 'aop.relationships:10',
@@ -96,13 +98,17 @@ def _entities():
     }
 
 
-def _graph(**flags):
+def _graph(entities=None, **flags):
     out = os.path.join(tempfile.mkdtemp(), 'AOPWikiRDF.ttl')
-    write_aop_rdf(out, _entities(), os.path.join(ROOT, 'prefixes.csv'),
+    write_aop_rdf(out, entities or _entities(), os.path.join(ROOT, 'prefixes.csv'),
                   config=PipelineConfig(**flags))
     g = Graph()
     g.parse(out, format='turtle')
     return g, open(out, encoding='utf-8').read()
+
+
+def _node(entity, name):
+    return URIRef(f'{entity}#{name}')
 
 
 # --- the registry ------------------------------------------------------------
@@ -168,9 +174,8 @@ def test_categorical_values_become_value_individuals():
     g, _ = _graph(aopo_terms=True)
     assert (AOP1, AOPO.has_oecd_status, AOPOV.under_development) in g
     assert (AOP1, AOPO.has_wiki_license, AOPOV.open_for_adoption) in g
-    assert set(g.objects(AOP1, AOPO.applies_to_sex)) == {AOPOV.female, AOPOV.male}
     assert (KE1, AOPO.has_biological_organization_level, AOPOV.cellular) in g
-    assert (KE1, AOPO.applies_to_sex, AOPOV.unspecific) in g
+    assert (_node(KE1, 'sex_unspecific'), AOPO.applies_to_sex, AOPOV.unspecific) in g
 
 
 def test_value_individuals_are_declared_with_their_class_and_numeric_id():
@@ -225,7 +230,7 @@ def test_the_aop_evidence_summary_gets_its_own_term_and_keeps_the_old_one():
 def test_a_name_where_an_iri_belongs_stays_on_the_legacy_predicate():
     """Some taxon and component values are names; an object property cannot take them."""
     g, _ = _graph(aopo_terms=True)
-    assert set(g.objects(AOP1, AOPO.applies_to_taxon)) == {
+    assert set(g.objects(None, AOPO.applies_to_taxon)) == {
         URIRef('http://purl.obolibrary.org/obo/NCBITaxon_9606')}
     assert (AOP1, NCBITAXON['131567'], Literal('Daphnia magna')) in g
     assert set(g.objects(BIOEVENT, AOPO.has_object)) == set()
@@ -247,9 +252,82 @@ def test_the_eleven_biological_actions_are_individuals_with_pato_xrefs():
 def test_life_stages_cover_the_clean_values_and_report_the_rest():
     g, _ = _graph(aopo_terms=True)
     # "Adult" and "Adults" are one individual; the prose value gets none
-    assert set(g.objects(AOP1, AOPO.applies_to_life_stage)) == {AOPOV.adult}
+    assert set(g.objects(None, AOPO.applies_to_life_stage)) == {AOPOV.adult}
     assert set(g.objects(AOP1, AOPO.LifeStageContext)) == {
         Literal('Adult'), Literal('Adults'), Literal('During brain development')}
+
+
+# --- flag on: rated applicability and stressors -------------------------------
+
+def _ratings(g):
+    return {str(node).split('#')[1]: set(g.objects(node, AOPO.has_evidence))
+            for node in g.objects(AOP1, AOPO.has_applicability)}
+
+
+def test_each_applicability_rating_gets_its_own_statement():
+    g, _ = _graph(aopo_terms=True)
+    assert _ratings(g) == {
+        'sex_female': {AOPOV.high}, 'sex_male': {AOPOV.low},
+        'life-stage_adult': {AOPOV.high}, 'life-stage_adults': {AOPOV.low},
+        'life-stage_during-brain-development': {AOPOV.high},
+        'taxon_9606': {AOPOV.high}, 'taxon_daphnia-magna': {AOPOV.low},
+    }
+    female = _node(AOP1, 'sex_female')
+    assert (female, RDF.type, AOPO.ApplicabilityStatement) in g
+    assert (female, AOPO.applies_to_sex, AOPOV.female) in g
+
+
+def test_applies_to_is_written_on_the_statement_only():
+    """AOPO's domain for applies_to_* is the statement, not the AOP, KE or KER."""
+    g, _ = _graph(aopo_terms=True)
+    for predicate in (AOPO.applies_to_sex, AOPO.applies_to_life_stage, AOPO.applies_to_taxon):
+        subjects = set(g.subjects(predicate, None))
+        assert subjects
+        assert all((s, RDF.type, AOPO.ApplicabilityStatement) in g for s in subjects)
+
+
+def test_a_rating_keeps_its_value_when_aopo_has_no_object_for_it():
+    g, _ = _graph(aopo_terms=True)
+    for name, value in (('life-stage_during-brain-development', 'During brain development'),
+                        ('taxon_daphnia-magna', 'Daphnia magna')):
+        node = _node(AOP1, name)
+        assert (node, RDFS.label, Literal(value)) in g
+        assert (node, AOPO.applies_to_life_stage, None) not in g
+        assert (node, AOPO.applies_to_taxon, None) not in g
+
+
+def test_two_terms_for_one_taxon_keep_both_ratings():
+    """After normalisation "human" and "Homo sapiens" share an IRI but not a rating."""
+    entities = _entities()
+    entities['aopdict']['1']['ncbitaxon:131567'] = [
+        ['t1', 'High', 'ncbitaxon:9606', 'NCBI', 'Homo sapiens'],
+        ['t2', 'Low', 'ncbitaxon:9606', 'WCS', 'human'],
+    ]
+    g, _ = _graph(entities, aopo_terms=True)
+    for name, label, level in (('taxon_9606', 'Homo sapiens', AOPOV.high),
+                               ('taxon_9606_2', 'human', AOPOV.low)):
+        node = _node(AOP1, name)
+        assert (node, RDFS.label, Literal(label)) in g
+        assert (node, AOPO.applies_to_taxon, NCBITAXON['9606']) in g
+        assert set(g.objects(node, AOPO.has_evidence)) == {level}
+
+
+def test_an_unknown_rating_is_kept_as_a_string():
+    entities = _entities()
+    entities['aopdict']['1']['pato:0000047'] = [['Very "High"', 'Female']]
+    g, _ = _graph(entities, aopo_terms=True)
+    assert set(g.objects(_node(AOP1, 'sex_female'), AOPO.has_evidence)) == {Literal('Very "High"')}
+
+
+def test_a_stressor_rating_goes_on_a_stressor_association():
+    g, _ = _graph(aopo_terms=True)
+    node = _node(AOP1, 'stressor_7')
+    stressor = URIRef('https://identifiers.org/aop.stressor/7')
+    assert (AOP1, AOPO.has_stressor_association, node) in g
+    assert (node, RDF.type, AOPO.StressorAssociation) in g
+    assert (node, AOPO.associates_stressor, stressor) in g
+    assert (node, AOPO.has_evidence, AOPOV.moderate) in g
+    assert (AOP1, NCI['C54571'], stressor) in g
 
 
 def test_the_overloaded_edam_predicate_is_split_by_subject():
