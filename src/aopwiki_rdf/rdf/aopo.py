@@ -61,6 +61,39 @@ OECD_STATUS = "AOPO:0000239"
 WIKI_LICENSE = "AOPO:0000240"
 SEX = "AOPO:0000241"
 
+# The terms the writer emits, by AOPO identifier. writer.py refers to these names
+# and resolves them through the registry, so no AOPO IRI is spelled out there and a
+# change of emitted form stays a change to vocab/aopo-terms.tsv.
+KEY_EVENT_COMPONENT = "AOPO:0000106"
+HAS_EVIDENCE = "AOPO:0100027"
+HAS_OECD_STATUS = "AOPO:0100058"
+HAS_WIKI_LICENSE = "AOPO:0100059"
+HAS_BIOLOGICAL_EVENT = "AOPO:0100061"
+HAS_PROCESS = "AOPO:0100062"
+HAS_OBJECT = "AOPO:0100063"
+HAS_BIOLOGICAL_ORGANIZATION_LEVEL = "AOPO:0100065"
+HAS_CELL_TERM = "AOPO:0100066"
+HAS_ORGAN_TERM = "AOPO:0100067"
+HAS_ADJACENCY = "AOPO:0100070"
+HAS_QUANTITATIVE_UNDERSTANDING_LEVEL = "AOPO:0100071"
+APPLIES_TO_TAXON = "AOPO:0100075"
+APPLIES_TO_SEX = "AOPO:0100076"
+WEIGHT_OF_EVIDENCE_SUMMARY = "AOPO:0200033"
+APPLICABILITY_DESCRIPTION = "AOPO:0200035"
+
+# Predicates whose declared range is a value class. The writer asks for the value
+# through ``value_for``, which is the one place a literal can turn into an
+# individual: writing the literal itself on any of these is the range violation.
+VALUE_RANGE = {
+    HAS_EVIDENCE: EVIDENCE_LEVEL,
+    HAS_QUANTITATIVE_UNDERSTANDING_LEVEL: QU_LEVEL,
+    HAS_ADJACENCY: ADJACENCY,
+    HAS_BIOLOGICAL_ORGANIZATION_LEVEL: BIO_ORG_LEVEL,
+    HAS_OECD_STATUS: OECD_STATUS,
+    HAS_WIKI_LICENSE: WIKI_LICENSE,
+    APPLIES_TO_SEX: SEX,
+}
+
 
 def _curie(iri: str) -> str:
     """CURIE for an IRI in one of the three AOPO namespaces."""
@@ -87,6 +120,7 @@ class AopoRegistry:
         self.terms: dict[str, dict[str, str]] = {}
         self._values: dict[tuple[str, str], str] = {}
         self.skipped: Counter = Counter()
+        self.literal_objects: Counter = Counter()
         self._load()
 
     def _load(self) -> None:
@@ -113,6 +147,19 @@ class AopoRegistry:
     def label(self, aopo_id: str) -> str:
         return self.terms[aopo_id]["label"]
 
+    def kind(self, aopo_id: str) -> str:
+        """``class``, ``object_property``, ``data_property`` or ``individual``."""
+        return self.terms[aopo_id]["kind"]
+
+    def note_literal_object(self, aopo_id: str, count: int = 1) -> None:
+        """Record objects dropped because the term is an object property.
+
+        A handful of AOP-Wiki component and taxon values are names rather than
+        IRIs. The legacy predicate keeps them; the AOPO object property cannot
+        take them, so they are counted here and reported at the end of the run.
+        """
+        self.literal_objects[aopo_id] += count
+
     # -- values -----------------------------------------------------------
     def value_iri(self, value_class: str, literal: str | None) -> str | None:
         """CURIE of the individual of ``value_class`` that ``literal`` denotes.
@@ -131,10 +178,19 @@ class AopoRegistry:
             self.skipped[(value_class, cleaned)] += 1
         return found
 
+    def value_for(self, aopo_id: str, literal: str | None) -> str | None:
+        """CURIE of the individual that ``literal`` denotes on this predicate.
+
+        The predicate's own declared range picks the value class, so the caller
+        never has to know which of the two identically labelled sets ("high",
+        "moderate", ...) it is in. None means the literal is unmapped: the
+        caller writes nothing, and the miss is reported at the end of the run.
+        """
+        return self.value_iri(VALUE_RANGE[aopo_id], literal)
+
     def report_skipped(self) -> None:
         if not self.skipped:
             logger.info("AOPO value mapping: every literal resolved to an individual")
-            return
         for (value_class, literal), count in sorted(
             self.skipped.items(), key=lambda kv: -kv[1]
         ):
@@ -144,6 +200,14 @@ class AopoRegistry:
                 value_class,
                 self.label(value_class),
                 literal,
+                count,
+            )
+        for aopo_id, count in sorted(self.literal_objects.items(), key=lambda kv: -kv[1]):
+            logger.warning(
+                "AOPO object property %s (%s): %d object(s) are literals in the "
+                "AOP-Wiki data and were left on the existing predicate only",
+                aopo_id,
+                self.label(aopo_id),
                 count,
             )
 
@@ -165,6 +229,11 @@ class AopoRegistry:
                    "data_property": "owl:equivalentProperty"}
         for aopo_id, row in sorted(self.terms.items()):
             if row["kind"] == "individual" or not row["emitted_iri"]:
+                continue
+            if row["status"] == "held":
+                # The IRI is reserved but nothing is written on it, so an
+                # equivalence line would introduce a predicate that occurs
+                # nowhere else in the file.
                 continue
             predicate = by_kind[row["kind"]]
             lines.append(

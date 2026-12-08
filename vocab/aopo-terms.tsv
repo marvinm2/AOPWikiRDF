@@ -43,14 +43,14 @@ AOPO:0100032	object_property	has_key_event_relationship	has_key_event_relationsh
 AOPO:0100036	object_property	has_molecular_initiating_event	has_molecular_initiating_event	http://aopkb.org/aop_ontology#has_molecular_initiating_event	http://purl.obolibrary.org/obo/AOPO_0100036				live	
 AOPO:0100056	object_property	has_stressor	has_stressor		http://purl.obolibrary.org/obo/AOPO_0100056				not_emitted	
 AOPO:0100057	object_property	has_overall_assessment	has_overall_assessment		http://purl.obolibrary.org/obo/AOPO_0100057				not_emitted	
-AOPO:0100058	object_property	has_oecd_status	has_oecd_status	http://aopkb.org/aop_ontology#has_oecd_status	http://purl.obolibrary.org/obo/AOPO_0100058			ncit:C25688	new	
+AOPO:0100058	object_property	has_oecd_status	has_oecd_status	http://aopkb.org/aop_ontology#has_oecd_status	http://purl.obolibrary.org/obo/AOPO_0100058			nci:C25688	new	
 AOPO:0100059	object_property	has_wiki_license	has_wiki_license	http://aopkb.org/aop_ontology#has_wiki_license	http://purl.obolibrary.org/obo/AOPO_0100059			dcterms:license	new	
 AOPO:0100060	object_property	has_external_link	has_external_link		http://purl.obolibrary.org/obo/AOPO_0100060				not_emitted	
 AOPO:0100061	object_property	has_biological_event	has_biological_event	http://aopkb.org/aop_ontology#has_biological_event	http://purl.obolibrary.org/obo/AOPO_0100061			aopo:hasBiologicalEvent	new	
 AOPO:0100062	object_property	has_process	has_process	http://aopkb.org/aop_ontology#has_process	http://purl.obolibrary.org/obo/AOPO_0100062			aopo:hasProcess	new	
 AOPO:0100063	object_property	has_object	has_object	http://aopkb.org/aop_ontology#has_object	http://purl.obolibrary.org/obo/AOPO_0100063			aopo:hasObject	new	
 AOPO:0100064	object_property	has_action	has_action	http://aopkb.org/aop_ontology#has_action	http://purl.obolibrary.org/obo/AOPO_0100064			aopo:hasAction	held	range AOPO:0000229 biological_action has no individuals; 11 values in the data
-AOPO:0100065	object_property	has_biological_organization_level	has_biological_organization_level	http://aopkb.org/aop_ontology#has_biological_organization_level	http://purl.obolibrary.org/obo/AOPO_0100065			ncit:C25664	new	
+AOPO:0100065	object_property	has_biological_organization_level	has_biological_organization_level	http://aopkb.org/aop_ontology#has_biological_organization_level	http://purl.obolibrary.org/obo/AOPO_0100065			nci:C25664	new	
 AOPO:0100066	object_property	has_cell_term	has_cell_term	http://aopkb.org/aop_ontology#has_cell_term	http://purl.obolibrary.org/obo/AOPO_0100066			aopo:CellTypeContext	new	
 AOPO:0100067	object_property	has_organ_term	has_organ_term	http://aopkb.org/aop_ontology#has_organ_term	http://purl.obolibrary.org/obo/AOPO_0100067			aopo:OrganContext	new	
 AOPO:0100068	object_property	has_applicability	has_applicability		http://purl.obolibrary.org/obo/AOPO_0100068				not_emitted	
@@ -61,7 +61,7 @@ AOPO:0100072	object_property	has_weight_of_evidence	has_weight_of_evidence		http
 AOPO:0100073	object_property	has_quantitative_understanding	has_quantitative_understanding		http://purl.obolibrary.org/obo/AOPO_0100073				not_emitted	
 AOPO:0100074	object_property	has_stressor_association	has_stressor_association		http://purl.obolibrary.org/obo/AOPO_0100074				not_emitted	
 AOPO:0100075	object_property	applies_to_taxon	applies_to_taxon	http://aopkb.org/aop_ontology#applies_to_taxon	http://purl.obolibrary.org/obo/AOPO_0100075			ncbitaxon:131567	new	
-AOPO:0100076	object_property	applies_to_sex	applies_to_sex	http://aopkb.org/aop_ontology#applies_to_sex	http://purl.obolibrary.org/obo/AOPO_0100076			obo:PATO_0000047	new	
+AOPO:0100076	object_property	applies_to_sex	applies_to_sex	http://aopkb.org/aop_ontology#applies_to_sex	http://purl.obolibrary.org/obo/AOPO_0100076			pato:0000047	new	
 AOPO:0100077	object_property	applies_to_life_stage	applies_to_life_stage	http://aopkb.org/aop_ontology#applies_to_life_stage	http://purl.obolibrary.org/obo/AOPO_0100077			aopo:LifeStageContext	held	range AOPO:0000242 life_stage has no individuals; 30 free-text values in the data
 AOPO:0100078	object_property	assesses_key_event_relationship	assesses_key_event_relationship	http://aopkb.org/aop_ontology#assesses_key_event_relationship	http://purl.obolibrary.org/obo/AOPO_0100078				live	
 AOPO:0100079	object_property	associates_stressor	associates_stressor		http://purl.obolibrary.org/obo/AOPO_0100079				not_emitted	
@@ -98,7 +98,7 @@ AOPO:0200029	data_property	response_response_relationship	response_response_rela
 AOPO:0200030	data_property	time_scale	time_scale		http://purl.obolibrary.org/obo/AOPO_0200030				not_emitted	
 AOPO:0200031	data_property	feedforward_feedback_loops	feedforward_feedback_loops		http://purl.obolibrary.org/obo/AOPO_0200031				not_emitted	
 AOPO:0200032	data_property	key_event_essentiality_summary	key_event_essentiality_summary		http://purl.obolibrary.org/obo/AOPO_0200032				not_emitted	
-AOPO:0200033	data_property	weight_of_evidence_summary	weight_of_evidence_summary		http://purl.obolibrary.org/obo/AOPO_0200033				not_emitted	
+AOPO:0200033	data_property	weight_of_evidence_summary	weight_of_evidence_summary	http://aopkb.org/aop_ontology#weight_of_evidence_summary	http://purl.obolibrary.org/obo/AOPO_0200033			aopo:has_evidence	new	
 AOPO:0200034	data_property	quantitative_considerations	quantitative_considerations		http://purl.obolibrary.org/obo/AOPO_0200034				not_emitted	
 AOPO:0200035	data_property	applicability_description	applicability_description	http://aopkb.org/aop_ontology#applicability_description	http://purl.obolibrary.org/obo/AOPO_0200035			aopo:AopContext	new	
 AOPO:0200036	data_property	background	background		http://purl.obolibrary.org/obo/AOPO_0200036				not_emitted	

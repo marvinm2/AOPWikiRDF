@@ -191,6 +191,9 @@ The weekly build runs with the flag from the 2026-12-05 release on.
 | `aopo:has_quantitative_understanding_level` | Literal | 0..1 | Quantitative understanding in this AOP: High, Moderate, Low, Not Specified |
 | `aopo:has_adjacency` | Literal | 0..1 | `adjacent` or `non-adjacent` in this AOP |
 
+With `--aopo-terms` these three objects are AOPO value individuals rather than strings (see
+[AOP Ontology terms](#aop-ontology-terms---aopo-terms)).
+
 On the AOP: `aopo:has_key_event_relationship_assessment` (URI, 0..n) points at its nodes.
 
 ```sparql
@@ -391,6 +394,75 @@ lists, so `human_age_band_records` lists the records that give a human age band 
 a species with a non-human NCBI taxid; groups without a taxid ("mammals") are shown but not counted.
 On the 2026-12-02 export: 30 values, 9 of them human age bands, on 31 records, 20 of which also list
 a non-human species.
+
+## AOP Ontology terms (`--aopo-terms`)
+
+The AOP Ontology (AOPO) is being rewritten OBO-style, with numeric identifiers and OBO PURLs
+(`http://purl.obolibrary.org/obo/AOPO_0100058`). This converter has always written AOPO's
+readable names in `http://aopkb.org/aop_ontology#`, and several AOP-specific fields on IRIs
+borrowed from other vocabularies because AOPO had no term for them. `--aopo-terms` adds AOPO's
+own terms for those fields and ties both forms to the ontology. **The flag is off by default and
+not in the weekly build**: flag-off output is byte-identical.
+
+Every term comes from `vocab/aopo-terms.tsv`, generated from the ontology and the AOPO term sheet,
+and resolved through `src/aopwiki_rdf/rdf/aopo.py`. The emitted form is one column of that file,
+so switching to OBO PURLs later is a change there rather than in the writer.
+
+**Three rules.**
+
+1. *Readable names, with equivalence.* The IRI stays `aopo:has_oecd_status`, and the file declares
+   `aopo:has_oecd_status owl:equivalentProperty aopoterm:0100058`. The numeric PURLs are
+   pre-release and do not resolve yet, so emitting them as the primary form would break the
+   dashboard, the SNORQL library and the other consumers.
+2. *Additive.* Every borrowed IRI and camelCase name is still written. The one exception is the
+   AOP's weight-of-evidence summary (below).
+3. *No literal on a predicate whose range is a value class.* The seven categorical fields become
+   AOPO value individuals under `http://purl.obolibrary.org/obo/aopo/value/`, declared in the file
+   with their class, their label and an `owl:sameAs` to the numeric identifier. A value the
+   ontology has no individual for is left on the existing predicate alone and reported at the end
+   of the run, never written as a string on the AOPO term.
+
+| Subject | AOPO term | Beside | Object |
+|---------|-----------|--------|--------|
+| AOP | `aopo:has_oecd_status` | `nci:C25688` | value individual (OECD status) |
+| AOP | `aopo:has_wiki_license` | `dcterms:license` | value individual (wiki licence) |
+| AOP | `aopo:weight_of_evidence_summary` | **replaces** `aopo:has_evidence` | free text |
+| AOP | `aopo:applicability_description` | `aopo:AopContext` | free text |
+| AOP, KE, KER | `aopo:applies_to_sex` | `pato:0000047` | value individual (sex) |
+| AOP, KE, KER | `aopo:applies_to_taxon` | `ncbitaxon:131567` | NCBITaxon IRI |
+| KE | `aopo:has_biological_organization_level` | `nci:C25664` | value individual (level) |
+| KE | `aopo:has_cell_term` | `aopo:CellTypeContext` | CL/UBERON IRI |
+| KE | `aopo:has_organ_term` | `aopo:OrganContext` | UBERON IRI |
+| KE | `aopo:has_biological_event` | `aopo:hasBiologicalEvent` | biological event IRI |
+| Biological event | `a aopo:KeyEventComponent` | `a aopo:BiologicalEvent` | second `rdf:type` |
+| Biological event | `aopo:has_process`, `aopo:has_object` | `aopo:hasProcess`, `aopo:hasObject` | GO / PATO IRI |
+| KER assessment | `aopo:has_evidence`, `aopo:has_quantitative_understanding_level`, `aopo:has_adjacency` | — | value individual instead of the string |
+
+`aopo:has_evidence` is the one replacement. The converter wrote it twice over: the AOP's free-text
+weight-of-evidence summary, and the KER assessment's evidence level. AOPO declares its range to be
+the evidence-level value class, so with the flag the summary moves to its own term
+(`aopo:weight_of_evidence_summary`, AOPO:0200033) and `aopo:has_evidence` carries only individuals.
+
+**Not written yet.** `aopo:has_action` and `aopo:applies_to_life_stage` are held back: the ontology
+declares value classes for their ranges (`biological_action`, `life_stage`) but has not populated
+them, so there is nothing to map the 11 action and 30 life-stage values onto. The SAAOP status
+shares `nci:C25688` with the OECD status and has no AOPO term of its own; it stays on the borrowed
+IRI (it occurs zero times in current exports). Taxon names without an NCBI taxid, and the handful
+of component values that are names rather than IRIs, stay on the legacy predicate, because an
+object property cannot carry them.
+
+On the 2026-12-08 export, with `--ker-assessments --aopo-terms`: 152 `aopo:has_oecd_status`,
+604 `aopo:has_wiki_license`, 1,611 `aopo:has_biological_organization_level`, 1,633
+`aopo:applies_to_sex`, 2,053 `aopo:applies_to_taxon`, 3,300 each of `aopo:has_evidence`,
+`aopo:has_quantitative_understanding_level` and `aopo:has_adjacency`, 219
+`aopo:weight_of_evidence_summary`, and 27 value individuals in use.
+
+```sparql
+# AOPs endorsed by the WPHA/WNT, through the value individual rather than the string
+PREFIX aopo: <http://aopkb.org/aop_ontology#>
+PREFIX aopov: <http://purl.obolibrary.org/obo/aopo/value/>
+SELECT ?aop WHERE { ?aop aopo:has_oecd_status aopov:wpha_wnt_endorsed }
+```
 
 ## Entity Relationship Diagram
 
