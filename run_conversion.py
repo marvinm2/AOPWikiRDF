@@ -90,7 +90,8 @@ def build_config(argv=None):
             "Write the AOP Ontology terms in vocab/aopo-terms.tsv: equivalence "
             "links from the aopo: terms already in use to their OBO PURLs, the "
             "AOPO value individuals, and AOPO predicates alongside the borrowed "
-            "NCIt/EDAM/PATO/NCBITaxon IRIs. Purely additive. OFF by default."
+            "NCIt/EDAM/PATO/NCBITaxon IRIs. Additive, except that a KER assessment "
+            "carries the individual instead of the string. OFF by default."
         ),
     )
     parser.add_argument(

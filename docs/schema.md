@@ -191,8 +191,8 @@ The weekly build runs with the flag from the 2026-12-05 release on.
 | `aopo:has_quantitative_understanding_level` | Literal | 0..1 | Quantitative understanding in this AOP: High, Moderate, Low, Not Specified |
 | `aopo:has_adjacency` | Literal | 0..1 | `adjacent` or `non-adjacent` in this AOP |
 
-With `--aopo-terms` each of these three also carries the AOPO value individual its string denotes;
-the string itself is kept (see
+With `--aopo-terms` these three carry an AOPO value individual instead of the string. To get the
+AOP-Wiki wording, follow `skos:altLabel`: `?a aopo:has_evidence/skos:altLabel ?evidence` (see
 [AOP Ontology terms](#aop-ontology-terms---aopo-terms)).
 
 On the AOP: `aopo:has_key_event_relationship_assessment` (URI, 0..n) points at its nodes.
@@ -405,7 +405,8 @@ borrowed from other vocabularies because AOPO had no term for them. `--aopo-term
 own terms for those fields and ties both forms to the ontology. **The flag is off by default and
 not in the weekly build**: flag-off output is byte-identical.
 
-Every term comes from `vocab/aopo-terms.tsv`, generated from the ontology and the AOPO term sheet,
+Every term comes from `vocab/aopo-terms.tsv`, generated from `aopo.owl` in
+[InSilicoVida-Research-Lab/aopo](https://github.com/InSilicoVida-Research-Lab/aopo) (not yet registered),
 and resolved through `src/aopwiki_rdf/rdf/aopo.py`. The emitted form is one column of that file,
 so switching to OBO PURLs later is a change there rather than in the writer.
 
@@ -415,15 +416,14 @@ so switching to OBO PURLs later is a change there rather than in the writer.
    `aopo:has_oecd_status owl:equivalentProperty aopoterm:0100058`. The numeric PURLs are
    pre-release and do not resolve yet, so emitting them as the primary form would break the
    dashboard, the SNORQL library and the other consumers.
-2. *Additive, and no AOP-Wiki value is ever dropped.* Every borrowed IRI, camelCase name and
-   string stays in the file. Where AOPO declares a value class as the range, the value individual
-   is written **beside** the string rather than instead of it, so the predicate holds both. That is
-   invalid against AOPO, and accepted for now: the fix belongs in the ontology or in a later
-   migration, not in data lost from the export. The three affected predicates are
-   `aopo:has_evidence`, `aopo:has_quantitative_understanding_level` and `aopo:has_adjacency`.
+2. *Additive, with one exception.* Every borrowed IRI, camelCase name and string stays in the file.
+   The exception is the KER assessment: there `aopo:has_evidence`,
+   `aopo:has_quantitative_understanding_level` and `aopo:has_adjacency` carry the AOPO value
+   individual **instead of** the string. With both on one predicate, a query reading all three calls
+   returned eight rows per assessment. The AOP-Wiki wording is the `skos:altLabel` of the individual.
 3. *Categorical values get an individual.* The seven categorical fields gain AOPO value
-   individuals under `http://purl.obolibrary.org/obo/aopo/value/`, declared in the file with their
-   class, their label and an `owl:sameAs` to the numeric identifier. A value the ontology has no
+   individuals (`aopoterm:0300001` and up), declared in the file with their class, their label and
+   the AOP-Wiki wording as `skos:altLabel`. A value the ontology has no
    individual for keeps its string and is reported at the end of the run.
 
 | Subject | AOPO term | Beside | Object |
@@ -445,7 +445,7 @@ so switching to OBO PURLs later is a change there rather than in the writer.
 | KE | `aopo:has_biological_event` | `aopo:hasBiologicalEvent` | biological event IRI |
 | Biological event | `a aopo:KeyEventComponent` | `a aopo:BiologicalEvent` | second `rdf:type` |
 | Biological event | `aopo:has_process`, `aopo:has_object` | `aopo:hasProcess`, `aopo:hasObject` | GO / PATO IRI |
-| KER assessment | `aopo:has_evidence`, `aopo:has_quantitative_understanding_level`, `aopo:has_adjacency` | — | value individual beside the string |
+| KER assessment | `aopo:has_evidence`, `aopo:has_quantitative_understanding_level`, `aopo:has_adjacency` | — | value individual instead of the string |
 | Biological event | `aopo:has_action` | `aopo:hasAction` | value individual (11 AOP-Wiki actions) |
 | AOP | `aopo:quantitative_considerations` | `edam:operation_3799` | free text |
 | KER | `aopo:quantitative_understanding_description` | `edam:operation_3799` | free text |
@@ -453,8 +453,7 @@ so switching to OBO PURLs later is a change there rather than in the writer.
 `aopo:has_evidence` is written twice over: the AOP's free-text weight-of-evidence summary (219),
 and the KER assessment's evidence level (3,300). With the flag the summary also gets its own term
 (`aopo:weight_of_evidence_summary`, AOPO:0200033) so the two fields are separable, and the KER
-levels also get their value individuals — so the predicate ends up with 3,519 strings and 3,300
-individuals. Nothing is removed.
+levels become value individuals. The 219 summaries are the only strings left on the predicate.
 
 ### Rated applicability and stressors
 
@@ -466,12 +465,12 @@ flag each one gets a node:
 <https://identifiers.org/aop/12#life-stage_during-brain-development>
     a aopo:ApplicabilityStatement ;
     rdfs:label "During brain development" ;
-    aopo:has_evidence aopov:not_specified .
+    aopo:has_evidence aopoterm:0300020 .   # evidence level not specified
 
 <https://identifiers.org/aop/3#stressor_222>
     a aopo:StressorAssociation ;
     aopo:associates_stressor aop.stressor:222 ;
-    aopo:has_evidence aopov:high .
+    aopo:has_evidence aopoterm:0300012 .   # high evidence level
 ```
 
 The node IRI is a hash on the AOP, KE or KER (`#sex_`, `#life-stage_`, `#taxon_`, `#stressor_`), so it is
@@ -491,11 +490,11 @@ stressors.
 ```sparql
 # Key events with high evidence for human applicability
 PREFIX aopo: <http://aopkb.org/aop_ontology#>
-PREFIX aopov: <http://purl.obolibrary.org/obo/aopo/value/>
+PREFIX aopoterm: <http://purl.obolibrary.org/obo/AOPO_>
 PREFIX ncbitaxon: <http://purl.bioontology.org/ontology/NCBITAXON/>
 SELECT DISTINCT ?ke WHERE {
   ?ke a aopo:KeyEvent ; aopo:has_applicability ?statement .
-  ?statement aopo:applies_to_taxon ncbitaxon:9606 ; aopo:has_evidence aopov:high .
+  ?statement aopo:applies_to_taxon ncbitaxon:9606 ; aopo:has_evidence aopoterm:0300012 .  # high evidence level
 }
 ```
 
@@ -566,7 +565,7 @@ label on their applicability statement, and are listed in the run's report.
 (`AOPO:0300037`–`0300047`) and the 12 life stages (`AOPO:0300048`–`0300059`), plus two data
 properties (`AOPO:0200046` overall-assessment description, `AOPO:0200047` quantitative-understanding
 description). They were agreed on 2026-12-08 and are **not in `aopo.owl` yet**; the identifiers
-continue the AOPO term sheet's blocks and must be reserved there before anything downstream depends
+continue the ontology's blocks and must be reserved there before anything downstream depends
 on them. The nine actions that have a PATO counterpart carry it as `skos:closeMatch`, except
 `increased` and `decreased`, which are `relatedMatch`: PATO:0102003 and PATO:0102004 state they are
 only to be used to define pre-coordinated terms. `functional change` and `morphological change` have
@@ -586,8 +585,8 @@ measured without gene labels.
 ```sparql
 # AOPs endorsed by the WPHA/WNT, through the value individual rather than the string
 PREFIX aopo: <http://aopkb.org/aop_ontology#>
-PREFIX aopov: <http://purl.obolibrary.org/obo/aopo/value/>
-SELECT ?aop WHERE { ?aop aopo:has_oecd_status aopov:wpha_wnt_endorsed }
+PREFIX aopoterm: <http://purl.obolibrary.org/obo/AOPO_>
+SELECT ?aop WHERE { ?aop aopo:has_oecd_status aopoterm:0300036 }  # WPHA/WNT endorsed
 ```
 
 ## Entity Relationship Diagram

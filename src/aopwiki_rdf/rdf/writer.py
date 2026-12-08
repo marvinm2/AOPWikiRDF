@@ -380,11 +380,11 @@ def ker_assessment_iri(aop_identifier, ker_identifier):
 
 
 # The three assessment predicates are AOPO's own draft terms and their declared
-# ranges are value classes, so under --aopo-terms each also carries the value
-# individual its string denotes (status value-uplift in the registry). The string
-# is kept: no AOP-Wiki value leaves the file. The predicate then holds both a
-# literal and an individual, which is invalid against AOPO and accepted for now --
-# the fix belongs in the ontology or in a later migration, not in dropped data.
+# ranges are value classes, so under --aopo-terms each carries the value individual
+# instead of the string (status value-uplift in the registry). Writing both doubled
+# every value, so a query reading all three calls got eight rows per assessment. The
+# individual carries the AOP-Wiki wording as skos:altLabel; a value without an
+# individual keeps its string.
 KER_ASSESSMENT_VALUE_TERMS = {
     'aopo:has_evidence': aopo.HAS_EVIDENCE,
     'aopo:has_quantitative_understanding_level': aopo.HAS_QUANTITATIVE_UNDERSTANDING_LEVEL,
@@ -406,10 +406,10 @@ def _ker_assessment_block(aop_identifier, entry, registry=None):
             individual = (registry.value_for(KER_ASSESSMENT_VALUE_TERMS[predicate], value)
                           if registry is not None else None)
             lines[-1] += ' ;'
-            lines.append(f'\t{predicate}\t"{_turtle_escape(value)}"')
             if individual:
-                lines[-1] += ' ;'
                 lines.append(f'\t{registry.curie(KER_ASSESSMENT_VALUE_TERMS[predicate])}\t{individual}')
+            else:
+                lines.append(f'\t{predicate}\t"{_turtle_escape(value)}"')
     return '\n'.join(lines) + ' .\n\n'
 
 

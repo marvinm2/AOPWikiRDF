@@ -99,7 +99,8 @@ class PipelineConfig:
     # owl:equivalentProperty link from every aopo: term already in use to its OBO
     # PURL, the AOPO value individuals, and AOPO predicates alongside the borrowed
     # NCIt/EDAM/PATO/NCBITaxon IRIs and the lowerCamelCase aopo: names. Purely
-    # additive: nothing existing is removed or changed. Default False keeps the
+    # additive, except that a KER assessment carries the value individual instead of
+    # the string. Default False keeps the
     # output unchanged (COMPAT-01).
     aopo_terms: bool = False
 

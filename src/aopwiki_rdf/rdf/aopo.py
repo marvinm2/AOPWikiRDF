@@ -1,7 +1,7 @@
 """AOP Ontology terms for the main RDF file (behind ``--aopo-terms``).
 
 Everything here is driven by ``vocab/aopo-terms.tsv``, the registry generated from
-the AOPO ontology (Ragingdemo/aopo) and the AOPO_terms term sheet. The registry is
+the AOPO ontology (InSilicoVida-Research-Lab/aopo, not yet registered). The registry is
 the single place that pairs an AOPO identifier with
 
 * ``emitted_iri`` -- the IRI this converter writes, and
@@ -13,17 +13,18 @@ order to overlay this dataset on the ontology.
 
 Two things the registry encodes that matter when reading the code below:
 
-* The AOPO value individuals live under ``http://purl.obolibrary.org/obo/aopo/value/``,
-  which is the only IRI form the ontology declares for them. Their numeric
-  ``AOPO:03000NN`` identifiers exist in the term sheet only, so each individual is
-  written with an ``owl:sameAs`` to the numeric PURL as well.
+* The AOPO value individuals have numeric IRIs, like every other AOPO term, and this
+  converter writes them as they are (``aopoterm:0300012``). Each carries the AOP-Wiki
+  wording it stands for as ``skos:altLabel``, because the ontology label differs
+  ("high evidence level" for "High").
 * ``evidence_level`` and ``quantitative_understanding_level`` individuals carry the
-  SAME ``rdfs:label`` in the ontology ("high", "moderate", ...), so a value lookup
+  same AOP-Wiki wording ("High", "Moderate", ...), so a value lookup
   must be scoped by the value class, never by the label. ``value_iri`` takes the
   class identifier for exactly that reason.
 
-Emission is purely additive. No existing triple is removed or changed, so a
-consumer reading ``ncit:C25664`` or ``aopo:hasProcess`` keeps working.
+Emission is additive, with one exception: on a KER assessment the individual replaces
+the string, because both on one predicate multiply the rows of every query that reads
+more than one call. A consumer reading ``ncit:C25664`` or ``aopo:hasProcess`` keeps working.
 """
 
 from __future__ import annotations
@@ -40,17 +41,13 @@ REGISTRY_PATH = (
 )
 
 NS_AOPO_TERM = "http://purl.obolibrary.org/obo/AOPO_"
-NS_AOPO_VALUE = "http://purl.obolibrary.org/obo/aopo/value/"
 NS_AOPO_LEGACY = "http://aopkb.org/aop_ontology#"
 
 # COMPAT carve-out, same reasoning as GENES_PROVENANCE_ACTIVITIES in namespaces.py:
 # prefixes.csv is iterated into unconditional sh:declare lines in the main file, so a
-# new row there would change flag-off bytes. These two are declared inline instead,
+# new row there would change flag-off bytes. This one is declared inline instead,
 # and only when the flag is on.
-AOPO_PREFIX_LINES = (
-    f"@prefix aopoterm: <{NS_AOPO_TERM}> .\n"
-    f"@prefix aopov: <{NS_AOPO_VALUE}> .\n"
-)
+AOPO_PREFIX_LINES = f"@prefix aopoterm: <{NS_AOPO_TERM}> .\n"
 
 # Value classes whose individuals the writer resolves literals against.
 EVIDENCE_LEVEL = "AOPO:0000235"
@@ -118,11 +115,9 @@ VALUE_RANGE = {
 
 
 def _curie(iri: str) -> str:
-    """CURIE for an IRI in one of the three AOPO namespaces."""
+    """CURIE for an IRI in one of the two AOPO namespaces."""
     if iri.startswith(NS_AOPO_TERM):
         return "aopoterm:" + iri[len(NS_AOPO_TERM):]
-    if iri.startswith(NS_AOPO_VALUE):
-        return "aopov:" + iri[len(NS_AOPO_VALUE):]
     if iri.startswith(NS_AOPO_LEGACY):
         return "aopo:" + iri[len(NS_AOPO_LEGACY):]
     return f"<{iri}>"
@@ -304,13 +299,13 @@ class AopoRegistry:
     def value_individual_block(self) -> str:
         """Declare every AOPO value individual that occurs in the data."""
         lines = [
-            "# AOPO value individuals. The aopov: IRIs are the form the ontology",
-            "# declares; owl:sameAs carries the numeric AOPO identifier from the",
-            "# term sheet, so either settles without a second migration.",
+            "# AOPO value individuals. skos:altLabel is the AOP-Wiki wording each",
+            "# one stands for.",
         ]
-        for aopo_id, row in sorted(self.terms.items()):
+        for _, row in sorted(self.terms.items()):
             if row["kind"] != "individual" or not row["aopwiki_literal"]:
                 continue
+            wording = ", ".join(f'"{v.strip()}"' for v in row["aopwiki_literal"].split("|"))
             xref = row.get("xref") or ""
             xref_line = ""
             if xref:
@@ -323,7 +318,7 @@ class AopoRegistry:
                 f'\ta\t{_curie(self.terms[row["value_class"]]["obo_purl"])} ;\n'
                 f'\trdfs:label\t"{row["label"]}" ;\n'
                 f'{xref_line}'
-                f'\tdc:source\t"AOPO" ;\n'
-                f'\towl:sameAs\t{_curie(NS_AOPO_TERM + aopo_id.split(":")[1])} .'
+                f'\tskos:altLabel\t{wording} ;\n'
+                f'\tdc:source\t"AOPO" .'
             )
         return "\n".join(lines) + "\n\n"

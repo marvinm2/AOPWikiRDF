@@ -21,7 +21,20 @@ from run_conversion import build_config
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 AOPO = Namespace('http://aopkb.org/aop_ontology#')
 AOPOTERM = Namespace('http://purl.obolibrary.org/obo/AOPO_')
-AOPOV = Namespace('http://purl.obolibrary.org/obo/aopo/value/')
+
+
+class _Values:
+    """Value individuals by their readable registry name: ``AOPOV.high``."""
+
+    def __init__(self):
+        self._iris = {r['local_name']: URIRef(r['emitted_iri'])
+                      for r in aopo.AopoRegistry().terms.values() if r['kind'] == 'individual'}
+
+    def __getattr__(self, name):
+        return self._iris[name]
+
+
+AOPOV = _Values()
 NCI = Namespace('http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#')
 PATO = Namespace('http://purl.obolibrary.org/obo/PATO_')
 NCBITAXON = Namespace('http://purl.bioontology.org/ontology/NCBITAXON/')
@@ -117,8 +130,8 @@ def _node(entity, name):
 def test_registry_scopes_a_value_lookup_by_its_predicate():
     """'High' means two different individuals; the predicate picks which."""
     reg = aopo.AopoRegistry()
-    assert reg.value_for(aopo.HAS_EVIDENCE, 'High') == 'aopov:high'
-    assert reg.value_for(aopo.HAS_QUANTITATIVE_UNDERSTANDING_LEVEL, 'High') == 'aopov:qu_high'
+    assert reg.value_for(aopo.HAS_EVIDENCE, 'High') == 'aopoterm:0300012'
+    assert reg.value_for(aopo.HAS_QUANTITATIVE_UNDERSTANDING_LEVEL, 'High') == 'aopoterm:0300026'
 
 
 def test_registry_records_an_unmapped_literal_instead_of_writing_it():
@@ -141,16 +154,16 @@ def test_registry_absorbs_the_aop_wiki_spelling_duplicates():
     """One stage written two ways is one individual, not two."""
     reg = aopo.AopoRegistry()
     assert (reg.value_for(aopo.APPLIES_TO_LIFE_STAGE, 'Fetal')
-            == reg.value_for(aopo.APPLIES_TO_LIFE_STAGE, 'Foetal') == 'aopov:fetal')
+            == reg.value_for(aopo.APPLIES_TO_LIFE_STAGE, 'Foetal') == 'aopoterm:0300054')
     assert (reg.value_for(aopo.APPLIES_TO_LIFE_STAGE, 'Adult')
-            == reg.value_for(aopo.APPLIES_TO_LIFE_STAGE, 'Adults') == 'aopov:adult')
+            == reg.value_for(aopo.APPLIES_TO_LIFE_STAGE, 'Adults') == 'aopoterm:0300050')
 
 
 # --- flag off ----------------------------------------------------------------
 
 def test_flag_off_writes_nothing_new():
     g, text = _graph(ker_assessments=True)
-    for absent in ('aopoterm:', 'aopov:', 'has_oecd_status', 'has_wiki_license',
+    for absent in ('aopoterm:', 'has_oecd_status', 'has_wiki_license',
                    'applies_to_sex', 'weight_of_evidence_summary', 'KeyEventComponent'):
         assert absent not in text, absent
     # the borrowed IRIs and the free text are what the file carries on its own
@@ -179,11 +192,14 @@ def test_categorical_values_become_value_individuals():
     assert (_node(KE1, 'sex_unspecific'), AOPO.applies_to_sex, AOPOV.unspecific) in g
 
 
-def test_value_individuals_are_declared_with_their_class_and_numeric_id():
+def test_value_individuals_are_declared_with_their_class_and_aop_wiki_wording():
     g, _ = _graph(aopo_terms=True)
     assert (AOPOV.under_development, RDF.type, AOPOTERM['0000239']) in g
     assert (AOPOV.under_development, RDFS.label, Literal('under development')) in g
-    assert (AOPOV.under_development, OWL.sameAs, AOPOTERM['0300033']) in g
+    assert AOPOV.under_development == AOPOTERM['0300033']
+    assert (AOPOV.under_development, SKOS.altLabel, Literal('Under Development')) in g
+    assert (AOPOV.high, SKOS.altLabel, Literal('High')) in g
+    assert set(g.objects(AOPOV.fetal, SKOS.altLabel)) == {Literal('Fetal'), Literal('Foetal')}
 
 
 def test_every_emitted_term_is_equivalent_to_its_obo_purl():
@@ -204,21 +220,22 @@ def test_an_unmapped_status_is_left_on_the_borrowed_iri_alone():
 
 # --- flag on: the mis-ranged uses the registry exists to prevent -------------
 
-def test_no_aop_wiki_value_leaves_the_file():
-    """Nothing from the XML is dropped, even where AOPO's range forbids it.
-
-    The predicates below then hold a string and an individual at once, which is
-    invalid against AOPO and accepted for now: the fix belongs in the ontology
-    or a later migration, not in lost data.
-    """
+def test_ker_assessments_carry_one_value_per_call():
+    """The individual replaces the string: both would give 2 x 2 x 2 rows per node."""
     g, _ = _graph(aopo_terms=True, ker_assessments=True)
-    assert set(g.objects(NODE1, AOPO.has_evidence)) == {Literal('High'), AOPOV.high}
-    assert set(g.objects(NODE1, AOPO.has_quantitative_understanding_level)) == {
-        Literal('High'), AOPOV.qu_high}
-    assert set(g.objects(NODE1, AOPO.has_adjacency)) == {Literal('adjacent'), AOPOV.adjacent}
+    assert set(g.objects(NODE1, AOPO.has_evidence)) == {AOPOV.high}
+    assert set(g.objects(NODE1, AOPO.has_quantitative_understanding_level)) == {AOPOV.qu_high}
+    assert set(g.objects(NODE1, AOPO.has_adjacency)) == {AOPOV.adjacent}
     # the categorical fields on their borrowed IRIs are untouched either way
     assert (AOP1, NCI['C25688'], Literal('Under Development')) in g
     assert (KE1, NCI['C25664'], Literal('Cellular')) in g
+
+
+def test_a_ker_call_without_an_individual_keeps_its_string():
+    from aopwiki_rdf.rdf.writer import _ker_assessment_block
+    entry = {'dc:identifier': 'aop.relationships:1', 'aopo:has_evidence': 'Very High'}
+    block = _ker_assessment_block('aop:1', entry, aopo.AopoRegistry())
+    assert 'aopo:has_evidence\t"Very High"' in block
 
 
 def test_the_aop_evidence_summary_gets_its_own_term_and_keeps_the_old_one():
