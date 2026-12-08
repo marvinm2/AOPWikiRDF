@@ -57,6 +57,8 @@ EVIDENCE_LEVEL = "AOPO:0000235"
 QU_LEVEL = "AOPO:0000236"
 ADJACENCY = "AOPO:0000237"
 BIO_ORG_LEVEL = "AOPO:0000238"
+BIOLOGICAL_ACTION = "AOPO:0000229"
+LIFE_STAGE = "AOPO:0000242"
 OECD_STATUS = "AOPO:0000239"
 WIKI_LICENSE = "AOPO:0000240"
 SEX = "AOPO:0000241"
@@ -78,6 +80,10 @@ HAS_ADJACENCY = "AOPO:0100070"
 HAS_QUANTITATIVE_UNDERSTANDING_LEVEL = "AOPO:0100071"
 APPLIES_TO_TAXON = "AOPO:0100075"
 APPLIES_TO_SEX = "AOPO:0100076"
+HAS_ACTION = "AOPO:0100064"
+APPLIES_TO_LIFE_STAGE = "AOPO:0100077"
+QUANTITATIVE_CONSIDERATIONS = "AOPO:0200034"
+QUANTITATIVE_UNDERSTANDING_DESCRIPTION = "AOPO:0200047"
 WEIGHT_OF_EVIDENCE_SUMMARY = "AOPO:0200033"
 APPLICABILITY_DESCRIPTION = "AOPO:0200035"
 
@@ -92,6 +98,8 @@ VALUE_RANGE = {
     HAS_OECD_STATUS: OECD_STATUS,
     HAS_WIKI_LICENSE: WIKI_LICENSE,
     APPLIES_TO_SEX: SEX,
+    HAS_ACTION: BIOLOGICAL_ACTION,
+    APPLIES_TO_LIFE_STAGE: LIFE_STAGE,
 }
 
 
@@ -130,8 +138,12 @@ class AopoRegistry:
             self.terms[row["aopo_id"]] = row
             literal = row["aopwiki_literal"]
             if row["kind"] == "individual" and literal:
-                key = (row["value_class"], literal.strip().casefold())
-                self._values[key] = _curie(row["emitted_iri"])
+                # '|' separates the AOP-Wiki spellings one individual absorbs
+                # ("Fetal|Foetal", "Adult|Adults"): data defects upstream, not
+                # two stages.
+                for spelling in literal.split("|"):
+                    key = (row["value_class"], spelling.strip().casefold())
+                    self._values[key] = _curie(row["emitted_iri"])
         logger.info(
             "AOPO registry: %d terms, %d value mappings from %s",
             len(self.terms),
@@ -243,6 +255,38 @@ class AopoRegistry:
             )
         return "\n".join(lines) + "\n\n"
 
+    def mapping_block(self) -> str:
+        """SKOS mappings from the borrowed IRIs to the AOPO terms for those fields.
+
+        The 14 free-text predicates hold 10.1 MB of text, so the AOPO term is
+        declared once against the IRI this converter borrowed rather than
+        duplicating every literal. The relation is a SKOS mapping and not
+        ``owl:equivalentProperty``, for two reasons: each borrowed IRI is a
+        CLASS used as a predicate, and several do not denote the field at all
+        (``nci:C68821`` is "Regulation", carrying known modulating factors).
+        ``skos:closeMatch`` marks the ones that do denote it, ``relatedMatch``
+        the rest.
+        """
+        lines = [
+            "# AOP Ontology terms for the free-text fields this file writes on IRIs",
+            "# borrowed from other vocabularies. Declared once, not duplicated onto",
+            "# every literal. closeMatch: the borrowed term denotes the field;",
+            "# relatedMatch: it does not, and only the AOPO term should be read as",
+            "# naming what the literal holds.",
+        ]
+        for aopo_id, row in sorted(self.terms.items()):
+            if not row["status"].startswith("mapping-") or not row["beside"]:
+                continue
+            predicate = ("skos:closeMatch" if row["status"] == "mapping-close"
+                         else "skos:relatedMatch")
+            lines.append(
+                f'{row["beside"]}\n'
+                f'\t{predicate}\t{_curie(row["obo_purl"])} ;\n'
+                f'\trdfs:comment\t"carries the AOP-Wiki '
+                f'{row["label"].replace("_", " ")} in this dataset" .'
+            )
+        return "\n".join(lines) + "\n\n"
+
     def value_individual_block(self) -> str:
         """Declare every AOPO value individual that occurs in the data."""
         lines = [
@@ -253,10 +297,18 @@ class AopoRegistry:
         for aopo_id, row in sorted(self.terms.items()):
             if row["kind"] != "individual" or not row["aopwiki_literal"]:
                 continue
+            xref = row.get("xref") or ""
+            xref_line = ""
+            if xref:
+                strength, _, term = xref.partition(":")
+                predicate = ("skos:closeMatch" if strength == "close"
+                             else "skos:relatedMatch")
+                xref_line = f'\t{predicate}\t{term.replace("PATO:", "pato:")} ;\n'
             lines.append(
                 f'{_curie(row["emitted_iri"])}\n'
                 f'\ta\t{_curie(self.terms[row["value_class"]]["obo_purl"])} ;\n'
                 f'\trdfs:label\t"{row["label"]}" ;\n'
+                f'{xref_line}'
                 f'\tdc:source\t"AOPO" ;\n'
                 f'\towl:sameAs\t{_curie(NS_AOPO_TERM + aopo_id.split(":")[1])} .'
             )

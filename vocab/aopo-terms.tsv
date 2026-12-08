@@ -2,148 +2,173 @@
 # ontology: Ragingdemo/aopo @ 55ae4e2 (external/aopo/aopo.owl)
 # value ids and labels: AOPO_terms sheet 1qM2q6OKdkNRhNANqmAoU7gSY9xOvg2x0iIPEx6zQ_2c, read 2026-12-08
 # aopwiki_literal: live endpoint, AOP-Wiki RDF release 2026.12.05
-aopo_id	kind	label	local_name	emitted_iri	obo_purl	value_class	aopwiki_literal	beside	status	note
-AOPO:0000026	object_property	has_downstream_key_event	has_downstream_key_event	http://aopkb.org/aop_ontology#has_downstream_key_event	http://purl.obolibrary.org/obo/AOPO_0000026				live	
-AOPO:0000048	object_property	has_upstream_key_event	has_upstream_key_event	http://aopkb.org/aop_ontology#has_upstream_key_event	http://purl.obolibrary.org/obo/AOPO_0000048				live	
-AOPO:0000061	class	adverse_outcome	adverse_outcome		http://purl.obolibrary.org/obo/AOPO_0000061				not_emitted	
-AOPO:0000062	class	adverse_outcome_pathway	adverse_outcome_pathway	http://aopkb.org/aop_ontology#AdverseOutcomePathway	http://purl.obolibrary.org/obo/AOPO_0000062				live	
-AOPO:0000089	class	weight_of_evidence	weight_of_evidence		http://purl.obolibrary.org/obo/AOPO_0000089				not_emitted	
-AOPO:0000105	class	key_event	key_event	http://aopkb.org/aop_ontology#KeyEvent	http://purl.obolibrary.org/obo/AOPO_0000105				live	
-AOPO:0000106	class	key_event_component	key_event_component	http://aopkb.org/aop_ontology#KeyEventComponent	http://purl.obolibrary.org/obo/AOPO_0000106			aopo:BiologicalEvent	new	
-AOPO:0000107	class	key_event_relationship	key_event_relationship	http://aopkb.org/aop_ontology#KeyEventRelationship	http://purl.obolibrary.org/obo/AOPO_0000107				live	
-AOPO:0000119	class	molecular_initiating_event	molecular_initiating_event		http://purl.obolibrary.org/obo/AOPO_0000119				not_emitted	
-AOPO:0000129	class	quantitative_understanding	quantitative_understanding		http://purl.obolibrary.org/obo/AOPO_0000129				not_emitted	
-AOPO:0000224	class	stressor	stressor		http://purl.obolibrary.org/obo/AOPO_0000224				not_emitted	
-AOPO:0000226	class	biological_process	biological_process		http://purl.obolibrary.org/obo/AOPO_0000226				not_emitted	
-AOPO:0000227	class	biological_object	biological_object		http://purl.obolibrary.org/obo/AOPO_0000227				not_emitted	
-AOPO:0000229	class	biological_action	biological_action		http://purl.obolibrary.org/obo/AOPO_0000229				not_emitted	
-AOPO:0000230	class	taxonomy	taxonomy		http://purl.obolibrary.org/obo/AOPO_0000230				not_emitted	
-AOPO:0000231	class	applicability_statement	applicability_statement		http://purl.obolibrary.org/obo/AOPO_0000231				not_emitted	
-AOPO:0000232	class	stressor_association	stressor_association		http://purl.obolibrary.org/obo/AOPO_0000232				not_emitted	
-AOPO:0000233	class	overall_assessment	overall_assessment		http://purl.obolibrary.org/obo/AOPO_0000233				not_emitted	
-AOPO:0000234	class	external_link	external_link		http://purl.obolibrary.org/obo/AOPO_0000234				not_emitted	
-AOPO:0000235	class	evidence_level	evidence_level		http://purl.obolibrary.org/obo/AOPO_0000235				not_emitted	
-AOPO:0000236	class	quantitative_understanding_level	quantitative_understanding_level		http://purl.obolibrary.org/obo/AOPO_0000236				not_emitted	
-AOPO:0000237	class	adjacency	adjacency		http://purl.obolibrary.org/obo/AOPO_0000237				not_emitted	
-AOPO:0000238	class	biological_organization_level	biological_organization_level		http://purl.obolibrary.org/obo/AOPO_0000238				not_emitted	
-AOPO:0000239	class	oecd_status	oecd_status		http://purl.obolibrary.org/obo/AOPO_0000239				not_emitted	
-AOPO:0000240	class	wiki_license	wiki_license		http://purl.obolibrary.org/obo/AOPO_0000240				not_emitted	
-AOPO:0000241	class	sex	sex		http://purl.obolibrary.org/obo/AOPO_0000241				not_emitted	
-AOPO:0000242	class	life_stage	life_stage		http://purl.obolibrary.org/obo/AOPO_0000242				not_emitted	
-AOPO:0000243	class	cell_term	cell_term		http://purl.obolibrary.org/obo/AOPO_0000243				not_emitted	
-AOPO:0000244	class	organ_term	organ_term		http://purl.obolibrary.org/obo/AOPO_0000244				not_emitted	
-AOPO:0000245	class	key_event_relationship_assessment	key_event_relationship_assessment	http://aopkb.org/aop_ontology#KeyEventRelationshipAssessment	http://purl.obolibrary.org/obo/AOPO_0000245				live	
-AOPO:0000246	class	stressor_role	stressor_role		http://purl.obolibrary.org/obo/AOPO_0000246				not_emitted	
-AOPO:0000247	class	adverse_outcome_role	adverse_outcome_role		http://purl.obolibrary.org/obo/AOPO_0000247				not_emitted	
-AOPO:0100007	object_property	has_adverse_outcome	has_adverse_outcome	http://aopkb.org/aop_ontology#has_adverse_outcome	http://purl.obolibrary.org/obo/AOPO_0100007				live	
-AOPO:0100021	object_property	has_chemical_entity	has_chemical_entity	http://aopkb.org/aop_ontology#has_chemical_entity	http://purl.obolibrary.org/obo/AOPO_0100021				live	
-AOPO:0100027	object_property	has_evidence	has_evidence	http://aopkb.org/aop_ontology#has_evidence	http://purl.obolibrary.org/obo/AOPO_0100027				value-uplift	
-AOPO:0100031	object_property	has_key_event	has_key_event	http://aopkb.org/aop_ontology#has_key_event	http://purl.obolibrary.org/obo/AOPO_0100031				live	
-AOPO:0100032	object_property	has_key_event_relationship	has_key_event_relationship	http://aopkb.org/aop_ontology#has_key_event_relationship	http://purl.obolibrary.org/obo/AOPO_0100032				live	
-AOPO:0100036	object_property	has_molecular_initiating_event	has_molecular_initiating_event	http://aopkb.org/aop_ontology#has_molecular_initiating_event	http://purl.obolibrary.org/obo/AOPO_0100036				live	
-AOPO:0100056	object_property	has_stressor	has_stressor		http://purl.obolibrary.org/obo/AOPO_0100056				not_emitted	
-AOPO:0100057	object_property	has_overall_assessment	has_overall_assessment		http://purl.obolibrary.org/obo/AOPO_0100057				not_emitted	
-AOPO:0100058	object_property	has_oecd_status	has_oecd_status	http://aopkb.org/aop_ontology#has_oecd_status	http://purl.obolibrary.org/obo/AOPO_0100058			nci:C25688	new	
-AOPO:0100059	object_property	has_wiki_license	has_wiki_license	http://aopkb.org/aop_ontology#has_wiki_license	http://purl.obolibrary.org/obo/AOPO_0100059			dcterms:license	new	
-AOPO:0100060	object_property	has_external_link	has_external_link		http://purl.obolibrary.org/obo/AOPO_0100060				not_emitted	
-AOPO:0100061	object_property	has_biological_event	has_biological_event	http://aopkb.org/aop_ontology#has_biological_event	http://purl.obolibrary.org/obo/AOPO_0100061			aopo:hasBiologicalEvent	new	
-AOPO:0100062	object_property	has_process	has_process	http://aopkb.org/aop_ontology#has_process	http://purl.obolibrary.org/obo/AOPO_0100062			aopo:hasProcess	new	
-AOPO:0100063	object_property	has_object	has_object	http://aopkb.org/aop_ontology#has_object	http://purl.obolibrary.org/obo/AOPO_0100063			aopo:hasObject	new	
-AOPO:0100064	object_property	has_action	has_action	http://aopkb.org/aop_ontology#has_action	http://purl.obolibrary.org/obo/AOPO_0100064			aopo:hasAction	held	range AOPO:0000229 biological_action has no individuals; 11 values in the data
-AOPO:0100065	object_property	has_biological_organization_level	has_biological_organization_level	http://aopkb.org/aop_ontology#has_biological_organization_level	http://purl.obolibrary.org/obo/AOPO_0100065			nci:C25664	new	
-AOPO:0100066	object_property	has_cell_term	has_cell_term	http://aopkb.org/aop_ontology#has_cell_term	http://purl.obolibrary.org/obo/AOPO_0100066			aopo:CellTypeContext	new	
-AOPO:0100067	object_property	has_organ_term	has_organ_term	http://aopkb.org/aop_ontology#has_organ_term	http://purl.obolibrary.org/obo/AOPO_0100067			aopo:OrganContext	new	
-AOPO:0100068	object_property	has_applicability	has_applicability		http://purl.obolibrary.org/obo/AOPO_0100068				not_emitted	
-AOPO:0100069	object_property	has_key_event_relationship_assessment	has_key_event_relationship_assessment	http://aopkb.org/aop_ontology#has_key_event_relationship_assessment	http://purl.obolibrary.org/obo/AOPO_0100069				live	
-AOPO:0100070	object_property	has_adjacency	has_adjacency	http://aopkb.org/aop_ontology#has_adjacency	http://purl.obolibrary.org/obo/AOPO_0100070				value-uplift	
-AOPO:0100071	object_property	has_quantitative_understanding_level	has_quantitative_understanding_level	http://aopkb.org/aop_ontology#has_quantitative_understanding_level	http://purl.obolibrary.org/obo/AOPO_0100071				value-uplift	
-AOPO:0100072	object_property	has_weight_of_evidence	has_weight_of_evidence		http://purl.obolibrary.org/obo/AOPO_0100072				not_emitted	
-AOPO:0100073	object_property	has_quantitative_understanding	has_quantitative_understanding		http://purl.obolibrary.org/obo/AOPO_0100073				not_emitted	
-AOPO:0100074	object_property	has_stressor_association	has_stressor_association		http://purl.obolibrary.org/obo/AOPO_0100074				not_emitted	
-AOPO:0100075	object_property	applies_to_taxon	applies_to_taxon	http://aopkb.org/aop_ontology#applies_to_taxon	http://purl.obolibrary.org/obo/AOPO_0100075			ncbitaxon:131567	new	
-AOPO:0100076	object_property	applies_to_sex	applies_to_sex	http://aopkb.org/aop_ontology#applies_to_sex	http://purl.obolibrary.org/obo/AOPO_0100076			pato:0000047	new	
-AOPO:0100077	object_property	applies_to_life_stage	applies_to_life_stage	http://aopkb.org/aop_ontology#applies_to_life_stage	http://purl.obolibrary.org/obo/AOPO_0100077			aopo:LifeStageContext	held	range AOPO:0000242 life_stage has no individuals; 30 free-text values in the data
-AOPO:0100078	object_property	assesses_key_event_relationship	assesses_key_event_relationship	http://aopkb.org/aop_ontology#assesses_key_event_relationship	http://purl.obolibrary.org/obo/AOPO_0100078				live	
-AOPO:0100079	object_property	associates_stressor	associates_stressor		http://purl.obolibrary.org/obo/AOPO_0100079				not_emitted	
-AOPO:0100080	object_property	has_object_participant	has_object_participant		http://purl.obolibrary.org/obo/AOPO_0100080				not_emitted	
-AOPO:0200001	data_property	has_synonym	has_synonym		http://purl.obolibrary.org/obo/AOPO_0200001				not_emitted	
-AOPO:0200002	data_property	has_source	has_source		http://purl.obolibrary.org/obo/AOPO_0200002				not_emitted	
-AOPO:0200003	data_property	has_source_id	has_source_id		http://purl.obolibrary.org/obo/AOPO_0200003				not_emitted	
-AOPO:0200004	data_property	title	title		http://purl.obolibrary.org/obo/AOPO_0200004				not_emitted	
-AOPO:0200005	data_property	short_name	short_name		http://purl.obolibrary.org/obo/AOPO_0200005				not_emitted	
-AOPO:0200006	data_property	description	description		http://purl.obolibrary.org/obo/AOPO_0200006				not_emitted	
-AOPO:0200007	data_property	abstract	abstract		http://purl.obolibrary.org/obo/AOPO_0200007				not_emitted	
-AOPO:0200008	data_property	references	references		http://purl.obolibrary.org/obo/AOPO_0200008				not_emitted	
-AOPO:0200009	data_property	creation_timestamp	creation_timestamp		http://purl.obolibrary.org/obo/AOPO_0200009				not_emitted	
-AOPO:0200010	data_property	last_modification_timestamp	last_modification_timestamp		http://purl.obolibrary.org/obo/AOPO_0200010				not_emitted	
-AOPO:0200011	data_property	casrn	casrn		http://purl.obolibrary.org/obo/AOPO_0200011				not_emitted	
-AOPO:0200012	data_property	inchikey	inchikey		http://purl.obolibrary.org/obo/AOPO_0200012				not_emitted	
-AOPO:0200013	data_property	dsstox_id	dsstox_id		http://purl.obolibrary.org/obo/AOPO_0200013				not_emitted	
-AOPO:0200014	data_property	preferred_name	preferred_name		http://purl.obolibrary.org/obo/AOPO_0200014				not_emitted	
-AOPO:0200015	data_property	user_term	user_term		http://purl.obolibrary.org/obo/AOPO_0200015				not_emitted	
-AOPO:0200016	data_property	exposure_characterization	exposure_characterization		http://purl.obolibrary.org/obo/AOPO_0200016				not_emitted	
-AOPO:0200017	data_property	measurement_methodology	measurement_methodology		http://purl.obolibrary.org/obo/AOPO_0200017				not_emitted	
-AOPO:0200018	data_property	evidence_supporting_taxonomic_applicability	evidence_supporting_taxonomic_applicability		http://purl.obolibrary.org/obo/AOPO_0200018				not_emitted	
-AOPO:0200019	data_property	associated_tests	associated_tests		http://purl.obolibrary.org/obo/AOPO_0200019				not_emitted	
-AOPO:0200020	data_property	evidence_supporting_chemical_initiation	evidence_supporting_chemical_initiation		http://purl.obolibrary.org/obo/AOPO_0200020				not_emitted	
-AOPO:0200021	data_property	examples	examples		http://purl.obolibrary.org/obo/AOPO_0200021				not_emitted	
-AOPO:0200022	data_property	regulatory_relevance	regulatory_relevance		http://purl.obolibrary.org/obo/AOPO_0200022				not_emitted	
-AOPO:0200023	data_property	evidence_collection_strategy	evidence_collection_strategy		http://purl.obolibrary.org/obo/AOPO_0200023				not_emitted	
-AOPO:0200024	data_property	known_modulating_factors	known_modulating_factors		http://purl.obolibrary.org/obo/AOPO_0200024				not_emitted	
-AOPO:0200025	data_property	weight_of_evidence_value	weight_of_evidence_value		http://purl.obolibrary.org/obo/AOPO_0200025				not_emitted	
-AOPO:0200026	data_property	biological_plausibility	biological_plausibility		http://purl.obolibrary.org/obo/AOPO_0200026				not_emitted	
-AOPO:0200027	data_property	empirical_support	empirical_support		http://purl.obolibrary.org/obo/AOPO_0200027				not_emitted	
-AOPO:0200028	data_property	uncertainties_or_inconsistencies	uncertainties_or_inconsistencies		http://purl.obolibrary.org/obo/AOPO_0200028				not_emitted	
-AOPO:0200029	data_property	response_response_relationship	response_response_relationship		http://purl.obolibrary.org/obo/AOPO_0200029				not_emitted	
-AOPO:0200030	data_property	time_scale	time_scale		http://purl.obolibrary.org/obo/AOPO_0200030				not_emitted	
-AOPO:0200031	data_property	feedforward_feedback_loops	feedforward_feedback_loops		http://purl.obolibrary.org/obo/AOPO_0200031				not_emitted	
-AOPO:0200032	data_property	key_event_essentiality_summary	key_event_essentiality_summary		http://purl.obolibrary.org/obo/AOPO_0200032				not_emitted	
-AOPO:0200033	data_property	weight_of_evidence_summary	weight_of_evidence_summary	http://aopkb.org/aop_ontology#weight_of_evidence_summary	http://purl.obolibrary.org/obo/AOPO_0200033			aopo:has_evidence	new	
-AOPO:0200034	data_property	quantitative_considerations	quantitative_considerations		http://purl.obolibrary.org/obo/AOPO_0200034				not_emitted	
-AOPO:0200035	data_property	applicability_description	applicability_description	http://aopkb.org/aop_ontology#applicability_description	http://purl.obolibrary.org/obo/AOPO_0200035			aopo:AopContext	new	
-AOPO:0200036	data_property	background	background		http://purl.obolibrary.org/obo/AOPO_0200036				not_emitted	
-AOPO:0200037	data_property	development_strategy	development_strategy		http://purl.obolibrary.org/obo/AOPO_0200037				not_emitted	
-AOPO:0200038	data_property	potential_applications	potential_applications		http://purl.obolibrary.org/obo/AOPO_0200038				not_emitted	
-AOPO:0200039	data_property	point_of_contact	point_of_contact		http://purl.obolibrary.org/obo/AOPO_0200039				not_emitted	
-AOPO:0200040	data_property	authors	authors		http://purl.obolibrary.org/obo/AOPO_0200040				not_emitted	
-AOPO:0200041	data_property	coach	coach		http://purl.obolibrary.org/obo/AOPO_0200041				not_emitted	
-AOPO:0200042	data_property	oecd_project	oecd_project		http://purl.obolibrary.org/obo/AOPO_0200042				not_emitted	
-AOPO:0200043	data_property	handbook_version	handbook_version		http://purl.obolibrary.org/obo/AOPO_0200043				not_emitted	
-AOPO:0200044	data_property	url	url		http://purl.obolibrary.org/obo/AOPO_0200044				not_emitted	
-AOPO:0200045	data_property	link_source	link_source		http://purl.obolibrary.org/obo/AOPO_0200045				not_emitted	
-AOPO:0300001	individual	adjacent	adjacent	http://purl.obolibrary.org/obo/aopo/value/adjacent	http://purl.obolibrary.org/obo/aopo/value/adjacent	AOPO:0000237	adjacent		new	
-AOPO:0300002	individual	all rights reserved	all_rights_reserved	http://purl.obolibrary.org/obo/aopo/value/all_rights_reserved	http://purl.obolibrary.org/obo/aopo/value/all_rights_reserved	AOPO:0000240	All rights reserved		new	
-AOPO:0300003	individual	asexual	asexual	http://purl.obolibrary.org/obo/aopo/value/asexual	http://purl.obolibrary.org/obo/aopo/value/asexual	AOPO:0000241			unused	in the XSD enumeration, absent from the data
-AOPO:0300004	individual	biosphere	biosphere	http://purl.obolibrary.org/obo/aopo/value/biosphere	http://purl.obolibrary.org/obo/aopo/value/biosphere	AOPO:0000238			unused	in the XSD enumeration, absent from the data
-AOPO:0300005	individual	BY-SA	by_sa	http://purl.obolibrary.org/obo/aopo/value/by_sa	http://purl.obolibrary.org/obo/aopo/value/by_sa	AOPO:0000240	BY-SA		new	
-AOPO:0300006	individual	cellular	cellular	http://purl.obolibrary.org/obo/aopo/value/cellular	http://purl.obolibrary.org/obo/aopo/value/cellular	AOPO:0000238	Cellular		new	
-AOPO:0300007	individual	communities	communities	http://purl.obolibrary.org/obo/aopo/value/communities	http://purl.obolibrary.org/obo/aopo/value/communities	AOPO:0000238			unused	in the XSD enumeration, absent from the data
-AOPO:0300008	individual	ecosystem	ecosystem	http://purl.obolibrary.org/obo/aopo/value/ecosystem	http://purl.obolibrary.org/obo/aopo/value/ecosystem	AOPO:0000238			unused	in the XSD enumeration, absent from the data
-AOPO:0300009	individual	ESCA approved	esca_approved	http://purl.obolibrary.org/obo/aopo/value/esca_approved	http://purl.obolibrary.org/obo/aopo/value/esca_approved	AOPO:0000239			unused	in the XSD enumeration, absent from the data
-AOPO:0300010	individual	female	female	http://purl.obolibrary.org/obo/aopo/value/female	http://purl.obolibrary.org/obo/aopo/value/female	AOPO:0000241	Female		new	
-AOPO:0300011	individual	hermaphrodite	hermaphrodite	http://purl.obolibrary.org/obo/aopo/value/hermaphrodite	http://purl.obolibrary.org/obo/aopo/value/hermaphrodite	AOPO:0000241	Hermaphrodite		new	
-AOPO:0300012	individual	high evidence level	high	http://purl.obolibrary.org/obo/aopo/value/high	http://purl.obolibrary.org/obo/aopo/value/high	AOPO:0000235	High		new	
-AOPO:0300013	individual	individual	individual	http://purl.obolibrary.org/obo/aopo/value/individual	http://purl.obolibrary.org/obo/aopo/value/individual	AOPO:0000238	Individual		new	
-AOPO:0300014	individual	low evidence level	low	http://purl.obolibrary.org/obo/aopo/value/low	http://purl.obolibrary.org/obo/aopo/value/low	AOPO:0000235	Low		new	
-AOPO:0300015	individual	male	male	http://purl.obolibrary.org/obo/aopo/value/male	http://purl.obolibrary.org/obo/aopo/value/male	AOPO:0000241	Male		new	
-AOPO:0300016	individual	mixed	mixed	http://purl.obolibrary.org/obo/aopo/value/mixed	http://purl.obolibrary.org/obo/aopo/value/mixed	AOPO:0000241	Mixed		new	
-AOPO:0300017	individual	moderate evidence level	moderate	http://purl.obolibrary.org/obo/aopo/value/moderate	http://purl.obolibrary.org/obo/aopo/value/moderate	AOPO:0000235	Moderate		new	
-AOPO:0300018	individual	molecular	molecular	http://purl.obolibrary.org/obo/aopo/value/molecular	http://purl.obolibrary.org/obo/aopo/value/molecular	AOPO:0000238	Molecular		new	
-AOPO:0300019	individual	non-adjacent	nonadjacent	http://purl.obolibrary.org/obo/aopo/value/nonadjacent	http://purl.obolibrary.org/obo/aopo/value/nonadjacent	AOPO:0000237	non-adjacent		new	
-AOPO:0300020	individual	evidence level not specified	not_specified	http://purl.obolibrary.org/obo/aopo/value/not_specified	http://purl.obolibrary.org/obo/aopo/value/not_specified	AOPO:0000235	Not Specified		new	
-AOPO:0300021	individual	open for adoption	open_for_adoption	http://purl.obolibrary.org/obo/aopo/value/open_for_adoption	http://purl.obolibrary.org/obo/aopo/value/open_for_adoption	AOPO:0000240	Open for adoption		new	
-AOPO:0300022	individual	organ	organ	http://purl.obolibrary.org/obo/aopo/value/organ	http://purl.obolibrary.org/obo/aopo/value/organ	AOPO:0000238	Organ		new	
-AOPO:0300023	individual	organ system	organ_system	http://purl.obolibrary.org/obo/aopo/value/organ_system	http://purl.obolibrary.org/obo/aopo/value/organ_system	AOPO:0000238			unused	in the XSD enumeration, absent from the data
-AOPO:0300024	individual	organelle	organelle	http://purl.obolibrary.org/obo/aopo/value/organelle	http://purl.obolibrary.org/obo/aopo/value/organelle	AOPO:0000238			unused	in the XSD enumeration, absent from the data
-AOPO:0300025	individual	population	population	http://purl.obolibrary.org/obo/aopo/value/population	http://purl.obolibrary.org/obo/aopo/value/population	AOPO:0000238	Population		new	
-AOPO:0300026	individual	high quantitative understanding	qu_high	http://purl.obolibrary.org/obo/aopo/value/qu_high	http://purl.obolibrary.org/obo/aopo/value/qu_high	AOPO:0000236	High		new	
-AOPO:0300027	individual	low quantitative understanding	qu_low	http://purl.obolibrary.org/obo/aopo/value/qu_low	http://purl.obolibrary.org/obo/aopo/value/qu_low	AOPO:0000236	Low		new	
-AOPO:0300028	individual	moderate quantitative understanding	qu_moderate	http://purl.obolibrary.org/obo/aopo/value/qu_moderate	http://purl.obolibrary.org/obo/aopo/value/qu_moderate	AOPO:0000236	Moderate		new	
-AOPO:0300029	individual	quantitative understanding not specified	qu_not_specified	http://purl.obolibrary.org/obo/aopo/value/qu_not_specified	http://purl.obolibrary.org/obo/aopo/value/qu_not_specified	AOPO:0000236	Not Specified		new	
-AOPO:0300030	individual	species	species	http://purl.obolibrary.org/obo/aopo/value/species	http://purl.obolibrary.org/obo/aopo/value/species	AOPO:0000238			unused	in the XSD enumeration, absent from the data
-AOPO:0300031	individual	third gender	third_gender	http://purl.obolibrary.org/obo/aopo/value/third_gender	http://purl.obolibrary.org/obo/aopo/value/third_gender	AOPO:0000241			unused	in the XSD enumeration, absent from the data
-AOPO:0300032	individual	tissue	tissue	http://purl.obolibrary.org/obo/aopo/value/tissue	http://purl.obolibrary.org/obo/aopo/value/tissue	AOPO:0000238	Tissue		new	
-AOPO:0300033	individual	under development	under_development	http://purl.obolibrary.org/obo/aopo/value/under_development	http://purl.obolibrary.org/obo/aopo/value/under_development	AOPO:0000239	Under Development		new	
-AOPO:0300034	individual	under review	under_review	http://purl.obolibrary.org/obo/aopo/value/under_review	http://purl.obolibrary.org/obo/aopo/value/under_review	AOPO:0000239	Under Review		new	
-AOPO:0300035	individual	unspecific	unspecific	http://purl.obolibrary.org/obo/aopo/value/unspecific	http://purl.obolibrary.org/obo/aopo/value/unspecific	AOPO:0000241	Unspecific		new	
-AOPO:0300036	individual	WPHA/WNT endorsed	wpha_wnt_endorsed	http://purl.obolibrary.org/obo/aopo/value/wpha_wnt_endorsed	http://purl.obolibrary.org/obo/aopo/value/wpha_wnt_endorsed	AOPO:0000239	WPHA/WNT Endorsed		new	
+aopo_id	kind	label	local_name	emitted_iri	obo_purl	value_class	aopwiki_literal	beside	status	note	xref
+AOPO:0000026	object_property	has_downstream_key_event	has_downstream_key_event	http://aopkb.org/aop_ontology#has_downstream_key_event	http://purl.obolibrary.org/obo/AOPO_0000026				live		
+AOPO:0000048	object_property	has_upstream_key_event	has_upstream_key_event	http://aopkb.org/aop_ontology#has_upstream_key_event	http://purl.obolibrary.org/obo/AOPO_0000048				live		
+AOPO:0000061	class	adverse_outcome	adverse_outcome		http://purl.obolibrary.org/obo/AOPO_0000061				not_emitted		
+AOPO:0000062	class	adverse_outcome_pathway	adverse_outcome_pathway	http://aopkb.org/aop_ontology#AdverseOutcomePathway	http://purl.obolibrary.org/obo/AOPO_0000062				live		
+AOPO:0000089	class	weight_of_evidence	weight_of_evidence		http://purl.obolibrary.org/obo/AOPO_0000089				not_emitted		
+AOPO:0000105	class	key_event	key_event	http://aopkb.org/aop_ontology#KeyEvent	http://purl.obolibrary.org/obo/AOPO_0000105				live		
+AOPO:0000106	class	key_event_component	key_event_component	http://aopkb.org/aop_ontology#KeyEventComponent	http://purl.obolibrary.org/obo/AOPO_0000106			aopo:BiologicalEvent	new		
+AOPO:0000107	class	key_event_relationship	key_event_relationship	http://aopkb.org/aop_ontology#KeyEventRelationship	http://purl.obolibrary.org/obo/AOPO_0000107				live		
+AOPO:0000119	class	molecular_initiating_event	molecular_initiating_event		http://purl.obolibrary.org/obo/AOPO_0000119				not_emitted		
+AOPO:0000129	class	quantitative_understanding	quantitative_understanding		http://purl.obolibrary.org/obo/AOPO_0000129				not_emitted		
+AOPO:0000224	class	stressor	stressor		http://purl.obolibrary.org/obo/AOPO_0000224				not_emitted		
+AOPO:0000226	class	biological_process	biological_process		http://purl.obolibrary.org/obo/AOPO_0000226				not_emitted		
+AOPO:0000227	class	biological_object	biological_object		http://purl.obolibrary.org/obo/AOPO_0000227				not_emitted		
+AOPO:0000229	class	biological_action	biological_action		http://purl.obolibrary.org/obo/AOPO_0000229				not_emitted		
+AOPO:0000230	class	taxonomy	taxonomy		http://purl.obolibrary.org/obo/AOPO_0000230				not_emitted		
+AOPO:0000231	class	applicability_statement	applicability_statement		http://purl.obolibrary.org/obo/AOPO_0000231				not_emitted		
+AOPO:0000232	class	stressor_association	stressor_association		http://purl.obolibrary.org/obo/AOPO_0000232				not_emitted		
+AOPO:0000233	class	overall_assessment	overall_assessment		http://purl.obolibrary.org/obo/AOPO_0000233				not_emitted		
+AOPO:0000234	class	external_link	external_link		http://purl.obolibrary.org/obo/AOPO_0000234				not_emitted		
+AOPO:0000235	class	evidence_level	evidence_level		http://purl.obolibrary.org/obo/AOPO_0000235				not_emitted		
+AOPO:0000236	class	quantitative_understanding_level	quantitative_understanding_level		http://purl.obolibrary.org/obo/AOPO_0000236				not_emitted		
+AOPO:0000237	class	adjacency	adjacency		http://purl.obolibrary.org/obo/AOPO_0000237				not_emitted		
+AOPO:0000238	class	biological_organization_level	biological_organization_level		http://purl.obolibrary.org/obo/AOPO_0000238				not_emitted		
+AOPO:0000239	class	oecd_status	oecd_status		http://purl.obolibrary.org/obo/AOPO_0000239				not_emitted		
+AOPO:0000240	class	wiki_license	wiki_license		http://purl.obolibrary.org/obo/AOPO_0000240				not_emitted		
+AOPO:0000241	class	sex	sex		http://purl.obolibrary.org/obo/AOPO_0000241				not_emitted		
+AOPO:0000242	class	life_stage	life_stage		http://purl.obolibrary.org/obo/AOPO_0000242				not_emitted		
+AOPO:0000243	class	cell_term	cell_term		http://purl.obolibrary.org/obo/AOPO_0000243				not_emitted		
+AOPO:0000244	class	organ_term	organ_term		http://purl.obolibrary.org/obo/AOPO_0000244				not_emitted		
+AOPO:0000245	class	key_event_relationship_assessment	key_event_relationship_assessment	http://aopkb.org/aop_ontology#KeyEventRelationshipAssessment	http://purl.obolibrary.org/obo/AOPO_0000245				live		
+AOPO:0000246	class	stressor_role	stressor_role		http://purl.obolibrary.org/obo/AOPO_0000246				not_emitted		
+AOPO:0000247	class	adverse_outcome_role	adverse_outcome_role		http://purl.obolibrary.org/obo/AOPO_0000247				not_emitted		
+AOPO:0100007	object_property	has_adverse_outcome	has_adverse_outcome	http://aopkb.org/aop_ontology#has_adverse_outcome	http://purl.obolibrary.org/obo/AOPO_0100007				live		
+AOPO:0100021	object_property	has_chemical_entity	has_chemical_entity	http://aopkb.org/aop_ontology#has_chemical_entity	http://purl.obolibrary.org/obo/AOPO_0100021				live		
+AOPO:0100027	object_property	has_evidence	has_evidence	http://aopkb.org/aop_ontology#has_evidence	http://purl.obolibrary.org/obo/AOPO_0100027				value-uplift		
+AOPO:0100031	object_property	has_key_event	has_key_event	http://aopkb.org/aop_ontology#has_key_event	http://purl.obolibrary.org/obo/AOPO_0100031				live		
+AOPO:0100032	object_property	has_key_event_relationship	has_key_event_relationship	http://aopkb.org/aop_ontology#has_key_event_relationship	http://purl.obolibrary.org/obo/AOPO_0100032				live		
+AOPO:0100036	object_property	has_molecular_initiating_event	has_molecular_initiating_event	http://aopkb.org/aop_ontology#has_molecular_initiating_event	http://purl.obolibrary.org/obo/AOPO_0100036				live		
+AOPO:0100056	object_property	has_stressor	has_stressor		http://purl.obolibrary.org/obo/AOPO_0100056				not_emitted		
+AOPO:0100057	object_property	has_overall_assessment	has_overall_assessment		http://purl.obolibrary.org/obo/AOPO_0100057				not_emitted		
+AOPO:0100058	object_property	has_oecd_status	has_oecd_status	http://aopkb.org/aop_ontology#has_oecd_status	http://purl.obolibrary.org/obo/AOPO_0100058			nci:C25688	new		
+AOPO:0100059	object_property	has_wiki_license	has_wiki_license	http://aopkb.org/aop_ontology#has_wiki_license	http://purl.obolibrary.org/obo/AOPO_0100059			dcterms:license	new		
+AOPO:0100060	object_property	has_external_link	has_external_link		http://purl.obolibrary.org/obo/AOPO_0100060				not_emitted		
+AOPO:0100061	object_property	has_biological_event	has_biological_event	http://aopkb.org/aop_ontology#has_biological_event	http://purl.obolibrary.org/obo/AOPO_0100061			aopo:hasBiologicalEvent	new		
+AOPO:0100062	object_property	has_process	has_process	http://aopkb.org/aop_ontology#has_process	http://purl.obolibrary.org/obo/AOPO_0100062			aopo:hasProcess	new		
+AOPO:0100063	object_property	has_object	has_object	http://aopkb.org/aop_ontology#has_object	http://purl.obolibrary.org/obo/AOPO_0100063			aopo:hasObject	new		
+AOPO:0100064	object_property	has_action	has_action	http://aopkb.org/aop_ontology#has_action	http://purl.obolibrary.org/obo/AOPO_0100064			aopo:hasAction	new		
+AOPO:0100065	object_property	has_biological_organization_level	has_biological_organization_level	http://aopkb.org/aop_ontology#has_biological_organization_level	http://purl.obolibrary.org/obo/AOPO_0100065			nci:C25664	new		
+AOPO:0100066	object_property	has_cell_term	has_cell_term	http://aopkb.org/aop_ontology#has_cell_term	http://purl.obolibrary.org/obo/AOPO_0100066			aopo:CellTypeContext	new		
+AOPO:0100067	object_property	has_organ_term	has_organ_term	http://aopkb.org/aop_ontology#has_organ_term	http://purl.obolibrary.org/obo/AOPO_0100067			aopo:OrganContext	new		
+AOPO:0100068	object_property	has_applicability	has_applicability		http://purl.obolibrary.org/obo/AOPO_0100068				not_emitted		
+AOPO:0100069	object_property	has_key_event_relationship_assessment	has_key_event_relationship_assessment	http://aopkb.org/aop_ontology#has_key_event_relationship_assessment	http://purl.obolibrary.org/obo/AOPO_0100069				live		
+AOPO:0100070	object_property	has_adjacency	has_adjacency	http://aopkb.org/aop_ontology#has_adjacency	http://purl.obolibrary.org/obo/AOPO_0100070				value-uplift		
+AOPO:0100071	object_property	has_quantitative_understanding_level	has_quantitative_understanding_level	http://aopkb.org/aop_ontology#has_quantitative_understanding_level	http://purl.obolibrary.org/obo/AOPO_0100071				value-uplift		
+AOPO:0100072	object_property	has_weight_of_evidence	has_weight_of_evidence		http://purl.obolibrary.org/obo/AOPO_0100072				not_emitted		
+AOPO:0100073	object_property	has_quantitative_understanding	has_quantitative_understanding		http://purl.obolibrary.org/obo/AOPO_0100073				not_emitted		
+AOPO:0100074	object_property	has_stressor_association	has_stressor_association		http://purl.obolibrary.org/obo/AOPO_0100074				not_emitted		
+AOPO:0100075	object_property	applies_to_taxon	applies_to_taxon	http://aopkb.org/aop_ontology#applies_to_taxon	http://purl.obolibrary.org/obo/AOPO_0100075			ncbitaxon:131567	new		
+AOPO:0100076	object_property	applies_to_sex	applies_to_sex	http://aopkb.org/aop_ontology#applies_to_sex	http://purl.obolibrary.org/obo/AOPO_0100076			pato:0000047	new		
+AOPO:0100077	object_property	applies_to_life_stage	applies_to_life_stage	http://aopkb.org/aop_ontology#applies_to_life_stage	http://purl.obolibrary.org/obo/AOPO_0100077			aopo:LifeStageContext	new		
+AOPO:0100078	object_property	assesses_key_event_relationship	assesses_key_event_relationship	http://aopkb.org/aop_ontology#assesses_key_event_relationship	http://purl.obolibrary.org/obo/AOPO_0100078				live		
+AOPO:0100079	object_property	associates_stressor	associates_stressor		http://purl.obolibrary.org/obo/AOPO_0100079				not_emitted		
+AOPO:0100080	object_property	has_object_participant	has_object_participant		http://purl.obolibrary.org/obo/AOPO_0100080				not_emitted		
+AOPO:0200001	data_property	has_synonym	has_synonym		http://purl.obolibrary.org/obo/AOPO_0200001				not_emitted		
+AOPO:0200002	data_property	has_source	has_source		http://purl.obolibrary.org/obo/AOPO_0200002				not_emitted		
+AOPO:0200003	data_property	has_source_id	has_source_id		http://purl.obolibrary.org/obo/AOPO_0200003				not_emitted		
+AOPO:0200004	data_property	title	title		http://purl.obolibrary.org/obo/AOPO_0200004				not_emitted		
+AOPO:0200005	data_property	short_name	short_name		http://purl.obolibrary.org/obo/AOPO_0200005				not_emitted		
+AOPO:0200006	data_property	description	description		http://purl.obolibrary.org/obo/AOPO_0200006				not_emitted		
+AOPO:0200007	data_property	abstract	abstract		http://purl.obolibrary.org/obo/AOPO_0200007				not_emitted		
+AOPO:0200008	data_property	references	references		http://purl.obolibrary.org/obo/AOPO_0200008				not_emitted		
+AOPO:0200009	data_property	creation_timestamp	creation_timestamp		http://purl.obolibrary.org/obo/AOPO_0200009				not_emitted		
+AOPO:0200010	data_property	last_modification_timestamp	last_modification_timestamp		http://purl.obolibrary.org/obo/AOPO_0200010				not_emitted		
+AOPO:0200011	data_property	casrn	casrn		http://purl.obolibrary.org/obo/AOPO_0200011				not_emitted		
+AOPO:0200012	data_property	inchikey	inchikey		http://purl.obolibrary.org/obo/AOPO_0200012				not_emitted		
+AOPO:0200013	data_property	dsstox_id	dsstox_id		http://purl.obolibrary.org/obo/AOPO_0200013				not_emitted		
+AOPO:0200014	data_property	preferred_name	preferred_name		http://purl.obolibrary.org/obo/AOPO_0200014				not_emitted		
+AOPO:0200015	data_property	user_term	user_term		http://purl.obolibrary.org/obo/AOPO_0200015				not_emitted		
+AOPO:0200016	data_property	exposure_characterization	exposure_characterization		http://purl.obolibrary.org/obo/AOPO_0200016				not_emitted		
+AOPO:0200017	data_property	measurement_methodology	measurement_methodology		http://purl.obolibrary.org/obo/AOPO_0200017			mmo:0000000	mapping-close		
+AOPO:0200018	data_property	evidence_supporting_taxonomic_applicability	evidence_supporting_taxonomic_applicability		http://purl.obolibrary.org/obo/AOPO_0200018			nci:C17469	mapping-related		
+AOPO:0200019	data_property	associated_tests	associated_tests		http://purl.obolibrary.org/obo/AOPO_0200019				not_emitted		
+AOPO:0200020	data_property	evidence_supporting_chemical_initiation	evidence_supporting_chemical_initiation		http://purl.obolibrary.org/obo/AOPO_0200020				not_emitted		
+AOPO:0200021	data_property	examples	examples		http://purl.obolibrary.org/obo/AOPO_0200021				not_emitted		
+AOPO:0200022	data_property	regulatory_relevance	regulatory_relevance		http://purl.obolibrary.org/obo/AOPO_0200022				not_emitted		
+AOPO:0200023	data_property	evidence_collection_strategy	evidence_collection_strategy		http://purl.obolibrary.org/obo/AOPO_0200023			nci:C103159	mapping-close		
+AOPO:0200024	data_property	known_modulating_factors	known_modulating_factors		http://purl.obolibrary.org/obo/AOPO_0200024			nci:C68821	mapping-related		
+AOPO:0200025	data_property	weight_of_evidence_value	weight_of_evidence_value		http://purl.obolibrary.org/obo/AOPO_0200025				not_emitted		
+AOPO:0200026	data_property	biological_plausibility	biological_plausibility		http://purl.obolibrary.org/obo/AOPO_0200026			nci:C80263	mapping-close		
+AOPO:0200027	data_property	empirical_support	empirical_support		http://purl.obolibrary.org/obo/AOPO_0200027			edam:data_2042	mapping-close		
+AOPO:0200028	data_property	uncertainties_or_inconsistencies	uncertainties_or_inconsistencies		http://purl.obolibrary.org/obo/AOPO_0200028			nci:C71478	mapping-close		
+AOPO:0200029	data_property	response_response_relationship	response_response_relationship		http://purl.obolibrary.org/obo/AOPO_0200029			edam:operation_3438	mapping-related		
+AOPO:0200030	data_property	time_scale	time_scale		http://purl.obolibrary.org/obo/AOPO_0200030			nci:C25207	mapping-close		
+AOPO:0200031	data_property	feedforward_feedback_loops	feedforward_feedback_loops		http://purl.obolibrary.org/obo/AOPO_0200031			nci:C25343	mapping-related		
+AOPO:0200032	data_property	key_event_essentiality_summary	key_event_essentiality_summary		http://purl.obolibrary.org/obo/AOPO_0200032			nci:C48192	mapping-related		
+AOPO:0200033	data_property	weight_of_evidence_summary	weight_of_evidence_summary	http://aopkb.org/aop_ontology#weight_of_evidence_summary	http://purl.obolibrary.org/obo/AOPO_0200033			aopo:has_evidence	new		
+AOPO:0200034	data_property	quantitative_considerations	quantitative_considerations	http://aopkb.org/aop_ontology#quantitative_considerations	http://purl.obolibrary.org/obo/AOPO_0200034			edam:operation_3799	new		
+AOPO:0200035	data_property	applicability_description	applicability_description	http://aopkb.org/aop_ontology#applicability_description	http://purl.obolibrary.org/obo/AOPO_0200035			aopo:AopContext	new		
+AOPO:0200036	data_property	background	background		http://purl.obolibrary.org/obo/AOPO_0200036				not_emitted		
+AOPO:0200037	data_property	development_strategy	development_strategy		http://purl.obolibrary.org/obo/AOPO_0200037				not_emitted		
+AOPO:0200038	data_property	potential_applications	potential_applications		http://purl.obolibrary.org/obo/AOPO_0200038			nci:C25725	mapping-related		
+AOPO:0200039	data_property	point_of_contact	point_of_contact		http://purl.obolibrary.org/obo/AOPO_0200039				not_emitted		
+AOPO:0200040	data_property	authors	authors		http://purl.obolibrary.org/obo/AOPO_0200040				not_emitted		
+AOPO:0200041	data_property	coach	coach		http://purl.obolibrary.org/obo/AOPO_0200041				not_emitted		
+AOPO:0200042	data_property	oecd_project	oecd_project		http://purl.obolibrary.org/obo/AOPO_0200042				not_emitted		
+AOPO:0200043	data_property	handbook_version	handbook_version		http://purl.obolibrary.org/obo/AOPO_0200043				not_emitted		
+AOPO:0200044	data_property	url	url		http://purl.obolibrary.org/obo/AOPO_0200044				not_emitted		
+AOPO:0200045	data_property	link_source	link_source		http://purl.obolibrary.org/obo/AOPO_0200045				not_emitted		
+AOPO:0200046	data_property	overall_assessment_description	overall_assessment_description		http://purl.obolibrary.org/obo/AOPO_0200046			nci:C25217	mapping-close	agreed 2026-12-08; not in aopo.owl yet	
+AOPO:0200047	data_property	quantitative_understanding_description	quantitative_understanding_description	http://aopkb.org/aop_ontology#quantitative_understanding_description	http://purl.obolibrary.org/obo/AOPO_0200047			edam:operation_3799	new	agreed 2026-12-08; not in aopo.owl yet	
+AOPO:0300001	individual	adjacent	adjacent	http://purl.obolibrary.org/obo/aopo/value/adjacent	http://purl.obolibrary.org/obo/aopo/value/adjacent	AOPO:0000237	adjacent		new		
+AOPO:0300002	individual	all rights reserved	all_rights_reserved	http://purl.obolibrary.org/obo/aopo/value/all_rights_reserved	http://purl.obolibrary.org/obo/aopo/value/all_rights_reserved	AOPO:0000240	All rights reserved		new		
+AOPO:0300003	individual	asexual	asexual	http://purl.obolibrary.org/obo/aopo/value/asexual	http://purl.obolibrary.org/obo/aopo/value/asexual	AOPO:0000241			unused	in the XSD enumeration, absent from the data	
+AOPO:0300004	individual	biosphere	biosphere	http://purl.obolibrary.org/obo/aopo/value/biosphere	http://purl.obolibrary.org/obo/aopo/value/biosphere	AOPO:0000238			unused	in the XSD enumeration, absent from the data	
+AOPO:0300005	individual	BY-SA	by_sa	http://purl.obolibrary.org/obo/aopo/value/by_sa	http://purl.obolibrary.org/obo/aopo/value/by_sa	AOPO:0000240	BY-SA		new		
+AOPO:0300006	individual	cellular	cellular	http://purl.obolibrary.org/obo/aopo/value/cellular	http://purl.obolibrary.org/obo/aopo/value/cellular	AOPO:0000238	Cellular		new		
+AOPO:0300007	individual	communities	communities	http://purl.obolibrary.org/obo/aopo/value/communities	http://purl.obolibrary.org/obo/aopo/value/communities	AOPO:0000238			unused	in the XSD enumeration, absent from the data	
+AOPO:0300008	individual	ecosystem	ecosystem	http://purl.obolibrary.org/obo/aopo/value/ecosystem	http://purl.obolibrary.org/obo/aopo/value/ecosystem	AOPO:0000238			unused	in the XSD enumeration, absent from the data	
+AOPO:0300009	individual	ESCA approved	esca_approved	http://purl.obolibrary.org/obo/aopo/value/esca_approved	http://purl.obolibrary.org/obo/aopo/value/esca_approved	AOPO:0000239			unused	in the XSD enumeration, absent from the data	
+AOPO:0300010	individual	female	female	http://purl.obolibrary.org/obo/aopo/value/female	http://purl.obolibrary.org/obo/aopo/value/female	AOPO:0000241	Female		new		
+AOPO:0300011	individual	hermaphrodite	hermaphrodite	http://purl.obolibrary.org/obo/aopo/value/hermaphrodite	http://purl.obolibrary.org/obo/aopo/value/hermaphrodite	AOPO:0000241	Hermaphrodite		new		
+AOPO:0300012	individual	high evidence level	high	http://purl.obolibrary.org/obo/aopo/value/high	http://purl.obolibrary.org/obo/aopo/value/high	AOPO:0000235	High		new		
+AOPO:0300013	individual	individual	individual	http://purl.obolibrary.org/obo/aopo/value/individual	http://purl.obolibrary.org/obo/aopo/value/individual	AOPO:0000238	Individual		new		
+AOPO:0300014	individual	low evidence level	low	http://purl.obolibrary.org/obo/aopo/value/low	http://purl.obolibrary.org/obo/aopo/value/low	AOPO:0000235	Low		new		
+AOPO:0300015	individual	male	male	http://purl.obolibrary.org/obo/aopo/value/male	http://purl.obolibrary.org/obo/aopo/value/male	AOPO:0000241	Male		new		
+AOPO:0300016	individual	mixed	mixed	http://purl.obolibrary.org/obo/aopo/value/mixed	http://purl.obolibrary.org/obo/aopo/value/mixed	AOPO:0000241	Mixed		new		
+AOPO:0300017	individual	moderate evidence level	moderate	http://purl.obolibrary.org/obo/aopo/value/moderate	http://purl.obolibrary.org/obo/aopo/value/moderate	AOPO:0000235	Moderate		new		
+AOPO:0300018	individual	molecular	molecular	http://purl.obolibrary.org/obo/aopo/value/molecular	http://purl.obolibrary.org/obo/aopo/value/molecular	AOPO:0000238	Molecular		new		
+AOPO:0300019	individual	non-adjacent	nonadjacent	http://purl.obolibrary.org/obo/aopo/value/nonadjacent	http://purl.obolibrary.org/obo/aopo/value/nonadjacent	AOPO:0000237	non-adjacent		new		
+AOPO:0300020	individual	evidence level not specified	not_specified	http://purl.obolibrary.org/obo/aopo/value/not_specified	http://purl.obolibrary.org/obo/aopo/value/not_specified	AOPO:0000235	Not Specified		new		
+AOPO:0300021	individual	open for adoption	open_for_adoption	http://purl.obolibrary.org/obo/aopo/value/open_for_adoption	http://purl.obolibrary.org/obo/aopo/value/open_for_adoption	AOPO:0000240	Open for adoption		new		
+AOPO:0300022	individual	organ	organ	http://purl.obolibrary.org/obo/aopo/value/organ	http://purl.obolibrary.org/obo/aopo/value/organ	AOPO:0000238	Organ		new		
+AOPO:0300023	individual	organ system	organ_system	http://purl.obolibrary.org/obo/aopo/value/organ_system	http://purl.obolibrary.org/obo/aopo/value/organ_system	AOPO:0000238			unused	in the XSD enumeration, absent from the data	
+AOPO:0300024	individual	organelle	organelle	http://purl.obolibrary.org/obo/aopo/value/organelle	http://purl.obolibrary.org/obo/aopo/value/organelle	AOPO:0000238			unused	in the XSD enumeration, absent from the data	
+AOPO:0300025	individual	population	population	http://purl.obolibrary.org/obo/aopo/value/population	http://purl.obolibrary.org/obo/aopo/value/population	AOPO:0000238	Population		new		
+AOPO:0300026	individual	high quantitative understanding	qu_high	http://purl.obolibrary.org/obo/aopo/value/qu_high	http://purl.obolibrary.org/obo/aopo/value/qu_high	AOPO:0000236	High		new		
+AOPO:0300027	individual	low quantitative understanding	qu_low	http://purl.obolibrary.org/obo/aopo/value/qu_low	http://purl.obolibrary.org/obo/aopo/value/qu_low	AOPO:0000236	Low		new		
+AOPO:0300028	individual	moderate quantitative understanding	qu_moderate	http://purl.obolibrary.org/obo/aopo/value/qu_moderate	http://purl.obolibrary.org/obo/aopo/value/qu_moderate	AOPO:0000236	Moderate		new		
+AOPO:0300029	individual	quantitative understanding not specified	qu_not_specified	http://purl.obolibrary.org/obo/aopo/value/qu_not_specified	http://purl.obolibrary.org/obo/aopo/value/qu_not_specified	AOPO:0000236	Not Specified		new		
+AOPO:0300030	individual	species	species	http://purl.obolibrary.org/obo/aopo/value/species	http://purl.obolibrary.org/obo/aopo/value/species	AOPO:0000238			unused	in the XSD enumeration, absent from the data	
+AOPO:0300031	individual	third gender	third_gender	http://purl.obolibrary.org/obo/aopo/value/third_gender	http://purl.obolibrary.org/obo/aopo/value/third_gender	AOPO:0000241			unused	in the XSD enumeration, absent from the data	
+AOPO:0300032	individual	tissue	tissue	http://purl.obolibrary.org/obo/aopo/value/tissue	http://purl.obolibrary.org/obo/aopo/value/tissue	AOPO:0000238	Tissue		new		
+AOPO:0300033	individual	under development	under_development	http://purl.obolibrary.org/obo/aopo/value/under_development	http://purl.obolibrary.org/obo/aopo/value/under_development	AOPO:0000239	Under Development		new		
+AOPO:0300034	individual	under review	under_review	http://purl.obolibrary.org/obo/aopo/value/under_review	http://purl.obolibrary.org/obo/aopo/value/under_review	AOPO:0000239	Under Review		new		
+AOPO:0300035	individual	unspecific	unspecific	http://purl.obolibrary.org/obo/aopo/value/unspecific	http://purl.obolibrary.org/obo/aopo/value/unspecific	AOPO:0000241	Unspecific		new		
+AOPO:0300036	individual	WPHA/WNT endorsed	wpha_wnt_endorsed	http://purl.obolibrary.org/obo/aopo/value/wpha_wnt_endorsed	http://purl.obolibrary.org/obo/aopo/value/wpha_wnt_endorsed	AOPO:0000239	WPHA/WNT Endorsed		new		
+AOPO:0300037	individual	increased	increased	http://purl.obolibrary.org/obo/aopo/value/increased	http://purl.obolibrary.org/obo/aopo/value/increased	AOPO:0000229	increased		proposed	agreed 2026-12-08; not in aopo.owl yet	related:PATO:0102003
+AOPO:0300038	individual	decreased	decreased	http://purl.obolibrary.org/obo/aopo/value/decreased	http://purl.obolibrary.org/obo/aopo/value/decreased	AOPO:0000229	decreased		proposed	agreed 2026-12-08; not in aopo.owl yet	related:PATO:0102004
+AOPO:0300039	individual	abnormal	abnormal	http://purl.obolibrary.org/obo/aopo/value/abnormal	http://purl.obolibrary.org/obo/aopo/value/abnormal	AOPO:0000229	abnormal		proposed	agreed 2026-12-08; not in aopo.owl yet	close:PATO:0000460
+AOPO:0300040	individual	occurrence	occurrence	http://purl.obolibrary.org/obo/aopo/value/occurrence	http://purl.obolibrary.org/obo/aopo/value/occurrence	AOPO:0000229	occurrence		proposed	agreed 2026-12-08; not in aopo.owl yet	close:PATO:0000057
+AOPO:0300041	individual	disrupted	disrupted	http://purl.obolibrary.org/obo/aopo/value/disrupted	http://purl.obolibrary.org/obo/aopo/value/disrupted	AOPO:0000229	disrupted		proposed	agreed 2026-12-08; not in aopo.owl yet	close:PATO:0001507
+AOPO:0300042	individual	functional change	functional_change	http://purl.obolibrary.org/obo/aopo/value/functional_change	http://purl.obolibrary.org/obo/aopo/value/functional_change	AOPO:0000229	functional change		proposed	agreed 2026-12-08; not in aopo.owl yet	
+AOPO:0300043	individual	morphological change	morphological_change	http://purl.obolibrary.org/obo/aopo/value/morphological_change	http://purl.obolibrary.org/obo/aopo/value/morphological_change	AOPO:0000229	morphological change		proposed	agreed 2026-12-08; not in aopo.owl yet	
+AOPO:0300044	individual	pathological	pathological	http://purl.obolibrary.org/obo/aopo/value/pathological	http://purl.obolibrary.org/obo/aopo/value/pathological	AOPO:0000229	pathological		proposed	agreed 2026-12-08; not in aopo.owl yet	close:PATO:0001869
+AOPO:0300045	individual	delayed	delayed	http://purl.obolibrary.org/obo/aopo/value/delayed	http://purl.obolibrary.org/obo/aopo/value/delayed	AOPO:0000229	delayed		proposed	agreed 2026-12-08; not in aopo.owl yet	close:PATO:0000502
+AOPO:0300046	individual	arrested	arrested	http://purl.obolibrary.org/obo/aopo/value/arrested	http://purl.obolibrary.org/obo/aopo/value/arrested	AOPO:0000229	arrested		proposed	agreed 2026-12-08; not in aopo.owl yet	close:PATO:0000297
+AOPO:0300047	individual	premature	premature	http://purl.obolibrary.org/obo/aopo/value/premature	http://purl.obolibrary.org/obo/aopo/value/premature	AOPO:0000229	premature		proposed	agreed 2026-12-08; not in aopo.owl yet	close:PATO:0000694
+AOPO:0300048	individual	all life stages	all_life_stages	http://purl.obolibrary.org/obo/aopo/value/all_life_stages	http://purl.obolibrary.org/obo/aopo/value/all_life_stages	AOPO:0000242	All life stages		proposed	agreed 2026-12-08; not in aopo.owl yet	
+AOPO:0300049	individual	life stage not otherwise specified	life_stage_not_otherwise_specified	http://purl.obolibrary.org/obo/aopo/value/life_stage_not_otherwise_specified	http://purl.obolibrary.org/obo/aopo/value/life_stage_not_otherwise_specified	AOPO:0000242	Not Otherwise Specified		proposed	agreed 2026-12-08; not in aopo.owl yet	
+AOPO:0300050	individual	adult	adult	http://purl.obolibrary.org/obo/aopo/value/adult	http://purl.obolibrary.org/obo/aopo/value/adult	AOPO:0000242	Adult|Adults		proposed	agreed 2026-12-08; not in aopo.owl yet	
+AOPO:0300051	individual	adult, reproductively mature	adult_reproductively_mature	http://purl.obolibrary.org/obo/aopo/value/adult_reproductively_mature	http://purl.obolibrary.org/obo/aopo/value/adult_reproductively_mature	AOPO:0000242	Adult, reproductively mature		proposed	agreed 2026-12-08; not in aopo.owl yet	
+AOPO:0300052	individual	juvenile	juvenile	http://purl.obolibrary.org/obo/aopo/value/juvenile	http://purl.obolibrary.org/obo/aopo/value/juvenile	AOPO:0000242	Juvenile		proposed	agreed 2026-12-08; not in aopo.owl yet	
+AOPO:0300053	individual	embryo	embryo	http://purl.obolibrary.org/obo/aopo/value/embryo	http://purl.obolibrary.org/obo/aopo/value/embryo	AOPO:0000242	Embryo		proposed	agreed 2026-12-08; not in aopo.owl yet	
+AOPO:0300054	individual	fetal	fetal	http://purl.obolibrary.org/obo/aopo/value/fetal	http://purl.obolibrary.org/obo/aopo/value/fetal	AOPO:0000242	Fetal|Foetal		proposed	agreed 2026-12-08; not in aopo.owl yet	
+AOPO:0300055	individual	larvae	larvae	http://purl.obolibrary.org/obo/aopo/value/larvae	http://purl.obolibrary.org/obo/aopo/value/larvae	AOPO:0000242	Larvae		proposed	agreed 2026-12-08; not in aopo.owl yet	
+AOPO:0300056	individual	pregnancy	pregnancy	http://purl.obolibrary.org/obo/aopo/value/pregnancy	http://purl.obolibrary.org/obo/aopo/value/pregnancy	AOPO:0000242	Pregnancy		proposed	agreed 2026-12-08; not in aopo.owl yet	
+AOPO:0300057	individual	old age	old_age	http://purl.obolibrary.org/obo/aopo/value/old_age	http://purl.obolibrary.org/obo/aopo/value/old_age	AOPO:0000242	Old Age		proposed	agreed 2026-12-08; not in aopo.owl yet	
+AOPO:0300058	individual	perinatal	perinatal	http://purl.obolibrary.org/obo/aopo/value/perinatal	http://purl.obolibrary.org/obo/aopo/value/perinatal	AOPO:0000242	Perinatal		proposed	agreed 2026-12-08; not in aopo.owl yet	
+AOPO:0300059	individual	prepubertal	prepubertal	http://purl.obolibrary.org/obo/aopo/value/prepubertal	http://purl.obolibrary.org/obo/aopo/value/prepubertal	AOPO:0000242	Prepubertal		proposed	agreed 2026-12-08; not in aopo.owl yet	

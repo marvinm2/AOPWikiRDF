@@ -437,25 +437,73 @@ so switching to OBO PURLs later is a change there rather than in the writer.
 | Biological event | `a aopo:KeyEventComponent` | `a aopo:BiologicalEvent` | second `rdf:type` |
 | Biological event | `aopo:has_process`, `aopo:has_object` | `aopo:hasProcess`, `aopo:hasObject` | GO / PATO IRI |
 | KER assessment | `aopo:has_evidence`, `aopo:has_quantitative_understanding_level`, `aopo:has_adjacency` | — | value individual instead of the string |
+| Biological event | `aopo:has_action` | `aopo:hasAction` | value individual (11 AOP-Wiki actions) |
+| AOP, KE, KER | `aopo:applies_to_life_stage` | `aopo:LifeStageContext` | value individual (12 stages) |
+| AOP | `aopo:quantitative_considerations` | `edam:operation_3799` | free text |
+| KER | `aopo:quantitative_understanding_description` | `edam:operation_3799` | free text |
 
 `aopo:has_evidence` is the one replacement. The converter wrote it twice over: the AOP's free-text
 weight-of-evidence summary, and the KER assessment's evidence level. AOPO declares its range to be
 the evidence-level value class, so with the flag the summary moves to its own term
 (`aopo:weight_of_evidence_summary`, AOPO:0200033) and `aopo:has_evidence` carries only individuals.
 
-**Not written yet.** `aopo:has_action` and `aopo:applies_to_life_stage` are held back: the ontology
-declares value classes for their ranges (`biological_action`, `life_stage`) but has not populated
-them, so there is nothing to map the 11 action and 30 life-stage values onto. The SAAOP status
-shares `nci:C25688` with the OECD status and has no AOPO term of its own; it stays on the borrowed
-IRI (it occurs zero times in current exports). Taxon names without an NCBI taxid, and the handful
-of component values that are names rather than IRIs, stay on the legacy predicate, because an
-object property cannot carry them.
+### Free-text fields: mapped once, not duplicated
+
+Fourteen AOP-specific free-text fields are written on IRIs borrowed from NCIt, EDAM and MMO. Those
+predicates hold 6,285 triples and 10.1 MB of text, so writing the AOPO term beside each literal
+would grow the file by ~44% without adding information. Instead the AOPO term is declared **once**
+against the borrowed IRI:
+
+```turtle
+mmo:0000000   skos:closeMatch    aopoterm:0200017 ;
+              rdfs:comment       "carries the AOP-Wiki measurement methodology in this dataset" .
+nci:C68821    skos:relatedMatch  aopoterm:0200024 ;
+              rdfs:comment       "carries the AOP-Wiki known modulating factors in this dataset" .
+```
+
+The relation is a SKOS mapping and **not** `owl:equivalentProperty`, for two reasons. Each borrowed
+IRI is a *class* used as a predicate, so an equivalence to an AOPO data property would be a type
+error. And several do not denote the field at all (checked in OLS4, 2026-12-08): `nci:C48192` is
+"Importance Weight", `nci:C25725` "Intent", `nci:C68821` "Regulation", `nci:C17469` "Taxonomy",
+`nci:C25343` "Mechanism". `skos:closeMatch` marks the seven that do denote the field,
+`skos:relatedMatch` the six that do not — for those, only the AOPO term should be read as naming
+what the literal holds. A consumer that does not reason has to follow the mapping itself;
+materialising it is one CONSTRUCT.
+
+`edam:operation_3799` is the exception, written out rather than mapped: it carries the AOP's
+quantitative considerations *and* the KER's quantitative understanding description, so one
+predicate-level mapping cannot say which is which. The two AOPO terms are emitted per subject
+instead (~1 MB).
+
+**Not written.** The SAAOP status shares `nci:C25688` with the OECD status and has no AOPO term of
+its own; it stays on the borrowed IRI (it occurs zero times in current exports). Taxon names
+without an NCBI taxid, and the handful of component values that are names rather than IRIs, stay on
+the legacy predicate, because an object property cannot carry them. Of the 30 life-stage values,
+12 individuals cover 1,428 of 1,685 uses; the 10 US EPA human age bands and intervals and the 6
+values that are prose rather than stages keep `aopo:LifeStageContext` alone and are listed in the
+run's report.
+
+### Terms proposed but not yet in the ontology
+
+23 value individuals carry `proposed` status in the registry: the 11 biological actions
+(`AOPO:0300037`–`0300047`) and the 12 life stages (`AOPO:0300048`–`0300059`), plus two data
+properties (`AOPO:0200046` overall-assessment description, `AOPO:0200047` quantitative-understanding
+description). They were agreed on 2026-12-08 and are **not in `aopo.owl` yet**; the identifiers
+continue the AOPO term sheet's blocks and must be reserved there before anything downstream depends
+on them. The nine actions that have a PATO counterpart carry it as `skos:closeMatch`, except
+`increased` and `decreased`, which are `relatedMatch`: PATO:0102003 and PATO:0102004 state they are
+only to be used to define pre-coordinated terms. `functional change` and `morphological change` have
+no PATO counterpart — PATO carries the attributes (`PATO:0001509` functionality, `PATO:0000051`
+morphology) but no "altered" quality.
 
 On the 2026-12-08 export, with `--ker-assessments --aopo-terms`: 152 `aopo:has_oecd_status`,
 604 `aopo:has_wiki_license`, 1,611 `aopo:has_biological_organization_level`, 1,633
-`aopo:applies_to_sex`, 2,053 `aopo:applies_to_taxon`, 3,300 each of `aopo:has_evidence`,
+`aopo:applies_to_sex`, 2,053 `aopo:applies_to_taxon`, 1,130 `aopo:has_action`, 1,428
+`aopo:applies_to_life_stage`, 3,300 each of `aopo:has_evidence`,
 `aopo:has_quantitative_understanding_level` and `aopo:has_adjacency`, 219
-`aopo:weight_of_evidence_summary`, and 27 value individuals in use.
+`aopo:weight_of_evidence_summary`, 175 `aopo:quantitative_considerations`, 437
+`aopo:quantitative_understanding_description`, 50 value individuals in use, 28 equivalence triples
+and 13 SKOS mappings. The file grows from 20.8 MB to 22.7 MB (+9%).
 
 ```sparql
 # AOPs endorsed by the WPHA/WNT, through the value individual rather than the string

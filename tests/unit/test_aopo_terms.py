@@ -24,6 +24,9 @@ AOPOV = Namespace('http://purl.obolibrary.org/obo/aopo/value/')
 NCI = Namespace('http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#')
 PATO = Namespace('http://purl.obolibrary.org/obo/PATO_')
 NCBITAXON = Namespace('http://purl.bioontology.org/ontology/NCBITAXON/')
+SKOS = Namespace('http://www.w3.org/2004/02/skos/core#')
+EDAM = Namespace('http://edamontology.org/')
+MMO = Namespace('http://purl.obolibrary.org/obo/MMO_')
 AOP1 = URIRef('https://identifiers.org/aop/1')
 KE1 = URIRef('https://identifiers.org/aop.events/1')
 NODE1 = URIRef('https://identifiers.org/aop/1#ker_10')
@@ -47,6 +50,10 @@ def _entities():
                 '_wiki_license': 'Open for adoption',
                 'aopo:has_evidence': '"""Moderate overall, see the KER table."""',
                 'aopo:AopContext': '"""Mammals, adult."""',
+                'edam:operation_3799': '"""Dose-response modelled for the MIE."""',
+                # one stage, its plural duplicate, and one of the values left out
+                'aopo:LifeStageContext': [['High', 'Adult'], ['Low', 'Adults'],
+                                          ['High', 'During brain development']],
                 'pato:0000047': [['High', 'Female'], ['Low', 'Male']],
                 # [taxonomy-id, evidence, dc:identifier, dc:source, dc:title]:
                 # one taxon resolves to an NCBITaxon IRI, one is a bare name.
@@ -76,7 +83,7 @@ def _entities():
                 'aopo:OrganContext': {'dc:identifier': [UBERON], 'dc:source': '"UBERON"',
                                       'dc:title': '"liver"'},
                 'biological-events': [{'process': GO, 'object': '"an unmapped object"',
-                                       'action': '<http://purl.obolibrary.org/obo/PATO_0000001>'}],
+                                       'action': '"increased"'}],
             },
         },
         'kerdict': {}, 'strdict': {}, 'taxdict': {}, 'chedict': {},
@@ -113,13 +120,23 @@ def test_registry_records_an_unmapped_literal_instead_of_writing_it():
     assert reg.skipped[(aopo.OECD_STATUS, 'Included in OECD Work Plan')] == 1
 
 
-def test_registry_leaves_held_terms_out_of_the_equivalence_block():
-    """has_action and applies_to_life_stage have no value individuals to map."""
+def test_registry_holds_no_term_back_now_the_ranges_are_populated():
+    """has_action and applies_to_life_stage were held until 2026-12-08."""
     reg = aopo.AopoRegistry()
     block = reg.equivalence_block()
     assert 'aopo:has_oecd_status' in block
-    assert 'aopo:has_action' not in block
-    assert 'aopo:applies_to_life_stage' not in block
+    assert 'aopo:has_action' in block
+    assert 'aopo:applies_to_life_stage' in block
+    assert [i for i, r in reg.terms.items() if r['status'] == 'held'] == []
+
+
+def test_registry_absorbs_the_aop_wiki_spelling_duplicates():
+    """One stage written two ways is one individual, not two."""
+    reg = aopo.AopoRegistry()
+    assert (reg.value_for(aopo.APPLIES_TO_LIFE_STAGE, 'Fetal')
+            == reg.value_for(aopo.APPLIES_TO_LIFE_STAGE, 'Foetal') == 'aopov:fetal')
+    assert (reg.value_for(aopo.APPLIES_TO_LIFE_STAGE, 'Adult')
+            == reg.value_for(aopo.APPLIES_TO_LIFE_STAGE, 'Adults') == 'aopov:adult')
 
 
 # --- flag off ----------------------------------------------------------------
@@ -167,7 +184,9 @@ def test_every_emitted_term_is_equivalent_to_its_obo_purl():
     g, _ = _graph(aopo_terms=True)
     assert (AOPO.has_oecd_status, OWL.equivalentProperty, AOPOTERM['0100058']) in g
     assert (AOPO.KeyEvent, OWL.equivalentClass, AOPOTERM['0000105']) in g
-    assert (AOPO.has_action, OWL.equivalentProperty, AOPOTERM['0100064']) not in g
+    assert (AOPO.has_action, OWL.equivalentProperty, AOPOTERM['0100064']) in g
+    # a term the converter does not write gets no equivalence line
+    assert (AOPO.has_synonym, OWL.equivalentProperty, AOPOTERM['0200001']) not in g
 
 
 def test_an_unmapped_status_is_left_on_the_borrowed_iri_alone():
@@ -209,11 +228,42 @@ def test_a_name_where_an_iri_belongs_stays_on_the_legacy_predicate():
     assert (BIOEVENT, AOPO.hasObject, Literal('an unmapped object')) in g
 
 
-def test_held_terms_are_not_written():
-    """Their declared ranges have no individuals, so any object would be wrong."""
-    _, text = _graph(aopo_terms=True)
-    assert 'has_action' not in text
-    assert 'applies_to_life_stage' not in text
+def test_the_eleven_biological_actions_are_individuals_with_pato_xrefs():
+    g, _ = _graph(aopo_terms=True)
+    assert (BIOEVENT, AOPO.has_action, AOPOV.increased) in g
+    assert (BIOEVENT, AOPO.hasAction, Literal('increased')) in g
+    # PATO:0102003 carries the uPheno note that it is for pre-coordination only,
+    # so 'increased' is a relatedMatch; 'abnormal' is a closeMatch.
+    assert (AOPOV.increased, SKOS.relatedMatch, PATO['0102003']) in g
+    assert (AOPOV.abnormal, SKOS.closeMatch, PATO['0000460']) in g
+    # no PATO term denotes a change rather than the attribute that changed
+    assert set(g.objects(AOPOV.morphological_change, SKOS.closeMatch)) == set()
+
+
+def test_life_stages_cover_the_clean_values_and_report_the_rest():
+    g, _ = _graph(aopo_terms=True)
+    # "Adult" and "Adults" are one individual; the prose value gets none
+    assert set(g.objects(AOP1, AOPO.applies_to_life_stage)) == {AOPOV.adult}
+    assert set(g.objects(AOP1, AOPO.LifeStageContext)) == {
+        Literal('Adult'), Literal('Adults'), Literal('During brain development')}
+
+
+def test_the_overloaded_edam_predicate_is_split_by_subject():
+    """edam:operation_3799 carries two different fields; a mapping cannot say which."""
+    g, _ = _graph(aopo_terms=True)
+    text = Literal('Dose-response modelled for the MIE.')
+    assert (AOP1, AOPO.quantitative_considerations, text) in g
+    assert (AOP1, EDAM['operation_3799'], text) in g
+    assert set(g.subjects(SKOS.closeMatch, AOPOTERM['0200034'])) == set()
+
+
+def test_free_text_fields_are_mapped_once_not_duplicated():
+    g, text = _graph(aopo_terms=True)
+    # the borrowed IRI is the subject of a graded SKOS mapping, and no literal moves
+    assert (MMO['0000000'], SKOS.closeMatch, AOPOTERM['0200017']) in g
+    assert (NCI['C68821'], SKOS.relatedMatch, AOPOTERM['0200024']) in g
+    # owl:equivalentProperty is never asserted for them: they are classes
+    assert (MMO['0000000'], OWL.equivalentProperty, AOPOTERM['0200017']) not in g
 
 
 # --- the rest ----------------------------------------------------------------

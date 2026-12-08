@@ -508,6 +508,14 @@ def _aopo_object_line(registry, aopo_id, obj):
     return f'\t{registry.curie(aopo_id)}\t{obj}'
 
 
+def _aopo_value_line(registry, aopo_id, literal):
+    """Indented Turtle line for an AOPO term with a value individual, or None."""
+    if registry is None:
+        return None
+    value = registry.value_for(aopo_id, literal)
+    return f'\t{registry.curie(aopo_id)}\t{value}' if value else None
+
+
 def _write_triple(fh, subject, predicate, obj, end_char=';'):
     """Write a single RDF triple."""
     fh.write(f'{subject}\t{predicate}\t{obj} {end_char}\n')
@@ -735,6 +743,13 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
             _write_multivalue_triple(g, 'aopo:has_adverse_outcome', [aopdict[aop]['aopo:has_adverse_outcome'][ao]['dc:identifier'] for ao in aopdict[aop].get('aopo:has_adverse_outcome', {})])
             _write_multivalue_triple(g, 'nci:C54571', [aopdict[aop]['nci:C54571'][s]['dc:identifier'] for s in aopdict[aop].get('nci:C54571', {})])
 
+            if 'edam:operation_3799' in aopdict[aop]:
+                # edam:operation_3799 carries the AOP's quantitative considerations
+                # here and the KER's quantitative understanding description below.
+                # One predicate-level mapping cannot say which, so these two are
+                # written out rather than mapped (see aopo.mapping_block).
+                _write_aopo_mirror(g, aopo_reg, aopo.QUANTITATIVE_CONSIDERATIONS,
+                                   [aopdict[aop]['edam:operation_3799']])
             if 'aopo:has_evidence' in aopdict[aop]:
                 # The AOP's weight-of-evidence summary is free text, written on
                 # aopo:has_evidence -- the predicate the KER assessments carry an
@@ -751,10 +766,9 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
                 _write_aopo_values(g, aopo_reg, aopo.APPLIES_TO_SEX,
                                    [sex[1] for sex in aopdict[aop]['pato:0000047']])
             if 'aopo:LifeStageContext' in aopdict[aop]:
-                # applies_to_life_stage (AOPO:0100077) is held back: its range
-                # AOPO:0000242 life_stage has no individuals to map these 30
-                # free-text values onto.
-                _write_multivalue_triple(g, 'aopo:LifeStageContext', [stage[1] for stage in aopdict[aop]['aopo:LifeStageContext']], quote=True)
+                stages = [stage[1] for stage in aopdict[aop]['aopo:LifeStageContext']]
+                _write_multivalue_triple(g, 'aopo:LifeStageContext', stages, quote=True)
+                _write_aopo_values(g, aopo_reg, aopo.APPLIES_TO_LIFE_STAGE, stages)
             if 'ncbitaxon:131567' in aopdict[aop]:
                 taxa = _taxon_values(aopdict[aop]['ncbitaxon:131567'], normalise_taxa)
                 _write_multivalue_triple(g, 'ncbitaxon:131567', taxa)
@@ -801,7 +815,9 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
                 _write_aopo_values(g, aopo_reg, aopo.APPLIES_TO_SEX,
                                    [sex[1] for sex in kedict[ke]['pato:0000047']])
             if 'aopo:LifeStageContext' in kedict[ke]:
-                _write_multivalue_triple(g, 'aopo:LifeStageContext', [stage[1] for stage in kedict[ke]['aopo:LifeStageContext']], quote=True)
+                stages = [stage[1] for stage in kedict[ke]['aopo:LifeStageContext']]
+                _write_multivalue_triple(g, 'aopo:LifeStageContext', stages, quote=True)
+                _write_aopo_values(g, aopo_reg, aopo.APPLIES_TO_LIFE_STAGE, stages)
             if 'ncbitaxon:131567' in kedict[ke]:
                 taxa = _taxon_values(kedict[ke]['ncbitaxon:131567'], normalise_taxa)
                 _write_multivalue_triple(g, 'ncbitaxon:131567', taxa)
@@ -852,9 +868,10 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
                         if line:
                             triples.append(line)
                     if 'action' in be:
-                        # has_action (AOPO:0100064) is held back: its range
-                        # AOPO:0000229 biological_action has no individuals.
                         triples.append(f'\taopo:hasAction\t{be["action"]}')
+                        line = _aopo_value_line(aopo_reg, aopo.HAS_ACTION, be['action'])
+                        if line:
+                            triples.append(line)
                     bioevent_triples.append(' ;\n'.join(triples) + ' .\n\n')
 
                 _write_multivalue_triple(g, 'aopo:hasBiologicalEvent', bioevent_uris)
@@ -917,12 +934,17 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
                     value = kerdict[ker][predicate].replace("\\", "")
                     g.write(f' ;\n\t{predicate}\t{value}')
 
+            if 'edam:operation_3799' in kerdict[ker]:
+                _write_aopo_mirror(g, aopo_reg, aopo.QUANTITATIVE_UNDERSTANDING_DESCRIPTION,
+                                   [kerdict[ker]['edam:operation_3799']])
             if 'pato:0000047' in kerdict[ker]:
                 _write_multivalue_triple(g, 'pato:0000047', [sex[1] for sex in kerdict[ker]['pato:0000047']], quote=True)
                 _write_aopo_values(g, aopo_reg, aopo.APPLIES_TO_SEX,
                                    [sex[1] for sex in kerdict[ker]['pato:0000047']])
             if 'aopo:LifeStageContext' in kerdict[ker]:
-                _write_multivalue_triple(g, 'aopo:LifeStageContext', [stage[1] for stage in kerdict[ker]['aopo:LifeStageContext']], quote=True)
+                stages = [stage[1] for stage in kerdict[ker]['aopo:LifeStageContext']]
+                _write_multivalue_triple(g, 'aopo:LifeStageContext', stages, quote=True)
+                _write_aopo_values(g, aopo_reg, aopo.APPLIES_TO_LIFE_STAGE, stages)
             if 'ncbitaxon:131567' in kerdict[ker]:
                 taxa = _taxon_values(kerdict[ker]['ncbitaxon:131567'], normalise_taxa)
                 _write_multivalue_triple(g, 'ncbitaxon:131567', taxa)
@@ -1213,6 +1235,7 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
         if aopo_reg is not None:
             g.write('\n' + aopo_reg.equivalence_block())
             g.write(aopo_reg.value_individual_block())
+            g.write(aopo_reg.mapping_block())
 
     if aopo_reg is not None:
         aopo_reg.report_skipped()
