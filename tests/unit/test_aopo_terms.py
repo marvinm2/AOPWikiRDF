@@ -198,24 +198,28 @@ def test_an_unmapped_status_is_left_on_the_borrowed_iri_alone():
 
 # --- flag on: the mis-ranged uses the registry exists to prevent -------------
 
-def test_no_literal_is_left_on_a_predicate_whose_range_is_a_value_class():
+def test_no_aop_wiki_value_leaves_the_file():
+    """Nothing from the XML is dropped, even where AOPO's range forbids it.
+
+    The predicates below then hold a string and an individual at once, which is
+    invalid against AOPO and accepted for now: the fix belongs in the ontology
+    or a later migration, not in lost data.
+    """
     g, _ = _graph(aopo_terms=True, ker_assessments=True)
-    for term in (AOPO.has_evidence, AOPO.has_quantitative_understanding_level,
-                 AOPO.has_adjacency, AOPO.has_oecd_status, AOPO.has_wiki_license,
-                 AOPO.has_biological_organization_level, AOPO.applies_to_sex):
-        literals = [o for o in g.objects(None, term) if isinstance(o, Literal)]
-        assert literals == [], f'{term} carries {literals}'
+    assert set(g.objects(NODE1, AOPO.has_evidence)) == {Literal('High'), AOPOV.high}
+    assert set(g.objects(NODE1, AOPO.has_quantitative_understanding_level)) == {
+        Literal('High'), AOPOV.qu_high}
+    assert set(g.objects(NODE1, AOPO.has_adjacency)) == {Literal('adjacent'), AOPOV.adjacent}
+    # the categorical fields on their borrowed IRIs are untouched either way
+    assert (AOP1, NCI['C25688'], Literal('Under Development')) in g
+    assert (KE1, NCI['C25664'], Literal('Cellular')) in g
 
 
-def test_the_aop_evidence_summary_moves_to_its_own_term():
+def test_the_aop_evidence_summary_gets_its_own_term_and_keeps_the_old_one():
     g, _ = _graph(aopo_terms=True, ker_assessments=True)
     summary = Literal('Moderate overall, see the KER table.')
     assert (AOP1, AOPO.weight_of_evidence_summary, summary) in g
-    assert set(g.objects(AOP1, AOPO.has_evidence)) == set()
-    # the KER assessment keeps has_evidence, now as an individual
-    assert (NODE1, AOPO.has_evidence, AOPOV.high) in g
-    assert (NODE1, AOPO.has_quantitative_understanding_level, AOPOV.qu_high) in g
-    assert (NODE1, AOPO.has_adjacency, AOPOV.adjacent) in g
+    assert (AOP1, AOPO.has_evidence, summary) in g
 
 
 def test_a_name_where_an_iri_belongs_stays_on_the_legacy_predicate():

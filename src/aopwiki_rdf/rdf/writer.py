@@ -380,10 +380,11 @@ def ker_assessment_iri(aop_identifier, ker_identifier):
 
 
 # The three assessment predicates are AOPO's own draft terms and their declared
-# ranges are value classes, so under --aopo-terms the object becomes the value
-# individual rather than the literal (status value-uplift in the registry). A
-# literal no individual covers keeps the literal, because dropping it would lose
-# the value outright; the run reports every such miss.
+# ranges are value classes, so under --aopo-terms each also carries the value
+# individual its string denotes (status value-uplift in the registry). The string
+# is kept: no AOP-Wiki value leaves the file. The predicate then holds both a
+# literal and an individual, which is invalid against AOPO and accepted for now --
+# the fix belongs in the ontology or in a later migration, not in dropped data.
 KER_ASSESSMENT_VALUE_TERMS = {
     'aopo:has_evidence': aopo.HAS_EVIDENCE,
     'aopo:has_quantitative_understanding_level': aopo.HAS_QUANTITATIVE_UNDERSTANDING_LEVEL,
@@ -405,10 +406,10 @@ def _ker_assessment_block(aop_identifier, entry, registry=None):
             individual = (registry.value_for(KER_ASSESSMENT_VALUE_TERMS[predicate], value)
                           if registry is not None else None)
             lines[-1] += ' ;'
+            lines.append(f'\t{predicate}\t"{_turtle_escape(value)}"')
             if individual:
+                lines[-1] += ' ;'
                 lines.append(f'\t{registry.curie(KER_ASSESSMENT_VALUE_TERMS[predicate])}\t{individual}')
-            else:
-                lines.append(f'\t{predicate}\t"{_turtle_escape(value)}"')
     return '\n'.join(lines) + ' .\n\n'
 
 
@@ -701,13 +702,6 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
                     'edam:operation_3799', 'nci:C25725', 'dc:creator',
                     'dcterms:accessRights', 'dcterms:abstract'
                 ]:
-                    # aopo:has_evidence is the one exception to additive emission:
-                    # under --aopo-terms the AOP's free-text summary moves to
-                    # weight_of_evidence_summary (written below), because leaving it
-                    # here would keep a literal on a predicate whose range is the
-                    # evidence_level value class.
-                    if predicate == 'aopo:has_evidence' and aopo_reg is not None:
-                        continue
                     if predicate in aopdict[aop]:
                         g.write(f' ;\n\t{predicate}\t' + aopdict[aop][predicate])
 
@@ -751,11 +745,13 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
                 _write_aopo_mirror(g, aopo_reg, aopo.QUANTITATIVE_CONSIDERATIONS,
                                    [aopdict[aop]['edam:operation_3799']])
             if 'aopo:has_evidence' in aopdict[aop]:
-                # The AOP's weight-of-evidence summary is free text, written on
+                # The AOP's weight-of-evidence summary is free text on
                 # aopo:has_evidence -- the predicate the KER assessments carry an
-                # evidence level on, and whose range is a value class. The summary
-                # gets its own term so the two stop sharing one predicate; the
-                # legacy triple stays.
+                # evidence level on, and whose range is the evidence_level value
+                # class. It gets its own term so the two fields are separable,
+                # AND it stays where it was: no AOP-Wiki value leaves the file,
+                # even though that leaves aopo:has_evidence holding both a string
+                # and an individual (invalid against AOPO, accepted for now).
                 _write_aopo_mirror(g, aopo_reg, aopo.WEIGHT_OF_EVIDENCE_SUMMARY,
                                    [aopdict[aop]['aopo:has_evidence']])
             if 'aopo:AopContext' in aopdict[aop]:

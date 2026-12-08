@@ -191,7 +191,8 @@ The weekly build runs with the flag from the 2026-12-05 release on.
 | `aopo:has_quantitative_understanding_level` | Literal | 0..1 | Quantitative understanding in this AOP: High, Moderate, Low, Not Specified |
 | `aopo:has_adjacency` | Literal | 0..1 | `adjacent` or `non-adjacent` in this AOP |
 
-With `--aopo-terms` these three objects are AOPO value individuals rather than strings (see
+With `--aopo-terms` each of these three also carries the AOPO value individual its string denotes;
+the string itself is kept (see
 [AOP Ontology terms](#aop-ontology-terms---aopo-terms)).
 
 On the AOP: `aopo:has_key_event_relationship_assessment` (URI, 0..n) points at its nodes.
@@ -414,19 +415,22 @@ so switching to OBO PURLs later is a change there rather than in the writer.
    `aopo:has_oecd_status owl:equivalentProperty aopoterm:0100058`. The numeric PURLs are
    pre-release and do not resolve yet, so emitting them as the primary form would break the
    dashboard, the SNORQL library and the other consumers.
-2. *Additive.* Every borrowed IRI and camelCase name is still written. The one exception is the
-   AOP's weight-of-evidence summary (below).
-3. *No literal on a predicate whose range is a value class.* The seven categorical fields become
-   AOPO value individuals under `http://purl.obolibrary.org/obo/aopo/value/`, declared in the file
-   with their class, their label and an `owl:sameAs` to the numeric identifier. A value the
-   ontology has no individual for is left on the existing predicate alone and reported at the end
-   of the run, never written as a string on the AOPO term.
+2. *Additive, and no AOP-Wiki value is ever dropped.* Every borrowed IRI, camelCase name and
+   string stays in the file. Where AOPO declares a value class as the range, the value individual
+   is written **beside** the string rather than instead of it, so the predicate holds both. That is
+   invalid against AOPO, and accepted for now: the fix belongs in the ontology or in a later
+   migration, not in data lost from the export. The three affected predicates are
+   `aopo:has_evidence`, `aopo:has_quantitative_understanding_level` and `aopo:has_adjacency`.
+3. *Categorical values get an individual.* The seven categorical fields gain AOPO value
+   individuals under `http://purl.obolibrary.org/obo/aopo/value/`, declared in the file with their
+   class, their label and an `owl:sameAs` to the numeric identifier. A value the ontology has no
+   individual for keeps its string and is reported at the end of the run.
 
 | Subject | AOPO term | Beside | Object |
 |---------|-----------|--------|--------|
 | AOP | `aopo:has_oecd_status` | `nci:C25688` | value individual (OECD status) |
 | AOP | `aopo:has_wiki_license` | `dcterms:license` | value individual (wiki licence) |
-| AOP | `aopo:weight_of_evidence_summary` | **replaces** `aopo:has_evidence` | free text |
+| AOP | `aopo:weight_of_evidence_summary` | `aopo:has_evidence` | free text |
 | AOP | `aopo:applicability_description` | `aopo:AopContext` | free text |
 | AOP, KE, KER | `aopo:applies_to_sex` | `pato:0000047` | value individual (sex) |
 | AOP, KE, KER | `aopo:applies_to_taxon` | `ncbitaxon:131567` | NCBITaxon IRI |
@@ -442,10 +446,11 @@ so switching to OBO PURLs later is a change there rather than in the writer.
 | AOP | `aopo:quantitative_considerations` | `edam:operation_3799` | free text |
 | KER | `aopo:quantitative_understanding_description` | `edam:operation_3799` | free text |
 
-`aopo:has_evidence` is the one replacement. The converter wrote it twice over: the AOP's free-text
-weight-of-evidence summary, and the KER assessment's evidence level. AOPO declares its range to be
-the evidence-level value class, so with the flag the summary moves to its own term
-(`aopo:weight_of_evidence_summary`, AOPO:0200033) and `aopo:has_evidence` carries only individuals.
+`aopo:has_evidence` is written twice over: the AOP's free-text weight-of-evidence summary (219),
+and the KER assessment's evidence level (3,300). With the flag the summary also gets its own term
+(`aopo:weight_of_evidence_summary`, AOPO:0200033) so the two fields are separable, and the KER
+levels also get their value individuals — so the predicate ends up with 3,519 strings and 3,300
+individuals. Nothing is removed.
 
 ### Free-text fields: mapped once, not duplicated
 
@@ -503,7 +508,7 @@ On the 2026-12-08 export, with `--ker-assessments --aopo-terms`: 152 `aopo:has_o
 `aopo:has_quantitative_understanding_level` and `aopo:has_adjacency`, 219
 `aopo:weight_of_evidence_summary`, 175 `aopo:quantitative_considerations`, 437
 `aopo:quantitative_understanding_description`, 50 value individuals in use, 28 equivalence triples
-and 13 SKOS mappings. The file grows from 20.8 MB to 22.7 MB (+9%).
+and 13 SKOS mappings. The file grows from 20.8 MB to 24.4 MB (+17%).
 
 ```sparql
 # AOPs endorsed by the WPHA/WNT, through the value individual rather than the string
