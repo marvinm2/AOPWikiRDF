@@ -646,7 +646,20 @@ def main(config: PipelineConfig | None = None) -> None:
     pipeline_start = time.time()
     context: dict = {}
 
-    for stage_name, stage_fn in STAGES:
+    stages = STAGES
+    if getattr(config, "skip_gene_mapping", False):
+        # Write VoID RDF goes too: it parses AOPWikiRDF-Genes.ttl for the genes
+        # partition's statistics, so without that file the stage cannot run.
+        skipped = {"HGNC Gene Mapping", "Write Genes RDF", "Write VoID RDF"}
+        stages = [(name, fn) for name, fn in STAGES if name not in skipped]
+        logger.warning(
+            "--skip-gene-mapping: dropping %s. AOPWikiRDF-Genes.ttl and "
+            "AOPWikiRDF-Void.ttl will not be written and the main file carries no "
+            "gene labels. Local iteration only.",
+            ", ".join(sorted(skipped)),
+        )
+
+    for stage_name, stage_fn in stages:
         t0 = time.time()
         logger.info("Stage: %s -- starting", stage_name)
         stage_fn(config, context)

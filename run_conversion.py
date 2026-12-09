@@ -84,6 +84,27 @@ def build_config(argv=None):
         ),
     )
     parser.add_argument(
+        "--aopo-terms",
+        action="store_true",
+        help=(
+            "Write the AOP Ontology terms in vocab/aopo-terms.tsv: equivalence "
+            "links from the aopo: terms already in use to their OBO PURLs, the "
+            "AOPO value individuals, and AOPO predicates alongside the borrowed "
+            "NCIt/EDAM/PATO/NCBITaxon IRIs. Additive, except that a KER assessment "
+            "carries the individual instead of the string. OFF by default."
+        ),
+    )
+    parser.add_argument(
+        "--skip-gene-mapping",
+        action="store_true",
+        help=(
+            "Skip HGNC gene mapping and the genes RDF file. Local iteration only: "
+            "gene mapping is ~99%% of the run time and the main RDF does not need "
+            "it, so a schema-only build takes seconds instead of ~32 minutes. "
+            "AOPWikiRDF-Genes.ttl is NOT written. OFF by default."
+        ),
+    )
+    parser.add_argument(
         "--xml-file",
         default=None,
         help=(
@@ -105,6 +126,8 @@ def build_config(argv=None):
         typed_dates=args.typed_dates,
         normalise_taxa=args.normalise_taxa,
         ker_assessments=args.ker_assessments,
+        aopo_terms=args.aopo_terms,
+        skip_gene_mapping=args.skip_gene_mapping,
         xml_file=Path(args.xml_file) if args.xml_file else None,
     )
 

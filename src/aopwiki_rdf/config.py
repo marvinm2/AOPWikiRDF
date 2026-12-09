@@ -94,6 +94,24 @@ class PipelineConfig:
     # three calls. Default False keeps the output unchanged (COMPAT-01).
     ker_assessments: bool = False
 
+    # AOPO terms (#152 follow-on). When True the writer additionally emits the
+    # AOP Ontology terms listed in vocab/aopo-terms.tsv: an owl:equivalentClass /
+    # owl:equivalentProperty link from every aopo: term already in use to its OBO
+    # PURL, the AOPO value individuals, and AOPO predicates alongside the borrowed
+    # NCIt/EDAM/PATO/NCBITaxon IRIs and the lowerCamelCase aopo: names. Purely
+    # additive, except that a KER assessment carries the value individual instead of
+    # the string. Default False keeps the
+    # output unchanged (COMPAT-01).
+    aopo_terms: bool = False
+
+    # Local-iteration knob, NOT for production. HGNC gene mapping is ~99% of the
+    # pipeline wall clock (1871s of a 1894s full run) and the main RDF file does
+    # not depend on it, so skipping it turns a ~32 minute run into well under a
+    # minute while schema work is in progress. Drops the "HGNC Gene Mapping" and
+    # "Write Genes RDF" stages, so AOPWikiRDF-Genes.ttl is NOT written and the
+    # main file carries no gene rdfs:label. Default False runs every stage.
+    skip_gene_mapping: bool = False
+
     # Pinned-snapshot knob (COMPAT-01). When set, _stage_parse reads this XML
     # file (gunzip if .gz) instead of downloading config.aopwiki_xml_url, so the
     # COMPAT gate can regenerate the pipeline deterministically against a

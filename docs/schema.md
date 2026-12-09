@@ -191,6 +191,10 @@ The weekly build runs with the flag from the 2026-12-05 release on.
 | `aopo:has_quantitative_understanding_level` | Literal | 0..1 | Quantitative understanding in this AOP: High, Moderate, Low, Not Specified |
 | `aopo:has_adjacency` | Literal | 0..1 | `adjacent` or `non-adjacent` in this AOP |
 
+With `--aopo-terms` these three carry an AOPO value individual instead of the string. To get the
+AOP-Wiki wording, follow `skos:altLabel`: `?a aopo:has_evidence/skos:altLabel ?evidence` (see
+[AOP Ontology terms](#aop-ontology-terms---aopo-terms)).
+
 On the AOP: `aopo:has_key_event_relationship_assessment` (URI, 0..n) points at its nodes.
 
 ```sparql
@@ -391,6 +395,201 @@ lists, so `human_age_band_records` lists the records that give a human age band 
 a species with a non-human NCBI taxid; groups without a taxid ("mammals") are shown but not counted.
 On the 2026-12-02 export: 30 values, 9 of them human age bands, on 31 records, 20 of which also list
 a non-human species.
+
+## AOP Ontology terms (`--aopo-terms`)
+
+The AOP Ontology (AOPO) is being rewritten OBO-style, with numeric identifiers and OBO PURLs
+(`http://purl.obolibrary.org/obo/AOPO_0100058`). This converter has always written AOPO's
+readable names in `http://aopkb.org/aop_ontology#`, and several AOP-specific fields on IRIs
+borrowed from other vocabularies because AOPO had no term for them. `--aopo-terms` adds AOPO's
+own terms for those fields and ties both forms to the ontology. The flag is off by default
+(flag-off output is byte-identical); the weekly build runs with it from December 2026 on. 25 of the
+terms (11 biological actions, 12 life stages and two text properties) are not in `aopo.owl` yet: they
+are proposed in InSilicoVida-Research-Lab/aopo#3, and their identifiers may still change.
+
+Every term comes from `vocab/aopo-terms.tsv`, generated from `aopo.owl` in
+[InSilicoVida-Research-Lab/aopo](https://github.com/InSilicoVida-Research-Lab/aopo) (not yet registered),
+and resolved through `src/aopwiki_rdf/rdf/aopo.py`. The emitted form is one column of that file,
+so switching to OBO PURLs later is a change there rather than in the writer.
+
+**Three rules.**
+
+1. *Readable names, with equivalence.* The IRI stays `aopo:has_oecd_status`, and the file declares
+   `aopo:has_oecd_status owl:equivalentProperty aopoterm:0100058`. The numeric PURLs are
+   pre-release and do not resolve yet, so emitting them as the primary form would break the
+   dashboard, the SNORQL library and the other consumers.
+2. *Additive, with one exception.* Every borrowed IRI, camelCase name and string stays in the file.
+   The exception is the KER assessment: there `aopo:has_evidence`,
+   `aopo:has_quantitative_understanding_level` and `aopo:has_adjacency` carry the AOPO value
+   individual **instead of** the string. With both on one predicate, a query reading all three calls
+   returned eight rows per assessment. The AOP-Wiki wording is the `skos:altLabel` of the individual.
+3. *Categorical values get an individual.* The seven categorical fields gain AOPO value
+   individuals (`aopoterm:0300001` and up), declared in the file with their class, their label and
+   the AOP-Wiki wording as `skos:altLabel`. A value the ontology has no
+   individual for keeps its string and is reported at the end of the run.
+
+| Subject | AOPO term | Beside | Object |
+|---------|-----------|--------|--------|
+| AOP | `aopo:has_oecd_status` | `nci:C25688` | value individual (OECD status) |
+| AOP | `aopo:has_wiki_license` | `dcterms:license` | value individual (wiki licence) |
+| AOP | `aopo:weight_of_evidence_summary` | `aopo:has_evidence` | free text |
+| AOP | `aopo:applicability_description` | `aopo:AopContext` | free text |
+| AOP, KE, KER | `aopo:has_applicability` | — | applicability statement IRI |
+| AOP, KE | `aopo:has_stressor_association` | `nci:C54571` | stressor association IRI |
+| Applicability statement | `aopo:applies_to_sex` | `pato:0000047` on the AOP, KE or KER | value individual (sex) |
+| Applicability statement | `aopo:applies_to_life_stage` | `aopo:LifeStageContext` on the AOP, KE or KER | value individual (12 stages) |
+| Applicability statement | `aopo:applies_to_taxon` | `ncbitaxon:131567` on the AOP, KE or KER | NCBITaxon IRI |
+| Stressor association | `aopo:associates_stressor` | — | stressor IRI |
+| Both | `aopo:has_evidence` | — | value individual (evidence level) |
+| KE | `aopo:has_biological_organization_level` | `nci:C25664` | value individual (level) |
+| KE | `aopo:has_cell_term` | `aopo:CellTypeContext` | CL/UBERON IRI |
+| KE | `aopo:has_organ_term` | `aopo:OrganContext` | UBERON IRI |
+| KE | `aopo:has_biological_event` | `aopo:hasBiologicalEvent` | biological event IRI |
+| Biological event | `a aopo:KeyEventComponent` | `a aopo:BiologicalEvent` | second `rdf:type` |
+| Biological event | `aopo:has_process`, `aopo:has_object` | `aopo:hasProcess`, `aopo:hasObject` | GO / PATO IRI |
+| KER assessment | `aopo:has_evidence`, `aopo:has_quantitative_understanding_level`, `aopo:has_adjacency` | — | value individual instead of the string |
+| Biological event | `aopo:has_action` | `aopo:hasAction` | value individual (11 AOP-Wiki actions) |
+| AOP | `aopo:quantitative_considerations` | `edam:operation_3799` | free text |
+| KER | `aopo:quantitative_understanding_description` | `edam:operation_3799` | free text |
+
+`aopo:has_evidence` is written twice over: the AOP's free-text weight-of-evidence summary (219),
+and the KER assessment's evidence level (3,300). With the flag the summary also gets its own term
+(`aopo:weight_of_evidence_summary`, AOPO:0200033) so the two fields are separable, and the KER
+levels become value individuals. The 219 summaries are the only strings left on the predicate.
+
+### Rated applicability and stressors
+
+AOP-Wiki rates every sex, life stage and taxon an AOP, KE or KER applies to, and every stressor of an
+AOP, as High, Moderate, Low or Not Specified. Those ratings were parsed and never written. With the
+flag each one gets a node:
+
+```turtle
+<https://identifiers.org/aop/12#life-stage_during-brain-development>
+    a aopo:ApplicabilityStatement ;
+    rdfs:label "During brain development" ;
+    aopo:has_evidence aopoterm:0300020 .   # evidence level not specified
+
+<https://identifiers.org/aop/3#stressor_222>
+    a aopo:StressorAssociation ;
+    aopo:associates_stressor aop.stressor:222 ;
+    aopo:has_evidence aopoterm:0300012 .   # high evidence level
+```
+
+The node IRI is a hash on the AOP, KE or KER (`#sex_`, `#life-stage_`, `#taxon_`, `#stressor_`), so it is
+the same in every build. `rdfs:label` is the AOP-Wiki value as written. It is the only link to the
+value where AOPO has nothing to point at: a prose life stage, or a taxon that is a name without an NCBI
+taxid. When two AOP-Wiki terms of one record share a taxon IRI ("human" and "Homo sapiens"), each keeps
+its own node, the second with the suffix `_2`.
+
+AOPO declares the statement as the domain of `applies_to_sex`, `applies_to_life_stage` and
+`applies_to_taxon`, so they are written there and not on the AOP, KE or KER, which keep the existing
+predicates.
+
+On the 2026-12-08 export this gives 7,360 applicability statements (1,633 sex, 1,685 life stage, 4,042
+taxon) and 898 stressor associations, one for each rating in the XML. The export has no KE-level
+stressors.
+
+```sparql
+# Key events with high evidence for human applicability
+PREFIX aopo: <http://aopkb.org/aop_ontology#>
+PREFIX aopoterm: <http://purl.obolibrary.org/obo/AOPO_>
+PREFIX ncbitaxon: <http://purl.bioontology.org/ontology/NCBITAXON/>
+SELECT DISTINCT ?ke WHERE {
+  ?ke a aopo:KeyEvent ; aopo:has_applicability ?statement .
+  ?statement aopo:applies_to_taxon ncbitaxon:9606 ; aopo:has_evidence aopoterm:0300012 .  # high evidence level
+}
+```
+
+### Fields that had no predicate
+
+These AOP-Wiki fields were not in the RDF at all. With the flag they are. A field another record type
+already has keeps that predicate, so one query covers every record; the rest use their AOPO term.
+
+| Subject | Predicate | Values (2026-12-08) |
+|---------|-----------|--------------------:|
+| AOP, KE, KER | `aopo:references` | 295, 613, 742 |
+| KE | `dcterms:created`, `dcterms:modified` | 1,611 each |
+| KER | `dc:source` | 2,393 |
+| KER | `aopo:weight_of_evidence_value` | 295 |
+| AOP | `nci:C68821` (known modulating factors, as on KERs) | 270 |
+| AOP | `aopo:development_strategy` | 136 |
+| AOP | `aopo:oecd_project` | 140 |
+| AOP | `aopo:point_of_contact` | 577 |
+| AOP | `aopo:coach` (one value per coach) | 128 |
+| AOP | `aopo:handbook_version` | 604 |
+| Stressor | `aopo:user_term` (the name the developer typed for a chemical) | 458 |
+| Stressor | `aopo:exposure_characterization` | 10 |
+
+References are one text per record, as in AOP-Wiki, without HTML. A web link that exists only in the HTML
+is written after its text, in parentheses, so DOIs and PubMed links stay. References account for most of
+the added size (8.3 MB: about 36,000 lines, 220 bytes each on average). Point of contact and coach are
+names only, as AOP-Wiki publishes them. External links are not written yet.
+
+### Free-text fields: mapped once, not duplicated
+
+Fourteen AOP-specific free-text fields are written on IRIs borrowed from NCIt, EDAM and MMO. Those
+predicates hold 6,285 triples and 10.1 MB of text, so writing the AOPO term beside each literal
+would grow the file by ~44% without adding information. Instead the AOPO term is declared **once**
+against the borrowed IRI:
+
+```turtle
+mmo:0000000   skos:closeMatch    aopoterm:0200017 ;
+              rdfs:comment       "carries the AOP-Wiki measurement methodology in this dataset" .
+nci:C68821    skos:relatedMatch  aopoterm:0200024 ;
+              rdfs:comment       "carries the AOP-Wiki known modulating factors in this dataset" .
+```
+
+The relation is a SKOS mapping and **not** `owl:equivalentProperty`, for two reasons. Each borrowed
+IRI is a *class* used as a predicate, so an equivalence to an AOPO data property would be a type
+error. And several do not denote the field at all (checked in OLS4, 2026-12-08): `nci:C48192` is
+"Importance Weight", `nci:C25725` "Intent", `nci:C68821` "Regulation", `nci:C17469` "Taxonomy",
+`nci:C25343` "Mechanism". `skos:closeMatch` marks the seven that do denote the field,
+`skos:relatedMatch` the six that do not — for those, only the AOPO term should be read as naming
+what the literal holds. A consumer that does not reason has to follow the mapping itself;
+materialising it is one CONSTRUCT.
+
+`edam:operation_3799` is the exception, written out rather than mapped: it carries the AOP's
+quantitative considerations *and* the KER's quantitative understanding description, so one
+predicate-level mapping cannot say which is which. The two AOPO terms are emitted per subject
+instead (~1 MB).
+
+**Not written.** The SAAOP status shares `nci:C25688` with the OECD status and has no AOPO term of
+its own; it stays on the borrowed IRI (it occurs zero times in current exports). Taxon names
+without an NCBI taxid, and the handful of component values that are names rather than IRIs, stay on
+the legacy predicate, because an object property cannot carry them. Of the 30 life-stage values,
+12 individuals cover 1,432 of 1,685 uses; the 10 US EPA human age bands and intervals and the 6
+values that are prose rather than stages have no individual. They keep `aopo:LifeStageContext` and the
+label on their applicability statement, and are listed in the run's report.
+
+### Terms proposed but not yet in the ontology
+
+23 value individuals carry `proposed` status in the registry: the 11 biological actions
+(`AOPO:0300037`–`0300047`) and the 12 life stages (`AOPO:0300048`–`0300059`), plus two data
+properties (`AOPO:0200046` overall-assessment description, `AOPO:0200047` quantitative-understanding
+description). They were agreed on 2026-12-08 and are **not in `aopo.owl` yet**; the identifiers
+continue the ontology's blocks and must be reserved there before anything downstream depends
+on them. The nine actions that have a PATO counterpart carry it as `skos:closeMatch`, except
+`increased` and `decreased`, which are `relatedMatch`: PATO:0102003 and PATO:0102004 state they are
+only to be used to define pre-coordinated terms. `functional change` and `morphological change` have
+no PATO counterpart — PATO carries the attributes (`PATO:0001509` functionality, `PATO:0000051`
+morphology) but no "altered" quality.
+
+On the 2026-12-08 export, with the weekly build's flags plus `--aopo-terms`: 152
+`aopo:has_oecd_status`, 604 `aopo:has_wiki_license`, 1,611 `aopo:has_biological_organization_level`,
+1,130 `aopo:has_action`, 1,633 `aopo:applies_to_sex`, 1,432 `aopo:applies_to_life_stage`, 3,456
+`aopo:applies_to_taxon`, 3,300 each of `aopo:has_adjacency` and
+`aopo:has_quantitative_understanding_level` individuals, 11,558 `aopo:has_evidence` individuals (3,300
+KER assessments, 7,360 applicability statements, 898 stressor associations), 219
+`aopo:weight_of_evidence_summary`, 175 `aopo:quantitative_considerations` and 437
+`aopo:quantitative_understanding_description`. The main file grows from 22.0 MB to 37.0 MB (+68%),
+measured without gene labels.
+
+```sparql
+# AOPs endorsed by the WPHA/WNT, through the value individual rather than the string
+PREFIX aopo: <http://aopkb.org/aop_ontology#>
+PREFIX aopoterm: <http://purl.obolibrary.org/obo/AOPO_>
+SELECT ?aop WHERE { ?aop aopo:has_oecd_status aopoterm:0300036 }  # WPHA/WNT endorsed
+```
 
 ## Entity Relationship Diagram
 

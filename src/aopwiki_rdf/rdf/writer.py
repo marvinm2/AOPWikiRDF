@@ -18,6 +18,7 @@ from aopwiki_rdf.rdf.namespaces import (
     GENES_PROVENANCE_ACTIVITIES, GENES_MINTED_PREDICATE_LABELS,
     VOID_PREFIXES, ENRICHED_PREFIXES,
 )
+from aopwiki_rdf.rdf import aopo
 from aopwiki_rdf.rdf.void_stats import partition_id
 from aopwiki_rdf.utils import clean_html_tags
 
@@ -378,7 +379,20 @@ def ker_assessment_iri(aop_identifier, ker_identifier):
             f'#ker_{ker_identifier.split(":")[1]}>')
 
 
-def _ker_assessment_block(aop_identifier, entry):
+# The three assessment predicates are AOPO's own draft terms and their declared
+# ranges are value classes, so under --aopo-terms each carries the value individual
+# instead of the string (status value-uplift in the registry). Writing both doubled
+# every value, so a query reading all three calls got eight rows per assessment. The
+# individual carries the AOP-Wiki wording as skos:altLabel; a value without an
+# individual keeps its string.
+KER_ASSESSMENT_VALUE_TERMS = {
+    'aopo:has_evidence': aopo.HAS_EVIDENCE,
+    'aopo:has_quantitative_understanding_level': aopo.HAS_QUANTITATIVE_UNDERSTANDING_LEVEL,
+    'aopo:has_adjacency': aopo.HAS_ADJACENCY,
+}
+
+
+def _ker_assessment_block(aop_identifier, entry, registry=None):
     """Turtle block for one AOP-KER assessment node; empty values are skipped."""
     lines = [
         ker_assessment_iri(aop_identifier, entry['dc:identifier']),
@@ -389,8 +403,13 @@ def _ker_assessment_block(aop_identifier, entry):
     for key, predicate in KER_ASSESSMENT_VALUES.items():
         value = (entry.get(key) or '').strip()
         if value:
+            individual = (registry.value_for(KER_ASSESSMENT_VALUE_TERMS[predicate], value)
+                          if registry is not None else None)
             lines[-1] += ' ;'
-            lines.append(f'\t{predicate}\t"{_turtle_escape(value)}"')
+            if individual:
+                lines.append(f'\t{registry.curie(KER_ASSESSMENT_VALUE_TERMS[predicate])}\t{individual}')
+            else:
+                lines.append(f'\t{predicate}\t"{_turtle_escape(value)}"')
     return '\n'.join(lines) + ' .\n\n'
 
 
@@ -428,6 +447,163 @@ def _write_multivalue_triple(fh, predicate, values, quote=False, first=False):
     sep = '\n\t' if first else ' ;\n\t'
     formatted = [f'"{v}"' if quote else v for v in values]
     fh.write(f'{sep}{predicate}\t' + ', '.join(formatted))
+
+
+def _write_aopo_value(fh, registry, aopo_id, literal):
+    """Write an AOPO predicate with the value individual its literal denotes.
+
+    ``registry`` is None when ``--aopo-terms`` is off, so every call site is a
+    single line and flag-off output stays byte-identical. An unmapped literal
+    writes nothing and is reported at the end of the run: the literal itself
+    must never land on a predicate whose range is a value class.
+    """
+    if registry is None:
+        return
+    value = registry.value_for(aopo_id, literal)
+    if value:
+        fh.write(f' ;\n\t{registry.curie(aopo_id)}\t{value}')
+
+
+def _node_slug(text):
+    """Fragment-safe form of a value: ``Adult, reproductively mature`` -> ``adult-reproductively-mature``."""
+    return re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-') or 'value'
+
+
+def _rated_nodes(registry, entity, entries):
+    """Link an entity to its rated statements: ``(node IRIs, Turtle blocks)``.
+
+    ``entries`` are ``(slug, class id, predicate id, object, label, rating)``. The
+    node IRI is a hash on the entity (``.../aop/1#sex_female``), so it stays the
+    same between builds and resolves to the entity's AOP-Wiki page. Two AOP-Wiki
+    terms of one entity can share a taxon IRI after normalisation ("human" and
+    "Homo sapiens"); they are separate ratings, so the second gets a suffix.
+
+    ``object`` is None when AOPO has nothing to point at (a prose life stage, a
+    taxon that is a bare name). The node is written all the same: its rdfs:label is
+    the AOP-Wiki value, so the rating keeps what it rates.
+    """
+    prefix, _, number = entity.partition(':')
+    used, iris, blocks = set(), [], []
+    for slug, class_id, predicate_id, obj, label, rating in entries:
+        name, n = slug, 2
+        while name in used:
+            name, n = f'{slug}_{n}', n + 1
+        used.add(name)
+        iri = f'<https://identifiers.org/{prefix}/{number}#{name}>'
+        lines = [f'{iri}\n\ta\t{registry.curie(class_id)}']
+        if obj:
+            lines.append(f'\t{registry.curie(predicate_id)}\t{obj}')
+        if label:
+            lines.append(f'\trdfs:label\t"{_turtle_escape(label)}"')
+        rating = (rating or '').strip()
+        if rating:
+            # Every rating in the export has an individual. One that has none keeps
+            # its string, so a new AOP-Wiki level is reported and not lost.
+            level = registry.value_for(aopo.HAS_EVIDENCE, rating) or f'"{_turtle_escape(rating)}"'
+            lines.append(f'\t{registry.curie(aopo.HAS_EVIDENCE)}\t{level}')
+        iris.append(iri)
+        blocks.append(' ;\n'.join(lines) + ' .\n\n')
+    return iris, blocks
+
+
+def _write_aopo_applicability(fh, registry, record, blocks):
+    """Write one AOPO applicability statement per rated sex, life stage and taxon.
+
+    AOP-Wiki rates each of them separately, and AOPO's ``applies_to_*`` properties
+    have the statement as their domain, not the AOP, KE or KER.
+    """
+    if registry is None:
+        return
+    entries = []
+    for key, kind, predicate in (('pato:0000047', 'sex', aopo.APPLIES_TO_SEX),
+                                 ('aopo:LifeStageContext', 'life-stage', aopo.APPLIES_TO_LIFE_STAGE)):
+        for rating, value in record.get(key, []):
+            entries.append((f'{kind}_{_node_slug(value)}', aopo.APPLICABILITY_STATEMENT,
+                            predicate, registry.value_for(predicate, value), value, rating))
+    for _, rating, identifier, _, title in record.get('ncbitaxon:131567', []):
+        is_name = identifier.lstrip().startswith('"')
+        if is_name:
+            registry.note_literal_object(aopo.APPLIES_TO_TAXON)
+        local = identifier.strip('"<> ')
+        slug = _node_slug(local if is_name else re.split(r'[:/_#]', local)[-1])
+        entries.append((f'taxon_{slug}', aopo.APPLICABILITY_STATEMENT, aopo.APPLIES_TO_TAXON,
+                        None if is_name else identifier, (title or local).strip().strip('"'), rating))
+    iris, new_blocks = _rated_nodes(registry, record['dc:identifier'], entries)
+    _write_multivalue_triple(fh, registry.curie(aopo.HAS_APPLICABILITY), iris)
+    blocks.extend(new_blocks)
+
+
+def _write_aopo_stressors(fh, registry, record, blocks):
+    """Write one AOPO stressor association per rated stressor of an AOP or KE."""
+    if registry is None:
+        return
+    entries = [
+        (f'stressor_{entry["dc:identifier"].split(":")[1]}', aopo.STRESSOR_ASSOCIATION,
+         aopo.ASSOCIATES_STRESSOR, entry['dc:identifier'], None, entry.get('aopo:has_evidence'))
+        for entry in record.get('nci:C54571', {}).values()
+    ]
+    iris, new_blocks = _rated_nodes(registry, record['dc:identifier'], entries)
+    _write_multivalue_triple(fh, registry.curie(aopo.HAS_STRESSOR_ASSOCIATION), iris)
+    blocks.extend(new_blocks)
+
+
+def _write_aopo_mirror(fh, registry, aopo_id, objects):
+    """Write an AOPO predicate carrying the same object(s) as the term it sits beside.
+
+    For the AOPO names that replace a borrowed IRI or a camelCase predicate
+    without changing the object: the object is already an IRI or a literal of
+    the right kind, so it is copied as it stands.
+    """
+    if registry is None or not objects:
+        return
+    if registry.kind(aopo_id) == 'object_property':
+        # Some component and taxon values are names, not IRIs. An object
+        # property cannot carry those, so they stay on the legacy predicate.
+        kept = [o for o in objects if not o.lstrip().startswith('"')]
+        if len(kept) != len(objects):
+            registry.note_literal_object(aopo_id, len(objects) - len(kept))
+        objects = kept
+        if not objects:
+            return
+    fh.write(f' ;\n\t{registry.curie(aopo_id)}\t' + ', '.join(objects))
+
+
+def _write_aopo_texts(fh, registry, record, terms):
+    """Write fields that had no predicate at all. ``terms``: key -> AOPO id or CURIE.
+
+    A CURIE is used where the other record types already have a predicate for the
+    same field (dcterms:created, dc:source, nci:C68821), so one query covers all.
+    """
+    if registry is None:
+        return
+    for key, term in terms.items():
+        values = record.get(key)
+        if values:
+            predicate = registry.curie(term) if term.startswith('AOPO:') else term
+            values = [values] if isinstance(values, str) else values
+            fh.write(f' ;\n\t{predicate}\t' + ', '.join(f'"{_turtle_escape(v)}"' for v in values))
+
+
+def _aopo_object_line(registry, aopo_id, obj):
+    """Indented Turtle line for an AOPO term inside a block, or None.
+
+    None when the flag is off, or when the term is an object property and the
+    AOP-Wiki value is a name rather than an IRI; the miss is counted either way.
+    """
+    if registry is None:
+        return None
+    if registry.kind(aopo_id) == 'object_property' and obj.lstrip().startswith('"'):
+        registry.note_literal_object(aopo_id)
+        return None
+    return f'\t{registry.curie(aopo_id)}\t{obj}'
+
+
+def _aopo_value_line(registry, aopo_id, literal):
+    """Indented Turtle line for an AOPO term with a value individual, or None."""
+    if registry is None:
+        return None
+    value = registry.value_for(aopo_id, literal)
+    return f'\t{registry.curie(aopo_id)}\t{value}' if value else None
 
 
 def _write_triple(fh, subject, predicate, obj, end_char=';'):
@@ -564,6 +740,12 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
     # Per-AOP KER assessments (#152). Off -> no node, no link, byte-identical.
     ker_assessments = bool(config and getattr(config, 'ker_assessments', False))
     ker_assessment_blocks = []
+    # AOP Ontology terms (#TBD, behind ``aopo_terms``). The registry is loaded
+    # once and passed to the write helpers; it is None when the flag is off, and
+    # every AOPO call site then writes nothing, so output stays byte-identical.
+    aopo_reg = aopo.AopoRegistry() if bool(
+        config and getattr(config, 'aopo_terms', False)) else None
+    aopo_node_blocks = []
     chem_label_by_iri = entities.get('chem_label_by_iri', {})
     gene_label_by_iri = entities.get('gene_label_by_iri', {})
 
@@ -573,6 +755,10 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
         # --- Prefixes ---
         rdf_prefixes = get_main_prefixes(prefix_csv_path)
         g.write(rdf_prefixes + "\n")
+        if aopo_reg is not None:
+            # Inline, not prefixes.csv: that file is iterated into unconditional
+            # sh:declare lines, so a row there would change flag-off bytes.
+            g.write(aopo.AOPO_PREFIX_LINES)
 
         # SHACL declarations
         prefixes = pd.read_csv(prefix_csv_path)
@@ -613,11 +799,20 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
                 g.write(' ;\n\tnci:C25688\t' + aopdict[aop]['oecd-status'])
             if 'saaop-status' in aopdict[aop]:
                 g.write(' ;\n\tnci:C25688\t' + aopdict[aop]['saaop-status'])
+            # Only the OECD status: nci:C25688 carries both vocabularies, and the
+            # AOPO term is has_oecd_status. The SAAOP status keeps nci:C25688
+            # alone until it has a term of its own (it occurs zero times today).
+            if 'oecd-status' in aopdict[aop]:
+                _write_aopo_value(g, aopo_reg, aopo.HAS_OECD_STATUS, aopdict[aop]['oecd-status'])
 
             if '_wiki_license' in aopdict[aop]:
                 licence_uri = LICENCE_URI_MAP.get(aopdict[aop]['_wiki_license'])
                 if licence_uri:
                     g.write(f' ;\n\tdcterms:license\t{licence_uri}')
+                # Independent of LICENCE_URI_MAP, which has no URI for "Open for
+                # adoption": the AOPO individual covers all three wiki values.
+                _write_aopo_value(g, aopo_reg, aopo.HAS_WIKI_LICENSE,
+                                  aopdict[aop]['_wiki_license'])
 
             _write_multivalue_triple(g, 'aopo:has_key_event', [aopdict[aop]['aopo:has_key_event'][ke]['dc:identifier'] for ke in aopdict[aop].get('aopo:has_key_event', {})])
             _write_multivalue_triple(g, 'aopo:has_key_event_relationship', [aopdict[aop]['aopo:has_key_event_relationship'][ker]['dc:identifier'] for ker in aopdict[aop].get('aopo:has_key_event_relationship', {})])
@@ -626,17 +821,45 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
                 _write_multivalue_triple(g, KER_ASSESSMENT_LINK, [
                     ker_assessment_iri(aopdict[aop]['dc:identifier'], entry['dc:identifier']) for entry in aop_kers])
                 ker_assessment_blocks.extend(
-                    _ker_assessment_block(aopdict[aop]['dc:identifier'], entry) for entry in aop_kers)
+                    _ker_assessment_block(aopdict[aop]['dc:identifier'], entry, aopo_reg)
+                    for entry in aop_kers)
             _write_multivalue_triple(g, 'aopo:has_molecular_initiating_event', [aopdict[aop]['aopo:has_molecular_initiating_event'][mie]['dc:identifier'] for mie in aopdict[aop].get('aopo:has_molecular_initiating_event', {})])
             _write_multivalue_triple(g, 'aopo:has_adverse_outcome', [aopdict[aop]['aopo:has_adverse_outcome'][ao]['dc:identifier'] for ao in aopdict[aop].get('aopo:has_adverse_outcome', {})])
             _write_multivalue_triple(g, 'nci:C54571', [aopdict[aop]['nci:C54571'][s]['dc:identifier'] for s in aopdict[aop].get('nci:C54571', {})])
 
+            if 'edam:operation_3799' in aopdict[aop]:
+                # edam:operation_3799 carries the AOP's quantitative considerations
+                # here and the KER's quantitative understanding description below.
+                # One predicate-level mapping cannot say which, so these two are
+                # written out rather than mapped (see aopo.mapping_block).
+                _write_aopo_mirror(g, aopo_reg, aopo.QUANTITATIVE_CONSIDERATIONS,
+                                   [aopdict[aop]['edam:operation_3799']])
+            if 'aopo:has_evidence' in aopdict[aop]:
+                # The AOP's weight-of-evidence summary is free text on
+                # aopo:has_evidence -- the predicate the KER assessments carry an
+                # evidence level on, and whose range is the evidence_level value
+                # class. It gets its own term so the two fields are separable,
+                # AND it stays where it was: no AOP-Wiki value leaves the file,
+                # even though that leaves aopo:has_evidence holding both a string
+                # and an individual (invalid against AOPO, accepted for now).
+                _write_aopo_mirror(g, aopo_reg, aopo.WEIGHT_OF_EVIDENCE_SUMMARY,
+                                   [aopdict[aop]['aopo:has_evidence']])
+            if 'aopo:AopContext' in aopdict[aop]:
+                _write_aopo_mirror(g, aopo_reg, aopo.APPLICABILITY_DESCRIPTION,
+                                   [aopdict[aop]['aopo:AopContext']])
             if 'pato:0000047' in aopdict[aop]:
                 _write_multivalue_triple(g, 'pato:0000047', [sex[1] for sex in aopdict[aop]['pato:0000047']], quote=True)
             if 'aopo:LifeStageContext' in aopdict[aop]:
                 _write_multivalue_triple(g, 'aopo:LifeStageContext', [stage[1] for stage in aopdict[aop]['aopo:LifeStageContext']], quote=True)
             if 'ncbitaxon:131567' in aopdict[aop]:
                 _write_multivalue_triple(g, 'ncbitaxon:131567', _taxon_values(aopdict[aop]['ncbitaxon:131567'], normalise_taxa))
+            _write_aopo_texts(g, aopo_reg, aopdict[aop], {
+                '_references': aopo.REFERENCES, '_development_strategy': aopo.DEVELOPMENT_STRATEGY,
+                '_point_of_contact': aopo.POINT_OF_CONTACT, '_coaches': aopo.COACH,
+                '_oecd_project': aopo.OECD_PROJECT, '_handbook_version': aopo.HANDBOOK_VERSION,
+                '_known_modulating_factors': 'nci:C68821'})
+            _write_aopo_applicability(g, aopo_reg, aopdict[aop], aopo_node_blocks)
+            _write_aopo_stressors(g, aopo_reg, aopdict[aop], aopo_node_blocks)
 
             g.write(' .\n\n')
 
@@ -670,6 +893,9 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
             for predicate in ['mmo:0000000', 'nci:C25664', 'nci:C17469']:
                 if predicate in kedict[ke]:
                     g.write(f' ;\n\t{predicate}\t' + kedict[ke][predicate])
+            if 'nci:C25664' in kedict[ke]:
+                _write_aopo_value(g, aopo_reg, aopo.HAS_BIOLOGICAL_ORGANIZATION_LEVEL,
+                                  kedict[ke]['nci:C25664'])
 
             if 'pato:0000047' in kedict[ke]:
                 _write_multivalue_triple(g, 'pato:0000047', [sex[1] for sex in kedict[ke]['pato:0000047']], quote=True)
@@ -677,12 +903,20 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
                 _write_multivalue_triple(g, 'aopo:LifeStageContext', [stage[1] for stage in kedict[ke]['aopo:LifeStageContext']], quote=True)
             if 'ncbitaxon:131567' in kedict[ke]:
                 _write_multivalue_triple(g, 'ncbitaxon:131567', _taxon_values(kedict[ke]['ncbitaxon:131567'], normalise_taxa))
+            if aopo_reg is not None:
+                for key, predicate in (('_created', 'dcterms:created'), ('_modified', 'dcterms:modified')):
+                    if key in kedict[ke]:
+                        g.write(f' ;\n\t{predicate}\t' + _date_literal(kedict[ke][key], typed_dates, date_fallbacks))
+            _write_aopo_texts(g, aopo_reg, kedict[ke], {'_references': aopo.REFERENCES})
+            _write_aopo_applicability(g, aopo_reg, kedict[ke], aopo_node_blocks)
+            _write_aopo_stressors(g, aopo_reg, kedict[ke], aopo_node_blocks)
             if 'nci:C54571' in kedict[ke]:
                 _write_multivalue_triple(g, 'nci:C54571', [kedict[ke]['nci:C54571'][s]['dc:identifier'] for s in kedict[ke]['nci:C54571']])
 
             if 'aopo:CellTypeContext' in kedict[ke]:
                 cell_id = kedict[ke]['aopo:CellTypeContext']['dc:identifier'][0]
                 g.write(' ;\n\taopo:CellTypeContext\t' + cell_id)
+                _write_aopo_mirror(g, aopo_reg, aopo.HAS_CELL_TERM, [cell_id])
                 if cell_id not in cterm:
                     cterm[cell_id] = {
                         'dc:source': kedict[ke]['aopo:CellTypeContext']['dc:source'],
@@ -692,6 +926,7 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
             if 'aopo:OrganContext' in kedict[ke]:
                 organ_id = kedict[ke]['aopo:OrganContext']['dc:identifier'][0]
                 g.write(' ;\n\taopo:OrganContext\t' + organ_id)
+                _write_aopo_mirror(g, aopo_reg, aopo.HAS_ORGAN_TERM, [organ_id])
                 if organ_id not in oterm:
                     oterm[organ_id] = {
                         'dc:source': kedict[ke]['aopo:OrganContext']['dc:source'],
@@ -704,16 +939,31 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
                     be_uri = bioevent_iri(kedict[ke]["dc:identifier"], idx)
                     bioevent_uris.append(be_uri)
 
-                    triples = [f'{be_uri} a aopo:BiologicalEvent']
+                    # The AOPO class is key_event_component (AOPO:0000106); it is
+                    # asserted as a second type, so aopo:BiologicalEvent stays.
+                    types = 'aopo:BiologicalEvent'
+                    if aopo_reg is not None:
+                        types += f', {aopo_reg.curie(aopo.KEY_EVENT_COMPONENT)}'
+                    triples = [f'{be_uri} a {types}']
                     if 'process' in be:
                         triples.append(f'\taopo:hasProcess\t{be["process"]}')
+                        line = _aopo_object_line(aopo_reg, aopo.HAS_PROCESS, be['process'])
+                        if line:
+                            triples.append(line)
                     if 'object' in be:
                         triples.append(f'\taopo:hasObject\t{be["object"]}')
+                        line = _aopo_object_line(aopo_reg, aopo.HAS_OBJECT, be['object'])
+                        if line:
+                            triples.append(line)
                     if 'action' in be:
                         triples.append(f'\taopo:hasAction\t{be["action"]}')
+                        line = _aopo_value_line(aopo_reg, aopo.HAS_ACTION, be['action'])
+                        if line:
+                            triples.append(line)
                     bioevent_triples.append(' ;\n'.join(triples) + ' .\n\n')
 
                 _write_multivalue_triple(g, 'aopo:hasBiologicalEvent', bioevent_uris)
+                _write_aopo_mirror(g, aopo_reg, aopo.HAS_BIOLOGICAL_EVENT, bioevent_uris)
 
             if 'biological-event' in kedict[ke]:
                 for p in ['go:0008150', 'pato:0000001', 'pato:0001241']:
@@ -772,12 +1022,19 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
                     value = kerdict[ker][predicate].replace("\\", "")
                     g.write(f' ;\n\t{predicate}\t{value}')
 
+            if 'edam:operation_3799' in kerdict[ker]:
+                _write_aopo_mirror(g, aopo_reg, aopo.QUANTITATIVE_UNDERSTANDING_DESCRIPTION,
+                                   [kerdict[ker]['edam:operation_3799']])
             if 'pato:0000047' in kerdict[ker]:
                 _write_multivalue_triple(g, 'pato:0000047', [sex[1] for sex in kerdict[ker]['pato:0000047']], quote=True)
             if 'aopo:LifeStageContext' in kerdict[ker]:
                 _write_multivalue_triple(g, 'aopo:LifeStageContext', [stage[1] for stage in kerdict[ker]['aopo:LifeStageContext']], quote=True)
             if 'ncbitaxon:131567' in kerdict[ker]:
                 _write_multivalue_triple(g, 'ncbitaxon:131567', _taxon_values(kerdict[ker]['ncbitaxon:131567'], normalise_taxa))
+            _write_aopo_texts(g, aopo_reg, kerdict[ker], {
+                '_references': aopo.REFERENCES, '_source': 'dc:source',
+                '_weight_of_evidence_value': aopo.WEIGHT_OF_EVIDENCE_VALUE})
+            _write_aopo_applicability(g, aopo_reg, kerdict[ker], aopo_node_blocks)
 
             aop_links = [
                 aopdict[aop]['dc:identifier']
@@ -789,6 +1046,9 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
             g.write(' .\n\n')
 
         logger.info("Section completed")
+
+        # --- AOPO applicability statements and stressor associations ---
+        g.write(''.join(aopo_node_blocks))
 
         # --- Per-AOP KER assessments (#152) ---
         for block in ker_assessment_blocks:
@@ -825,6 +1085,8 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
 
             if 'dc:description' in strdict[stressor]:
                 g.write(' ;\n\tdc:description\t' + strdict[stressor]['dc:description'])
+            _write_aopo_texts(g, aopo_reg, strdict[stressor], {
+                '_exposure_characterization': aopo.EXPOSURE_CHARACTERIZATION, '_user_terms': aopo.USER_TERM})
 
             _write_multivalue_triple(g, 'aopo:has_chemical_entity', [chedict[chem]['dc:identifier'] for chem in strdict[stressor].get('linktochemical', [])])
 
@@ -1058,6 +1320,16 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
                     f'{term}\trdfs:label\t"{label}" .' for term, label in KER_ASSESSMENT_LABELS.items()))
                 g.write(f'\n{KER_ASSESSMENT_CLASS}\ta\towl:Class .')
 
+        # --- AOP Ontology: equivalence to the OBO PURLs, and the value
+        # individuals. Without the first block the dataset's aopo: names and the
+        # ontology's terms are unrelated strings that merely look alike.
+        if aopo_reg is not None:
+            g.write('\n' + aopo_reg.equivalence_block())
+            g.write(aopo_reg.value_individual_block())
+            g.write(aopo_reg.mapping_block())
+
+    if aopo_reg is not None:
+        aopo_reg.report_skipped()
     if typed_dates:
         if date_fallbacks:
             logger.warning(
