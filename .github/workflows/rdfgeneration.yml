@@ -16,6 +16,14 @@ on:
         default: none
         type: choice
         options: [none, drop, rise, any]
+      bern2_cache_only:
+        description: >-
+          Answer BERN2 from the committed cache only and never call the hosted
+          API (for runs while it is down). Uncached texts fall back to regex.
+          Scheduled runs cannot set this and always call BERN2.
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   build:
@@ -69,7 +77,12 @@ jobs:
           # NCBITaxon IRIs; --ker-assessments (#152) writes the per-AOP KER
           # calls on one node per AOP-KER pair; --aopo-terms writes the AOP Ontology
           # terms from vocab/aopo-terms.tsv. Keep test-python-conversion.yml in step.
-          python run_conversion.py --output-dir data/ --log-level INFO --enable-bern2 --enable-iri-labels --typed-dates --normalise-taxa --ker-assessments --aopo-terms
+          CACHE_ONLY=""
+          if [ "${{ github.event.inputs.bern2_cache_only }}" = "true" ]; then
+            CACHE_ONLY="--bern2-cache-only"
+            echo "::notice::BERN2 answered from the cache only; uncached texts fall back to regex"
+          fi
+          python run_conversion.py --output-dir data/ --log-level INFO --enable-bern2 --enable-iri-labels --typed-dates --normalise-taxa --ker-assessments --aopo-terms $CACHE_ONLY
           
           echo "End time: $(date -u)"
           echo "Generated files:"

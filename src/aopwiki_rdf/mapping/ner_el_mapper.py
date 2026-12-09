@@ -295,7 +295,11 @@ def _bern2_post(text: str, url: str, timeout: int, max_retries: int = 3) -> dict
     *not* an error.
 
     Returns parsed JSON, or ``{"_error": ...}`` if every attempt failed.
+    An empty ``url`` (``--bern2-cache-only``) returns an error at once without
+    a network call, so uncached texts take the regex fallback.
     """
+    if not url:
+        return {"_error": "BERN2 not called (cache-only run)"}
     last_error = "unknown"
     for attempt in range(max_retries):
         try:

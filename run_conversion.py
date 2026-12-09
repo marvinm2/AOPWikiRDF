@@ -45,6 +45,15 @@ def build_config(argv=None):
         ),
     )
     parser.add_argument(
+        "--bern2-cache-only",
+        action="store_true",
+        help=(
+            "With --enable-bern2, answer BERN2 lookups from data/cache/bern2/ "
+            "only and never call the hosted API. Uncached texts fall back to "
+            "the regex genes. For runs while the BERN2 API is down."
+        ),
+    )
+    parser.add_argument(
         "--enable-iri-labels",
         action="store_true",
         help=(
@@ -122,6 +131,7 @@ def build_config(argv=None):
         data_dir=Path(args.output_dir),
         log_level=args.log_level,
         enable_bern2=args.enable_bern2,
+        **({"bern2_url": ""} if args.bern2_cache_only else {}),
         enable_iri_labels=args.enable_iri_labels,
         typed_dates=args.typed_dates,
         normalise_taxa=args.normalise_taxa,
