@@ -61,6 +61,17 @@ AOPO_NAME_IN_TEXT = re.compile(r"\baopo:([A-Za-z_][\w]*)")
 # class side of the table.
 CLASS_POSITION = {RDF.type, RDFS.subClassOf, OWL.equivalentClass, SH.targetClass, SH["class"]}
 
+# Literals whose text may name an old IRI and is rewritten to the AOPO CURIE.
+TEXT_PREDICATES = {RDFS.comment}
+SHAPE_TEXT_PREDICATES = {RDFS.comment, SH.name, SH.description, SH.message}
+
+# Property shapes whose path does not map by name alone, keyed by (target class, path)
+# in the old names. On an AOP, aopo:has_evidence held the weight-of-evidence summary,
+# which --obo-iris keeps on weight_of_evidence_summary only.
+SHAPE_PATH_OVERRIDES = {
+    ("AdverseOutcomePathway", "has_evidence"): "AOPO:0200033",
+}
+
 OWL_TYPE = {
     "class": OWL.Class,
     "object_property": OWL.ObjectProperty,
@@ -91,8 +102,12 @@ def legacy_maps(reg: AopoRegistry) -> tuple[dict[str, URIRef], dict[str, URIRef]
     return props, classes
 
 
-def rewrite_graph(g: Graph, reg: AopoRegistry) -> tuple[Graph, dict]:
-    """Return ``g`` on AOPO PURLs, and a report of what was dropped."""
+def rewrite_graph(g: Graph, reg: AopoRegistry, declare: bool = True,
+                  text_predicates=TEXT_PREDICATES) -> tuple[Graph, dict]:
+    """Return ``g`` on AOPO PURLs, and a report of what was dropped.
+
+    ``declare=False`` leaves out the AOPO declarations (for a shapes graph).
+    """
     props, classes = legacy_maps(reg)
     kind_by_purl = {URIRef(r["obo_purl"]): r for r in reg.terms.values()}
     object_properties = {p for p, r in kind_by_purl.items() if r["kind"] == "object_property"}
@@ -100,8 +115,9 @@ def rewrite_graph(g: Graph, reg: AopoRegistry) -> tuple[Graph, dict]:
         URIRef(r["obo_purl"]): {w.strip().casefold() for w in r["aopwiki_literal"].split("|")}
         for r in reg.terms.values() if r["kind"] == "individual" and r["aopwiki_literal"]
     }
+    # in text a name is read as a property first (sh:name "aopo:CellTypeContext (..)")
     curie_of = {name: "AOPO:" + str(iri)[len(NS_AOPO_TERM):]
-                for table in legacy_maps(reg) for name, iri in table.items()}
+                for table in reversed(legacy_maps(reg)) for name, iri in table.items()}
 
     def local(iri) -> str | None:
         if isinstance(iri, URIRef) and str(iri).startswith(NS_AOPO_LEGACY):
@@ -155,7 +171,7 @@ def rewrite_graph(g: Graph, reg: AopoRegistry) -> tuple[Graph, dict]:
             else:
                 literal_drops.append((s, p2, o2))
                 continue
-        elif p2 == RDFS.comment and isinstance(o2, Literal) and "aopo:" in str(o2):
+        elif p2 in text_predicates and isinstance(o2, Literal) and "aopo:" in str(o2):
             o2 = Literal(AOPO_NAME_IN_TEXT.sub(
                 lambda m: curie_of.get(m.group(1), m.group(0)), str(o2)), lang=o2.language)
         out.add((s, p2, o2))
@@ -172,7 +188,7 @@ def rewrite_graph(g: Graph, reg: AopoRegistry) -> tuple[Graph, dict]:
             continue  # the subject carries the value individual for this wording
         lost_literals[(p, str(o))] += 1
 
-    used = set(out.predicates()) | set(out.objects(None, RDF.type))
+    used = (set(out.predicates()) | set(out.objects(None, RDF.type))) if declare else set()
     declared = 0
     for term in sorted(used):
         row = kind_by_purl.get(term)
@@ -196,6 +212,33 @@ def rewrite_graph(g: Graph, reg: AopoRegistry) -> tuple[Graph, dict]:
         "literals_naming_aopo": stale_text,
     }
     return out, report
+
+
+def rewrite_shapes(g: Graph, reg: AopoRegistry) -> Graph:
+    """Port a SHACL shapes graph written for the ``aopo:`` names to the AOPO PURLs."""
+    work = Graph()
+    for prefix, ns in g.namespaces():
+        work.bind(prefix, ns, replace=True)
+    for triple in g:
+        work.add(triple)
+    for shape, target in g.subject_objects(SH.targetClass):
+        target_name = str(target)[len(NS_AOPO_LEGACY):] if str(target).startswith(NS_AOPO_LEGACY) else None
+        for prop in g.objects(shape, SH.property):
+            path = g.value(prop, SH.path)
+            if path is None or not str(path).startswith(NS_AOPO_LEGACY):
+                continue
+            path_name = str(path)[len(NS_AOPO_LEGACY):]
+            override = SHAPE_PATH_OVERRIDES.get((target_name, path_name))
+            if override is None:
+                continue
+            purl = URIRef(NS_AOPO_TERM + override.split(":")[1])
+            work.remove((prop, SH.path, path))
+            work.add((prop, SH.path, purl))
+            for name in list(work.objects(prop, SH.name)):
+                work.remove((prop, SH.name, name))
+                work.add((prop, SH.name, Literal(str(name).replace("aopo:" + path_name, override))))
+    out, _ = rewrite_graph(work, reg, declare=False, text_predicates=SHAPE_TEXT_PREDICATES)
+    return out
 
 
 def rewrite_file(path: str, reg: AopoRegistry | None = None) -> dict:

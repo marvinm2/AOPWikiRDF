@@ -108,3 +108,6 @@ Thumbs.db
 
 # GSD/AI planning artifacts (local development aids, not for repository)
 .planning/
+
+# Exception: SHACL shapes for --obo-iris builds, generated from shapes/ (scripts/generate_obo_shapes.py)
+!shapes-obo/*.ttl
