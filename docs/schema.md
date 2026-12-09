@@ -402,8 +402,10 @@ The AOP Ontology (AOPO) is being rewritten OBO-style, with numeric identifiers a
 (`http://purl.obolibrary.org/obo/AOPO_0100058`). This converter has always written AOPO's
 readable names in `http://aopkb.org/aop_ontology#`, and several AOP-specific fields on IRIs
 borrowed from other vocabularies because AOPO had no term for them. `--aopo-terms` adds AOPO's
-own terms for those fields and ties both forms to the ontology. **The flag is off by default and
-not in the weekly build**: flag-off output is byte-identical.
+own terms for those fields and ties both forms to the ontology. The flag is off by default
+(flag-off output is byte-identical); the weekly build runs with it from December 2026 on. 25 of the
+terms (11 biological actions, 12 life stages and two text properties) are not in `aopo.owl` yet: they
+are proposed in InSilicoVida-Research-Lab/aopo#3, and their identifiers may still change.
 
 Every term comes from `vocab/aopo-terms.tsv`, generated from `aopo.owl` in
 [InSilicoVida-Research-Lab/aopo](https://github.com/InSilicoVida-Research-Lab/aopo) (not yet registered),

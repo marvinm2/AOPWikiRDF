@@ -86,14 +86,14 @@ jobs:
       # committed data/cache/bern2/ cache keeps this warm (only the
       # partial-chunk/failed-lookup tail re-queries), so it stays within the time
       # budget; timeout raised 60->90 to match generation. --typed-dates,
-      # --normalise-taxa and --ker-assessments (#143, #145, #152) follow
+      # --normalise-taxa, --ker-assessments and --aopo-terms (#143, #145, #152) follow
       # production for the same reason.
       - id: python-conversion
         name: Run Python Conversion Script
         timeout-minutes: 90
         run: |
-          echo "Running Python conversion script (production flags: BERN2, IRI labels, typed dates, normalised taxa, KER assessments)..."
-          python run_conversion.py --output-dir data-test/ --log-level INFO --enable-bern2 --enable-iri-labels --typed-dates --normalise-taxa --ker-assessments
+          echo "Running Python conversion script (production flags: BERN2, IRI labels, typed dates, normalised taxa, KER assessments, AOPO terms)..."
+          python run_conversion.py --output-dir data-test/ --log-level INFO --enable-bern2 --enable-iri-labels --typed-dates --normalise-taxa --ker-assessments --aopo-terms
 
           echo "Generated files:"
           ls -lh data-test/
