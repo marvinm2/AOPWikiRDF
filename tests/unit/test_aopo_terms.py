@@ -130,8 +130,8 @@ def _node(entity, name):
 def test_registry_scopes_a_value_lookup_by_its_predicate():
     """'High' means two different individuals; the predicate picks which."""
     reg = aopo.AopoRegistry()
-    assert reg.value_for(aopo.HAS_EVIDENCE, 'High') == 'aopoterm:0300012'
-    assert reg.value_for(aopo.HAS_QUANTITATIVE_UNDERSTANDING_LEVEL, 'High') == 'aopoterm:0300026'
+    assert reg.value_for(aopo.HAS_EVIDENCE, 'High') == 'AOPO:0300012'
+    assert reg.value_for(aopo.HAS_QUANTITATIVE_UNDERSTANDING_LEVEL, 'High') == 'AOPO:0300026'
 
 
 def test_registry_records_an_unmapped_literal_instead_of_writing_it():
@@ -154,16 +154,16 @@ def test_registry_absorbs_the_aop_wiki_spelling_duplicates():
     """One stage written two ways is one individual, not two."""
     reg = aopo.AopoRegistry()
     assert (reg.value_for(aopo.APPLIES_TO_LIFE_STAGE, 'Fetal')
-            == reg.value_for(aopo.APPLIES_TO_LIFE_STAGE, 'Foetal') == 'aopoterm:0300054')
+            == reg.value_for(aopo.APPLIES_TO_LIFE_STAGE, 'Foetal') == 'AOPO:0300054')
     assert (reg.value_for(aopo.APPLIES_TO_LIFE_STAGE, 'Adult')
-            == reg.value_for(aopo.APPLIES_TO_LIFE_STAGE, 'Adults') == 'aopoterm:0300050')
+            == reg.value_for(aopo.APPLIES_TO_LIFE_STAGE, 'Adults') == 'AOPO:0300050')
 
 
 # --- flag off ----------------------------------------------------------------
 
 def test_flag_off_writes_nothing_new():
     g, text = _graph(ker_assessments=True)
-    for absent in ('aopoterm:', 'has_oecd_status', 'has_wiki_license',
+    for absent in ('AOPO:', 'has_oecd_status', 'has_wiki_license',
                    'applies_to_sex', 'weight_of_evidence_summary', 'KeyEventComponent'):
         assert absent not in text, absent
     # the borrowed IRIs and the free text are what the file carries on its own

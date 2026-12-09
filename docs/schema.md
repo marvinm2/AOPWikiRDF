@@ -415,7 +415,7 @@ so switching to OBO PURLs later is a change there rather than in the writer.
 **Three rules.**
 
 1. *Readable names, with equivalence.* The IRI stays `aopo:has_oecd_status`, and the file declares
-   `aopo:has_oecd_status owl:equivalentProperty aopoterm:0100058`. The numeric PURLs are
+   `aopo:has_oecd_status owl:equivalentProperty AOPO:0100058`. The numeric PURLs are
    pre-release and do not resolve yet, so emitting them as the primary form would break the
    dashboard, the SNORQL library and the other consumers.
 2. *Additive, with one exception.* Every borrowed IRI, camelCase name and string stays in the file.
@@ -424,7 +424,7 @@ so switching to OBO PURLs later is a change there rather than in the writer.
    individual **instead of** the string. With both on one predicate, a query reading all three calls
    returned eight rows per assessment. The AOP-Wiki wording is the `skos:altLabel` of the individual.
 3. *Categorical values get an individual.* The seven categorical fields gain AOPO value
-   individuals (`aopoterm:0300001` and up), declared in the file with their class, their label and
+   individuals (`AOPO:0300001` and up), declared in the file with their class, their label and
    the AOP-Wiki wording as `skos:altLabel`. A value the ontology has no
    individual for keeps its string and is reported at the end of the run.
 
@@ -467,12 +467,12 @@ flag each one gets a node:
 <https://identifiers.org/aop/12#life-stage_during-brain-development>
     a aopo:ApplicabilityStatement ;
     rdfs:label "During brain development" ;
-    aopo:has_evidence aopoterm:0300020 .   # evidence level not specified
+    aopo:has_evidence AOPO:0300020 .   # evidence level not specified
 
 <https://identifiers.org/aop/3#stressor_222>
     a aopo:StressorAssociation ;
     aopo:associates_stressor aop.stressor:222 ;
-    aopo:has_evidence aopoterm:0300012 .   # high evidence level
+    aopo:has_evidence AOPO:0300012 .   # high evidence level
 ```
 
 The node IRI is a hash on the AOP, KE or KER (`#sex_`, `#life-stage_`, `#taxon_`, `#stressor_`), so it is
@@ -492,11 +492,11 @@ stressors.
 ```sparql
 # Key events with high evidence for human applicability
 PREFIX aopo: <http://aopkb.org/aop_ontology#>
-PREFIX aopoterm: <http://purl.obolibrary.org/obo/AOPO_>
+PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
 PREFIX ncbitaxon: <http://purl.bioontology.org/ontology/NCBITAXON/>
 SELECT DISTINCT ?ke WHERE {
   ?ke a aopo:KeyEvent ; aopo:has_applicability ?statement .
-  ?statement aopo:applies_to_taxon ncbitaxon:9606 ; aopo:has_evidence aopoterm:0300012 .  # high evidence level
+  ?statement aopo:applies_to_taxon ncbitaxon:9606 ; aopo:has_evidence AOPO:0300012 .  # high evidence level
 }
 ```
 
@@ -533,9 +533,9 @@ would grow the file by ~44% without adding information. Instead the AOPO term is
 against the borrowed IRI:
 
 ```turtle
-mmo:0000000   skos:closeMatch    aopoterm:0200017 ;
+mmo:0000000   skos:closeMatch    AOPO:0200017 ;
               rdfs:comment       "carries the AOP-Wiki measurement methodology in this dataset" .
-nci:C68821    skos:relatedMatch  aopoterm:0200024 ;
+nci:C68821    skos:relatedMatch  AOPO:0200024 ;
               rdfs:comment       "carries the AOP-Wiki known modulating factors in this dataset" .
 ```
 
@@ -587,8 +587,8 @@ measured without gene labels.
 ```sparql
 # AOPs endorsed by the WPHA/WNT, through the value individual rather than the string
 PREFIX aopo: <http://aopkb.org/aop_ontology#>
-PREFIX aopoterm: <http://purl.obolibrary.org/obo/AOPO_>
-SELECT ?aop WHERE { ?aop aopo:has_oecd_status aopoterm:0300036 }  # WPHA/WNT endorsed
+PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
+SELECT ?aop WHERE { ?aop aopo:has_oecd_status AOPO:0300036 }  # WPHA/WNT endorsed
 ```
 
 ## Entity Relationship Diagram

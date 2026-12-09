@@ -14,7 +14,7 @@ order to overlay this dataset on the ontology.
 Two things the registry encodes that matter when reading the code below:
 
 * The AOPO value individuals have numeric IRIs, like every other AOPO term, and this
-  converter writes them as they are (``aopoterm:0300012``). Each carries the AOP-Wiki
+  converter writes them as they are (``AOPO:0300012``). Each carries the AOP-Wiki
   wording it stands for as ``skos:altLabel``, because the ontology label differs
   ("high evidence level" for "High").
 * ``evidence_level`` and ``quantitative_understanding_level`` individuals carry the
@@ -47,7 +47,7 @@ NS_AOPO_LEGACY = "http://aopkb.org/aop_ontology#"
 # prefixes.csv is iterated into unconditional sh:declare lines in the main file, so a
 # new row there would change flag-off bytes. This one is declared inline instead,
 # and only when the flag is on.
-AOPO_PREFIX_LINES = f"@prefix aopoterm: <{NS_AOPO_TERM}> .\n"
+AOPO_PREFIX_LINES = f"@prefix AOPO: <{NS_AOPO_TERM}> .\n"
 
 # Value classes whose individuals the writer resolves literals against.
 EVIDENCE_LEVEL = "AOPO:0000235"
@@ -117,7 +117,7 @@ VALUE_RANGE = {
 def _curie(iri: str) -> str:
     """CURIE for an IRI in one of the two AOPO namespaces."""
     if iri.startswith(NS_AOPO_TERM):
-        return "aopoterm:" + iri[len(NS_AOPO_TERM):]
+        return "AOPO:" + iri[len(NS_AOPO_TERM):]
     if iri.startswith(NS_AOPO_LEGACY):
         return "aopo:" + iri[len(NS_AOPO_LEGACY):]
     return f"<{iri}>"
