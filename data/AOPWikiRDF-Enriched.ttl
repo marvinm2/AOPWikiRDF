@@ -1,4 +1,4 @@
-# Generated: 2026-12-05
+# Generated: 2026-12-09
 # Load alongside AOPWikiRDF.ttl for full cross-reference capability
 # AOPWikiRDF-Enriched.ttl
 # Cross-reference enrichment triples for AOP-Wiki RDF
@@ -2082,6 +2082,46 @@ cas:15545-48-9
 cas:117428-22-5
 	skos:exactMatch	chebi:83197, chebi:83197, chemspider:10737621, wikidata:Q15632879, pubchem.compound:11285653 ;
 	owl:sameAs	chebi:83197, chebi:83197, chemspider:10737621, wikidata:Q15632879, pubchem.compound:11285653 .
+
+
+cas:375-95-1
+	skos:exactMatch	chebi:38397, chebi:38397, chemspider:61138, wikidata:Q7168161, chembl.compound:CHEMBL426404, pubchem.compound:67821 ;
+	owl:sameAs	chebi:38397, chebi:38397, chemspider:61138, wikidata:Q7168161, chembl.compound:CHEMBL426404, pubchem.compound:67821 .
+
+
+cas:166412-78-8
+	skos:exactMatch	chemspider:9699466, wikidata:Q161456, chembl.compound:CHEMBL3182578, pubchem.compound:11524680, hmdb:HMDB0244746 ;
+	owl:sameAs	chemspider:9699466, wikidata:Q161456, chembl.compound:CHEMBL3182578, pubchem.compound:11524680, hmdb:HMDB0244746 .
+
+
+cas:5397-34-2
+	skos:exactMatch	chemspider:71700, wikidata:Q27263850, pubchem.compound:79381 ;
+	owl:sameAs	chemspider:71700, wikidata:Q27263850, pubchem.compound:79381 .
+
+
+cas:63134-33-8
+	skos:exactMatch	wikidata:Q72442505, pubchem.compound:14178379 ;
+	owl:sameAs	wikidata:Q72442505, pubchem.compound:14178379 .
+
+
+cas:68047-06-3
+	skos:exactMatch	chebi:44616, chebi:44616, chemspider:395987, wikidata:Q4689254, chembl.compound:CHEMBL489, pubchem.compound:449459, drugbank:DB04468, hmdb:HMDB60530, kegg.compound:C05011 ;
+	owl:sameAs	chebi:44616, chebi:44616, chemspider:395987, wikidata:Q4689254, chembl.compound:CHEMBL489, pubchem.compound:449459, drugbank:DB04468, hmdb:HMDB60530, kegg.compound:C05011 .
+
+
+cas:1461-22-9
+	skos:exactMatch	chebi:79734, chebi:79734, chemspider:14368, wikidata:Q2452578, pubchem.compound:9927325, pubchem.compound:15096, kegg.compound:C15224 ;
+	owl:sameAs	chebi:79734, chebi:79734, chemspider:14368, wikidata:Q2452578, pubchem.compound:9927325, pubchem.compound:15096, kegg.compound:C15224 .
+
+
+cas:22978-25-2
+	skos:exactMatch	chebi:79993, chebi:79993, chemspider:559235, wikidata:Q27077962, chembl.compound:CHEMBL375270, pubchem.compound:644213, drugbank:DB07863, hmdb:HMDB0252995, kegg.compound:C15627 ;
+	owl:sameAs	chebi:79993, chebi:79993, chemspider:559235, wikidata:Q27077962, chembl.compound:CHEMBL375270, pubchem.compound:644213, drugbank:DB07863, hmdb:HMDB0252995, kegg.compound:C15627 .
+
+
+cas:7421-40-1
+	skos:exactMatch	chebi:31351, chebi:31351, chemspider:552189, wikidata:Q27277518, chembl.compound:CHEMBL1697717, pubchem.compound:146673037, pubchem.compound:636402 ;
+	owl:sameAs	chebi:31351, chebi:31351, chemspider:552189, wikidata:Q27277518, chembl.compound:CHEMBL1697717, pubchem.compound:146673037, pubchem.compound:636402 .
 
 
 cas:205-99-2

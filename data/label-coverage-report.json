@@ -1,19 +1,19 @@
 {
   "per_source": {
     "ChEBI": {
-      "labeled": 446,
+      "labeled": 451,
       "unlabeled": 0
     },
     "ChEMBL": {
-      "labeled": 370,
+      "labeled": 375,
       "unlabeled": 0
     },
     "ChemSpider": {
-      "labeled": 450,
+      "labeled": 457,
       "unlabeled": 0
     },
     "DrugBank": {
-      "labeled": 224,
+      "labeled": 226,
       "unlabeled": 0
     },
     "Ensembl": {
@@ -21,11 +21,11 @@
       "unlabeled": 0
     },
     "HMDB": {
-      "labeled": 554,
+      "labeled": 557,
       "unlabeled": 0
     },
     "KEGG": {
-      "labeled": 479,
+      "labeled": 482,
       "unlabeled": 0
     },
     "LIPID MAPS": {
@@ -37,7 +37,7 @@
       "unlabeled": 0
     },
     "PubChem": {
-      "labeled": 494,
+      "labeled": 504,
       "unlabeled": 0
     },
     "UniProt": {
@@ -45,7 +45,7 @@
       "unlabeled": 0
     },
     "Wikidata": {
-      "labeled": 445,
+      "labeled": 453,
       "unlabeled": 0
     }
   },
