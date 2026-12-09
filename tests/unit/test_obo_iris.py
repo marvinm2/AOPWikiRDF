@@ -87,3 +87,16 @@ def test_cli_flag_needs_aopo_terms():
     assert build_config([]).obo_iris is False
     with pytest.raises(SystemExit):
         build_config(['--obo-iris'])
+
+
+def test_module_cli_rewrites_a_file_in_place(tmp_path):
+    path = tmp_path / 'AOPWikiRDF.ttl'
+    aop = URIRef('https://identifiers.org/aop/1')
+    g = Graph()
+    g.add((aop, RDF.type, OLD.AdverseOutcomePathway))
+    g.add((aop, OLD.has_key_event, URIRef('https://identifiers.org/aop.events/2')))
+    g.serialize(path, format='turtle')
+    assert obo_iris.main([str(path)]) == 0
+    out = Graph().parse(path, format='turtle')
+    assert (aop, RDF.type, AOPO['0000062']) in out
+    assert (aop, AOPO['0100031'], URIRef('https://identifiers.org/aop.events/2')) in out

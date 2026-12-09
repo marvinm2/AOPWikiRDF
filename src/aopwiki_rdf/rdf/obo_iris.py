@@ -261,3 +261,25 @@ def rewrite_file(path: str, reg: AopoRegistry | None = None) -> dict:
     if report["literals_naming_aopo"]:
         logger.warning("OBO IRIs: %d literal(s) still mention 'aopo:'", report["literals_naming_aopo"])
     return report
+
+
+def main(argv=None) -> int:
+    """``python -m aopwiki_rdf.rdf.obo_iris FILE...``: rewrite finished main files in place.
+
+    The same step as ``--obo-iris`` at the end of a build, for a file built with
+    ``--aopo-terms`` only (CI validates the weekly file this way against shapes-obo/).
+    """
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Rewrite AOPWikiRDF.ttl files in place onto the AOPO PURLs")
+    parser.add_argument("files", nargs="+", help="main files built with --aopo-terms")
+    args = parser.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s - %(message)s")
+    reg = AopoRegistry()
+    for path in args.files:
+        rewrite_file(path, reg)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
