@@ -97,6 +97,19 @@ COACH = "AOPO:0200041"
 OECD_PROJECT = "AOPO:0200042"
 HANDBOOK_VERSION = "AOPO:0200043"
 APPLICABILITY_DESCRIPTION = "AOPO:0200035"
+HAS_CHEMICAL_ENTITY = "AOPO:0100021"
+
+DEFINITION = "<http://purl.obolibrary.org/obo/IAO_0000115>"
+
+# Object properties that also carry literals in this dataset. Typing them
+# owl:ObjectProperty would make every such triple an OWL error, so they keep the
+# equivalence, label and definition but get no rdf:type until the literals go.
+OBJECT_PROPERTIES_WITH_LITERALS = {
+    HAS_EVIDENCE: "the AOP weight-of-evidence summary is kept on it beside "
+                  "aopo:weight_of_evidence_summary (T10)",
+    HAS_CHEMICAL_ENTITY: "a chemical without a CAS number is written as the "
+                         'literal "NOCAS"',
+}
 
 # Predicates whose declared range is a value class. The writer asks for the value
 # through ``value_for``, which is the one place a literal can turn into an
@@ -112,6 +125,11 @@ VALUE_RANGE = {
     HAS_ACTION: BIOLOGICAL_ACTION,
     APPLIES_TO_LIFE_STAGE: LIFE_STAGE,
 }
+
+
+def _literal(text: str) -> str:
+    """A Turtle string literal (registry text is one line already)."""
+    return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
 def _curie(iri: str) -> str:
@@ -234,11 +252,14 @@ class AopoRegistry:
 
     # -- blocks -----------------------------------------------------------
     def equivalence_block(self) -> str:
-        """``owl:equivalentClass`` / ``owl:equivalentProperty`` to the OBO PURLs.
+        """Declare every AOPO term this converter writes.
 
-        One line per AOPO term this converter writes. This is what links the
-        dataset's ``aopo:`` names to the ontology; without it the two are
-        unrelated strings that merely look alike.
+        Each term gets its OWL type, ``owl:equivalentClass`` /
+        ``owl:equivalentProperty`` to its OBO PURL, its label and, when the
+        ontology has one, its definition (IAO:0000115). The equivalence is what
+        links the dataset's ``aopo:`` names to the ontology; the type and
+        definition make the file readable without resolving the PURLs, which do
+        not resolve yet.
         """
         lines = [
             "# AOP Ontology terms. Every aopo: term this file uses is declared",
@@ -246,8 +267,11 @@ class AopoRegistry:
             "# identifiers and labels come from vocab/aopo-terms.tsv; the PURLs are",
             "# pre-release and do not resolve yet.",
         ]
-        by_kind = {"class": "owl:equivalentClass", "object_property": "owl:equivalentProperty",
-                   "data_property": "owl:equivalentProperty"}
+        by_kind = {
+            "class": ("owl:Class", "owl:equivalentClass"),
+            "object_property": ("owl:ObjectProperty", "owl:equivalentProperty"),
+            "data_property": ("owl:DatatypeProperty", "owl:equivalentProperty"),
+        }
         for aopo_id, row in sorted(self.terms.items()):
             if row["kind"] == "individual" or not row["emitted_iri"]:
                 continue
@@ -256,11 +280,16 @@ class AopoRegistry:
                 # equivalence line would introduce a predicate that occurs
                 # nowhere else in the file.
                 continue
-            predicate = by_kind[row["kind"]]
+            owl_type, predicate = by_kind[row["kind"]]
+            if aopo_id in OBJECT_PROPERTIES_WITH_LITERALS:
+                owl_type = None
+            definition = row.get("definition") or ""
             lines.append(
                 f'{_curie(row["emitted_iri"])}\n'
-                f'\t{predicate}\t{_curie(row["obo_purl"])} ;\n'
-                f'\trdfs:label\t"{row["label"].replace("_", " ")}" .'
+                + (f'\ta\t{owl_type} ;\n' if owl_type else "")
+                + f'\t{predicate}\t{_curie(row["obo_purl"])} ;\n'
+                + (f'\t{DEFINITION}\t{_literal(definition)} ;\n' if definition else "")
+                + f'\trdfs:label\t"{row["label"].replace("_", " ")}" .'
             )
         return "\n".join(lines) + "\n\n"
 

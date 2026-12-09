@@ -418,6 +418,11 @@ so switching to OBO PURLs later is a change there rather than in the writer.
    `aopo:has_oecd_status owl:equivalentProperty AOPO:0100058`. The numeric PURLs are
    pre-release and do not resolve yet, so emitting them as the primary form would break the
    dashboard, the SNORQL library and the other consumers.
+   Each declared term also carries its OWL type (`owl:Class`, `owl:ObjectProperty`,
+   `owl:DatatypeProperty`), its label and, when the ontology gives one, its definition
+   (`IAO:0000115`), copied from `aopo.owl` through the registry. `aopo:has_evidence` and
+   `aopo:has_chemical_entity` are not typed, because they still carry literals in this dataset
+   (the AOP weight-of-evidence summary, and `"NOCAS"` for a chemical without a CAS number).
 2. *Additive, with one exception.* Every borrowed IRI, camelCase name and string stays in the file.
    The exception is the KER assessment: there `aopo:has_evidence`,
    `aopo:has_quantitative_understanding_level` and `aopo:has_adjacency` carry the AOPO value
