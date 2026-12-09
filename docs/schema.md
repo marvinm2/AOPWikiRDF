@@ -418,6 +418,11 @@ so switching to OBO PURLs later is a change there rather than in the writer.
    `aopo:has_oecd_status owl:equivalentProperty AOPO:0100058`. The numeric PURLs are
    pre-release and do not resolve yet, so emitting them as the primary form would break the
    dashboard, the SNORQL library and the other consumers.
+   Each declared term also carries its OWL type (`owl:Class`, `owl:ObjectProperty`,
+   `owl:DatatypeProperty`), its label and, when the ontology gives one, its definition
+   (`IAO:0000115`), copied from `aopo.owl` through the registry. `aopo:has_evidence` and
+   `aopo:has_chemical_entity` are not typed, because they still carry literals in this dataset
+   (the AOP weight-of-evidence summary, and `"NOCAS"` for a chemical without a CAS number).
 2. *Additive, with one exception.* Every borrowed IRI, camelCase name and string stays in the file.
    The exception is the KER assessment: there `aopo:has_evidence`,
    `aopo:has_quantitative_understanding_level` and `aopo:has_adjacency` carry the AOPO value
@@ -589,6 +594,43 @@ measured without gene labels.
 PREFIX aopo: <http://aopkb.org/aop_ontology#>
 PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
 SELECT ?aop WHERE { ?aop aopo:has_oecd_status AOPO:0300036 }  # WPHA/WNT endorsed
+```
+
+### AOPO PURLs only (`--obo-iris`)
+
+`--obo-iris` (requires `--aopo-terms`, **off in the weekly build**) rewrites the finished main file so
+that `http://aopkb.org/aop_ontology#` does not occur in it at all: every `aopo:` IRI becomes the AOPO
+OBO PURL it stands for, per `vocab/aopo-terms.tsv` (`src/aopwiki_rdf/rdf/obo_iris.py`). It breaks
+every query written for the `aopo:` names, so it is switched on in one release once the dashboard,
+the SNORQL library, the aop-mcp server and the other consumers are ported.
+
+* The readable names map through the registry's `emitted_iri` column (`aopo:has_key_event` →
+  `AOPO:0100031`, `aopo:KeyEvent` → `AOPO:0000105`).
+* The names with no AOPO term of their own map through its `legacy_alias` column:
+  `hasBiologicalEvent`, `hasProcess`, `hasObject`, `hasAction` → their snake_case twins
+  (`0100061`–`0100064`), so each pair collapses into one triple; `BiologicalEvent` → key event
+  component (`0000106`); `CellTypeContext` / `OrganContext` → has cell term / has organ term
+  (`0100066` / `0100067`) as predicates and cell term / organ term (`0000243` / `0000244`) as classes;
+  `AopContext` → applicability description (`0200035`, which already carried the same text);
+  `LifeStageContext` → life stage description (`0200048`, proposed, not in `aopo.owl` yet).
+* The old names' own declarations are dropped. Every AOPO class and property the file uses is declared
+  from the registry instead: OWL type, label and, where `aopo.owl` has one, definition (IAO:0000115).
+  No `owl:equivalentProperty` lines remain, since nothing is left to be equivalent.
+* No AOPO object property carries a literal. Dropped: the 1,130 `aopo:hasAction` strings (the same
+  KEC carries the action individual, whose `skos:altLabel` is the wording), the 219 AOP summaries on
+  `has_evidence` (kept on `weight_of_evidence_summary`), 7 `"NOCAS"` chemicals and 2 `"N/A"` objects.
+  Two OBO CURIEs written as strings (`"UBERON:0001255"`, `"UBERON:0001283"`) become IRIs. One value is
+  lost: `"TAIR:AT5G64350"` as a biological object. The run reports all of these.
+* An `aopo:` IRI that neither column covers stops the run.
+
+On the 2026-12-08 export (weekly flags plus `--aopo-terms --obo-iris`, no gene labels): 218,343 →
+211,910 triples, 201 old declarations replaced by 59 AOPO declarations. The SHACL shapes in `shapes/`
+still target the `aopo:` names and need the same mapping before they can validate such a file.
+
+```sparql
+# the same query on an --obo-iris build
+PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
+SELECT ?aop WHERE { ?aop AOPO:0100058 AOPO:0300036 }  # has OECD status: WPHA/WNT endorsed
 ```
 
 ## Entity Relationship Diagram

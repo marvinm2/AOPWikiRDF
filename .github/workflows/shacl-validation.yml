@@ -34,6 +34,22 @@ jobs:
       - name: Run SHACL Validation
         run: python scripts/run_shacl_validation.py
 
+      # Step 4b: The same data on AOPO PURLs (--obo-iris), against shapes-obo/.
+      # --obo-iris only rewrites the finished main file, so rewriting a copy of the
+      # weekly file (built with --aopo-terms) gives the --obo-iris output without a
+      # second build. Does not touch the badge, which follows shacl-summary.json.
+      - name: Check shapes-obo/ is current
+        if: ${{ !cancelled() }}
+        run: PYTHONPATH=src python scripts/generate_obo_shapes.py --check
+
+      - name: Run SHACL Validation (--obo-iris)
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p data-obo
+          cp data/AOPWikiRDF.ttl data/AOPWikiRDF-Enriched.ttl data-obo/
+          PYTHONPATH=src python -m aopwiki_rdf.rdf.obo_iris data-obo/AOPWikiRDF.ttl
+          python scripts/run_shacl_validation.py --obo-iris --data-dir data-obo
+
       # Step 5: Upload validation artifacts
       - name: Upload Validation Artifacts
         if: always()
@@ -43,6 +59,8 @@ jobs:
           path: |
             shacl-report.ttl
             shacl-summary.json
+            shacl-report-obo.ttl
+            shacl-summary-obo.json
           retention-days: 30
 
       # Step 6: Generate badge from validation results

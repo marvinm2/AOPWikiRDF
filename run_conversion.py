@@ -104,6 +104,16 @@ def build_config(argv=None):
         ),
     )
     parser.add_argument(
+        "--obo-iris",
+        action="store_true",
+        help=(
+            "Requires --aopo-terms. Rewrite the main file so that every "
+            "http://aopkb.org/aop_ontology# IRI becomes its AOPO OBO PURL "
+            "(aopo:has_key_event -> AOPO:0100031), per vocab/aopo-terms.tsv. "
+            "Breaks queries written for the aopo: names. OFF by default."
+        ),
+    )
+    parser.add_argument(
         "--skip-gene-mapping",
         action="store_true",
         help=(
@@ -126,6 +136,8 @@ def build_config(argv=None):
     )
 
     args = parser.parse_args(argv)
+    if args.obo_iris and not args.aopo_terms:
+        parser.error("--obo-iris requires --aopo-terms")
 
     return PipelineConfig(
         data_dir=Path(args.output_dir),
@@ -137,6 +149,7 @@ def build_config(argv=None):
         normalise_taxa=args.normalise_taxa,
         ker_assessments=args.ker_assessments,
         aopo_terms=args.aopo_terms,
+        obo_iris=args.obo_iris,
         skip_gene_mapping=args.skip_gene_mapping,
         xml_file=Path(args.xml_file) if args.xml_file else None,
     )

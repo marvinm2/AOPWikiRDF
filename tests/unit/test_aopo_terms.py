@@ -211,6 +211,24 @@ def test_every_emitted_term_is_equivalent_to_its_obo_purl():
     assert (AOPO.has_synonym, OWL.equivalentProperty, AOPOTERM['0200001']) not in g
 
 
+def test_emitted_terms_are_typed_and_defined_from_the_ontology():
+    g, _ = _graph(aopo_terms=True)
+    definition = URIRef('http://purl.obolibrary.org/obo/IAO_0000115')
+    assert (AOPO.has_adjacency, RDF.type, OWL.ObjectProperty) in g
+    assert (AOPO.weight_of_evidence_summary, RDF.type, OWL.DatatypeProperty) in g
+    assert (AOPO.KeyEvent, RDF.type, OWL.Class) in g
+    assert g.value(AOPO.has_adjacency, definition) is not None
+    # the definition is copied from aopo.owl, not written here
+    reg = aopo.AopoRegistry()
+    assert str(g.value(AOPO.has_adjacency, definition)) == reg.terms['AOPO:0100070']['definition']
+    # object properties that still carry literals are not typed
+    assert (AOPO.has_evidence, RDF.type, OWL.ObjectProperty) not in g
+    assert (AOPO.has_chemical_entity, RDF.type, OWL.ObjectProperty) not in g
+    # no definition in the ontology: the line is left out, not written empty
+    assert reg.terms['AOPO:0100075']['definition'] == ''
+    assert g.value(AOPO.applies_to_taxon, definition) is None
+
+
 def test_an_unmapped_status_is_left_on_the_borrowed_iri_alone():
     """The SAAOP status shares nci:C25688 but is not an OECD status."""
     g, _ = _graph(aopo_terms=True)

@@ -104,6 +104,13 @@ class PipelineConfig:
     # output unchanged (COMPAT-01).
     aopo_terms: bool = False
 
+    # AOPO PURLs as the only form (T18). When True (requires aopo_terms), the main
+    # file is rewritten after writing so that every http://aopkb.org/aop_ontology#
+    # IRI becomes the AOPO OBO PURL it stands for, per vocab/aopo-terms.tsv
+    # (rdf/obo_iris.py). Breaks consumers that query the aopo: names, so it stays
+    # off in the weekly build until they are ported. Default False.
+    obo_iris: bool = False
+
     # Local-iteration knob, NOT for production. HGNC gene mapping is ~99% of the
     # pipeline wall clock (1871s of a 1894s full run) and the main RDF file does
     # not depend on it, so skipping it turns a ~32 minute run into well under a
