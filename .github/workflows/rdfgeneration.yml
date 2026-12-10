@@ -76,13 +76,16 @@ jobs:
           # --normalise-taxa (#145) writes WCS_/NCBI-URL taxonomy terms as
           # NCBITaxon IRIs; --ker-assessments (#152) writes the per-AOP KER
           # calls on one node per AOP-KER pair; --aopo-terms writes the AOP Ontology
-          # terms from vocab/aopo-terms.tsv. Keep test-python-conversion.yml in step.
+          # terms from vocab/aopo-terms.tsv; --vocabulary both (#118) writes each
+          # assertion on its AOPO PURL beside the aopo: name, for the transition
+          # window, so consumers can be ported one at a time and nothing is
+          # dropped. Keep test-python-conversion.yml in step.
           CACHE_ONLY=""
           if [ "${{ github.event.inputs.bern2_cache_only }}" = "true" ]; then
             CACHE_ONLY="--bern2-cache-only"
             echo "::notice::BERN2 answered from the cache only; uncached texts fall back to regex"
           fi
-          python run_conversion.py --output-dir data/ --log-level INFO --enable-bern2 --enable-iri-labels --typed-dates --normalise-taxa --ker-assessments --aopo-terms $CACHE_ONLY
+          python run_conversion.py --output-dir data/ --log-level INFO --enable-bern2 --enable-iri-labels --typed-dates --normalise-taxa --ker-assessments --aopo-terms --vocabulary both $CACHE_ONLY
           
           echo "End time: $(date -u)"
           echo "Generated files:"

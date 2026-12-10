@@ -93,7 +93,7 @@ jobs:
         timeout-minutes: 90
         run: |
           echo "Running Python conversion script (production flags: BERN2, IRI labels, typed dates, normalised taxa, KER assessments, AOPO terms)..."
-          python run_conversion.py --output-dir data-test/ --log-level INFO --enable-bern2 --enable-iri-labels --typed-dates --normalise-taxa --ker-assessments --aopo-terms
+          python run_conversion.py --output-dir data-test/ --log-level INFO --enable-bern2 --enable-iri-labels --typed-dates --normalise-taxa --ker-assessments --aopo-terms --vocabulary both
 
           echo "Generated files:"
           ls -lh data-test/
