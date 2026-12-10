@@ -93,6 +93,8 @@ prefix52="DB.DBA.XML_SET_NS_DECL ('pav', 'http://purl.org/pav/',2);"
 prefix53="DB.DBA.XML_SET_NS_DECL ('dcat', 'http://www.w3.org/ns/dcat#',2);"
 prefix54="DB.DBA.XML_SET_NS_DECL ('freq', 'http://purl.org/cld/freq/',2);"
 prefix55="DB.DBA.XML_SET_NS_DECL ('sd', 'http://www.w3.org/ns/sparql-service-description#',2);"
+# AOP Ontology terms (#118): the assertion layer carries these beside aopo:
+prefix56="DB.DBA.XML_SET_NS_DECL ('AOPO', 'http://purl.obolibrary.org/obo/AOPO_',2);"
 
 logenable1="log_enable(1);"
 grant1="grant execute on \"DB.DBA.EXEC_AS\" to \"SPARQL\";"
@@ -173,6 +175,7 @@ ${isql_cmd} << EOF &> ${LOGFILE}
     $prefix53
     $prefix54
     $prefix55
+    $prefix56
     $logenable1
     $grant1
     $grant2
