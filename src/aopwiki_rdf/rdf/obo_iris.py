@@ -1,4 +1,11 @@
-"""Write the main file on the AOPO OBO PURLs instead of ``aopo:`` names (``--obo-iris``).
+"""Write the main file's AOPO terms: the PURLs instead of, or beside, the ``aopo:`` names.
+
+``--vocabulary`` chooses between the three forms the assertion layer can take.
+``legacy`` is the output as it has always been and does not come here at all;
+``aopo`` replaces every ``aopo:`` IRI by the AOPO term it stands for; ``both`` adds
+the AOPO assertion beside the legacy one for the transition window (``mirror_graph``),
+so that consumers can be ported one at a time. ``--obo-iris`` is the older spelling of
+``aopo``.
 
 With ``--aopo-terms`` the main file keeps the readable ``http://aopkb.org/aop_ontology#``
 names and declares each one equivalent to its OBO PURL. ``--obo-iris`` goes one step
@@ -42,7 +49,7 @@ import logging
 import re
 from collections import Counter
 
-from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.namespace import OWL, RDF, RDFS, SH, XSD
 
 from aopwiki_rdf.rdf.aopo import NS_AOPO_LEGACY, NS_AOPO_TERM, AopoRegistry
@@ -83,6 +90,63 @@ class UnmappedLegacyIRI(ValueError):
     """An ``aopo:`` IRI that the registry gives no AOPO term for."""
 
 
+class _Mapper:
+    """The registry read as IRI tables, shared by the rewrite and the mirror.
+
+    One instance answers three questions about an ``aopo:`` IRI: the AOPO term for
+    it as a predicate, the AOPO term for it in an object position (where a name
+    that is both a class and a predicate maps by position), and the CURIE to put
+    in a comment that names it.
+    """
+
+    def __init__(self, reg: AopoRegistry) -> None:
+        self.props, self.classes = legacy_maps(reg)
+        self.kind_by_purl = {URIRef(r["obo_purl"]): r for r in reg.terms.values()}
+        self.object_properties = {
+            purl for purl, row in self.kind_by_purl.items()
+            if row["kind"] == "object_property"
+        }
+        self.wording = {
+            URIRef(r["obo_purl"]): {w.strip().casefold() for w in r["aopwiki_literal"].split("|")}
+            for r in reg.terms.values() if r["kind"] == "individual" and r["aopwiki_literal"]
+        }
+        # in text a name is read as a property first (sh:name "aopo:CellTypeContext (..)")
+        self.curie_of = {name: "AOPO:" + str(iri)[len(NS_AOPO_TERM):]
+                         for table in (self.classes, self.props)
+                         for name, iri in table.items()}
+
+    def local(self, iri) -> str | None:
+        """The local name of an ``aopo:`` IRI, or None for anything else."""
+        if isinstance(iri, URIRef) and str(iri).startswith(NS_AOPO_LEGACY):
+            return str(iri)[len(NS_AOPO_LEGACY):]
+        return None
+
+    def as_property(self, iri):
+        name = self.local(iri)
+        if name is None:
+            return iri
+        if name in self.props:
+            return self.props[name]
+        raise UnmappedLegacyIRI(f"aopo:{name} used as a predicate has no AOPO term")
+
+    def as_object(self, predicate, iri):
+        name = self.local(iri)
+        if name is None:
+            return iri
+        first, second = ((self.classes, self.props) if predicate in CLASS_POSITION
+                         else (self.props, self.classes))
+        if name in first:
+            return first[name]
+        if name in second:
+            return second[name]
+        raise UnmappedLegacyIRI(f"aopo:{name} used as an object has no AOPO term")
+
+    def obo_curie_iri(self, literal) -> URIRef | None:
+        """``"UBERON:0001255"`` as the IRI it names; None if it is not a CURIE."""
+        m = OBO_CURIE.match(str(literal).strip())
+        return URIRef(f"{OBO}{m.group(1)}_{m.group(2)}") if m else None
+
+
 def legacy_maps(reg: AopoRegistry) -> tuple[dict[str, URIRef], dict[str, URIRef]]:
     """Legacy local name -> AOPO PURL, once for properties and once for classes."""
     props: dict[str, URIRef] = {}
@@ -102,46 +166,31 @@ def legacy_maps(reg: AopoRegistry) -> tuple[dict[str, URIRef], dict[str, URIRef]
     return props, classes
 
 
+def _declare_terms(out: Graph, kind_by_purl: dict, used) -> int:
+    """Declare each AOPO term in ``used``: its OWL type, label and definition."""
+    declared = 0
+    for term in sorted(used):
+        row = kind_by_purl.get(term)
+        if row is None or row["kind"] == "individual":
+            continue
+        out.add((term, RDF.type, OWL_TYPE[row["kind"]]))
+        out.add((term, RDFS.label, Literal(row["label"].replace("_", " "))))
+        if row.get("definition"):
+            out.add((term, DEFINITION, Literal(row["definition"])))
+        declared += 1
+    return declared
+
+
 def rewrite_graph(g: Graph, reg: AopoRegistry, declare: bool = True,
                   text_predicates=TEXT_PREDICATES) -> tuple[Graph, dict]:
     """Return ``g`` on AOPO PURLs, and a report of what was dropped.
 
     ``declare=False`` leaves out the AOPO declarations (for a shapes graph).
     """
-    props, classes = legacy_maps(reg)
-    kind_by_purl = {URIRef(r["obo_purl"]): r for r in reg.terms.values()}
-    object_properties = {p for p, r in kind_by_purl.items() if r["kind"] == "object_property"}
-    wording = {
-        URIRef(r["obo_purl"]): {w.strip().casefold() for w in r["aopwiki_literal"].split("|")}
-        for r in reg.terms.values() if r["kind"] == "individual" and r["aopwiki_literal"]
-    }
-    # in text a name is read as a property first (sh:name "aopo:CellTypeContext (..)")
-    curie_of = {name: "AOPO:" + str(iri)[len(NS_AOPO_TERM):]
-                for table in reversed(legacy_maps(reg)) for name, iri in table.items()}
-
-    def local(iri) -> str | None:
-        if isinstance(iri, URIRef) and str(iri).startswith(NS_AOPO_LEGACY):
-            return str(iri)[len(NS_AOPO_LEGACY):]
-        return None
-
-    def as_property(iri):
-        name = local(iri)
-        if name is None:
-            return iri
-        if name in props:
-            return props[name]
-        raise UnmappedLegacyIRI(f"aopo:{name} used as a predicate has no AOPO term")
-
-    def as_object(predicate, iri):
-        name = local(iri)
-        if name is None:
-            return iri
-        first, second = (classes, props) if predicate in CLASS_POSITION else (props, classes)
-        if name in first:
-            return first[name]
-        if name in second:
-            return second[name]
-        raise UnmappedLegacyIRI(f"aopo:{name} used as an object has no AOPO term")
+    mapper = _Mapper(reg)
+    kind_by_purl, object_properties, wording, curie_of = (
+        mapper.kind_by_purl, mapper.object_properties, mapper.wording, mapper.curie_of)
+    local, as_property, as_object = mapper.local, mapper.as_property, mapper.as_object
 
     out = Graph()
     for prefix, ns in g.namespaces():
@@ -164,9 +213,9 @@ def rewrite_graph(g: Graph, reg: AopoRegistry, declare: bool = True,
         p2 = as_property(p)
         o2 = as_object(p, o)
         if p2 in object_properties and isinstance(o2, Literal):
-            m = OBO_CURIE.match(str(o2).strip())
-            if m:
-                o2 = URIRef(f"{OBO}{m.group(1)}_{m.group(2)}")
+            as_iri = mapper.obo_curie_iri(o2)
+            if as_iri is not None:
+                o2 = as_iri
                 curies_to_iris[str(p2)] += 1
             else:
                 literal_drops.append((s, p2, o2))
@@ -189,16 +238,7 @@ def rewrite_graph(g: Graph, reg: AopoRegistry, declare: bool = True,
         lost_literals[(p, str(o))] += 1
 
     used = (set(out.predicates()) | set(out.objects(None, RDF.type))) if declare else set()
-    declared = 0
-    for term in sorted(used):
-        row = kind_by_purl.get(term)
-        if row is None or row["kind"] == "individual":
-            continue
-        out.add((term, RDF.type, OWL_TYPE[row["kind"]]))
-        out.add((term, RDFS.label, Literal(row["label"].replace("_", " "))))
-        if row.get("definition"):
-            out.add((term, DEFINITION, Literal(row["definition"])))
-        declared += 1
+    declared = _declare_terms(out, kind_by_purl, used)
 
     # text that still names an old IRI, e.g. a comment written for the aopo: form
     stale_text = sum(1 for o in out.objects() if isinstance(o, Literal) and "aopo:" in str(o))
@@ -210,6 +250,95 @@ def rewrite_graph(g: Graph, reg: AopoRegistry, declare: bool = True,
         "lost_literals": {f"{k[0]} {k[1]!r}": v for k, v in lost_literals.items()},
         "declared_terms": declared,
         "literals_naming_aopo": stale_text,
+    }
+    return out, report
+
+
+def mirror_graph(g: Graph, reg: AopoRegistry) -> tuple[Graph, dict]:
+    """Return ``g`` with the AOPO assertion written beside every legacy one.
+
+    The dual-emission window of T18 (``--vocabulary both``). Everything the file
+    already says stays exactly as it is, and each triple that names an ``aopo:``
+    term as its predicate or its object gains a second triple on the AOPO term.
+    A consumer that queries the old names keeps working without a reasoner, and
+    one written against the PURLs works on the same file.
+
+    Three consequences of adding rather than replacing:
+
+    * **Nothing is lost.** The ``aopo`` rewrite has to drop a literal sitting on
+      what is an object property in AOPO (the weight-of-evidence summaries on
+      ``has_evidence``, ``"NOCAS"``, the two ``"N/A"`` biological objects). Here
+      the literal stays on its legacy predicate and only the mirror is skipped,
+      which is what T10 requires. An OBO CURIE written as a string is still
+      mirrored as the IRI it names.
+    * **The declarations of the old names stay**, equivalence lines included, and
+      every AOPO term the mirror introduces is declared beside them.
+    * **The twins collapse.** ``aopo:hasAction`` and ``aopo:has_action`` are one
+      AOPO property, so the second of the pair mirrors onto a triple that is
+      already there; it is counted, not added twice.
+    """
+    mapper = _Mapper(reg)
+
+    out = Graph()
+    for prefix, ns in g.namespaces():
+        out.bind(prefix, ns, replace=True)
+    out.bind("AOPO", Namespace(NS_AOPO_TERM), replace=True)
+    for triple in g:
+        out.add(triple)
+
+    mirrored: Counter = Counter()
+    literals_on_legacy: Counter = Counter()
+    curies_to_iris: Counter = Counter()
+    collapsed = 0
+    for s, p, o in g:
+        if mapper.local(s) is not None:
+            # a declaration of an old name: it already carries the equivalence
+            # line to its AOPO term, so there is nothing to mirror.
+            continue
+        p2 = mapper.as_property(p)
+        o2 = mapper.as_object(p, o)
+        if p2 == p and o2 == o:
+            continue
+        if p2 in mapper.object_properties and isinstance(o2, Literal):
+            as_iri = mapper.obo_curie_iri(o2)
+            if as_iri is None:
+                literals_on_legacy[str(p2)] += 1
+                continue
+            o2 = as_iri
+            curies_to_iris[str(p2)] += 1
+        if (s, p2, o2) in out:
+            collapsed += 1
+            continue
+        out.add((s, p2, o2))
+        mirrored[str(p2)] += 1
+
+    # The service description declares one prefix per namespace in use; the
+    # legacy declaration stays and AOPO gets its own beside it.
+    prefix_declarations = 0
+    for _, declaration in set(g.subject_objects(SH.declare)):
+        namespace = g.value(declaration, SH.namespace)
+        if namespace is None or str(namespace) != NS_AOPO_LEGACY:
+            continue
+        added = BNode()
+        out.add((BNode(), SH.declare, added))
+        out.add((added, SH.prefix, Literal("AOPO")))
+        out.add((added, SH.namespace, Literal(NS_AOPO_TERM, datatype=XSD.anyURI)))
+        prefix_declarations += 1
+
+    declared = _declare_terms(
+        out, mapper.kind_by_purl,
+        set(out.predicates()) | set(out.objects(None, RDF.type)))
+
+    report = {
+        "mirrored_triples": sum(mirrored.values()),
+        "mirrored_by_predicate": dict(mirrored),
+        "collapsed_twins": collapsed,
+        "literals_kept_on_legacy": {str(k): v for k, v in literals_on_legacy.items()},
+        "curies_to_iris": dict(curies_to_iris),
+        "declared_terms": declared,
+        "prefix_declarations": prefix_declarations,
+        "triples_before": len(g),
+        "triples_after": len(out),
     }
     return out, report
 
@@ -241,11 +370,32 @@ def rewrite_shapes(g: Graph, reg: AopoRegistry) -> Graph:
     return out
 
 
-def rewrite_file(path: str, reg: AopoRegistry | None = None) -> dict:
-    """Rewrite a Turtle file in place onto the AOPO PURLs; returns the report."""
+def rewrite_file(path: str, reg: AopoRegistry | None = None, mode: str = "aopo") -> dict:
+    """Rewrite a Turtle file in place; returns the report.
+
+    ``mode="aopo"`` replaces the ``aopo:`` names by the AOPO PURLs; ``mode="both"``
+    keeps them and writes the AOPO assertion beside each one.
+    """
     reg = reg or AopoRegistry()
     g = Graph()
     g.parse(path, format="turtle")
+    if mode == "both":
+        out, report = mirror_graph(g, reg)
+        out.serialize(path, format="turtle")
+        logger.info(
+            "Dual vocabulary: %d -> %d triples; %d AOPO assertion(s) beside the legacy ones, "
+            "%d twin mirror(s) collapsed, %d AOPO term(s) declared",
+            report["triples_before"], report["triples_after"], report["mirrored_triples"],
+            report["collapsed_twins"], report["declared_terms"],
+        )
+        for predicate, count in report["literals_kept_on_legacy"].items():
+            logger.info(
+                "Dual vocabulary: %d literal(s) kept on the legacy predicate only, "
+                "because %s is an object property", count, predicate)
+        for predicate, count in report["curies_to_iris"].items():
+            logger.warning("Dual vocabulary: %d CURIE string(s) mirrored as IRIs on %s",
+                           count, predicate)
+        return report
     out, report = rewrite_graph(g, reg)
     out.serialize(path, format="turtle")
     logger.info(
@@ -266,18 +416,24 @@ def rewrite_file(path: str, reg: AopoRegistry | None = None) -> dict:
 def main(argv=None) -> int:
     """``python -m aopwiki_rdf.rdf.obo_iris FILE...``: rewrite finished main files in place.
 
-    The same step as ``--obo-iris`` at the end of a build, for a file built with
-    ``--aopo-terms`` only (CI validates the weekly file this way against shapes-obo/).
+    The same step as ``--vocabulary aopo`` (or ``both``) at the end of a build, for a
+    file built with ``--aopo-terms`` only (CI validates the weekly file this way
+    against shapes-obo/).
     """
     import argparse
 
-    parser = argparse.ArgumentParser(description="Rewrite AOPWikiRDF.ttl files in place onto the AOPO PURLs")
+    parser = argparse.ArgumentParser(
+        description="Rewrite AOPWikiRDF.ttl files in place onto the AOPO PURLs")
     parser.add_argument("files", nargs="+", help="main files built with --aopo-terms")
+    parser.add_argument(
+        "--vocabulary", choices=("aopo", "both"), default="aopo",
+        help=("aopo (default): the AOPO PURLs replace the aopo: names. "
+              "both: the AOPO assertion is written beside each legacy one."))
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s - %(message)s")
     reg = AopoRegistry()
     for path in args.files:
-        rewrite_file(path, reg)
+        rewrite_file(path, reg, mode=args.vocabulary)
     return 0
 
 
