@@ -104,14 +104,24 @@ def build_config(argv=None):
         ),
     )
     parser.add_argument(
+        "--vocabulary",
+        choices=("legacy", "aopo", "both"),
+        default="legacy",
+        help=(
+            "Which vocabulary the assertion layer carries; anything but legacy "
+            "requires --aopo-terms. legacy (default): the "
+            "http://aopkb.org/aop_ontology# names only, as today. aopo: every "
+            "aopo: IRI becomes its AOPO OBO PURL (aopo:has_key_event -> "
+            "AOPO:0100031), per vocab/aopo-terms.tsv, which breaks queries "
+            "written for the aopo: names. both: the AOPO assertion beside the "
+            "legacy one, for the transition window, so consumers can be ported "
+            "one at a time and no AOP-Wiki value is dropped (~+90k triples)."
+        ),
+    )
+    parser.add_argument(
         "--obo-iris",
         action="store_true",
-        help=(
-            "Requires --aopo-terms. Rewrite the main file so that every "
-            "http://aopkb.org/aop_ontology# IRI becomes its AOPO OBO PURL "
-            "(aopo:has_key_event -> AOPO:0100031), per vocab/aopo-terms.tsv. "
-            "Breaks queries written for the aopo: names. OFF by default."
-        ),
+        help="The older spelling of --vocabulary aopo.",
     )
     parser.add_argument(
         "--skip-gene-mapping",
@@ -136,8 +146,11 @@ def build_config(argv=None):
     )
 
     args = parser.parse_args(argv)
-    if args.obo_iris and not args.aopo_terms:
-        parser.error("--obo-iris requires --aopo-terms")
+    vocabulary = "aopo" if args.obo_iris else args.vocabulary
+    if args.obo_iris and args.vocabulary not in ("legacy", "aopo"):
+        parser.error(f"--obo-iris and --vocabulary {args.vocabulary} ask for two vocabularies")
+    if vocabulary != "legacy" and not args.aopo_terms:
+        parser.error(f"--vocabulary {vocabulary} requires --aopo-terms")
 
     return PipelineConfig(
         data_dir=Path(args.output_dir),
@@ -149,7 +162,7 @@ def build_config(argv=None):
         normalise_taxa=args.normalise_taxa,
         ker_assessments=args.ker_assessments,
         aopo_terms=args.aopo_terms,
-        obo_iris=args.obo_iris,
+        vocabulary=vocabulary,
         skip_gene_mapping=args.skip_gene_mapping,
         xml_file=Path(args.xml_file) if args.xml_file else None,
     )

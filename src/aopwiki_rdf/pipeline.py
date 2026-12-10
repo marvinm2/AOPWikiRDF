@@ -481,11 +481,12 @@ def _stage_write_aop_rdf(config, context):
 
     prefix_csv = "prefixes.csv"
     write_aop_rdf(filepath + "AOPWikiRDF.ttl", writer_entities, prefix_csv, config=config)
-    if getattr(config, "obo_iris", False):
+    vocabulary = getattr(config, "vocabulary", "legacy")
+    if vocabulary != "legacy":
         if not getattr(config, "aopo_terms", False):
-            raise ValueError("obo_iris requires aopo_terms")
+            raise ValueError(f"vocabulary={vocabulary!r} requires aopo_terms")
         from aopwiki_rdf.rdf.obo_iris import rewrite_file
-        context["obo_iris_report"] = rewrite_file(filepath + "AOPWikiRDF.ttl")
+        context["vocabulary_report"] = rewrite_file(filepath + "AOPWikiRDF.ttl", mode=vocabulary)
     # Always-on count of taxonomic-applicability references by kind (#145),
     # next to qc-status.txt. Not one of the TTL corpus files, so flag-off TTL
     # output is unaffected.

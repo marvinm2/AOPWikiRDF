@@ -4,6 +4,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 
+# The three forms the assertion layer can take (config.vocabulary).
+VOCABULARIES = ("legacy", "aopo", "both")
+
+
 @dataclass
 class PipelineConfig:
     """Pipeline configuration with production defaults.
@@ -104,11 +108,23 @@ class PipelineConfig:
     # output unchanged (COMPAT-01).
     aopo_terms: bool = False
 
-    # AOPO PURLs as the only form (T18). When True (requires aopo_terms), the main
-    # file is rewritten after writing so that every http://aopkb.org/aop_ontology#
-    # IRI becomes the AOPO OBO PURL it stands for, per vocab/aopo-terms.tsv
-    # (rdf/obo_iris.py). Breaks consumers that query the aopo: names, so it stays
-    # off in the weekly build until they are ported. Default False.
+    # Which vocabulary the assertion layer carries (T18, amended 2026-12-10).
+    # Requires aopo_terms for anything but "legacy":
+    #   "legacy" -- today's output: the http://aopkb.org/aop_ontology# names only.
+    #   "aopo"   -- AOPO OBO PURLs only. The main file is rewritten after writing
+    #               so that every aopo: IRI becomes the AOPO term it stands for,
+    #               per vocab/aopo-terms.tsv (rdf/obo_iris.py). Breaks consumers
+    #               that query the aopo: names.
+    #   "both"   -- the AOPO assertion beside the legacy one, for the transition
+    #               window: consumers keep working without a reasoner, and the
+    #               literals that the "aopo" rewrite cannot carry (a literal on an
+    #               AOPO object property) stay on their legacy predicate, so no
+    #               AOP-Wiki value is dropped. Roughly +90k triples.
+    # Default "legacy" keeps the output unchanged (COMPAT-01).
+    vocabulary: str = "legacy"
+
+    # Back-compatible alias for vocabulary == "aopo" (the original --obo-iris
+    # flag). Set either one; __post_init__ keeps the two in step.
     obo_iris: bool = False
 
     # Local-iteration knob, NOT for production. HGNC gene mapping is ~99% of the
@@ -135,3 +151,10 @@ class PipelineConfig:
             self.ner_cache_dir = Path(self.ner_cache_dir)
         if isinstance(self.xml_file, str):
             self.xml_file = Path(self.xml_file)
+        # obo_iris is the older spelling of vocabulary == "aopo"; accept either.
+        if self.vocabulary not in VOCABULARIES:
+            raise ValueError(
+                f"vocabulary must be one of {sorted(VOCABULARIES)}, not {self.vocabulary!r}")
+        if self.obo_iris and self.vocabulary == "legacy":
+            self.vocabulary = "aopo"
+        self.obo_iris = self.vocabulary == "aopo"
