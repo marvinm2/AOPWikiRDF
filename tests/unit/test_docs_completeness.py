@@ -29,7 +29,7 @@ class TestSchemaDocumentation:
             'C54571',           # Stressor (nci:C54571)
             'cheminf',          # Chemical (cheminf:000000/cheminf:000446)
             'edam:data_1025',   # Gene associations
-            'owl:sameAs',       # Enriched cross-references
+            'skos:closeMatch',  # Cross-references (#168)
         ]
         for entity_type in entity_types:
             assert entity_type in content, (
