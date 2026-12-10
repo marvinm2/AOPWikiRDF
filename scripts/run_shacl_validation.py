@@ -3,6 +3,7 @@
 Validates each data file against its relevant shapes:
 - AOPWikiRDF.ttl: AOP, KeyEvent, KER, Stressor, Chemical, GeneAssociation shapes
 - AOPWikiRDF-Enriched.ttl: EnrichedXref shape
+- AOPWikiRDF-Genes.ttl: GeneXref shape
 
 Results:
 - shacl-report.ttl: Full SHACL validation report
@@ -112,6 +113,12 @@ def main(argv=None):
             "data_file": "AOPWikiRDF-Enriched.ttl",
             "shapes": [
                 "enriched-xref-shape.ttl",
+            ],
+        },
+        {
+            "data_file": "AOPWikiRDF-Genes.ttl",
+            "shapes": [
+                "gene-xref-shape.ttl",
             ],
         },
     ]

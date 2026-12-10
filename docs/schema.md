@@ -10,7 +10,7 @@ The AOPWikiRDF dataset represents Adverse Outcome Pathways (AOPs) from the [AOP-
 |------|-------------|
 | `AOPWikiRDF.ttl` | Core entity data: AOPs, Key Events, Key Event Relationships, Stressors, Chemicals, Taxonomies, Biological Events, and mapped gene/chemical identifiers |
 | `AOPWikiRDF-Genes.ttl` | Gene association triples linking Key Events and KERs to genes found in their description text |
-| `AOPWikiRDF-Enriched.ttl` | Cross-reference triples (`owl:sameAs`) linking chemicals and biological objects to external database identifiers |
+| `AOPWikiRDF-Enriched.ttl` | Cross-reference triples (`skos:exactMatch` / `skos:closeMatch`, see [Cross-references](#cross-references-skos-tiers)) linking chemicals and Protein Ontology terms to external database identifiers |
 | `AOPWikiRDF-Void.ttl` | VoID metadata describing the dataset, its subsets, provenance, and linksets |
 
 Together these files provide a complete semantic web representation of AOP-Wiki content with enriched cross-references to external databases.
@@ -69,7 +69,7 @@ Together these files provide a complete semantic web representation of AOP-Wiki 
 | `dc` | `http://purl.org/dc/elements/1.1/` | Dublin Core elements |
 | `dcterms` | `http://purl.org/dc/terms/` | Dublin Core terms |
 | `rdfs` | `http://www.w3.org/2000/01/rdf-schema#` | RDF Schema |
-| `owl` | `http://www.w3.org/2002/07/owl#` | OWL (`owl:sameAs` cross-references) |
+| `owl` | `http://www.w3.org/2002/07/owl#` | OWL (ontology declarations; no longer used for cross-references, see #168) |
 | `foaf` | `http://xmlns.com/foaf/0.1/` | FOAF (homepage links) |
 | `skos` | `http://www.w3.org/2004/02/skos/core#` | SKOS (concept matching) |
 | `void` | `http://rdfs.org/ns/void#` | VoID dataset descriptions |
@@ -226,15 +226,20 @@ SELECT ?aop ?evidence ?qu ?adjacency WHERE {
 | `aopo:has_chemical_entity` | URI | 0..n | Associated chemicals |
 | `dcterms:isPartOf` | URI | 0..n | Parent AOPs and KEs |
 
-### Chemical (`cheminf:000000`, `cheminf:000446`)
+### Chemical (`cheminf:000000`)
 
 **File:** `AOPWikiRDF.ttl`
 **Subject pattern:** `cas:{cas-number}` (e.g., `cas:80-05-7`)
 
+The node stands for the chemical. Builds before `--xref-tiers` also typed it
+`cheminf:000446` (CAS registry number), an information content entity, which is
+inconsistent with `cheminf:000000` under BFO; that second type is gone (#168). The
+CAS number itself stays as the `cheminf:000446` literal.
+
 | Property | Type | Cardinality | Description |
 |----------|------|-------------|-------------|
 | `dc:identifier` | URI | 1 | Chemical identifier URI |
-| `cheminf:000446` | URI | 0..1 | CAS Registry Number |
+| `cheminf:000446` | Literal | 0..1 | CAS Registry Number |
 | `cheminf:000059` | URI | 0..1 | InChIKey |
 | `dc:title` | Literal | 0..1 | Chemical name |
 | `cheminf:000568` | Literal | 0..1 | CompTox identifier |
@@ -270,7 +275,8 @@ Key Events and Key Event Relationships are linked to genes via the `edam:data_10
 | `edam:data_2298` | Literal | 1 | Numeric HGNC ID |
 | `dc:identifier` | Literal | 1 | Full HGNC identifier string |
 | `dc:source` | Literal | 1 | "HGNC" |
-| `owl:sameAs` | URI | 0..n | Cross-references to Entrez, Ensembl, UniProt |
+| `skos:exactMatch` | URI | 0..n | NCBI Gene and Ensembl gene ids (and, during the transition, a one-to-one UniProt entry) |
+| `skos:closeMatch` | URI | 0..n | Reviewed UniProt entries that are this gene's product |
 
 **Entrez Gene identifiers** (subject pattern: `ncbigene:{id}`):
 
@@ -356,15 +362,54 @@ output has no label.
 The authoritative source for the minted-predicate labels is
 `src/aopwiki_rdf/rdf/namespaces.py` (`GENES_MINTED_PREDICATE_LABELS`).
 
-### Enriched Cross-References (`owl:sameAs`)
+### Enriched Cross-References
 
 **File:** `AOPWikiRDF-Enriched.ttl`
 
-This file contains `owl:sameAs` triples that link AOP-Wiki entities to external database identifiers. Two categories of cross-references are included:
+This file links AOP-Wiki entities to external database identifiers with the two
+SKOS tiers described under [Cross-references](#cross-references-skos-tiers):
 
-**Chemical cross-references:** Link CAS-identified chemicals to ChEBI, ChemSpider, Wikidata, ChEMBL, PubChem, DrugBank, KEGG, LIPID MAPS, and HMDB identifiers via `owl:sameAs`.
+**Chemical cross-references:** CAS-identified chemicals to ChEBI, ChemSpider, Wikidata, ChEMBL, PubChem, DrugBank, KEGG (COMPOUND and DRUG), LIPID MAPS and HMDB identifiers.
 
-**Protein ontology cross-references:** Link biological objects (from Protein Ontology mapping) to external identifiers via `owl:sameAs`.
+**Protein ontology cross-references:** Protein Ontology terms to HGNC, NCBI Gene and UniProt identifiers.
+
+## Cross-references (SKOS tiers)
+
+Since #168 (`--xref-tiers`) no cross-reference is written as `owl:sameAs`. Every
+link is one of two SKOS predicates, so one property path finds them all:
+`?x skos:exactMatch|skos:closeMatch ?y`.
+
+| Link | Predicate | Rule |
+|------|-----------|------|
+| HGNC gene -> NCBI Gene, Ensembl | `skos:exactMatch` | BridgeDb, as returned |
+| HGNC gene -> UniProt | `skos:closeMatch` | BridgeDb accessions kept only if they are human Swiss-Prot entries whose UniProt HGNC cross-reference is this gene; a gene left without one gets UniProt's own reviewed entries for its HGNC id |
+| PR term -> HGNC, NCBI Gene, UniProt | `skos:exactMatch` / `skos:closeMatch` | column 3 of `promapping.txt`: `exact` / `is_a`; rows for modified forms (`UniProtKB:P37173, Leu-308, ...`) are left out |
+| CAS chemical -> ChEBI, PubChem, ChEMBL, DrugBank, HMDB, KEGG, LIPID MAPS, Wikidata | `skos:exactMatch` | the target has the same InChIKey as the AOP-Wiki chemical, ignoring the standard/non-standard flag (UniChem; Wikidata P235) |
+| CAS chemical -> any other BridgeDb target (incl. ChemSpider) | `skos:closeMatch` | |
+| identifiers.org UniProt -> purl.uniprot.org | `rdfs:seeAlso` | (main file) |
+
+Why: `owl:sameAs` is identity and `skos:exactMatch` is transitive (SKOS S45). On
+release 2026.12.09 the old links closed into 3,218 identity components that merged
+a gene with all its proteins, different genes (HLA-DQA1/HLA-DQA2), different
+species (through PRO `is_a` rows) and different chemicals (Lead with
+phytosphingosine). `skos:closeMatch` does not chain.
+
+Clean-up of the chemical targets: HMDB ids are written in the 7-digit form, KEGG
+D-numbers under `kegg.drug:`, repeated targets once, and the pairs in
+`vocab/xref-exclusions.tsv` (confirmed BridgeDb errors) are left out. Each build
+writes `xref-tiers-report.json` with the counts per tier, the excluded pairs, the
+UniProt filter result and the coverage of the InChIKey lookups. The lookups are
+cached in `data/cache/xref/inchikey-lookups.json`; a failed lookup keeps the
+cached answer, or leaves the pair at `skos:closeMatch`.
+
+**Transition.** For 12 weekly builds after the switch, a `skos:closeMatch` pair
+that is one-to-one within its namespace (the subject has no other target in that
+database and the target belongs to no other subject) also carries the old
+`skos:exactMatch`, so queries written for `skos:exactMatch` keep working for
+those pairs. That is consistent with SKOS S46 because `exactMatch` is a
+sub-property of `closeMatch`. The window ends with `--no-legacy-exactmatch`; the
+dates are in the release notes and #168. Queries that use `owl:sameAs` return no
+rows from the first tiered build.
 
 ## Taxonomic applicability
 
@@ -643,7 +688,7 @@ graph TD
     STR["nci:C54571 Stressor<br/>(aop.stressor:{id})"]
     CHE["cheminf:000000 Chemical<br/>(cas:{cas})"]
     GENE["edam:data_1025 Gene<br/>(hgnc:{id})"]
-    XREF["owl:sameAs<br/>Cross-references"]
+    XREF["skos:exactMatch / skos:closeMatch<br/>Cross-references"]
 
     AOP -->|aopo:has_key_event| KE
     AOP -->|aopo:has_key_event_relationship| KER
@@ -655,8 +700,8 @@ graph TD
     STR -->|aopo:has_chemical_entity| CHE
     KE -->|edam:data_1025| GENE
     KER -->|edam:data_1025| GENE
-    CHE -.->|owl:sameAs| XREF
-    GENE -.->|owl:sameAs| XREF
+    CHE -.->|skos:exactMatch / closeMatch| XREF
+    GENE -.->|skos:exactMatch / closeMatch| XREF
 ```
 
 ## File Structure
@@ -687,7 +732,7 @@ Contains gene mapping associations:
 1. Gene prefix declarations
 2. Key Event gene mappings (`aop.events:{id} edam:data_1025 hgnc:{id}, ...`)
 3. KER gene mappings (`aop.relationships:{id} edam:data_1025 hgnc:{id}, ...`)
-4. HGNC gene identifier triples with `owl:sameAs` cross-references to Entrez, Ensembl, UniProt
+4. HGNC gene identifier triples with `skos:exactMatch` (Entrez, Ensembl) and `skos:closeMatch` (UniProt) cross-references
 5. Entrez Gene identifier triples
 6. Ensembl identifier triples
 7. UniProt identifier triples
@@ -698,8 +743,8 @@ Contains cross-reference enrichment triples:
 
 1. Header comment with generation date
 2. Enriched prefix declarations
-3. Chemical `owl:sameAs` cross-references (CAS chemicals to external databases)
-4. Protein ontology `owl:sameAs` cross-references (biological objects to external identifiers)
+3. Chemical cross-references (CAS chemicals to external databases)
+4. Protein ontology cross-references (PR terms to external identifiers)
 
 ### AOPWikiRDF-Void.ttl
 

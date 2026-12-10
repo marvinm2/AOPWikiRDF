@@ -39,6 +39,7 @@ from aopwiki_rdf.mapping.iri_labels import (
     report_label_coverage_from_results,
 )
 from aopwiki_rdf.mapping.protein_ontology import download_and_parse_promapping
+from aopwiki_rdf.mapping import xref_tiers
 from aopwiki_rdf.rdf.void_stats import data_file_void_stats
 from aopwiki_rdf.rdf.writer import write_aop_rdf, write_enriched_rdf, write_genes_rdf, write_void_rdf
 from aopwiki_rdf.provenance import release_metadata
@@ -227,6 +228,10 @@ def _stage_chemicals(config, context):
     )
     context["chemical_result"] = chem_result
 
+    if config.xref_tiers:  # graded SKOS links (#168)
+        context["chem_links"], context.setdefault("xref_report", {})["chemicals"] = (
+            xref_tiers.apply_to_chemicals(config, chem_result))
+
 
 def _stage_protein_ontology(config, context):
     """Download promapping.txt and parse protein-to-identifier mappings."""
@@ -257,8 +262,14 @@ def _stage_protein_ontology(config, context):
         data_dir=config.data_dir,
         prolist=prolist,
         timeout=max(config.request_timeout, 60),
+        skip_modified_forms=config.xref_tiers,
     )
     context["pro_result"] = pro_result
+    if config.xref_tiers:
+        context["pro_links"] = xref_tiers.tier_pr_links(
+            pro_result["prodict"], pro_result.get("pro_match_type", {}))
+        context.setdefault("xref_report", {})["protein_ontology"] = {
+            "links": xref_tiers.count_links(context["pro_links"])}
 
 
 def _apply_bern2_enrichment(kedict, kerdict, gene_hgnclist, config):
@@ -409,6 +420,10 @@ def _stage_gene_mapping(config, context):
         symbol_lookup=symbol_lookup,
     )
 
+    if config.xref_tiers:  # reviewed-UniProt filter + graded SKOS links (#168)
+        context["gene_links"], context.setdefault("xref_report", {})["genes"] = (
+            xref_tiers.apply_to_genes(config, xref_result))
+
     context["gene_kedict"] = kedict
     context["gene_kerdict"] = kerdict
     context["gene_hgnclist"] = gene_hgnclist
@@ -505,6 +520,8 @@ def _stage_write_enriched_rdf(config, context):
         "chedict": chem_result["chedict"],
         "bioobjdict": entities.bodict,
         "prodict": pro_result["prodict"],
+        "chem_links": context.get("chem_links"),
+        "pro_links": context.get("pro_links"),
     }
 
     write_enriched_rdf(filepath + "AOPWikiRDF-Enriched.ttl", enrichment_data, config=config)
@@ -524,6 +541,7 @@ def _stage_write_genes_rdf(config, context):
         "listofentrez": xref_result["listofentrez"],
         "listofensembl": xref_result["listofensembl"],
         "listofuniprot": xref_result["listofuniprot"],
+        "gene_links": context.get("gene_links"),
         "symbol_lookup": context.get("gene_symbol_lookup", {}),
         # Same label maps into the genes-file writer (both writers emit gene xrefs).
         "gene_label_by_iri": context.get("gene_label_by_iri", {}),
@@ -602,6 +620,9 @@ def _stage_write_void_rdf(config, context):
     metadata.update(release_metadata(aopwikixmlfilename))
 
     write_void_rdf(filepath + "AOPWikiRDF-Void.ttl", metadata)
+
+    if context.get("xref_report") is not None:  # --xref-tiers (#168)
+        xref_tiers.write_report(context["xref_report"], filepath + "xref-tiers-report.json")
 
 
 # ---------------------------------------------------------------------------

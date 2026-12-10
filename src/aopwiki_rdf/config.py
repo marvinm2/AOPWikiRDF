@@ -111,6 +111,33 @@ class PipelineConfig:
     # off in the weekly build until they are ported. Default False.
     obo_iris: bool = False
 
+    # Graded cross-reference links (#168). When True, no owl:sameAs is written
+    # anywhere and every cross-reference gets one of two SKOS tiers
+    # (mapping/xref_tiers.py): skos:exactMatch where a source confirms a
+    # same-scope one-to-one link (gene -> NCBI Gene / Ensembl, PRO "exact", a
+    # chemical target with the same InChIKey), skos:closeMatch for the rest
+    # (gene -> UniProt after the reviewed-entry filter, PRO "is_a", other
+    # chemical targets). The CAS node loses rdf:type CHEMINF_000446 and the
+    # identifiers.org -> purl.uniprot.org link keeps only rdfs:seeAlso.
+    # emit_legacy_predicates then means: also write the legacy skos:exactMatch on
+    # closeMatch pairs that are one-to-one within their namespace (the 12-week
+    # transition). Default False keeps the output unchanged (COMPAT-01).
+    xref_tiers: bool = False
+    # URL of the human reviewed UniProt entries with their HGNC ids, used by
+    # the gene -> UniProt filter under xref_tiers.
+    uniprot_reviewed_url: str = (
+        "https://rest.uniprot.org/uniprotkb/stream"
+        "?query=organism_id:9606+AND+reviewed:true"
+        "&fields=accession,xref_hgnc,gene_primary&format=tsv"
+    )
+    # Cache of the InChIKey lookups (UniChem, Wikidata) that decide which
+    # chemical targets get skos:exactMatch. Committed with the data, like the
+    # BERN2 cache, so a failed lookup keeps the last answer.
+    xref_cache_path: Path = field(
+        default_factory=lambda: Path("data/cache/xref/inchikey-lookups.json"))
+    # Answer the InChIKey lookups from the cache only (no network).
+    xref_cache_only: bool = False
+
     # Local-iteration knob, NOT for production. HGNC gene mapping is ~99% of the
     # pipeline wall clock (1871s of a 1894s full run) and the main RDF file does
     # not depend on it, so skipping it turns a ~32 minute run into well under a
@@ -133,5 +160,7 @@ class PipelineConfig:
             self.data_dir = Path(self.data_dir)
         if isinstance(self.ner_cache_dir, str):
             self.ner_cache_dir = Path(self.ner_cache_dir)
+        if isinstance(self.xref_cache_path, str):
+            self.xref_cache_path = Path(self.xref_cache_path)
         if isinstance(self.xml_file, str):
             self.xml_file = Path(self.xml_file)

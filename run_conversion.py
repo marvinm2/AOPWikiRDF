@@ -114,6 +114,34 @@ def build_config(argv=None):
         ),
     )
     parser.add_argument(
+        "--xref-tiers",
+        action="store_true",
+        help=(
+            "Write cross-references as two SKOS tiers instead of owl:sameAs "
+            "(#168): skos:exactMatch for gene -> NCBI Gene/Ensembl, PRO 'exact' "
+            "rows and InChIKey-identical chemical targets; skos:closeMatch for "
+            "gene -> reviewed UniProt entries, PRO 'is_a' rows and other chemical "
+            "targets. OFF by default."
+        ),
+    )
+    parser.add_argument(
+        "--no-legacy-exactmatch",
+        action="store_true",
+        help=(
+            "With --xref-tiers: do not write the legacy skos:exactMatch beside "
+            "skos:closeMatch on one-to-one pairs (ends the transition window). "
+            "Without --xref-tiers: write only owl:sameAs, no skos:exactMatch."
+        ),
+    )
+    parser.add_argument(
+        "--xref-cache-only",
+        action="store_true",
+        help=(
+            "With --xref-tiers: answer the chemical InChIKey lookups from "
+            "data/cache/xref/ only, without calling UniChem or Wikidata."
+        ),
+    )
+    parser.add_argument(
         "--skip-gene-mapping",
         action="store_true",
         help=(
@@ -150,6 +178,9 @@ def build_config(argv=None):
         ker_assessments=args.ker_assessments,
         aopo_terms=args.aopo_terms,
         obo_iris=args.obo_iris,
+        xref_tiers=args.xref_tiers,
+        emit_legacy_predicates=not args.no_legacy_exactmatch,
+        xref_cache_only=args.xref_cache_only,
         skip_gene_mapping=args.skip_gene_mapping,
         xml_file=Path(args.xml_file) if args.xml_file else None,
     )

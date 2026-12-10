@@ -55,8 +55,16 @@ def download_and_parse_promapping(
     max_retries: int = 3,
     fallback_paths: list | None = None,
     timeout: float = DEFAULT_DOWNLOAD_TIMEOUT,
+    skip_modified_forms: bool = False,
 ) -> dict:
     """Download promapping.txt and parse protein-to-identifier mappings.
+
+    Column 3 of each row (``exact`` or ``is_a``) is returned in
+    ``pro_match_type`` as ``{pr_id: {identifier: type}}``. With
+    ``skip_modified_forms`` (``--xref-tiers``), rows whose column 2 names a
+    modified form (``UniProtKB:P07711, 18-333``) are skipped instead of being cut
+    to the bare accession, so a PR term for a processed form is not linked to
+    the whole protein.
 
     Parameters
     ----------
@@ -170,9 +178,11 @@ def download_and_parse_promapping(
 
     # Parse ---------------------------------------------------------------------
     prodict: dict[str, list[str]] = {}
+    match_type: dict[str, dict[str, str]] = {}
     hgnclist: list[str] = []
     uniprotlist: list[str] = []
     ncbigenelist: list[str] = []
+    skipped_modified = 0
 
     try:
         with open(filepath, "r", encoding="utf-8") as fh:
@@ -183,10 +193,15 @@ def download_and_parse_promapping(
                 key = "pr:" + parts[0][3:]
                 if key not in prolist:
                     continue
+                col = parts[1]
+                kind = parts[2].strip() if len(parts) > 2 else ""
+                if skip_modified_forms and "," in col:
+                    skipped_modified += 1
+                    continue
                 if key not in prodict:
                     prodict[key] = []
 
-                col = parts[1]
+                ident = None
                 if "HGNC:" in col:
                     ident = "hgnc:" + col[5:]
                     prodict[key].append(ident)
@@ -199,6 +214,10 @@ def download_and_parse_promapping(
                     ident = "uniprot:" + col.split(",")[0][10:]
                     prodict[key].append(ident)
                     uniprotlist.append(ident)
+                if ident is not None and kind:
+                    # A pair listed both as exact and as is_a keeps exact.
+                    if match_type.setdefault(key, {}).get(ident) != "exact":
+                        match_type[key][ident] = kind
 
                 if not prodict[key]:
                     del prodict[key]
@@ -211,9 +230,12 @@ def download_and_parse_promapping(
         len(hgnclist) + len(ncbigenelist) + len(uniprotlist),
         len(prodict),
     )
+    if skipped_modified:
+        logger.info("Skipped %d promapping rows for modified protein forms", skipped_modified)
 
     return {
         "prodict": prodict,
+        "pro_match_type": match_type,
         "pro_hgnclist": hgnclist,
         "pro_uniprotlist": uniprotlist,
         "pro_ncbigenelist": ncbigenelist,
