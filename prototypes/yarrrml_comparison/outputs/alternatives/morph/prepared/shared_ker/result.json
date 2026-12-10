@@ -1,0 +1,45 @@
+{
+  "seconds": 3.646,
+  "peak_resident_bytes": 117641216,
+  "peak_resident_mib": 112.19,
+  "peak_private_commit_bytes": 728641536,
+  "peak_private_commit_mib": 694.89,
+  "memory_samples": 120,
+  "exit_code": 0,
+  "pid": 31732,
+  "timed_out": false,
+  "success": true,
+  "log": "outputs\\alternatives\\morph\\prepared\\shared_ker\\mapper.log",
+  "engine": "morph",
+  "case": "shared_ker",
+  "variant": "prepared",
+  "original_input_sha256": "fc8475170ba76d9c75a594c8108f44f880efae50dc6e97f2fb5613fa30ab1e8e",
+  "mapping_sha256": "cdebdb957104f3c3b32a85c64d8b3745d1bf790b162f838123c05ba6deefc09d",
+  "prepared_input_sha256": "88d81fc3671b85694cc3e5d9b50d57d76588b34aa3b0b91cf0452b5595b9f9a9",
+  "preparation": {
+    "seconds": 0.0032,
+    "records": {
+      "aop": 2,
+      "key-event": 2,
+      "key-event-relationship": 1
+    },
+    "prepared_bytes": 9953,
+    "empty_text_elements_omitted": 1,
+    "note": "Resolved IDs, parent links, endpoint attributes, and omission of empty text elements; no HTML cleanup"
+  },
+  "python_triples": 73,
+  "engine_triples": 73,
+  "exact_matches": 73,
+  "missing_triples": 0,
+  "extra_triples": 0,
+  "matches_existing_rmlmapper_output": true,
+  "missing_vs_rmlmapper": 0,
+  "extra_vs_rmlmapper": 0,
+  "inspection": {
+    "missing_nonliteral_statements": 0,
+    "extra_nonliteral_statements": 0,
+    "classified_text_differences": {}
+  },
+  "unclassified_missing_count": 0,
+  "unclassified_extra_count": 0
+}

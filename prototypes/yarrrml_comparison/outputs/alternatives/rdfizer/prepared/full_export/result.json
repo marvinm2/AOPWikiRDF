@@ -1,0 +1,49 @@
+{
+  "seconds": 25.3923,
+  "peak_resident_bytes": 635723776,
+  "peak_resident_mib": 606.27,
+  "peak_private_commit_bytes": 1259888640,
+  "peak_private_commit_mib": 1201.52,
+  "memory_samples": 818,
+  "exit_code": 0,
+  "pid": 34784,
+  "timed_out": false,
+  "success": true,
+  "log": "outputs\\alternatives\\rdfizer\\prepared\\full_export\\mapper.log",
+  "engine": "rdfizer",
+  "case": "full_export",
+  "variant": "prepared",
+  "original_input_sha256": "0ef77cf2b2836b1432cc35f09e822c4661c67f4942eb4385f8569c8fdef50554",
+  "mapping_sha256": "cdebdb957104f3c3b32a85c64d8b3745d1bf790b162f838123c05ba6deefc09d",
+  "prepared_input_sha256": "620c2121af9fbf5fcaa236d26edb263ce47464304eff93dfe1a058fe08a8cb9c",
+  "preparation": {
+    "seconds": 0.868,
+    "records": {
+      "aop": 587,
+      "key-event": 1583,
+      "key-event-relationship": 2336
+    },
+    "prepared_bytes": 50260278,
+    "empty_text_elements_omitted": 6524,
+    "note": "Resolved IDs, parent links, endpoint attributes, and omission of empty text elements; no HTML cleanup"
+  },
+  "python_triples": 73065,
+  "engine_triples": 73065,
+  "exact_matches": 70385,
+  "missing_triples": 2680,
+  "extra_triples": 2680,
+  "matches_existing_rmlmapper_output": false,
+  "missing_vs_rmlmapper": 2567,
+  "extra_vs_rmlmapper": 2567,
+  "inspection": {
+    "missing_nonliteral_statements": 0,
+    "extra_nonliteral_statements": 0,
+    "classified_text_differences": {
+      "html_tags_whitespace_and_line_endings": 2294,
+      "surrounding_whitespace_and_line_endings": 263,
+      "html_tags_and_line_endings": 113
+    }
+  },
+  "unclassified_missing_count": 10,
+  "unclassified_extra_count": 10
+}

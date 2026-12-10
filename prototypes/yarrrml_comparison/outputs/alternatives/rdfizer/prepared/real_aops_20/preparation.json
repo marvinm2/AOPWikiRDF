@@ -1,0 +1,11 @@
+{
+  "seconds": 0.1037,
+  "records": {
+    "aop": 20,
+    "key-event": 194,
+    "key-event-relationship": 195
+  },
+  "prepared_bytes": 6359720,
+  "empty_text_elements_omitted": 482,
+  "note": "Resolved IDs, parent links, endpoint attributes, and omission of empty text elements; no HTML cleanup"
+}
