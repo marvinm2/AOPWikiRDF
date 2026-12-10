@@ -1,0 +1,563 @@
+{
+  "case": "fixture",
+  "python_triples": 66,
+  "yarrrml_triples": 0,
+  "exact_matching_triples": 0,
+  "missing_triples": 66,
+  "extra_triples": 0,
+  "missing_nonliteral_statements": 31,
+  "extra_nonliteral_statements": 0,
+  "classified_text_differences": {},
+  "unclassified_missing": [
+    [
+      "<https://identifiers.org/aop.events/200>",
+      "<http://purl.org/dc/elements/1.1/description>",
+      "\"Description of receptor activation event.\""
+    ],
+    [
+      "<https://identifiers.org/aop.events/200>",
+      "<http://purl.org/dc/elements/1.1/identifier>",
+      "<https://identifiers.org/aop.events/200>"
+    ],
+    [
+      "<https://identifiers.org/aop.events/200>",
+      "<http://purl.org/dc/elements/1.1/source>",
+      "\"AOPWiki\""
+    ],
+    [
+      "<https://identifiers.org/aop.events/200>",
+      "<http://purl.org/dc/elements/1.1/title>",
+      "\"Activation of receptor\""
+    ],
+    [
+      "<https://identifiers.org/aop.events/200>",
+      "<http://purl.org/dc/terms/alternative>",
+      "\"Receptor activation\""
+    ],
+    [
+      "<https://identifiers.org/aop.events/200>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<http://aopkb.org/aop_ontology#KeyEvent>"
+    ],
+    [
+      "<https://identifiers.org/aop.events/200>",
+      "<http://www.w3.org/2000/01/rdf-schema#label>",
+      "\"KE 200\""
+    ],
+    [
+      "<https://identifiers.org/aop.events/200>",
+      "<http://www.w3.org/2000/01/rdf-schema#seeAlso>",
+      "<https://identifiers.org/aop.events/200>"
+    ],
+    [
+      "<https://identifiers.org/aop.events/200>",
+      "<http://xmlns.com/foaf/0.1/page>",
+      "<https://identifiers.org/aop.events/200>"
+    ],
+    [
+      "<https://identifiers.org/aop.events/201>",
+      "<http://purl.org/dc/elements/1.1/description>",
+      "\"Description of cell death.\""
+    ],
+    [
+      "<https://identifiers.org/aop.events/201>",
+      "<http://purl.org/dc/elements/1.1/identifier>",
+      "<https://identifiers.org/aop.events/201>"
+    ],
+    [
+      "<https://identifiers.org/aop.events/201>",
+      "<http://purl.org/dc/elements/1.1/source>",
+      "\"AOPWiki\""
+    ],
+    [
+      "<https://identifiers.org/aop.events/201>",
+      "<http://purl.org/dc/elements/1.1/title>",
+      "\"Cell death\""
+    ],
+    [
+      "<https://identifiers.org/aop.events/201>",
+      "<http://purl.org/dc/terms/alternative>",
+      "\"Apoptosis\""
+    ],
+    [
+      "<https://identifiers.org/aop.events/201>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<http://aopkb.org/aop_ontology#KeyEvent>"
+    ],
+    [
+      "<https://identifiers.org/aop.events/201>",
+      "<http://www.w3.org/2000/01/rdf-schema#label>",
+      "\"KE 201\""
+    ],
+    [
+      "<https://identifiers.org/aop.events/201>",
+      "<http://www.w3.org/2000/01/rdf-schema#seeAlso>",
+      "<https://identifiers.org/aop.events/201>"
+    ],
+    [
+      "<https://identifiers.org/aop.events/201>",
+      "<http://xmlns.com/foaf/0.1/page>",
+      "<https://identifiers.org/aop.events/201>"
+    ],
+    [
+      "<https://identifiers.org/aop.relationships/500>",
+      "<http://aopkb.org/aop_ontology#has_downstream_key_event>",
+      "<https://identifiers.org/aop.events/201>"
+    ],
+    [
+      "<https://identifiers.org/aop.relationships/500>",
+      "<http://aopkb.org/aop_ontology#has_upstream_key_event>",
+      "<https://identifiers.org/aop.events/200>"
+    ],
+    [
+      "<https://identifiers.org/aop.relationships/500>",
+      "<http://purl.org/dc/elements/1.1/description>",
+      "\"Relationship description between KE100 and KE101.\""
+    ],
+    [
+      "<https://identifiers.org/aop.relationships/500>",
+      "<http://purl.org/dc/elements/1.1/identifier>",
+      "<https://identifiers.org/aop.relationships/500>"
+    ],
+    [
+      "<https://identifiers.org/aop.relationships/500>",
+      "<http://purl.org/dc/terms/created>",
+      "\"2020-06-01T00:00:00\""
+    ],
+    [
+      "<https://identifiers.org/aop.relationships/500>",
+      "<http://purl.org/dc/terms/modified>",
+      "\"2024-06-01T00:00:00\""
+    ],
+    [
+      "<https://identifiers.org/aop.relationships/500>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<http://aopkb.org/aop_ontology#KeyEventRelationship>"
+    ],
+    [
+      "<https://identifiers.org/aop.relationships/500>",
+      "<http://www.w3.org/2000/01/rdf-schema#label>",
+      "\"KER 500\""
+    ],
+    [
+      "<https://identifiers.org/aop.relationships/500>",
+      "<http://www.w3.org/2000/01/rdf-schema#seeAlso>",
+      "<https://identifiers.org/aop.relationships/500>"
+    ],
+    [
+      "<https://identifiers.org/aop.relationships/500>",
+      "<http://xmlns.com/foaf/0.1/page>",
+      "<https://identifiers.org/aop.relationships/500>"
+    ],
+    [
+      "<https://identifiers.org/aop/10>",
+      "<http://aopkb.org/aop_ontology#has_adverse_outcome>",
+      "<https://identifiers.org/aop.events/201>"
+    ],
+    [
+      "<https://identifiers.org/aop/10>",
+      "<http://aopkb.org/aop_ontology#has_key_event>",
+      "<https://identifiers.org/aop.events/200>"
+    ],
+    [
+      "<https://identifiers.org/aop/10>",
+      "<http://aopkb.org/aop_ontology#has_key_event>",
+      "<https://identifiers.org/aop.events/201>"
+    ],
+    [
+      "<https://identifiers.org/aop/10>",
+      "<http://aopkb.org/aop_ontology#has_key_event_relationship>",
+      "<https://identifiers.org/aop.relationships/500>"
+    ],
+    [
+      "<https://identifiers.org/aop/10>",
+      "<http://aopkb.org/aop_ontology#has_key_event_relationship_assessment>",
+      "<https://identifiers.org/aop/10#ker_500>"
+    ],
+    [
+      "<https://identifiers.org/aop/10>",
+      "<http://aopkb.org/aop_ontology#has_molecular_initiating_event>",
+      "<https://identifiers.org/aop.events/200>"
+    ],
+    [
+      "<https://identifiers.org/aop/10>",
+      "<http://purl.org/dc/elements/1.1/description>",
+      "\"Background information about this AOP.\""
+    ],
+    [
+      "<https://identifiers.org/aop/10>",
+      "<http://purl.org/dc/elements/1.1/description>",
+      "\"Example adverse outcomes described here.\""
+    ],
+    [
+      "<https://identifiers.org/aop/10>",
+      "<http://purl.org/dc/elements/1.1/description>",
+      "\"Strong chemical evidence.\""
+    ],
+    [
+      "<https://identifiers.org/aop/10>",
+      "<http://purl.org/dc/elements/1.1/identifier>",
+      "<https://identifiers.org/aop/10>"
+    ],
+    [
+      "<https://identifiers.org/aop/10>",
+      "<http://purl.org/dc/elements/1.1/source>",
+      "\"AOPWiki\""
+    ],
+    [
+      "<https://identifiers.org/aop/10>",
+      "<http://purl.org/dc/elements/1.1/title>",
+      "\"Test Adverse Outcome Pathway\""
+    ],
+    [
+      "<https://identifiers.org/aop/10>",
+      "<http://purl.org/dc/terms/abstract>",
+      "\"This is a test abstract for the AOP.\""
+    ],
+    [
+      "<https://identifiers.org/aop/10>",
+      "<http://purl.org/dc/terms/alternative>",
+      "\"Test AOP\""
+    ],
+    [
+      "<https://identifiers.org/aop/10>",
+      "<http://purl.org/dc/terms/created>",
+      "\"2020-01-01T00:00:00\""
+    ],
+    [
+      "<https://identifiers.org/aop/10>",
+      "<http://purl.org/dc/terms/modified>",
+      "\"2024-06-15T12:00:00\""
+    ],
+    [
+      "<https://identifiers.org/aop/10>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<http://aopkb.org/aop_ontology#AdverseOutcomePathway>"
+    ],
+    [
+      "<https://identifiers.org/aop/10>",
+      "<http://www.w3.org/2000/01/rdf-schema#label>",
+      "\"AOP 10\""
+    ],
+    [
+      "<https://identifiers.org/aop/10>",
+      "<http://www.w3.org/2000/01/rdf-schema#seeAlso>",
+      "<https://identifiers.org/aop/10>"
+    ],
+    [
+      "<https://identifiers.org/aop/10>",
+      "<http://xmlns.com/foaf/0.1/page>",
+      "<https://identifiers.org/aop/10>"
+    ],
+    [
+      "<https://identifiers.org/aop/10#ker_500>",
+      "<http://aopkb.org/aop_ontology#assesses_key_event_relationship>",
+      "<https://identifiers.org/aop.relationships/500>"
+    ],
+    [
+      "<https://identifiers.org/aop/10#ker_500>",
+      "<http://aopkb.org/aop_ontology#has_adjacency>",
+      "\"adjacent\""
+    ],
+    [
+      "<https://identifiers.org/aop/10#ker_500>",
+      "<http://aopkb.org/aop_ontology#has_evidence>",
+      "\"Moderate\""
+    ],
+    [
+      "<https://identifiers.org/aop/10#ker_500>",
+      "<http://aopkb.org/aop_ontology#has_quantitative_understanding_level>",
+      "\"Low\""
+    ],
+    [
+      "<https://identifiers.org/aop/10#ker_500>",
+      "<http://purl.org/dc/terms/isPartOf>",
+      "<https://identifiers.org/aop/10>"
+    ],
+    [
+      "<https://identifiers.org/aop/10#ker_500>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<http://aopkb.org/aop_ontology#KeyEventRelationshipAssessment>"
+    ],
+    [
+      "<https://identifiers.org/aop/11>",
+      "<http://purl.org/dc/elements/1.1/description>",
+      "\"Background for ARR AOP.\""
+    ],
+    [
+      "<https://identifiers.org/aop/11>",
+      "<http://purl.org/dc/elements/1.1/identifier>",
+      "<https://identifiers.org/aop/11>"
+    ],
+    [
+      "<https://identifiers.org/aop/11>",
+      "<http://purl.org/dc/elements/1.1/source>",
+      "\"AOPWiki\""
+    ],
+    [
+      "<https://identifiers.org/aop/11>",
+      "<http://purl.org/dc/elements/1.1/title>",
+      "\"ARR-licensed Test AOP\""
+    ],
+    [
+      "<https://identifiers.org/aop/11>",
+      "<http://purl.org/dc/terms/abstract>",
+      "\"Abstract for an AOP still under All Rights Reserved.\""
+    ],
+    [
+      "<https://identifiers.org/aop/11>",
+      "<http://purl.org/dc/terms/alternative>",
+      "\"ARR Test AOP\""
+    ],
+    [
+      "<https://identifiers.org/aop/11>",
+      "<http://purl.org/dc/terms/created>",
+      "\"2026-04-01T00:00:00\""
+    ],
+    [
+      "<https://identifiers.org/aop/11>",
+      "<http://purl.org/dc/terms/modified>",
+      "\"2026-04-15T12:00:00\""
+    ],
+    [
+      "<https://identifiers.org/aop/11>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<http://aopkb.org/aop_ontology#AdverseOutcomePathway>"
+    ],
+    [
+      "<https://identifiers.org/aop/11>",
+      "<http://www.w3.org/2000/01/rdf-schema#label>",
+      "\"AOP 11\""
+    ],
+    [
+      "<https://identifiers.org/aop/11>",
+      "<http://www.w3.org/2000/01/rdf-schema#seeAlso>",
+      "<https://identifiers.org/aop/11>"
+    ],
+    [
+      "<https://identifiers.org/aop/11>",
+      "<http://xmlns.com/foaf/0.1/page>",
+      "<https://identifiers.org/aop/11>"
+    ]
+  ],
+  "unclassified_extra": [],
+  "classes": [
+    {
+      "class": "http://aopkb.org/aop_ontology#AdverseOutcomePathway",
+      "python_subjects": 2,
+      "yarrrml_subjects": 0
+    },
+    {
+      "class": "http://aopkb.org/aop_ontology#KeyEvent",
+      "python_subjects": 2,
+      "yarrrml_subjects": 0
+    },
+    {
+      "class": "http://aopkb.org/aop_ontology#KeyEventRelationship",
+      "python_subjects": 1,
+      "yarrrml_subjects": 0
+    },
+    {
+      "class": "http://aopkb.org/aop_ontology#KeyEventRelationshipAssessment",
+      "python_subjects": 1,
+      "yarrrml_subjects": 0
+    }
+  ],
+  "per_predicate": [
+    {
+      "predicate": "http://aopkb.org/aop_ontology#assesses_key_event_relationship",
+      "python": 1,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 1,
+      "extra": 0
+    },
+    {
+      "predicate": "http://aopkb.org/aop_ontology#has_adjacency",
+      "python": 1,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 1,
+      "extra": 0
+    },
+    {
+      "predicate": "http://aopkb.org/aop_ontology#has_adverse_outcome",
+      "python": 1,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 1,
+      "extra": 0
+    },
+    {
+      "predicate": "http://aopkb.org/aop_ontology#has_downstream_key_event",
+      "python": 1,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 1,
+      "extra": 0
+    },
+    {
+      "predicate": "http://aopkb.org/aop_ontology#has_evidence",
+      "python": 1,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 1,
+      "extra": 0
+    },
+    {
+      "predicate": "http://aopkb.org/aop_ontology#has_key_event",
+      "python": 2,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 2,
+      "extra": 0
+    },
+    {
+      "predicate": "http://aopkb.org/aop_ontology#has_key_event_relationship",
+      "python": 1,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 1,
+      "extra": 0
+    },
+    {
+      "predicate": "http://aopkb.org/aop_ontology#has_key_event_relationship_assessment",
+      "python": 1,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 1,
+      "extra": 0
+    },
+    {
+      "predicate": "http://aopkb.org/aop_ontology#has_molecular_initiating_event",
+      "python": 1,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 1,
+      "extra": 0
+    },
+    {
+      "predicate": "http://aopkb.org/aop_ontology#has_quantitative_understanding_level",
+      "python": 1,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 1,
+      "extra": 0
+    },
+    {
+      "predicate": "http://aopkb.org/aop_ontology#has_upstream_key_event",
+      "python": 1,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 1,
+      "extra": 0
+    },
+    {
+      "predicate": "http://purl.org/dc/elements/1.1/description",
+      "python": 7,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 7,
+      "extra": 0
+    },
+    {
+      "predicate": "http://purl.org/dc/elements/1.1/identifier",
+      "python": 5,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 5,
+      "extra": 0
+    },
+    {
+      "predicate": "http://purl.org/dc/elements/1.1/source",
+      "python": 4,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 4,
+      "extra": 0
+    },
+    {
+      "predicate": "http://purl.org/dc/elements/1.1/title",
+      "python": 4,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 4,
+      "extra": 0
+    },
+    {
+      "predicate": "http://purl.org/dc/terms/abstract",
+      "python": 2,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 2,
+      "extra": 0
+    },
+    {
+      "predicate": "http://purl.org/dc/terms/alternative",
+      "python": 4,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 4,
+      "extra": 0
+    },
+    {
+      "predicate": "http://purl.org/dc/terms/created",
+      "python": 3,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 3,
+      "extra": 0
+    },
+    {
+      "predicate": "http://purl.org/dc/terms/isPartOf",
+      "python": 1,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 1,
+      "extra": 0
+    },
+    {
+      "predicate": "http://purl.org/dc/terms/modified",
+      "python": 3,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 3,
+      "extra": 0
+    },
+    {
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "python": 6,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 6,
+      "extra": 0
+    },
+    {
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "python": 5,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 5,
+      "extra": 0
+    },
+    {
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+      "python": 5,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 5,
+      "extra": 0
+    },
+    {
+      "predicate": "http://xmlns.com/foaf/0.1/page",
+      "python": 5,
+      "yarrrml": 0,
+      "exact_matches": 0,
+      "missing": 5,
+      "extra": 0
+    }
+  ],
+  "text_differences": [],
+  "compiler_log_bytes": 60,
+  "mapper_log_bytes": 2892
+}

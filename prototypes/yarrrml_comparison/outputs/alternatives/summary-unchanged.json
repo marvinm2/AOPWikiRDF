@@ -1,0 +1,58 @@
+[
+  {
+    "seconds": 5.5509,
+    "peak_resident_bytes": 117518336,
+    "peak_resident_mib": 112.07,
+    "peak_private_commit_bytes": 728358912,
+    "peak_private_commit_mib": 694.62,
+    "memory_samples": 183,
+    "exit_code": 1,
+    "pid": 26740,
+    "timed_out": false,
+    "success": false,
+    "log": "outputs\\alternatives\\morph\\unchanged\\fixture\\mapper.log",
+    "engine": "morph",
+    "case": "fixture",
+    "variant": "unchanged",
+    "python_triples": 66,
+    "engine_triples": 0,
+    "exact_matches": 0,
+    "missing_triples": 66,
+    "extra_triples": 0,
+    "inspection": {
+      "missing_nonliteral_statements": 31,
+      "extra_nonliteral_statements": 0,
+      "classified_text_differences": {}
+    },
+    "unclassified_missing_count": 66,
+    "unclassified_extra_count": 0
+  },
+  {
+    "seconds": 2.964,
+    "peak_resident_bytes": 104919040,
+    "peak_resident_mib": 100.06,
+    "peak_private_commit_bytes": 726396928,
+    "peak_private_commit_mib": 692.75,
+    "memory_samples": 98,
+    "exit_code": 1,
+    "pid": 18000,
+    "timed_out": false,
+    "success": false,
+    "log": "outputs\\alternatives\\rdfizer\\unchanged\\fixture\\mapper.log",
+    "engine": "rdfizer",
+    "case": "fixture",
+    "variant": "unchanged",
+    "python_triples": 66,
+    "engine_triples": 0,
+    "exact_matches": 0,
+    "missing_triples": 66,
+    "extra_triples": 0,
+    "inspection": {
+      "missing_nonliteral_statements": 31,
+      "extra_nonliteral_statements": 0,
+      "classified_text_differences": {}
+    },
+    "unclassified_missing_count": 66,
+    "unclassified_extra_count": 0
+  }
+]

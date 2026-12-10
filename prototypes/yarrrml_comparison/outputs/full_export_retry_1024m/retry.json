@@ -1,0 +1,72 @@
+{
+  "case": "full_export_retry_1024m",
+  "input_bytes": 49642635,
+  "input_sha256": "0ef77cf2b2836b1432cc35f09e822c4661c67f4942eb4385f8569c8fdef50554",
+  "entities": {
+    "aop": 587,
+    "key-event": 1583,
+    "key-event-relationship": 2336
+  },
+  "mapping_sha256": "532c8e3468fe7e55a122b0806128909e49280fb060ad9f29b1068e611b4b5b3a",
+  "java_maximum_heap_mib": 1024,
+  "timeout_seconds": 900,
+  "scope": "All mappings currently implemented in mapping.yarrrml.yml; BERN2 and other enrichment disabled",
+  "status": "converted_and_compared",
+  "python": {
+    "seconds": 2.8437,
+    "peak_resident_bytes": 302387200,
+    "peak_resident_mib": 288.38,
+    "peak_private_commit_bytes": 923865088,
+    "peak_private_commit_mib": 881.07,
+    "memory_samples": 94,
+    "exit_code": 0,
+    "pid": 8896,
+    "timed_out": false,
+    "success": true,
+    "log": "outputs\\full_export_retry_1024m\\python.log"
+  },
+  "compile": {
+    "seconds": 0.3571,
+    "peak_resident_bytes": 56152064,
+    "peak_resident_mib": 53.55,
+    "peak_private_commit_bytes": 72396800,
+    "peak_private_commit_mib": 69.04,
+    "memory_samples": 12,
+    "exit_code": 0,
+    "pid": 29116,
+    "timed_out": false,
+    "success": true,
+    "log": "outputs\\full_export_retry_1024m\\compiler.log"
+  },
+  "rmlmapper": {
+    "seconds": 436.1315,
+    "peak_resident_bytes": 1301450752,
+    "peak_resident_mib": 1241.16,
+    "peak_private_commit_bytes": 1372094464,
+    "peak_private_commit_mib": 1308.53,
+    "memory_samples": 13711,
+    "exit_code": 0,
+    "pid": 27824,
+    "timed_out": false,
+    "success": true,
+    "log": "outputs\\full_export_retry_1024m\\mapper.log"
+  },
+  "comparison": {
+    "python_full_triples": 134267,
+    "python_scoped_triples": 73065,
+    "yarrrml_triples": 73065,
+    "missing_triples": 2416,
+    "extra_triples": 2416,
+    "exact_matches": 70649,
+    "graph_equal": false
+  },
+  "inspection": {
+    "missing_nonliteral_statements": 0,
+    "extra_nonliteral_statements": 0,
+    "classified_text_differences": {
+      "html_tags_and_line_endings": 2416
+    },
+    "unclassified_missing": [],
+    "unclassified_extra": []
+  }
+}

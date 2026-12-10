@@ -1,0 +1,123 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ns1: <http://aopkb.org/aop_ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://identifiers.org/aop/1#ker_158> a ns1:KeyEventRelationshipAssessment ;
+    ns1:assesses_key_event_relationship <https://identifiers.org/aop.relationships/158> ;
+    ns1:has_adjacency "adjacent" ;
+    ns1:has_evidence "High" ;
+    ns1:has_quantitative_understanding_level "Not Specified" ;
+    dcterms:isPartOf <https://identifiers.org/aop/1> .
+
+<https://identifiers.org/aop/1#ker_324> a ns1:KeyEventRelationshipAssessment ;
+    ns1:assesses_key_event_relationship <https://identifiers.org/aop.relationships/324> ;
+    ns1:has_adjacency "adjacent" ;
+    ns1:has_evidence "Moderate" ;
+    ns1:has_quantitative_understanding_level "Not Specified" ;
+    dcterms:isPartOf <https://identifiers.org/aop/1> .
+
+<https://identifiers.org/aop/1#ker_69> a ns1:KeyEventRelationshipAssessment ;
+    ns1:assesses_key_event_relationship <https://identifiers.org/aop.relationships/69> ;
+    ns1:has_adjacency "adjacent" ;
+    ns1:has_evidence "Moderate" ;
+    ns1:has_quantitative_understanding_level "Not Specified" ;
+    dcterms:isPartOf <https://identifiers.org/aop/1> .
+
+<https://identifiers.org/aop.relationships/158> a ns1:KeyEventRelationship ;
+    rdfs:label "KER 158" ;
+    ns1:has_downstream_key_event <https://identifiers.org/aop.events/334> ;
+    ns1:has_upstream_key_event <https://identifiers.org/aop.events/142> ;
+    dc:identifier <https://identifiers.org/aop.relationships/158> ;
+    dcterms:created "2016-11-29T18:41:33" ;
+    dcterms:modified "2016-12-03T16:37:55" ;
+    rdfs:seeAlso <https://identifiers.org/aop.relationships/158> ;
+    foaf:page <https://identifiers.org/aop.relationships/158> .
+
+<https://identifiers.org/aop.relationships/324> a ns1:KeyEventRelationship ;
+    rdfs:label "KER 324" ;
+    ns1:has_downstream_key_event <https://identifiers.org/aop.events/57> ;
+    ns1:has_upstream_key_event <https://identifiers.org/aop.events/294> ;
+    dc:identifier <https://identifiers.org/aop.relationships/324> ;
+    dcterms:created "2016-11-29T18:41:33" ;
+    dcterms:modified "2016-12-03T16:37:56" ;
+    rdfs:seeAlso <https://identifiers.org/aop.relationships/324> ;
+    foaf:page <https://identifiers.org/aop.relationships/324> .
+
+<https://identifiers.org/aop.relationships/69> a ns1:KeyEventRelationship ;
+    rdfs:label "KER 69" ;
+    ns1:has_downstream_key_event <https://identifiers.org/aop.events/142> ;
+    ns1:has_upstream_key_event <https://identifiers.org/aop.events/57> ;
+    dc:identifier <https://identifiers.org/aop.relationships/69> ;
+    dcterms:created "2016-11-29T18:41:33" ;
+    dcterms:modified "2016-12-03T16:37:54" ;
+    rdfs:seeAlso <https://identifiers.org/aop.relationships/69> ;
+    foaf:page <https://identifiers.org/aop.relationships/69> .
+
+<https://identifiers.org/aop.events/142> a ns1:KeyEvent ;
+    rdfs:label "KE 142" ;
+    dc:identifier <https://identifiers.org/aop.events/142> ;
+    dc:source "AOPWiki" ;
+    dc:title "Hyperplasia, Hyperplasia" ;
+    dcterms:alternative "Hyperplasia, Hyperplasia" ;
+    rdfs:seeAlso <https://identifiers.org/aop.events/142> ;
+    foaf:page <https://identifiers.org/aop.events/142> .
+
+<https://identifiers.org/aop.events/294> a ns1:KeyEvent ;
+    rdfs:label "KE 294" ;
+    dc:identifier <https://identifiers.org/aop.events/294> ;
+    dc:source "AOPWiki" ;
+    dc:title "N/A, Unknown" ;
+    dcterms:alternative "N/A, Unknown" ;
+    rdfs:seeAlso <https://identifiers.org/aop.events/294> ;
+    foaf:page <https://identifiers.org/aop.events/294> .
+
+<https://identifiers.org/aop.events/334> a ns1:KeyEvent ;
+    rdfs:label "KE 334" ;
+    dc:identifier <https://identifiers.org/aop.events/334> ;
+    dc:source "AOPWiki" ;
+    dc:title "Promotion, Hepatocelluar carcinoma" ;
+    dcterms:alternative "Promotion, Hepatocelluar carcinoma" ;
+    rdfs:seeAlso <https://identifiers.org/aop.events/334> ;
+    foaf:page <https://identifiers.org/aop.events/334> .
+
+<https://identifiers.org/aop.events/57> a ns1:KeyEvent ;
+    rdfs:label "KE 57" ;
+    dc:identifier <https://identifiers.org/aop.events/57> ;
+    dc:source "AOPWiki" ;
+    dc:title "Proliferation, Cell proliferation in the absence of cytotoxicity" ;
+    dcterms:alternative "Proliferation, Cell proliferation in the absence of cytotoxicity" ;
+    rdfs:seeAlso <https://identifiers.org/aop.events/57> ;
+    foaf:page <https://identifiers.org/aop.events/57> .
+
+<https://identifiers.org/aop/1> a ns1:AdverseOutcomePathway ;
+    rdfs:label "AOP 1" ;
+    ns1:has_adverse_outcome <https://identifiers.org/aop.events/334> ;
+    ns1:has_key_event <https://identifiers.org/aop.events/142>,
+        <https://identifiers.org/aop.events/294>,
+        <https://identifiers.org/aop.events/334>,
+        <https://identifiers.org/aop.events/57> ;
+    ns1:has_key_event_relationship <https://identifiers.org/aop.relationships/158>,
+        <https://identifiers.org/aop.relationships/324>,
+        <https://identifiers.org/aop.relationships/69> ;
+    ns1:has_key_event_relationship_assessment <https://identifiers.org/aop/1#ker_158>,
+        <https://identifiers.org/aop/1#ker_324>,
+        <https://identifiers.org/aop/1#ker_69> ;
+    ns1:has_molecular_initiating_event <https://identifiers.org/aop.events/294> ;
+    dc:identifier <https://identifiers.org/aop/1> ;
+    dc:source "AOPWiki" ;
+    dc:title "Uncharacterized liver damage leading to hepatocellular carcinoma" ;
+    dcterms:abstract """1,4-Dioxane (also called dioxane) is a semi-volatile, colorless liquid with a faint sweet odor, produced in large amounts (1-10 million pounds in 1994, 1998, and 2002) in the United States.[1] For many years, it was primarily used as a stabilizer for 1,1,1-trichloroethane transport and storage, but that use is being phased out. It is also used as a solvent in the manufacture of household products such as detergents, soaps, lotions, shampoos, and cosmetics, in a variety of food manufacturing and food packaging processes, and is also used as a solvent in the manufacture of  lacquers, paints, varnishes, waxes, resins, etc. 1,4-dioxane is water soluble and readily leaches into groundwater; thus,it has a high potential for entering the environment. Dioxane has affected groundwater supplies in many areas.\r
+1,4-Dioxane has been classified by IARC as a Group 2N carcinogen, meaning that it is reasonably anticipated to be a human carcinogen based on sufficient evidence of carcinogenicity in experimental animals.[2] The United States Environmental Protection Agency classifies dioxane as a probable human carcinogen.[3] The compound has an LD50 of 5170 mg/kg.[4]  \r
+1,4-dioxane is absorbed rapidly following inhalation or oral exposure, with much less absorption occurring  through skin contact. Toxicology data for exposure to 1,4-dioxane in humans is limited to a few inhalation exposure studies; no human data is available for oral or dermal exposures. The inhalation studies show that breathing 1,4-dioxane vapor for short periods of time causes irritation to the eyes, nose and throat, and that exposure to large amounts of 1,4-dioxane may cause kidney and liver damage. Accidental exposure of workers to high concentrations (unspecified) of 1,4-dioxane (via inhalation and dermal contact) have resulted in several deaths and the symptoms associated with those deaths suggest adverse nervous system effects and kidney toxicity. Studies in humans found no conclusive evidence for a causal link between occupational exposure to dioxane and increased risk for cancer; however, only two studies were available and these were limited by small cohort size and a small number of reported cancer cases.[5,6] \r
+All exposure routes have been studied and described in animals. The majority of these studies have been subchronic and chronic studies of exposure to 1,4-dioxane administered in drinking water where oral exposure induced squamous cell carcinomas in the nasal turbinates and hepatocellular carcinomas in rats of both sexes, and increased the incidence of hepatocellular carcinomas in mice of both sexes. Liver and kidney toxicity were the primary noncancer health effects of subchronic and chronic oral exposure to 1,4-dioxane in animals. \r
+There are only two subchronic inhalation studies and two chronic inhalation studies in animals.  Inhalation exposure induced hepatocellular carcinomas in rats of both sexes. Liver and nasal toxicity are the primary noncancer health effects associated with inhalation exposure. \r
+An oral reference dose (RfD) has been established at 0.03 mg/kg-day, with an overall confidence of medium. The oral cancer slope factor (CSF) is 0.10 (mg/kg-day)-1. The inhalation reference concentration (RfC) is 0.03 mg/m3, also with an overall confidence of medium. The IUR is 5 x 10-6 (g/m3 -1.\r
+""" ;
+    dcterms:alternative "Liver damage and hepatocellular carcinoma" ;
+    dcterms:created "2016-11-29T18:41:15" ;
+    dcterms:modified "2023-04-29T16:02:54" ;
+    rdfs:seeAlso <https://identifiers.org/aop/1> ;
+    foaf:page <https://identifiers.org/aop/1> .
+

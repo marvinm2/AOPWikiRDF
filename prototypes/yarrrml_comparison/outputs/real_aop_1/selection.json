@@ -1,0 +1,22 @@
+{
+  "method": "Deterministic varied sample; not a random or statistically representative sample",
+  "source": "data/compat-golden/aop-wiki-xml-2026-06-18.gz",
+  "selected_aops": [
+    {
+      "public_id": "1",
+      "internal_id": "1104b517-0d19-49fc-9a4a-391a1527efac",
+      "ke_links": 4,
+      "ker_links": 3,
+      "shared_kers": 0,
+      "text_characters": 6360,
+      "missing_abstract": false,
+      "missing_background": true,
+      "applicability_records": 1,
+      "biological_event_records": 3,
+      "selection_reasons": [
+        "previously tested AOP",
+        "spread across public IDs"
+      ]
+    }
+  ]
+}

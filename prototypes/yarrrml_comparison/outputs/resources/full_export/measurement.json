@@ -1,0 +1,55 @@
+{
+  "case": "full_export",
+  "input_bytes": 49642635,
+  "input_sha256": "0ef77cf2b2836b1432cc35f09e822c4661c67f4942eb4385f8569c8fdef50554",
+  "entities": {
+    "aop": 587,
+    "key-event": 1583,
+    "key-event-relationship": 2336
+  },
+  "compile": {
+    "seconds": 0.2569,
+    "peak_resident_bytes": 56119296,
+    "peak_resident_mib": 53.52,
+    "peak_private_commit_bytes": 72548352,
+    "peak_private_commit_mib": 69.19,
+    "memory_samples": 9,
+    "exit_code": 0,
+    "pid": 13436,
+    "timed_out": false,
+    "success": true,
+    "log": "outputs\\resources\\full_export\\compiler.log"
+  },
+  "runs": {
+    "python": [
+      {
+        "seconds": 2.5512,
+        "peak_resident_bytes": 302387200,
+        "peak_resident_mib": 288.38,
+        "peak_private_commit_bytes": 923955200,
+        "peak_private_commit_mib": 881.15,
+        "memory_samples": 84,
+        "exit_code": 0,
+        "pid": 33944,
+        "timed_out": false,
+        "success": true,
+        "log": "outputs\\resources\\full_export\\python-1.log"
+      }
+    ],
+    "rmlmapper": [
+      {
+        "seconds": 240.0677,
+        "peak_resident_bytes": 704118784,
+        "peak_resident_mib": 671.5,
+        "peak_private_commit_bytes": 769093632,
+        "peak_private_commit_mib": 733.46,
+        "memory_samples": 7743,
+        "exit_code": 1,
+        "pid": 26420,
+        "timed_out": true,
+        "success": false,
+        "log": "outputs\\resources\\full_export\\rmlmapper-1.log"
+      }
+    ]
+  }
+}

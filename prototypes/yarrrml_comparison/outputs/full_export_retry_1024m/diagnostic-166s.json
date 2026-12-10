@@ -1,0 +1,20 @@
+{
+  "source": "Read-only jcmd GC.heap_info and Thread.print sample from the running retry",
+  "elapsed_seconds": 166.01,
+  "main_thread_cpu_seconds": 143.23438,
+  "main_thread_state": "RUNNABLE",
+  "heap_used_kib": 483727,
+  "heap_committed_kib": 746496,
+  "maximum_heap_mib": 1024,
+  "main_thread_stack_excerpt": [
+    "net.sf.saxon.sxpath.XPathExpression.createDynamicContext",
+    "net.sf.saxon.s9api.XPathCompiler.evaluate",
+    "be.ugent.idlab.knows.dataio.record.XMLRecord.get",
+    "be.ugent.rml.extractor.ReferenceExtractor.extract",
+    "be.ugent.rml.functions.StaticMultipleRecordsFunctionExecutor.execute",
+    "be.ugent.rml.Executor.getIRIsWithTrueCondition",
+    "be.ugent.rml.Executor.getIRIsWithConditions",
+    "be.ugent.rml.Executor.generatePredicateObjectsForSubjects"
+  ],
+  "interpretation_limit": "One instantaneous sample identifies active XPath/join evaluation at that moment; it does not establish the overall bottleneck or timeout cause."
+}

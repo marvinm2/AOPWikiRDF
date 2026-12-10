@@ -1,0 +1,232 @@
+{
+  "case": "legacy_attributes",
+  "python_triples": 66,
+  "yarrrml_triples": 66,
+  "exact_matching_triples": 66,
+  "missing_triples": 0,
+  "extra_triples": 0,
+  "missing_nonliteral_statements": 0,
+  "extra_nonliteral_statements": 0,
+  "classified_text_differences": {},
+  "unclassified_missing": [],
+  "unclassified_extra": [],
+  "classes": [
+    {
+      "class": "http://aopkb.org/aop_ontology#AdverseOutcomePathway",
+      "python_subjects": 2,
+      "yarrrml_subjects": 2
+    },
+    {
+      "class": "http://aopkb.org/aop_ontology#KeyEvent",
+      "python_subjects": 2,
+      "yarrrml_subjects": 2
+    },
+    {
+      "class": "http://aopkb.org/aop_ontology#KeyEventRelationship",
+      "python_subjects": 1,
+      "yarrrml_subjects": 1
+    },
+    {
+      "class": "http://aopkb.org/aop_ontology#KeyEventRelationshipAssessment",
+      "python_subjects": 1,
+      "yarrrml_subjects": 1
+    }
+  ],
+  "per_predicate": [
+    {
+      "predicate": "http://aopkb.org/aop_ontology#assesses_key_event_relationship",
+      "python": 1,
+      "yarrrml": 1,
+      "exact_matches": 1,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://aopkb.org/aop_ontology#has_adjacency",
+      "python": 1,
+      "yarrrml": 1,
+      "exact_matches": 1,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://aopkb.org/aop_ontology#has_adverse_outcome",
+      "python": 1,
+      "yarrrml": 1,
+      "exact_matches": 1,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://aopkb.org/aop_ontology#has_downstream_key_event",
+      "python": 1,
+      "yarrrml": 1,
+      "exact_matches": 1,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://aopkb.org/aop_ontology#has_evidence",
+      "python": 1,
+      "yarrrml": 1,
+      "exact_matches": 1,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://aopkb.org/aop_ontology#has_key_event",
+      "python": 2,
+      "yarrrml": 2,
+      "exact_matches": 2,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://aopkb.org/aop_ontology#has_key_event_relationship",
+      "python": 1,
+      "yarrrml": 1,
+      "exact_matches": 1,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://aopkb.org/aop_ontology#has_key_event_relationship_assessment",
+      "python": 1,
+      "yarrrml": 1,
+      "exact_matches": 1,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://aopkb.org/aop_ontology#has_molecular_initiating_event",
+      "python": 1,
+      "yarrrml": 1,
+      "exact_matches": 1,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://aopkb.org/aop_ontology#has_quantitative_understanding_level",
+      "python": 1,
+      "yarrrml": 1,
+      "exact_matches": 1,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://aopkb.org/aop_ontology#has_upstream_key_event",
+      "python": 1,
+      "yarrrml": 1,
+      "exact_matches": 1,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://purl.org/dc/elements/1.1/description",
+      "python": 7,
+      "yarrrml": 7,
+      "exact_matches": 7,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://purl.org/dc/elements/1.1/identifier",
+      "python": 5,
+      "yarrrml": 5,
+      "exact_matches": 5,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://purl.org/dc/elements/1.1/source",
+      "python": 4,
+      "yarrrml": 4,
+      "exact_matches": 4,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://purl.org/dc/elements/1.1/title",
+      "python": 4,
+      "yarrrml": 4,
+      "exact_matches": 4,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://purl.org/dc/terms/abstract",
+      "python": 2,
+      "yarrrml": 2,
+      "exact_matches": 2,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://purl.org/dc/terms/alternative",
+      "python": 4,
+      "yarrrml": 4,
+      "exact_matches": 4,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://purl.org/dc/terms/created",
+      "python": 3,
+      "yarrrml": 3,
+      "exact_matches": 3,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://purl.org/dc/terms/isPartOf",
+      "python": 1,
+      "yarrrml": 1,
+      "exact_matches": 1,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://purl.org/dc/terms/modified",
+      "python": 3,
+      "yarrrml": 3,
+      "exact_matches": 3,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "python": 6,
+      "yarrrml": 6,
+      "exact_matches": 6,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "python": 5,
+      "yarrrml": 5,
+      "exact_matches": 5,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+      "python": 5,
+      "yarrrml": 5,
+      "exact_matches": 5,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "predicate": "http://xmlns.com/foaf/0.1/page",
+      "python": 5,
+      "yarrrml": 5,
+      "exact_matches": 5,
+      "missing": 0,
+      "extra": 0
+    }
+  ],
+  "text_differences": [],
+  "compiler_log_bytes": 0,
+  "mapper_log_bytes": 0
+}
