@@ -596,13 +596,27 @@ PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
 SELECT ?aop WHERE { ?aop aopo:has_oecd_status AOPO:0300036 }  # WPHA/WNT endorsed
 ```
 
-### AOPO PURLs only (`--obo-iris`)
+### Which vocabulary the assertion layer carries (`--vocabulary`)
 
-`--obo-iris` (requires `--aopo-terms`, **off in the weekly build**) rewrites the finished main file so
-that `http://aopkb.org/aop_ontology#` does not occur in it at all: every `aopo:` IRI becomes the AOPO
-OBO PURL it stands for, per `vocab/aopo-terms.tsv` (`src/aopwiki_rdf/rdf/obo_iris.py`). It breaks
-every query written for the `aopo:` names, so it is switched on in one release once the dashboard,
-the SNORQL library, the aop-mcp server and the other consumers are ported.
+AOP-Wiki RDF asserts its predicates and classes in `http://aopkb.org/aop_ontology#`, the namespace
+AOPO was first published in, while the AOPO terms the values now use are OBO PURLs. `--vocabulary`
+(anything but `legacy` requires `--aopo-terms`) chooses which of the two the assertion layer carries:
+
+| mode | the assertion layer | in the weekly build |
+|---|---|---|
+| `legacy` | the `aopo:` names only, as every release so far | **the default** |
+| `aopo` | the AOPO PURLs only; `http://aopkb.org/aop_ontology#` does not occur | off |
+| `both` | the AOPO assertion beside the legacy one, for the transition window | off, next |
+
+`--obo-iris` is the older spelling of `--vocabulary aopo`. The rewrite runs on the finished main file
+rather than in the writer, because the parser holds the `aopo:` names as dictionary keys that the
+writer emits verbatim (`src/aopwiki_rdf/rdf/obo_iris.py`); one table, `vocab/aopo-terms.tsv`, decides
+every IRI in either mode.
+
+#### `aopo`: the PURLs replace the names
+
+Every `aopo:` IRI becomes the AOPO OBO PURL it stands for. It breaks every query written for the
+`aopo:` names, so it is reached through the `both` window below rather than switched on by itself.
 
 * The readable names map through the registry's `emitted_iri` column (`aopo:has_key_event` →
   `AOPO:0100031`, `aopo:KeyEvent` → `AOPO:0000105`).
@@ -623,15 +637,42 @@ the SNORQL library, the aop-mcp server and the other consumers are ported.
   lost: `"TAIR:AT5G64350"` as a biological object. The run reports all of these.
 * An `aopo:` IRI that neither column covers stops the run.
 
-On the 2026-12-08 export (weekly flags plus `--aopo-terms --obo-iris`, no gene labels): 218,343 →
-211,910 triples, 201 old declarations replaced by 59 AOPO declarations. The SHACL shapes in `shapes/`
-still target the `aopo:` names and need the same mapping before they can validate such a file.
+On the 2026-12-08 export (weekly flags plus `--aopo-terms --vocabulary aopo`, no gene labels):
+218,343 → 211,910 triples, 201 old declarations replaced by 59 AOPO declarations. The SHACL shapes in
+`shapes/` still target the `aopo:` names, so such a file validates against `shapes-obo/` instead
+(generated from `shapes/` by `scripts/generate_obo_shapes.py`; `run_shacl_validation.py --obo-iris`).
 
 ```sparql
-# the same query on an --obo-iris build
+# the same query on a --vocabulary aopo build
 PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
 SELECT ?aop WHERE { ?aop AOPO:0100058 AOPO:0300036 }  # has OECD status: WPHA/WNT endorsed
 ```
+
+#### `both`: the AOPO assertion beside the legacy one
+
+The switch from one vocabulary to the other is a transition window, not a single release: for a
+number of weekly builds the file says everything twice, so a consumer can be ported when it suits it
+and both kinds of query work meanwhile, without a reasoner. This is the shape the
+`skos:exactMatch`-beside-`skos:closeMatch` window uses for cross-references.
+
+* Everything the file already said stays, declarations and `owl:equivalentProperty` lines included.
+  Each triple that names an `aopo:` term as its predicate or its object gains a second triple on the
+  AOPO term; the declarations of the old names are not mirrored, since each already carries its
+  equivalence line.
+* **Nothing is dropped.** A literal sitting on what is an object property in AOPO stays on its legacy
+  predicate and only the mirror is skipped: the 1,130 `aopo:hasAction` strings, the 219 AOP
+  weight-of-evidence summaries, 7 `"NOCAS"` chemicals, 3 `"N/A"`/`"TAIR:AT5G64350"` objects. This is
+  the one thing `aopo` mode cannot do, and the reason the window exists.
+* The twin spellings collapse: `hasAction` and `has_action` are one AOPO property, so the second of
+  the pair mirrors onto a triple that is already there.
+* `AOPO:` is declared beside `aopo:` in the SHACL prefix declarations of the service description.
+* An `aopo:` IRI that the registry does not cover stops the run, in this mode as in the other.
+
+On the same export: 218,343 → 303,782 triples (+85,439) — 85,264 AOPO assertions beside the legacy
+ones, 5,045 twin mirrors collapsed, 172 declaration lines for 59 AOPO terms, and 3 for the prefix.
+The legacy layer is untouched to the triple: 48 predicates with 73,076 triples and 10 classes with
+18,592 `rdf:type` triples, exactly as in a `legacy` build. Such a file conforms against **both**
+`shapes/` and `shapes-obo/`.
 
 ## Entity Relationship Diagram
 
