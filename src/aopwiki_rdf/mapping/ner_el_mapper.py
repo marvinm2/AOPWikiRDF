@@ -16,6 +16,7 @@ Feasibility evidence: `prototypes/ner_el_spike/REPORT.md` (May 2026 spike).
 import hashlib
 import json
 import logging
+import os
 import re
 import time
 from dataclasses import dataclass, field
@@ -57,6 +58,27 @@ class NerResult:
 # hosted API returns truncated JSON past ~5170 characters of response. Splitting
 # the input at sentence boundaries keeps each call's response well under that.
 _BERN2_CHUNK_CHARS = 1500
+
+# Circuit breaker for the hosted BERN2 API. One failed call costs up to
+# ``max_retries`` x ``timeout`` (3 x 120 s), and nothing else stopped the run from
+# calling a server that is down: on 2026-12-13 BERN2 dropped every connection and
+# the weekly generation ran into the 90-minute job limit. After this many failed
+# calls in a row (each with its retries used up) BERN2 is skipped for the rest of
+# the process: every later call returns an ``_error`` at once, so those texts take
+# the regex fallback and are counted as degraded, as for any other BERN2 error.
+# Any successful call resets the count. Override with BERN2_BREAKER_THRESHOLD.
+_BERN2_BREAKER_THRESHOLD = int(os.environ.get("BERN2_BREAKER_THRESHOLD", "3"))
+_bern2_breaker = {"consecutive_failures": 0, "open": False, "last_error": ""}
+
+
+def reset_bern2_breaker() -> None:
+    """Close the BERN2 circuit breaker (start of a run, and between tests)."""
+    _bern2_breaker.update(consecutive_failures=0, open=False, last_error="")
+
+
+def bern2_breaker_open() -> bool:
+    """True once BERN2 has been given up on for this process."""
+    return bool(_bern2_breaker["open"])
 
 
 # ---------------------------------------------------------------------------
@@ -300,16 +322,38 @@ def _bern2_post(text: str, url: str, timeout: int, max_retries: int = 3) -> dict
     """
     if not url:
         return {"_error": "BERN2 not called (cache-only run)"}
+    if _bern2_breaker["open"]:
+        return {"_error": f"BERN2 skipped (circuit open after "
+                          f"{_BERN2_BREAKER_THRESHOLD} failed calls: "
+                          f"{_bern2_breaker['last_error']})"}
     last_error = "unknown"
+    server_down = False
     for attempt in range(max_retries):
         try:
             r = requests.post(url, json={"text": text}, timeout=timeout)
             r.raise_for_status()
-            return _loads_bern2(r.text)
+            data = _loads_bern2(r.text)
+            _bern2_breaker["consecutive_failures"] = 0
+            return data
         except (requests.RequestException, json.JSONDecodeError) as e:
             last_error = str(e)
+            # JSON cut off mid-document is BERN2's known truncation of long
+            # answers (query_bern2 then chunks the text), not an outage. A
+            # connection error, HTTP error or empty body is.
+            server_down = not (isinstance(e, json.JSONDecodeError) and e.pos > 0)
             if attempt < max_retries - 1:
                 time.sleep(2 ** attempt)
+    if not server_down:
+        return {"_error": last_error}
+    _bern2_breaker["consecutive_failures"] += 1
+    _bern2_breaker["last_error"] = last_error[:200]
+    if _bern2_breaker["consecutive_failures"] >= _BERN2_BREAKER_THRESHOLD:
+        _bern2_breaker["open"] = True
+        # WARNING, not ERROR: the run's one ERROR is the degraded summary.
+        logger.warning(
+            "BERN2 failed %d calls in a row (last: %s); skipping it for the rest "
+            "of this run, remaining texts use the regex fallback",
+            _bern2_breaker["consecutive_failures"], _bern2_breaker["last_error"])
     return {"_error": last_error}
 
 
