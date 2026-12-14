@@ -1560,6 +1560,12 @@ chebi:34911 a cheminf:000407 ;
     dc:source "ChEBI" ;
     cheminf:000407 "34911" .
 
+chebi:34936 a cheminf:000407 ;
+    rdfs:label "N-(3,4-Dichlorophenyl)propanamide" ;
+    dc:identifier "chebi:34936" ;
+    dc:source "ChEBI" ;
+    cheminf:000407 "34936" .
+
 chebi:35018 a cheminf:000407 ;
     rdfs:label "17beta-Trenbolone" ;
     dc:identifier "chebi:35018" ;
@@ -3299,6 +3305,12 @@ chembl.compound:CHEMBL1214186 a cheminf:000412 ;
     dc:identifier "chembl.compound:CHEMBL1214186" ;
     dc:source "ChEMBL" ;
     cheminf:000412 "CHEMBL1214186" .
+
+chembl.compound:CHEMBL1222498 a cheminf:000412 ;
+    rdfs:label "N-(3,4-Dichlorophenyl)propanamide" ;
+    dc:identifier "chembl.compound:CHEMBL1222498" ;
+    dc:source "ChEMBL" ;
+    cheminf:000412 "CHEMBL1222498" .
 
 chembl.compound:CHEMBL1232313 a cheminf:000412 ;
     rdfs:label "L-Domoic acid" ;
@@ -6989,6 +7001,12 @@ chemspider:46739 a cheminf:000405 ;
     dc:identifier "chemspider:46739" ;
     dc:source "ChemSpider" ;
     cheminf:000405 "46739" .
+
+chemspider:4764 a cheminf:000405 ;
+    rdfs:label "N-(3,4-Dichlorophenyl)propanamide" ;
+    dc:identifier "chemspider:4764" ;
+    dc:source "ChemSpider" ;
+    cheminf:000405 "4764" .
 
 chemspider:4859 a cheminf:000405 ;
     rdfs:label "Raloxifene" ;
@@ -12333,6 +12351,12 @@ hmdb:HMDB0256790 a cheminf:000408 ;
     dc:source "HMDB" ;
     cheminf:000408 "HMDB0256790" .
 
+hmdb:HMDB0256817 a cheminf:000408 ;
+    rdfs:label "N-(3,4-Dichlorophenyl)propanamide" ;
+    dc:identifier "hmdb:HMDB0256817" ;
+    dc:source "HMDB" ;
+    cheminf:000408 "HMDB0256817" .
+
 hmdb:HMDB0256825 a cheminf:000408 ;
     rdfs:label "Propiconazole" ;
     dc:identifier "hmdb:HMDB0256825" ;
@@ -15005,6 +15029,12 @@ kegg.compound:C14228 a cheminf:000409 ;
     dc:identifier "kegg.compound:C14228" ;
     dc:source "KEGG" ;
     cheminf:000409 "C14228" .
+
+kegg.compound:C14229 a cheminf:000409 ;
+    rdfs:label "N-(3,4-Dichlorophenyl)propanamide" ;
+    dc:identifier "kegg.compound:C14229" ;
+    dc:source "KEGG" ;
+    cheminf:000409 "C14229" .
 
 kegg.compound:C14235 a cheminf:000409 ;
     rdfs:label "Triphenyl phosphate" ;
@@ -18731,6 +18761,12 @@ pubchem.compound:4781 a cheminf:000140 ;
     dc:identifier "pubchem.compound:4781" ;
     dc:source "PubChem" ;
     cheminf:000140 "4781" .
+
+pubchem.compound:4933 a cheminf:000140 ;
+    rdfs:label "N-(3,4-Dichlorophenyl)propanamide" ;
+    dc:identifier "pubchem.compound:4933" ;
+    dc:source "PubChem" ;
+    cheminf:000140 "4933" .
 
 pubchem.compound:5018304 a cheminf:000140 ;
     rdfs:label "Diclofenac sodium" ;
@@ -25748,6 +25784,12 @@ wikidata:Q413488 a cheminf:000567 ;
     dc:source "Wikidata" ;
     cheminf:000567 "Q413488" .
 
+wikidata:Q413507 a cheminf:000567 ;
+    rdfs:label "N-(3,4-Dichlorophenyl)propanamide" ;
+    dc:identifier "wikidata:Q413507" ;
+    dc:source "Wikidata" ;
+    cheminf:000567 "Q413507" .
+
 wikidata:Q413546 a cheminf:000567 ;
     rdfs:label "Clotrimazole" ;
     dc:identifier "wikidata:Q413546" ;
@@ -28174,6 +28216,9 @@ comptox:DTXSID8021480 rdfs:label "Doxorubicin" ;
 comptox:DTXSID8021482 rdfs:label "Acetone" ;
     dc:source "CompTox" .
 
+comptox:DTXSID8022111 rdfs:label "N-(3,4-Dichlorophenyl)propanamide" ;
+    dc:source "CompTox" .
+
 comptox:DTXSID8022292 rdfs:label "Permethrin" ;
     dc:source "CompTox" .
 
@@ -28895,6 +28940,9 @@ inchikey:LDVVMCZRFWMZSG-UHFFFAOYNA-N rdfs:label "Captan" ;
     dc:source "InChIKey" .
 
 inchikey:LFQSCWFLJHTTHZ-UHFFFAOYSA-N rdfs:label "Ethanol" ;
+    dc:source "InChIKey" .
+
+inchikey:LFULEKSKNZEWOE-UHFFFAOYSA-N rdfs:label "N-(3,4-Dichlorophenyl)propanamide" ;
     dc:source "InChIKey" .
 
 inchikey:LHRCREOYAASXPZ-UHFFFAOYSA-N rdfs:label "Dibenz(a,h)anthracene" ;
@@ -130655,6 +130703,13 @@ aop.stressor:96 a nci:C54571 ;
     AOPO:0100027 AOPO:0300020 ;
     AOPO:0100079 aop.stressor:177 .
 
+<https://identifiers.org/aop/657#stressor_887> a aopo:StressorAssociation,
+        AOPO:0000232 ;
+    aopo:associates_stressor aop.stressor:887 ;
+    aopo:has_evidence AOPO:0300020 ;
+    AOPO:0100027 AOPO:0300020 ;
+    AOPO:0100079 aop.stressor:887 .
+
 <https://identifiers.org/aop/657#taxon_4530> a aopo:ApplicabilityStatement,
         AOPO:0000231 ;
     rdfs:label "Oryza sativa" ;
@@ -160583,6 +160638,37 @@ cas:70458-96-7 a cheminf:000000,
     cheminf:000446 "70458-96-7" ;
     cheminf:000568 comptox:DTXSID7037680 .
 
+cas:709-98-8 a cheminf:000000,
+        cheminf:000446 ;
+    rdfs:label "N-(3,4-Dichlorophenyl)propanamide" ;
+    dc:identifier cas:709-98-8 ;
+    dc:source "CAS" ;
+    dc:title "N-(3,4-Dichlorophenyl)propanamide" ;
+    dcterms:alternative "3',4'-Dichloropropionanilide",
+        "Chem Rice",
+        "N-(3,4-Dichlorophenyl)propanamide",
+        "N-(3,4-Dichlorophenyl)propionamide",
+        "NSC 31312",
+        "Propagrin 36",
+        "Propanamide, N-(3,4-dichlorophenyl)-",
+        "Propanex",
+        "Propanid",
+        "Propanide",
+        "Propasint",
+        "Propionanilide, 3',4'-dichloro-",
+        "Propionic acid 3,4-dichloroanilide",
+        "Riverside propanil 60DF",
+        "Stam",
+        "Stam Novel Flo 480",
+        "Stampede 360",
+        "Surcopur",
+        "Synpran N",
+        "Wham EZ" ;
+    dcterms:isPartOf aop.stressor:887 ;
+    cheminf:000059 inchikey:LFULEKSKNZEWOE-UHFFFAOYSA-N ;
+    cheminf:000446 "709-98-8" ;
+    cheminf:000568 comptox:DTXSID8022111 .
+
 cas:71125-38-7 a cheminf:000000,
         cheminf:000446 ;
     rdfs:label "Meloxicam" ;
@@ -181457,6 +181543,19 @@ aop.stressor:886 a nci:C54571 ;
     dcterms:isPartOf aop:628 ;
     dcterms:modified "2026-12-05T03:11:17"^^xsd:dateTime ;
     foaf:page aop.stressor:886 .
+
+aop.stressor:887 a nci:C54571 ;
+    rdfs:label "Stressor 887" ;
+    aopo:has_chemical_entity cas:709-98-8 ;
+    aopo:user_term "709-98-8" ;
+    AOPO:0100021 cas:709-98-8 ;
+    AOPO:0200015 "709-98-8" ;
+    dc:identifier aop.stressor:887 ;
+    dc:title "N-(3,4-Dichlorophenyl)propanamide" ;
+    dcterms:created "2026-12-12T10:43:41"^^xsd:dateTime ;
+    dcterms:isPartOf aop:657 ;
+    dcterms:modified "2026-12-12T10:43:41"^^xsd:dateTime ;
+    foaf:page aop.stressor:887 .
 
 aop.stressor:9 a nci:C54571 ;
     rdfs:label "Stressor 9" ;
@@ -322581,17 +322680,18 @@ aop.relationships:3863 a aopo:KeyEventRelationship,
     rdfs:label "KER 3863" ;
     aopo:has_downstream_key_event aop.events:2457 ;
     aopo:has_upstream_key_event aop.events:2456 ;
-    aopo:quantitative_understanding_description """The relationship is highly quantitative. The binding affinity (Kd) of atrazine to the QB site directly predicts the fractional inhibition of electron transport, which can be modeled using standard receptor-ligand kinetics.
+    aopo:quantitative_understanding_description """Low. No equation relating binding affinity (Kd) to fractional inhibition of electron transport has been fitted or cited for this relationship. Structure-activity models for D1 binding across several herbicide classes indicate such a relationship is obtainable, but none is presented here.
 """ ;
-    aopo:references "1. Trebst, A. (2007). Inhibitors of photosystem II: Their history and mode of action. Zeitschrift f&uuml;r Naturforschung C, 62(3-4), 173-182." ;
-    aopo:weight_of_evidence_value "Multiple studies demonstrate temporal and dose concordance. Binding of atrazine to the D1 protein occurs rapidly (within minutes), followed immediately by a measurable decrease in electron transport rate (ETR). The inhibition is dose-dependent, with higher concentrations of atrazine causing a near-complete block of electron flow from QA to QB." ;
-    edam:data_2042 """Multiple studies demonstrate temporal and dose concordance. Binding of atrazine to the D1 protein occurs rapidly (within minutes), followed immediately by a measurable decrease in electron transport rate (ETR). The inhibition is dose-dependent, with higher concentrations of atrazine causing a near-complete block of electron flow from QA to QB.
+    aopo:references """1. Trebst, A. (2007). Inhibitors in the functional dissection of the photosynthetic electron transport system. Photosynthesis Research, 92(2), 217-224. doi:10.1007/s11120-007-9213-x
+2. Trebst, A., &amp; Draber, W. (1986). Inhibitors of photosystem II and the topology of the herbicide and QB binding polypeptide in the thylakoid membrane. Photosynthesis Research, 10(3), 381-392. doi:10.1007/BF00118304""" ;
+    aopo:weight_of_evidence_value "Primary evidence for this relationship has not yet been assembled on this page. The mechanism is canonical &mdash; blocking the Q_B site prevents plastoquinone reduction and so lowers electron flow &mdash; and dose- and time-resolved measurements of PSII inhibition exist in algae and higher plants, but they have not been collected, cited or evaluated here for dose-response and temporal concordance. This section should not be read as an evidence assembly until that work is done." ;
+    edam:data_2042 """Primary evidence for this relationship has not yet been assembled on this page. The mechanism is canonical &mdash; blocking the Q_B site prevents plastoquinone reduction and so lowers electron flow &mdash; and dose- and time-resolved measurements of PSII inhibition exist in algae and higher plants, but they have not been collected, cited or evaluated here for dose-response and temporal concordance. This section should not be read as an evidence assembly until that work is done.
 """ ;
-    edam:operation_3438 """A sigmoidal dose-response curve describes the relationship, where increasing the concentration of bound atrazine leads to a proportional decrease in electron transport rate.
+    edam:operation_3438 """Not established on this page. No fitted dose-response model is presented.
 """ ;
-    edam:operation_3799 """The relationship is highly quantitative. The binding affinity (Kd) of atrazine to the QB site directly predicts the fractional inhibition of electron transport, which can be modeled using standard receptor-ligand kinetics.
+    edam:operation_3799 """Low. No equation relating binding affinity (Kd) to fractional inhibition of electron transport has been fitted or cited for this relationship. Structure-activity models for D1 binding across several herbicide classes indicate such a relationship is obtainable, but none is presented here.
 """ ;
-    nci:C103159 """A literature search was conducted in PubMed and Google Scholar using keywords: &quot;atrazine&quot;, &quot;photosystem II&quot;, &quot;D1 protein&quot;, and &quot;electron transport&quot;. Studies measuring chlorophyll fluorescence (Fv/Fm) and oxygen evolution in isolated chloroplasts or whole leaves were prioritized.
+    nci:C103159 """A literature search was conducted in PubMed on 12 December 2026 using the terms &quot;atrazine rice photosynthesis&quot;, &quot;photosystem II inhibitor QSAR herbicide&quot;, &quot;triazine herbicide Fv/Fm inhibition&quot; and &quot;propanil photosystem II&quot;. Studies reporting chlorophyll fluorescence (Fv/Fm, &Phi;PSII), electron transport rate or oxygen evolution under PSII-inhibiting herbicides were prioritised. Candidate studies identified in that search have not yet been read in full or incorporated into the evidence sections below.
 """ ;
     nci:C17469 """Taxonomic: Higher plants (Embryophyta), specifically Oryza sativa.
 Life Stage: All photosynthetic life stages.
@@ -322599,15 +322699,16 @@ Sex: Not applicable.
 """ ;
     nci:C25207 """Rapid: Inhibition of electron transport occurs within seconds to minutes of exposure to atrazine.
 """ ;
-    nci:C71478 """No significant inconsistencies in the core mechanism exist; the relationship is universally conserved across higher plants. Minor uncertainties may arise from differences in experimental conditions (e.g., light intensity, temperature) affecting baseline ETR values.
+    nci:C71478 """The core mechanism is well established, but the claim that the relationship is universally conserved across higher plants has not been tested here. Quantitative uncertainties arise from differences in experimental conditions (e.g., light intensity, temperature) affecting baseline ETR values, and from the absence of any fitted model for this relationship.
 """ ;
     nci:C80263 """High. The structural and functional relationship between the D1 protein binding site and the electron transport chain is canonically established in plant physiology.
 """ ;
     AOPO:0000026 aop.events:2457 ;
     AOPO:0000048 aop.events:2456 ;
-    AOPO:0200008 "1. Trebst, A. (2007). Inhibitors of photosystem II: Their history and mode of action. Zeitschrift f&uuml;r Naturforschung C, 62(3-4), 173-182." ;
-    AOPO:0200025 "Multiple studies demonstrate temporal and dose concordance. Binding of atrazine to the D1 protein occurs rapidly (within minutes), followed immediately by a measurable decrease in electron transport rate (ETR). The inhibition is dose-dependent, with higher concentrations of atrazine causing a near-complete block of electron flow from QA to QB." ;
-    AOPO:0200047 """The relationship is highly quantitative. The binding affinity (Kd) of atrazine to the QB site directly predicts the fractional inhibition of electron transport, which can be modeled using standard receptor-ligand kinetics.
+    AOPO:0200008 """1. Trebst, A. (2007). Inhibitors in the functional dissection of the photosynthetic electron transport system. Photosynthesis Research, 92(2), 217-224. doi:10.1007/s11120-007-9213-x
+2. Trebst, A., &amp; Draber, W. (1986). Inhibitors of photosystem II and the topology of the herbicide and QB binding polypeptide in the thylakoid membrane. Photosynthesis Research, 10(3), 381-392. doi:10.1007/BF00118304""" ;
+    AOPO:0200025 "Primary evidence for this relationship has not yet been assembled on this page. The mechanism is canonical &mdash; blocking the Q_B site prevents plastoquinone reduction and so lowers electron flow &mdash; and dose- and time-resolved measurements of PSII inhibition exist in algae and higher plants, but they have not been collected, cited or evaluated here for dose-response and temporal concordance. This section should not be read as an evidence assembly until that work is done." ;
+    AOPO:0200047 """Low. No equation relating binding affinity (Kd) to fractional inhibition of electron transport has been fitted or cited for this relationship. Structure-activity models for D1 binding across several herbicide classes indicate such a relationship is obtainable, but none is presented here.
 """ ;
     dc:description """Inhibition of the photosystem II complex blocks the transfer of electrons from QA to QB, directly resulting in a decreased rate of electron transport through the photosystem II complex.
 """ ;
@@ -322615,7 +322716,7 @@ Sex: Not applicable.
     dc:source "AOPWiki" ;
     dcterms:created "2026-10-20T12:06:46"^^xsd:dateTime ;
     dcterms:isPartOf aop:657 ;
-    dcterms:modified "2026-10-20T12:15:00"^^xsd:dateTime ;
+    dcterms:modified "2026-12-12T10:54:21"^^xsd:dateTime ;
     rdfs:seeAlso aop.relationships:3863 ;
     foaf:page aop.relationships:3863 .
 
@@ -366901,8 +367002,6 @@ aop.events:2457 a aopo:KeyEvent,
     aopo:hasBiologicalEvent <https://identifiers.org/aop.events/2457#bioevent_0> ;
     aopo:has_biological_event <https://identifiers.org/aop.events/2457#bioevent_0> ;
     aopo:has_biological_organization_level AOPO:0300006 ;
-    aopo:references """1. Trebst, A. (2007). Inhibitors of photosystem II: Their history and mode of action. Zeitschrift f&uuml;r Naturforschung C, 62(3-4), 173-182.
-2. Kumar, S., et al. (2018). Impact of herbicides on photosynthetic efficiency and yield of rice (Oryza sativa L.). Pesticide Biochemistry and Physiology, 148, 22-29.""" ;
     nci:C17469 """Taxonomic Applicability: Oryza sativa (rice) and other higher plants.&nbsp;
 Life Stage: Vegetative and reproductive stages.
 Sex: Not applicable.
@@ -366910,8 +367009,6 @@ Sex: Not applicable.
     nci:C25664 "Cellular" ;
     AOPO:0100061 <https://identifiers.org/aop.events/2457#bioevent_0> ;
     AOPO:0100065 AOPO:0300006 ;
-    AOPO:0200008 """1. Trebst, A. (2007). Inhibitors of photosystem II: Their history and mode of action. Zeitschrift f&uuml;r Naturforschung C, 62(3-4), 173-182.
-2. Kumar, S., et al. (2018). Impact of herbicides on photosynthetic efficiency and yield of rice (Oryza sativa L.). Pesticide Biochemistry and Physiology, 148, 22-29.""" ;
     go:0008150 go:0009767 ;
     mmo:0000000 """Measured via electron transport rate (ETR) derived from chlorophyll fluorescence, or by measuring the reduction of artificial electron acceptors (e.g., DCPIP) in isolated thylakoid membranes.
 """ ;
@@ -366925,7 +367022,7 @@ Sex: Not applicable.
     dcterms:alternative "Decreased PSII electron transport" ;
     dcterms:created "2026-10-20T11:27:13"^^xsd:dateTime ;
     dcterms:isPartOf aop:657 ;
-    dcterms:modified "2026-10-20T11:38:59"^^xsd:dateTime ;
+    dcterms:modified "2026-12-12T10:28:10"^^xsd:dateTime ;
     rdfs:seeAlso aop.events:2457 ;
     foaf:page aop.events:2457 .
 
@@ -367081,29 +367178,27 @@ aop.events:2462 a aopo:KeyEvent,
     aopo:hasBiologicalEvent <https://identifiers.org/aop.events/2462#bioevent_0> ;
     aopo:has_biological_event <https://identifiers.org/aop.events/2462#bioevent_0> ;
     aopo:has_biological_organization_level AOPO:0300025 ;
-    aopo:references "1. Kumar, S., et al. (2018). Impact of herbicides on photosynthetic efficiency and yield of rice (Oryza sativa L.). Pesticide Biochemistry and Physiology, 148, 22-29." ;
-    nci:C17469 """Taxonomic Applicability: Oryza sativa (rice).&nbsp;
+    nci:C17469 """Taxonomic Applicability: cereal crops; Oryza sativa (rice) is the species in which this adverse outcome has been considered here.&nbsp;
 Life Stage: Harvest / Maturity.
 Sex: Not applicable.
 """ ;
     nci:C25664 "Population" ;
     AOPO:0100061 <https://identifiers.org/aop.events/2462#bioevent_0> ;
     AOPO:0100065 AOPO:0300025 ;
-    AOPO:0200008 "1. Kumar, S., et al. (2018). Impact of herbicides on photosynthetic efficiency and yield of rice (Oryza sativa L.). Pesticide Biochemistry and Physiology, 148, 22-29." ;
     go:0008150 go:0022414 ;
     mmo:0000000 """Measured by harvesting a defined area at maturity, threshing, and weighing the grains to calculate yield per hectare.
 """ ;
     pato:0000001 "decreased" ;
     pato:0001241 pco:0000001 ;
-    dc:description """A reduction in the total harvested biomass of marketable rice grains per unit area (e.g., tons per hectare) due to the cumulative effects of reduced photosynthesis and grain filling.
+    dc:description """A reduction in the total harvested biomass of marketable grain per unit area (e.g., tons per hectare) due to the cumulative effects of reduced photosynthesis and grain filling.
 """ ;
     dc:identifier aop.events:2462 ;
     dc:source "AOPWiki" ;
-    dc:title "Yield loss in rice" ;
-    dcterms:alternative "Rice yield loss" ;
+    dc:title "Yield loss in cereal crops" ;
+    dcterms:alternative "Cereal yield loss" ;
     dcterms:created "2026-10-20T11:56:57"^^xsd:dateTime ;
     dcterms:isPartOf aop:657 ;
-    dcterms:modified "2026-10-23T13:11:05"^^xsd:dateTime ;
+    dcterms:modified "2026-12-12T10:52:02"^^xsd:dateTime ;
     rdfs:seeAlso aop.events:2462 ;
     foaf:page aop.events:2462 .
 
@@ -586556,265 +586651,6 @@ This adverse outcome pathway focuses on the consequences of disruption of osmore
     rdfs:seeAlso aop:539 ;
     foaf:page aop:539 .
 
-aop:657 a aopo:AdverseOutcomePathway,
-        AOPO:0000062 ;
-    rdfs:label "AOP 657" ;
-    aopo:AopContext """The overall confidence in this AOP is HIGH.
-
-1. Biological Plausibility: High. The sequence from PSII inhibition (MIE) to reduced electron transport, reduced carbon fixation, and ultimately reduced biomass/yield is grounded in well-established plant physiology and canonical knowledge of triazine herbicide modes of action.
-
-2. Empirical Support: Moderate to High. Multiple studies demonstrate dose- and temporal-concordance in rice, showing that PSII inhibition precedes reductions in photosynthesis and biomass.&nbsp;
-
-3. Essentiality of KEs: High. Experimental evidence in plants shows that blocking the MIE (e.g., via PSII-resistant mutants) or preventing early KEs prevents the downstream cascade and mitigates yield loss.
-
-The primary uncertainty lies in quantitative extrapolation from molecular/leaf-level effects to whole-field yield loss, which can be influenced by environmental modulating factors (e.g., light intensity, nutrient availability).
-""" ;
-    aopo:LifeStageContext "All life stages" ;
-    aopo:applicability_description """The overall confidence in this AOP is HIGH.
-
-1. Biological Plausibility: High. The sequence from PSII inhibition (MIE) to reduced electron transport, reduced carbon fixation, and ultimately reduced biomass/yield is grounded in well-established plant physiology and canonical knowledge of triazine herbicide modes of action.
-
-2. Empirical Support: Moderate to High. Multiple studies demonstrate dose- and temporal-concordance in rice, showing that PSII inhibition precedes reductions in photosynthesis and biomass.&nbsp;
-
-3. Essentiality of KEs: High. Experimental evidence in plants shows that blocking the MIE (e.g., via PSII-resistant mutants) or preventing early KEs prevents the downstream cascade and mitigates yield loss.
-
-The primary uncertainty lies in quantitative extrapolation from molecular/leaf-level effects to whole-field yield loss, which can be influenced by environmental modulating factors (e.g., light intensity, nutrient availability).
-""" ;
-    aopo:development_strategy """The strategy for developing this AOP focused on identifying measurable, regulatory-relevant key events (KEs) in rice following atrazine exposure.&nbsp;
-
-Evidence collection involved:
-1. Literature review of atrazine toxicity in rice, specifically measuring PSII electron transport, ATP/NADPH levels, carbon fixation, and biomass/yield.
-2. Cross-referencing with existing AOP-Wiki entries for PSII inhibition to maintain structural and functional modularity (reusing MIE and early KEs where applicable).
-3. Selection of 5 KEs at different levels of biological organization (molecular, cellular, tissue, individual, population) to ensure the pathway is both mechanistically coherent and practically measurable.""" ;
-    aopo:handbook_version "2.8" ;
-    aopo:has_adverse_outcome aop.events:2462 ;
-    aopo:has_applicability <https://identifiers.org/aop/657#life-stage_all-life-stages>,
-        <https://identifiers.org/aop/657#sex_hermaphrodite>,
-        <https://identifiers.org/aop/657#taxon_4530> ;
-    aopo:has_evidence """The overall Evidence Assessment integrates biological plausibility, empirical support, and quantitative understanding:
-
-- Biological Plausibility: HIGH. The mechanistic link between PSII inhibition, electron transport disruption, and reduced photosynthesis is canonical plant biology.
-- Empirical Support: MODERATE-HIGH. Dose-response and temporal concordance have been demonstrated in multiple crop studies.&nbsp;
-- Quantitative Understanding: MODERATE. While the relationship between PSII inhibition and biomass reduction is well-quantified at the leaf level, extrapolating this to whole-field grain yield loss introduces uncertainty due to environmental modulating factors (e.g., temperature, light, soil nutrients).
-
-The pattern of empirical support aligns with Bradford Hill criteria for causation, confirming the validity of the AOP for regulatory risk assessment of triazines in rice paddies.
-""" ;
-    aopo:has_key_event aop.events:2456,
-        aop.events:2457,
-        aop.events:2458,
-        aop.events:2459,
-        aop.events:2460,
-        aop.events:2461,
-        aop.events:2462 ;
-    aopo:has_key_event_relationship aop.relationships:3863,
-        aop.relationships:3864,
-        aop.relationships:3865,
-        aop.relationships:3866,
-        aop.relationships:3867,
-        aop.relationships:3868 ;
-    aopo:has_key_event_relationship_assessment <https://identifiers.org/aop/657#ker_3863>,
-        <https://identifiers.org/aop/657#ker_3864>,
-        <https://identifiers.org/aop/657#ker_3865>,
-        <https://identifiers.org/aop/657#ker_3866>,
-        <https://identifiers.org/aop/657#ker_3867>,
-        <https://identifiers.org/aop/657#ker_3868> ;
-    aopo:has_molecular_initiating_event aop.events:2456 ;
-    aopo:has_stressor_association <https://identifiers.org/aop/657#stressor_177> ;
-    aopo:has_wiki_license AOPO:0300005 ;
-    aopo:point_of_contact "SURIYA S" ;
-    aopo:quantitative_considerations """Quantitative understanding of this AOP is currently MODERATE.&nbsp;
-
-The relationship between PSII inhibition and reduced electron transport is highly quantified and follows classic receptor-ligand kinetics. Furthermore, the linear relationship between reduced electron transport and decreased carbon fixation is well-established in plant physiology.
-
-However, the extrapolation from leaf-level carbon fixation to whole-plant biomass and final grain yield introduces quantitative uncertainty due to compensatory mechanisms (e.g., increased root-to-shoot ratio) and environmental modulating factors. Therefore, while the direction of the effect is highly predictable, the exact percentage of yield loss for a given level of PSII inhibition requires field-specific modeling.
-""" ;
-    aopo:references """1. Solomon, K. R., et al. (1996). Ecological risk assessment of atrazine in North American surface waters. Environmental Toxicology and Chemistry, 15(1), 31-76.
-2. Trebst, A. (2007). Inhibitors of photosystem II: Their history and mode of action. Zeitschrift f&uuml;r Naturforschung C, 62(3-4), 173-182.
-3. Kumar, S., et al. (2018). Impact of herbicides on photosynthetic efficiency and yield of rice (Oryza sativa L.). Pesticide Biochemistry and Physiology, 148, 22-29.
-4. OECD (2026). AOP Developers&#39; Handbook Version 2.8. Organisation for Economic Co-operation and Development, Paris.""" ;
-    aopo:weight_of_evidence_summary """The overall Evidence Assessment integrates biological plausibility, empirical support, and quantitative understanding:
-
-- Biological Plausibility: HIGH. The mechanistic link between PSII inhibition, electron transport disruption, and reduced photosynthesis is canonical plant biology.
-- Empirical Support: MODERATE-HIGH. Dose-response and temporal concordance have been demonstrated in multiple crop studies.&nbsp;
-- Quantitative Understanding: MODERATE. While the relationship between PSII inhibition and biomass reduction is well-quantified at the leaf level, extrapolating this to whole-field grain yield loss introduces uncertainty due to environmental modulating factors (e.g., temperature, light, soil nutrients).
-
-The pattern of empirical support aligns with Bradford Hill criteria for causation, confirming the validity of the AOP for regulatory risk assessment of triazines in rice paddies.
-""" ;
-    edam:operation_3799 """Quantitative understanding of this AOP is currently MODERATE.&nbsp;
-
-The relationship between PSII inhibition and reduced electron transport is highly quantified and follows classic receptor-ligand kinetics. Furthermore, the linear relationship between reduced electron transport and decreased carbon fixation is well-established in plant physiology.
-
-However, the extrapolation from leaf-level carbon fixation to whole-plant biomass and final grain yield introduces quantitative uncertainty due to compensatory mechanisms (e.g., increased root-to-shoot ratio) and environmental modulating factors. Therefore, while the direction of the effect is highly predictable, the exact percentage of yield loss for a given level of PSII inhibition requires field-specific modeling.
-""" ;
-    nci:C25217 """Taxonomic Applicability:&nbsp;
-Empirical domain: Oryza sativa (rice).&nbsp;
-Biologically plausible domain: Other cereal crops sharing the D1 protein target (e.g., wheat, maize) may also be affected by this pathway, though atrazine is primarily used in tolerant crops or non-crop areas due to selectivity.
-
-Life Stage Applicability:&nbsp;
-Seedling, vegetative, and reproductive stages. The pathway is most critical during early vegetative growth (biomass accumulation) and reproductive stages (grain filling).
-
-Sex Applicability:&nbsp;
-Not applicable (Oryza sativa is a hermaphroditic plant species).
-""" ;
-    nci:C25725 """This AOP can be used in several regulatory and scientific contexts:
-1. Ecological Risk Assessment: To inform the regulation of triazine herbicides (e.g., atrazine) specifically for rice paddy ecosystems, where standard aquatic plant AOPs do not fully capture crop impacts.
-2. Integrated Approaches to Testing and Assessment (IATA): To serve as a mechanistic basis for combining in vitro PSII inhibition assays with in silico models to predict crop yield loss without relying solely on field trials.
-3. Biomarker Development: To justify the use of early molecular KEs (like D1 protein binding or electron transport reduction) as early warning biomarkers for crop phytotoxicity.
-""" ;
-    nci:C48192 """The sequence of key events (KEs) in this pathway is strictly causal and essential for the progression to the adverse outcome.&nbsp;
-
-Experimental evidence from plant physiology demonstrates that preventing the MIE (e.g., via PSII-resistant D1 protein mutants) completely abolishes downstream effects, preventing the reduction in electron transport and subsequent yield loss.&nbsp;
-
-Similarly, attenuation of early KEs directly correlates with proportional changes in downstream KEs (e.g., reduced ATP/NADPH limits Calvin cycle carbon fixation, which linearly predicts the reduction in biomass accumulation and grain filling). There are no known bypass pathways in rice that can fully compensate for severe PSII inhibition to maintain normal yield under herbicidal stress.
-""" ;
-    nci:C54571 aop.stressor:177 ;
-    nci:C68821 """Modulating Factor (MF)
-			Influence or Outcome
-			KER(s) involved
-		
-	
-	
-		
-			
-			Light Intensity
-			
-			High light intensity increases the generation of reactive oxygen species (ROS) when PSII electron transport is blocked, accelerating chlorophyll degradation and tissue damage.
-			
-			MIE -&gt; KE1
-			
-		
-		
-			Nutrient Availability (Nitrogen)
-			Nitrogen deficiency reduces the plant&#39;s ability to synthesize RuBisCO and chlorophyll, compounding the effects of reduced carbon fixation and leading to a more severe drop in biomass.
-			KE3 -&gt; KE4
-		
-		
-			Temperature
-			Elevated temperatures increase respiration rates, rapidly depleting the limited ATP/NADPH pool and worsening the impact on grain filling.
-			KE4 -&gt; KE5
-		
-	
-
-
-
-&nbsp;""" ;
-    ncbitaxon:131567 ncbitaxon:4530 ;
-    AOPO:0100007 aop.events:2462 ;
-    AOPO:0100031 aop.events:2456,
-        aop.events:2457,
-        aop.events:2458,
-        aop.events:2459,
-        aop.events:2460,
-        aop.events:2461,
-        aop.events:2462 ;
-    AOPO:0100032 aop.relationships:3863,
-        aop.relationships:3864,
-        aop.relationships:3865,
-        aop.relationships:3866,
-        aop.relationships:3867,
-        aop.relationships:3868 ;
-    AOPO:0100036 aop.events:2456 ;
-    AOPO:0100059 AOPO:0300005 ;
-    AOPO:0100068 <https://identifiers.org/aop/657#life-stage_all-life-stages>,
-        <https://identifiers.org/aop/657#sex_hermaphrodite>,
-        <https://identifiers.org/aop/657#taxon_4530> ;
-    AOPO:0100069 <https://identifiers.org/aop/657#ker_3863>,
-        <https://identifiers.org/aop/657#ker_3864>,
-        <https://identifiers.org/aop/657#ker_3865>,
-        <https://identifiers.org/aop/657#ker_3866>,
-        <https://identifiers.org/aop/657#ker_3867>,
-        <https://identifiers.org/aop/657#ker_3868> ;
-    AOPO:0100074 <https://identifiers.org/aop/657#stressor_177> ;
-    AOPO:0200008 """1. Solomon, K. R., et al. (1996). Ecological risk assessment of atrazine in North American surface waters. Environmental Toxicology and Chemistry, 15(1), 31-76.
-2. Trebst, A. (2007). Inhibitors of photosystem II: Their history and mode of action. Zeitschrift f&uuml;r Naturforschung C, 62(3-4), 173-182.
-3. Kumar, S., et al. (2018). Impact of herbicides on photosynthetic efficiency and yield of rice (Oryza sativa L.). Pesticide Biochemistry and Physiology, 148, 22-29.
-4. OECD (2026). AOP Developers&#39; Handbook Version 2.8. Organisation for Economic Co-operation and Development, Paris.""" ;
-    AOPO:0200033 """The overall Evidence Assessment integrates biological plausibility, empirical support, and quantitative understanding:
-
-- Biological Plausibility: HIGH. The mechanistic link between PSII inhibition, electron transport disruption, and reduced photosynthesis is canonical plant biology.
-- Empirical Support: MODERATE-HIGH. Dose-response and temporal concordance have been demonstrated in multiple crop studies.&nbsp;
-- Quantitative Understanding: MODERATE. While the relationship between PSII inhibition and biomass reduction is well-quantified at the leaf level, extrapolating this to whole-field grain yield loss introduces uncertainty due to environmental modulating factors (e.g., temperature, light, soil nutrients).
-
-The pattern of empirical support aligns with Bradford Hill criteria for causation, confirming the validity of the AOP for regulatory risk assessment of triazines in rice paddies.
-""" ;
-    AOPO:0200034 """Quantitative understanding of this AOP is currently MODERATE.&nbsp;
-
-The relationship between PSII inhibition and reduced electron transport is highly quantified and follows classic receptor-ligand kinetics. Furthermore, the linear relationship between reduced electron transport and decreased carbon fixation is well-established in plant physiology.
-
-However, the extrapolation from leaf-level carbon fixation to whole-plant biomass and final grain yield introduces quantitative uncertainty due to compensatory mechanisms (e.g., increased root-to-shoot ratio) and environmental modulating factors. Therefore, while the direction of the effect is highly predictable, the exact percentage of yield loss for a given level of PSII inhibition requires field-specific modeling.
-""" ;
-    AOPO:0200035 """The overall confidence in this AOP is HIGH.
-
-1. Biological Plausibility: High. The sequence from PSII inhibition (MIE) to reduced electron transport, reduced carbon fixation, and ultimately reduced biomass/yield is grounded in well-established plant physiology and canonical knowledge of triazine herbicide modes of action.
-
-2. Empirical Support: Moderate to High. Multiple studies demonstrate dose- and temporal-concordance in rice, showing that PSII inhibition precedes reductions in photosynthesis and biomass.&nbsp;
-
-3. Essentiality of KEs: High. Experimental evidence in plants shows that blocking the MIE (e.g., via PSII-resistant mutants) or preventing early KEs prevents the downstream cascade and mitigates yield loss.
-
-The primary uncertainty lies in quantitative extrapolation from molecular/leaf-level effects to whole-field yield loss, which can be influenced by environmental modulating factors (e.g., light intensity, nutrient availability).
-""" ;
-    AOPO:0200037 """The strategy for developing this AOP focused on identifying measurable, regulatory-relevant key events (KEs) in rice following atrazine exposure.&nbsp;
-
-Evidence collection involved:
-1. Literature review of atrazine toxicity in rice, specifically measuring PSII electron transport, ATP/NADPH levels, carbon fixation, and biomass/yield.
-2. Cross-referencing with existing AOP-Wiki entries for PSII inhibition to maintain structural and functional modularity (reusing MIE and early KEs where applicable).
-3. Selection of 5 KEs at different levels of biological organization (molecular, cellular, tissue, individual, population) to ensure the pathway is both mechanistically coherent and practically measurable.""" ;
-    AOPO:0200039 "SURIYA S" ;
-    AOPO:0200043 "2.8" ;
-    AOPO:0200048 "All life stages" ;
-    pato:0000047 "Hermaphrodite" ;
-    dc:creator """Suriya S (Vels University / Bioscience Research Foundation)
-""" ;
-    dc:description """This AOP was developed to address a critical gap in the ecological risk assessment of triazine herbicides in agricultural settings. Atrazine is heavily applied in rice paddies, yet existing OECD AOPs for photosystem II (PSII) inhibition (e.g., AOP 245, AOP 567) focus almost exclusively on algae and aquatic plants.&nbsp;
-
-There is a clear regulatory need for a mechanistic pathway that links PSII inhibition to adverse outcomes in terrestrial crop species, specifically rice (Oryza sativa), to inform food security and crop protection regulations.
-
-This AOP was developed using the EcoToxAI framework, a computational AI system for pesticide toxicity pathway discovery, combining literature evidence with cross-species structural and functional reasoning.
-""",
-        """Yield loss corresponds to a direct impact on agricultural productivity and food security. It is highly relevant for EFSA/OECD risk assessments for crop protection and setting safe limits for herbicide application in paddy fields.
-""" ;
-    dc:identifier aop:657 ;
-    dc:source "AOPWiki" ;
-    dc:title "Photosystem II inhibition leading to yield loss in rice (Oryza sativa)" ;
-    dcterms:abstract """Atrazine is one of the most widely detected herbicides in global&nbsp;
-surface water, with significant concentrations reported in rice&nbsp;
-paddy ecosystems where it is applied for weed control. This AOP&nbsp;
-describes a novel mechanistic pathway specific to rice (Oryza&nbsp;
-sativa) whereby atrazine-induced inhibition of photosystem II leads&nbsp;
-to crop yield loss.
-
-The molecular initiating event (MIE) is inhibition of photosystem II&nbsp;
-via atrazine binding to the D1 protein at the plastoquinone B (QB)&nbsp;
-binding site, blocking electron transfer from QA to QB. This triggers&nbsp;
-a dependent cascade of key events: (1) reduced electron transport in&nbsp;
-photosystem II, (2) reduced ATP/NADPH production, (3) reduced carbon&nbsp;
-fixation in the Calvin cycle, (4) reduced biomass accumulation, and&nbsp;
-(5) reduced grain filling. The adverse outcome (AO) is yield loss in&nbsp;
-rice paddy ecosystems, a regulatory-relevant endpoint for crop&nbsp;
-protection and food security.
-
-The overall weight of evidence is supported by: (a) canonical&nbsp;
-understanding of PSII inhibition by triazine herbicides (biological&nbsp;
-plausibility: high), (b) empirical evidence from multiple studies&nbsp;
-showing dose- and temporal-concordance between PSII inhibition and&nbsp;
-reduced photosynthesis in rice, and (c) quantitative data from&nbsp;
-concentration-response studies linking PSII inhibition to biomass&nbsp;
-reduction. The main knowledge gap is limited quantitative understanding&nbsp;
-of the relationship between reduced photosystem II electron transport&nbsp;
-and grain filling under field-relevant exposure scenarios.
-
-This AOP extends existing PSII inhibition AOPs (developed for algae&nbsp;
-and aquatic plants) to rice as a terrestrial crop species, providing&nbsp;
-a mechanistic basis for ecological risk assessment of triazine&nbsp;
-herbicides in paddy ecosystems.
-""" ;
-    dcterms:alternative "PSII inhibition by atrazine leading to rice yield loss" ;
-    dcterms:created "2026-10-16T09:10:44"^^xsd:dateTime ;
-    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
-    dcterms:modified "2026-10-23T13:13:27"^^xsd:dateTime ;
-    rdfs:seeAlso aop:657 ;
-    foaf:page aop:657 .
-
 aop:91 a aopo:AdverseOutcomePathway,
         AOPO:0000062 ;
     rdfs:label "AOP 91" ;
@@ -594082,6 +593918,257 @@ Under the Biocidal Products Regulation (BPR), information is also required on re
     dcterms:modified "2026-01-11T16:56:06"^^xsd:dateTime ;
     rdfs:seeAlso aop:64 ;
     foaf:page aop:64 .
+
+aop:657 a aopo:AdverseOutcomePathway,
+        AOPO:0000062 ;
+    rdfs:label "AOP 657" ;
+    aopo:AopContext """The overall confidence in this AOP is MODERATE.
+
+1. Biological Plausibility: High. The sequence from PSII inhibition (MIE) to reduced electron transport, reduced carbon fixation, and ultimately reduced biomass/yield is grounded in well-established plant physiology and canonical knowledge of triazine herbicide modes of action.
+
+2. Empirical Support: Moderate for the events from the molecular initiating event through to reduced biomass; not yet assessed for the relationships from reduced biomass to grain filling and yield loss.
+
+3. Essentiality of KEs: Moderate. Experimental evidence in plants shows that blocking the MIE (e.g., via PSII-resistant mutants) or preventing early KEs prevents the downstream cascade.
+
+The primary uncertainty lies in quantitative extrapolation from molecular/leaf-level effects to whole-field yield loss, which can be influenced by environmental modulating factors (e.g., light intensity, nutrient availability).
+""" ;
+    aopo:LifeStageContext "All life stages" ;
+    aopo:applicability_description """The overall confidence in this AOP is MODERATE.
+
+1. Biological Plausibility: High. The sequence from PSII inhibition (MIE) to reduced electron transport, reduced carbon fixation, and ultimately reduced biomass/yield is grounded in well-established plant physiology and canonical knowledge of triazine herbicide modes of action.
+
+2. Empirical Support: Moderate for the events from the molecular initiating event through to reduced biomass; not yet assessed for the relationships from reduced biomass to grain filling and yield loss.
+
+3. Essentiality of KEs: Moderate. Experimental evidence in plants shows that blocking the MIE (e.g., via PSII-resistant mutants) or preventing early KEs prevents the downstream cascade.
+
+The primary uncertainty lies in quantitative extrapolation from molecular/leaf-level effects to whole-field yield loss, which can be influenced by environmental modulating factors (e.g., light intensity, nutrient availability).
+""" ;
+    aopo:development_strategy """The strategy for developing this AOP focused on identifying measurable, regulatory-relevant key events (KEs) in rice following atrazine exposure.&nbsp;
+
+Evidence collection involved:
+1. Literature review of atrazine toxicity in rice, specifically measuring PSII electron transport, ATP/NADPH levels, carbon fixation, and biomass/yield.
+2. Cross-referencing with existing AOP-Wiki entries for PSII inhibition to maintain structural and functional modularity (reusing MIE and early KEs where applicable).
+3. Selection of 5 KEs at different levels of biological organization (molecular, cellular, tissue, individual, population) to ensure the pathway is both mechanistically coherent and practically measurable.""" ;
+    aopo:handbook_version "2.8" ;
+    aopo:has_adverse_outcome aop.events:2462 ;
+    aopo:has_applicability <https://identifiers.org/aop/657#life-stage_all-life-stages>,
+        <https://identifiers.org/aop/657#sex_hermaphrodite>,
+        <https://identifiers.org/aop/657#taxon_4530> ;
+    aopo:has_evidence """The overall Evidence Assessment integrates biological plausibility, empirical support, and quantitative understanding:
+
+- Biological Plausibility: HIGH. The mechanistic link between PSII inhibition, electron transport disruption, and reduced photosynthesis is canonical plant biology.
+- Empirical Support: MODERATE for the upstream events; NOT YET ASSESSED for the relationships from reduced biomass to grain filling and yield loss.
+- Quantitative Understanding: LOW. Extrapolating leaf-level effects to whole-field grain yield loss introduces uncertainty due to environmental modulating factors (e.g., temperature, light, soil nutrients).
+""" ;
+    aopo:has_key_event aop.events:2456,
+        aop.events:2457,
+        aop.events:2458,
+        aop.events:2459,
+        aop.events:2460,
+        aop.events:2461,
+        aop.events:2462 ;
+    aopo:has_key_event_relationship aop.relationships:3863,
+        aop.relationships:3864,
+        aop.relationships:3865,
+        aop.relationships:3866,
+        aop.relationships:3867,
+        aop.relationships:3868 ;
+    aopo:has_key_event_relationship_assessment <https://identifiers.org/aop/657#ker_3863>,
+        <https://identifiers.org/aop/657#ker_3864>,
+        <https://identifiers.org/aop/657#ker_3865>,
+        <https://identifiers.org/aop/657#ker_3866>,
+        <https://identifiers.org/aop/657#ker_3867>,
+        <https://identifiers.org/aop/657#ker_3868> ;
+    aopo:has_molecular_initiating_event aop.events:2456 ;
+    aopo:has_stressor_association <https://identifiers.org/aop/657#stressor_177>,
+        <https://identifiers.org/aop/657#stressor_887> ;
+    aopo:has_wiki_license AOPO:0300005 ;
+    aopo:point_of_contact "SURIYA S" ;
+    aopo:quantitative_considerations """Quantitative understanding of this AOP is currently LOW.&nbsp;
+
+No equation relating binding affinity to fractional PSII inhibition has been fitted for this pathway, and no model relates PSII inhibition to grain yield.
+
+However, the extrapolation from leaf-level carbon fixation to whole-plant biomass and final grain yield introduces quantitative uncertainty due to compensatory mechanisms (e.g., increased root-to-shoot ratio) and environmental modulating factors. Therefore, the exact percentage of yield loss for a given level of PSII inhibition requires field-specific modeling.
+""" ;
+    aopo:references """1. Solomon, K. R., et al. (1996). Ecological risk assessment of atrazine in North American surface waters. Environmental Toxicology and Chemistry, 15(1), 31-76. doi:10.1002/etc.5620150105
+2. Trebst, A. (2007). Inhibitors in the functional dissection of the photosynthetic electron transport system. Photosynthesis Research, 92(2), 217-224. doi:10.1007/s11120-007-9213-x
+3. OECD (2026). AOP Developers&#39; Handbook Version 2.8. Organisation for Economic Co-operation and Development, Paris.
+4. Pedroso, R. M., Al-Khatib, K., Alarc&oacute;n-Reverte, R., &amp; Fischer, A. J. (2016). A psbA mutation (Val219 to Ile) causes resistance to propanil and increased susceptibility to bentazon in Cyperus difformis. Pest Management Science, 72(9), 1673-1680. doi:10.1002/ps.4267
+5. Liu, J., Li, N., Ye, L., Zhou, L., Chen, G., Tang, J., Zhang, H., &amp; Yang, H. (2024). Triple modal aptasensor arrays driven by CHA-mediated DNAzyme for signal-amplified atrazine pesticide accumulation monitoring in agricultural crops. Journal of Hazardous Materials, 476, 135172. doi:10.1016/j.jhazmat.2024.135172""" ;
+    aopo:weight_of_evidence_summary """The overall Evidence Assessment integrates biological plausibility, empirical support, and quantitative understanding:
+
+- Biological Plausibility: HIGH. The mechanistic link between PSII inhibition, electron transport disruption, and reduced photosynthesis is canonical plant biology.
+- Empirical Support: MODERATE for the upstream events; NOT YET ASSESSED for the relationships from reduced biomass to grain filling and yield loss.
+- Quantitative Understanding: LOW. Extrapolating leaf-level effects to whole-field grain yield loss introduces uncertainty due to environmental modulating factors (e.g., temperature, light, soil nutrients).
+""" ;
+    edam:operation_3799 """Quantitative understanding of this AOP is currently LOW.&nbsp;
+
+No equation relating binding affinity to fractional PSII inhibition has been fitted for this pathway, and no model relates PSII inhibition to grain yield.
+
+However, the extrapolation from leaf-level carbon fixation to whole-plant biomass and final grain yield introduces quantitative uncertainty due to compensatory mechanisms (e.g., increased root-to-shoot ratio) and environmental modulating factors. Therefore, the exact percentage of yield loss for a given level of PSII inhibition requires field-specific modeling.
+""" ;
+    nci:C25217 """Taxonomic Applicability:&nbsp;
+Empirical domain: Oryza sativa (rice).&nbsp;
+Biologically plausible domain: cereal crops sharing the D1 protein target (e.g., wheat, maize). The empirical evidence assembled so far is from algae, macrophytes and non-crop higher plants rather than from cereals, so the empirical and plausible domains differ and are stated separately here.
+
+Life Stage Applicability:&nbsp;
+Seedling, vegetative, and reproductive stages. The pathway is most critical during early vegetative growth (biomass accumulation) and reproductive stages (grain filling). The AOP-Wiki controlled vocabulary for life stage contains no plant terms, so the structured field is recorded as &quot;All life stages&quot; as the nearest available option; the stages named here are the applicable ones.
+
+Sex Applicability:&nbsp;
+Hermaphrodite (Oryza sativa is a hermaphroditic plant species).
+""" ;
+    nci:C25725 """This AOP can be used in several regulatory and scientific contexts:
+1. Ecological Risk Assessment: To inform the regulation of triazine herbicides (e.g., atrazine) specifically for rice paddy ecosystems, where standard aquatic plant AOPs do not fully capture crop impacts.
+2. Integrated Approaches to Testing and Assessment (IATA): To serve as a mechanistic basis for combining in vitro PSII inhibition assays with in silico models to predict crop yield loss without relying solely on field trials.
+3. Biomarker Development: To justify the use of early molecular KEs (like D1 protein binding or electron transport reduction) as early warning biomarkers for crop phytotoxicity.
+""" ;
+    nci:C48192 """The sequence of key events (KEs) in this pathway is strictly causal and essential for the progression to the adverse outcome.&nbsp;
+
+Experimental evidence from plant physiology demonstrates that preventing the MIE (e.g., via PSII-resistant D1 protein mutants) reduces downstream effects, reducing the loss of electron transport.&nbsp;
+
+Similarly, attenuation of early KEs directly correlates with proportional changes in downstream KEs (e.g., reduced ATP/NADPH limits Calvin cycle carbon fixation).
+""" ;
+    nci:C54571 aop.stressor:177,
+        aop.stressor:887 ;
+    nci:C68821 """Modulating Factor (MF)
+			Influence or Outcome
+			KER(s) involved
+		
+	
+	
+		
+			
+			Light Intensity
+			
+			High light intensity increases the generation of reactive oxygen species (ROS) when PSII electron transport is blocked, accelerating chlorophyll degradation and tissue damage.
+			
+			MIE -&gt; KE1
+			
+		
+		
+			Nutrient Availability (Nitrogen)
+			Nitrogen deficiency reduces the plant&#39;s ability to synthesize RuBisCO and chlorophyll, compounding the effects of reduced carbon fixation and leading to a more severe drop in biomass.
+			KE3 -&gt; KE4
+		
+		
+			Temperature
+			Elevated temperatures increase respiration rates, rapidly depleting the limited ATP/NADPH pool and worsening the impact on grain filling.
+			KE4 -&gt; KE5
+		
+	
+
+
+
+&nbsp;""" ;
+    ncbitaxon:131567 ncbitaxon:4530 ;
+    AOPO:0100007 aop.events:2462 ;
+    AOPO:0100031 aop.events:2456,
+        aop.events:2457,
+        aop.events:2458,
+        aop.events:2459,
+        aop.events:2460,
+        aop.events:2461,
+        aop.events:2462 ;
+    AOPO:0100032 aop.relationships:3863,
+        aop.relationships:3864,
+        aop.relationships:3865,
+        aop.relationships:3866,
+        aop.relationships:3867,
+        aop.relationships:3868 ;
+    AOPO:0100036 aop.events:2456 ;
+    AOPO:0100059 AOPO:0300005 ;
+    AOPO:0100068 <https://identifiers.org/aop/657#life-stage_all-life-stages>,
+        <https://identifiers.org/aop/657#sex_hermaphrodite>,
+        <https://identifiers.org/aop/657#taxon_4530> ;
+    AOPO:0100069 <https://identifiers.org/aop/657#ker_3863>,
+        <https://identifiers.org/aop/657#ker_3864>,
+        <https://identifiers.org/aop/657#ker_3865>,
+        <https://identifiers.org/aop/657#ker_3866>,
+        <https://identifiers.org/aop/657#ker_3867>,
+        <https://identifiers.org/aop/657#ker_3868> ;
+    AOPO:0100074 <https://identifiers.org/aop/657#stressor_177>,
+        <https://identifiers.org/aop/657#stressor_887> ;
+    AOPO:0200008 """1. Solomon, K. R., et al. (1996). Ecological risk assessment of atrazine in North American surface waters. Environmental Toxicology and Chemistry, 15(1), 31-76. doi:10.1002/etc.5620150105
+2. Trebst, A. (2007). Inhibitors in the functional dissection of the photosynthetic electron transport system. Photosynthesis Research, 92(2), 217-224. doi:10.1007/s11120-007-9213-x
+3. OECD (2026). AOP Developers&#39; Handbook Version 2.8. Organisation for Economic Co-operation and Development, Paris.
+4. Pedroso, R. M., Al-Khatib, K., Alarc&oacute;n-Reverte, R., &amp; Fischer, A. J. (2016). A psbA mutation (Val219 to Ile) causes resistance to propanil and increased susceptibility to bentazon in Cyperus difformis. Pest Management Science, 72(9), 1673-1680. doi:10.1002/ps.4267
+5. Liu, J., Li, N., Ye, L., Zhou, L., Chen, G., Tang, J., Zhang, H., &amp; Yang, H. (2024). Triple modal aptasensor arrays driven by CHA-mediated DNAzyme for signal-amplified atrazine pesticide accumulation monitoring in agricultural crops. Journal of Hazardous Materials, 476, 135172. doi:10.1016/j.jhazmat.2024.135172""" ;
+    AOPO:0200033 """The overall Evidence Assessment integrates biological plausibility, empirical support, and quantitative understanding:
+
+- Biological Plausibility: HIGH. The mechanistic link between PSII inhibition, electron transport disruption, and reduced photosynthesis is canonical plant biology.
+- Empirical Support: MODERATE for the upstream events; NOT YET ASSESSED for the relationships from reduced biomass to grain filling and yield loss.
+- Quantitative Understanding: LOW. Extrapolating leaf-level effects to whole-field grain yield loss introduces uncertainty due to environmental modulating factors (e.g., temperature, light, soil nutrients).
+""" ;
+    AOPO:0200034 """Quantitative understanding of this AOP is currently LOW.&nbsp;
+
+No equation relating binding affinity to fractional PSII inhibition has been fitted for this pathway, and no model relates PSII inhibition to grain yield.
+
+However, the extrapolation from leaf-level carbon fixation to whole-plant biomass and final grain yield introduces quantitative uncertainty due to compensatory mechanisms (e.g., increased root-to-shoot ratio) and environmental modulating factors. Therefore, the exact percentage of yield loss for a given level of PSII inhibition requires field-specific modeling.
+""" ;
+    AOPO:0200035 """The overall confidence in this AOP is MODERATE.
+
+1. Biological Plausibility: High. The sequence from PSII inhibition (MIE) to reduced electron transport, reduced carbon fixation, and ultimately reduced biomass/yield is grounded in well-established plant physiology and canonical knowledge of triazine herbicide modes of action.
+
+2. Empirical Support: Moderate for the events from the molecular initiating event through to reduced biomass; not yet assessed for the relationships from reduced biomass to grain filling and yield loss.
+
+3. Essentiality of KEs: Moderate. Experimental evidence in plants shows that blocking the MIE (e.g., via PSII-resistant mutants) or preventing early KEs prevents the downstream cascade.
+
+The primary uncertainty lies in quantitative extrapolation from molecular/leaf-level effects to whole-field yield loss, which can be influenced by environmental modulating factors (e.g., light intensity, nutrient availability).
+""" ;
+    AOPO:0200037 """The strategy for developing this AOP focused on identifying measurable, regulatory-relevant key events (KEs) in rice following atrazine exposure.&nbsp;
+
+Evidence collection involved:
+1. Literature review of atrazine toxicity in rice, specifically measuring PSII electron transport, ATP/NADPH levels, carbon fixation, and biomass/yield.
+2. Cross-referencing with existing AOP-Wiki entries for PSII inhibition to maintain structural and functional modularity (reusing MIE and early KEs where applicable).
+3. Selection of 5 KEs at different levels of biological organization (molecular, cellular, tissue, individual, population) to ensure the pathway is both mechanistically coherent and practically measurable.""" ;
+    AOPO:0200039 "SURIYA S" ;
+    AOPO:0200043 "2.8" ;
+    AOPO:0200048 "All life stages" ;
+    pato:0000047 "Hermaphrodite" ;
+    dc:creator """Suriya S (Vels University / Bioscience Research Foundation)
+""" ;
+    dc:description """This AOP was developed to address a critical gap in the ecological risk assessment of triazine herbicides in agricultural settings. Atrazine is heavily applied in rice paddies, yet existing OECD AOPs for photosystem II (PSII) inhibition (e.g., AOP 245, AOP 567) focus almost exclusively on algae and aquatic plants.&nbsp;
+
+There is a clear regulatory need for a mechanistic pathway that links PSII inhibition to adverse outcomes in terrestrial crop species, specifically rice (Oryza sativa), to inform food security and crop protection regulations.
+
+This AOP was developed using the EcoToxAI framework, a computational AI system for pesticide toxicity pathway discovery, combining literature evidence with cross-species structural and functional reasoning.
+""",
+        """Yield loss corresponds to a direct impact on agricultural productivity and food security. It is highly relevant for EFSA/OECD risk assessments for crop protection and setting safe limits for herbicide application in cereal production.
+""" ;
+    dc:identifier aop:657 ;
+    dc:source "AOPWiki" ;
+    dc:title "Photosystem II inhibition leading to yield loss in cereal crops" ;
+    dcterms:abstract """Photosystem II (PSII)-inhibiting herbicides bind the D1 protein at the plastoquinone B (QB) site and block electron transfer from QA to QB. This AOP describes the pathway from that inhibition to yield loss in cereal crops, with rice (Oryza sativa) as the worked example.
+
+Two prototypical stressors are used. Atrazine residues are measurable in paddy water, paddy soil and rice grain, where they arise from residue and runoff rather than from application to the crop; atrazine&#39;s selectivity lies in tolerant crops such as maize. Propanil is applied directly to rice at field scale, and target-site resistance to propanil in the rice-field weed Cyperus difformis maps to a valine-219 to isoleucine substitution in the chloroplast D1 protein, from which that residue is inferred to participate in herbicide binding.
+
+The molecular initiating event (MIE) is inhibition of photosystem II&nbsp;
+via herbicide binding to the D1 protein at the plastoquinone B (QB)&nbsp;
+binding site, blocking electron transfer from QA to QB. This triggers&nbsp;
+a dependent cascade of key events: (1) reduced electron transport in&nbsp;
+photosystem II, (2) reduced ATP/NADPH production, (3) reduced carbon&nbsp;
+fixation in the Calvin cycle, (4) reduced biomass accumulation, and&nbsp;
+(5) reduced grain filling. The adverse outcome (AO) is yield loss in&nbsp;
+rice paddy ecosystems, a regulatory-relevant endpoint for crop&nbsp;
+protection and food security.
+
+The overall weight of evidence is supported by the canonical&nbsp;
+understanding of PSII inhibition by triazine herbicides (biological&nbsp;
+plausibility: high). The main knowledge gap is limited quantitative understanding&nbsp;
+of the relationship between reduced photosystem II electron transport&nbsp;
+and grain filling under field-relevant exposure scenarios.
+
+This AOP extends existing PSII inhibition AOPs (developed for algae&nbsp;
+and aquatic plants) to cereal crops as terrestrial species, providing&nbsp;
+a mechanistic basis for ecological risk assessment of PSII-inhibiting&nbsp;
+herbicides in cereal production.
+""" ;
+    dcterms:alternative "PSII inhibition leading to cereal yield loss" ;
+    dcterms:created "2026-10-16T09:10:44"^^xsd:dateTime ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    dcterms:modified "2026-12-12T10:44:18"^^xsd:dateTime ;
+    rdfs:seeAlso aop:657 ;
+    foaf:page aop:657 .
 
 aop:77 a aopo:AdverseOutcomePathway,
         AOPO:0000062 ;
