@@ -90,7 +90,7 @@ Together these files provide a complete semantic web representation of AOP-Wiki 
 | `dc:identifier` | URI | 1 | AOP identifier URI |
 | `rdfs:label` | Literal | 1 | AOP label (e.g., "AOP 1") |
 | `dc:title` | Literal | 1 | AOP title |
-| `foaf:page` | URI | 1 | AOP-Wiki page URL |
+| `foaf:page` | URI | 1 | AOP-Wiki page URL (`https://aopwiki.org/aops/{id}`) |
 | `rdfs:seeAlso` | URI | 1 | Same as foaf:page |
 | `dcterms:alternative` | Literal | 1 | Short name |
 | `dc:source` | Literal | 1 | Source identifier |
@@ -127,7 +127,7 @@ Together these files provide a complete semantic web representation of AOP-Wiki 
 | `dc:identifier` | URI | 1 | KE identifier URI |
 | `rdfs:label` | Literal | 1 | KE label |
 | `dc:title` | Literal | 1 | KE title |
-| `foaf:page` | URI | 1 | AOP-Wiki page URL |
+| `foaf:page` | URI | 1 | AOP-Wiki page URL (`https://aopwiki.org/events/{id}`) |
 | `rdfs:seeAlso` | URI | 1 | Same as foaf:page |
 | `dcterms:alternative` | Literal | 1 | Short name |
 | `dc:source` | Literal | 1 | Source identifier |
@@ -155,7 +155,7 @@ Together these files provide a complete semantic web representation of AOP-Wiki 
 |----------|------|-------------|-------------|
 | `dc:identifier` | URI | 1 | KER identifier URI |
 | `rdfs:label` | Literal | 1 | KER label |
-| `foaf:page` | URI | 1 | AOP-Wiki page URL |
+| `foaf:page` | URI | 1 | AOP-Wiki page URL (`https://aopwiki.org/relationships/{id}`) |
 | `rdfs:seeAlso` | URI | 1 | Same as foaf:page |
 | `dcterms:created` | Literal | 1 | Creation timestamp (`xsd:dateTime` with `--typed-dates`, else a plain string) |
 | `dcterms:modified` | Literal | 1 | Last modification timestamp (`xsd:dateTime` with `--typed-dates`, else a plain string) |
@@ -219,7 +219,7 @@ SELECT ?aop ?evidence ?qu ?adjacency WHERE {
 | `dc:identifier` | URI | 1 | Stressor identifier URI |
 | `rdfs:label` | Literal | 1 | Stressor label |
 | `dc:title` | Literal | 1 | Stressor title |
-| `foaf:page` | URI | 1 | AOP-Wiki page URL |
+| `foaf:page` | URI | 1 | AOP-Wiki page URL (`https://aopwiki.org/stressors/{id}`) |
 | `dcterms:created` | Literal | 1 | Creation timestamp (`xsd:dateTime` with `--typed-dates`, else a plain string) |
 | `dcterms:modified` | Literal | 1 | Last modification timestamp (`xsd:dateTime` with `--typed-dates`, else a plain string) |
 | `dc:description` | Literal | 0..1 | Description text |
@@ -420,7 +420,9 @@ so switching to OBO PURLs later is a change there rather than in the writer.
    dashboard, the SNORQL library and the other consumers.
    Each declared term also carries its OWL type (`owl:Class`, `owl:ObjectProperty`,
    `owl:DatatypeProperty`), its label and, when the ontology gives one, its definition
-   (`IAO:0000115`), copied from `aopo.owl` through the registry. `aopo:has_evidence` and
+   (`IAO:0000115`), copied from `aopo.owl` through the registry. The classes that
+   `typelabels.txt` already labels (`aopo:KeyEvent`, `rdfs:label "Key Event"`) keep that one
+   label and carry the AOPO name as `skos:prefLabel`. `aopo:has_evidence` and
    `aopo:has_chemical_entity` are not typed, because they still carry literals in this dataset
    (the AOP weight-of-evidence summary, and `"NOCAS"` for a chemical without a CAS number).
 2. *Additive, with one exception.* Every borrowed IRI, camelCase name and string stays in the file.

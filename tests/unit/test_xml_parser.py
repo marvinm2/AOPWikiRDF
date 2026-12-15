@@ -92,3 +92,19 @@ def test_missing_wiki_license_absent(sample_xml_path, tmp_path):
     result = parse_aopwiki_xml(str(src))
     assert '_wiki_license' not in result.aopdict['1']
     assert '_wiki_license' not in result.aopdict['2']
+
+
+def test_page_links_are_aopwiki_pages_not_the_subject(sample_xml_path):
+    """foaf:page is the web page, never the subject's own identifiers.org IRI (#138)."""
+    from aopwiki_rdf.parser.xml_parser import parse_aopwiki_xml
+    result = parse_aopwiki_xml(sample_xml_path)
+    for records, path in (
+        (result.aopdict, 'aops'),
+        (result.kedict, 'events'),
+        (result.kerdict, 'relationships'),
+        (result.stressordict, 'stressors'),
+    ):
+        assert records, f"fixture has no {path}"
+        for record in records.values():
+            number = record['dc:identifier'].split(':')[1]
+            assert record['foaf:page'] == f'<https://aopwiki.org/{path}/{number}>'

@@ -251,7 +251,7 @@ class AopoRegistry:
             )
 
     # -- blocks -----------------------------------------------------------
-    def equivalence_block(self) -> str:
+    def equivalence_block(self, labelled=frozenset()) -> str:
         """Declare every AOPO term this converter writes.
 
         Each term gets its OWL type, ``owl:equivalentClass`` /
@@ -260,6 +260,10 @@ class AopoRegistry:
         links the dataset's ``aopo:`` names to the ontology; the type and
         definition make the file readable without resolving the PURLs, which do
         not resolve yet.
+
+        ``labelled`` holds the full IRIs (no angle brackets) that typelabels.txt
+        already gave an ``rdfs:label``. Those keep that one label and get the
+        AOPO label as ``skos:prefLabel``, so no class has two (#173).
         """
         lines = [
             "# AOP Ontology terms. Every aopo: term this file uses is declared",
@@ -284,12 +288,14 @@ class AopoRegistry:
             if aopo_id in OBJECT_PROPERTIES_WITH_LITERALS:
                 owl_type = None
             definition = row.get("definition") or ""
+            label_predicate = ("skos:prefLabel" if row["emitted_iri"] in labelled
+                               else "rdfs:label")
             lines.append(
                 f'{_curie(row["emitted_iri"])}\n'
                 + (f'\ta\t{owl_type} ;\n' if owl_type else "")
                 + f'\t{predicate}\t{_curie(row["obo_purl"])} ;\n'
                 + (f'\t{DEFINITION}\t{_literal(definition)} ;\n' if definition else "")
-                + f'\trdfs:label\t"{row["label"].replace("_", " ")}" .'
+                + f'\t{label_predicate}\t"{row["label"].replace("_", " ")}" .'
             )
         return "\n".join(lines) + "\n\n"
 
