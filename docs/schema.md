@@ -420,7 +420,9 @@ so switching to OBO PURLs later is a change there rather than in the writer.
    dashboard, the SNORQL library and the other consumers.
    Each declared term also carries its OWL type (`owl:Class`, `owl:ObjectProperty`,
    `owl:DatatypeProperty`), its label and, when the ontology gives one, its definition
-   (`IAO:0000115`), copied from `aopo.owl` through the registry. `aopo:has_evidence` and
+   (`IAO:0000115`), copied from `aopo.owl` through the registry. The classes that
+   `typelabels.txt` already labels (`aopo:KeyEvent`, `rdfs:label "Key Event"`) keep that one
+   label and carry the AOPO name as `skos:prefLabel`. `aopo:has_evidence` and
    `aopo:has_chemical_entity` are not typed, because they still carry literals in this dataset
    (the AOP weight-of-evidence summary, and `"NOCAS"` for a chemical without a CAS number).
 2. *Additive, with one exception.* Every borrowed IRI, camelCase name and string stays in the file.

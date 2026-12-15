@@ -12,7 +12,7 @@ import types
 
 import pytest
 from rdflib import Graph, Namespace, URIRef
-from rdflib.namespace import OWL, RDF, RDFS
+from rdflib.namespace import OWL, RDF, RDFS, SKOS
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 NCI = Namespace('http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#')
@@ -118,3 +118,26 @@ def test_flag_off_emits_no_comments_or_class_typing(tmp_path):
     assert not list(graph.triples((None, RDFS.comment, None)))
     assert not list(graph.triples((None, RDF.type, OWL.Class)))
     assert _labels(graph, NCI.C25664) == []
+
+
+def test_aopo_classes_have_one_label_and_the_aopo_name_as_preflabel(tmp_path):
+    """typelabels.txt labels these three; the AOPO name goes on skos:prefLabel (#173)."""
+    from aopwiki_rdf.config import PipelineConfig
+    from aopwiki_rdf.rdf.writer import write_aop_rdf
+
+    shutil.copy(os.path.join(PROJECT_ROOT, 'data', 'typelabels.txt'), tmp_path / 'typelabels.txt')
+    out = tmp_path / 'AOPWikiRDF.ttl'
+    write_aop_rdf(str(out), _entities(), os.path.join(PROJECT_ROOT, 'prefixes.csv'),
+                  config=PipelineConfig(enable_iri_labels=True, aopo_terms=True))
+    graph = Graph()
+    graph.parse(str(out), format='turtle')
+    for term, label, aopo_label in (
+        (AOPO.AdverseOutcomePathway, 'Adverse Outcome Pathway', 'adverse outcome pathway'),
+        (AOPO.KeyEvent, 'Key Event', 'key event'),
+        (AOPO.KeyEventRelationship, 'Key Event Relationship', 'key event relationship'),
+    ):
+        assert _labels(graph, term) == [label]
+        assert [str(o) for o in graph.objects(term, SKOS.prefLabel)] == [aopo_label]
+    # a term typelabels.txt does not label keeps its AOPO name as rdfs:label
+    assert _labels(graph, AOPO.has_oecd_status) == ['has OECD status']
+    assert (AOPO.has_oecd_status, SKOS.prefLabel, None) not in graph
