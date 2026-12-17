@@ -504,3 +504,73 @@ class TestPipelineConfigFields:
         """ner_min_prob defaults to the 0.70 hygiene threshold."""
         from aopwiki_rdf.config import PipelineConfig
         assert PipelineConfig().ner_min_prob == 0.70
+
+
+class TestBern2CircuitBreaker:
+    """A dead BERN2 is given up on after a few failed calls (2026-12-13 timeout)."""
+
+    def test_opens_after_consecutive_failures_and_skips_network(self, tmp_path):
+        import requests
+        from aopwiki_rdf.mapping import ner_el_mapper as m
+
+        with patch(
+            "aopwiki_rdf.mapping.ner_el_mapper.requests.post",
+            side_effect=requests.ConnectionError("net down"),
+        ) as post, patch("aopwiki_rdf.mapping.ner_el_mapper.time.sleep"):
+            for i in range(m._BERN2_BREAKER_THRESHOLD):
+                assert "_error" in m._bern2_post(f"text {i}", "http://b2", 1)
+            assert m.bern2_breaker_open()
+            calls = post.call_count
+            # Chunked and single calls alike now return at once, no network.
+            result = m.query_bern2("A. B. C.", "http://b2", tmp_path)
+            assert "_error" in result and "circuit open" in result["_error"]
+            assert post.call_count == calls
+
+    def test_success_resets_the_count(self):
+        import requests
+        from aopwiki_rdf.mapping import ner_el_mapper as m
+
+        ok = MagicMock(status_code=200, text='{"annotations": []}')
+        ok.raise_for_status = MagicMock()
+        fail = requests.ConnectionError("net down")
+        n = m._BERN2_BREAKER_THRESHOLD
+        # n-1 failed calls (3 attempts each), one success, n-1 failures again.
+        effects = [fail] * (3 * (n - 1)) + [ok] + [fail] * (3 * (n - 1))
+        with patch("aopwiki_rdf.mapping.ner_el_mapper.requests.post",
+                   side_effect=effects), \
+                patch("aopwiki_rdf.mapping.ner_el_mapper.time.sleep"):
+            for _ in range(n - 1):
+                m._bern2_post("t", "http://b2", 1)
+            assert "_error" not in m._bern2_post("t", "http://b2", 1)
+            for _ in range(n - 1):
+                m._bern2_post("t", "http://b2", 1)
+        assert not m.bern2_breaker_open()
+
+    def test_cache_only_run_does_not_count(self):
+        from aopwiki_rdf.mapping import ner_el_mapper as m
+
+        for _ in range(m._BERN2_BREAKER_THRESHOLD + 2):
+            m._bern2_post("t", "", 1)
+        assert not m.bern2_breaker_open()
+
+    def test_truncated_json_does_not_count(self):
+        from aopwiki_rdf.mapping import ner_el_mapper as m
+
+        cut = MagicMock(status_code=200, text='{"annotations": [{"mention": "TP')
+        cut.raise_for_status = MagicMock()
+        with patch("aopwiki_rdf.mapping.ner_el_mapper.requests.post", return_value=cut), \
+                patch("aopwiki_rdf.mapping.ner_el_mapper.time.sleep"):
+            for _ in range(m._BERN2_BREAKER_THRESHOLD + 2):
+                assert "_error" in m._bern2_post("long text", "http://b2", 1)
+        assert not m.bern2_breaker_open()
+
+    def test_empty_body_counts_as_down(self):
+        from aopwiki_rdf.mapping import ner_el_mapper as m
+
+        empty = MagicMock(status_code=200, text="")
+        empty.raise_for_status = MagicMock()
+        with patch("aopwiki_rdf.mapping.ner_el_mapper.requests.post", return_value=empty), \
+                patch("aopwiki_rdf.mapping.ner_el_mapper.time.sleep"):
+            for _ in range(m._BERN2_BREAKER_THRESHOLD):
+                m._bern2_post("t", "http://b2", 1)
+        assert m.bern2_breaker_open()

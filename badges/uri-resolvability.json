@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "label": "uri resolvability",
-  "message": "69.1%",
-  "color": "green",
+  "message": "80.4%",
+  "color": "brightgreen",
   "style": "flat",
   "labelColor": "555",
   "cacheSeconds": 3600

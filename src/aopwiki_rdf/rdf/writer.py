@@ -1336,7 +1336,8 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
         # individuals. Without the first block the dataset's aopo: names and the
         # ontology's terms are unrelated strings that merely look alike.
         if aopo_reg is not None:
-            g.write('\n' + aopo_reg.equivalence_block())
+            g.write('\n' + aopo_reg.equivalence_block(
+                labelled={iri.strip('<>') for iri, _ in typelabel_rows}))
             g.write(aopo_reg.value_individual_block())
             g.write(aopo_reg.mapping_block())
 

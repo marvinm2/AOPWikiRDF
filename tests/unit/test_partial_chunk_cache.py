@@ -147,6 +147,11 @@ class TestPartialChunkCache:
         ), patch("aopwiki_rdf.mapping.ner_el_mapper.time.sleep"):
             query_bern2(MIXED_TEXT, bern2_url="http://b2", cache_dir=bern2_dir)
 
+        # The retry happens in the next run, a new process with the BERN2
+        # circuit breaker closed again (chunk 2's failures may have opened it).
+        from aopwiki_rdf.mapping.ner_el_mapper import reset_bern2_breaker
+        reset_bern2_breaker()
+
         # Second call: everything succeeds now. If the short-circuit replayed
         # the _partial cache, requests.post would never be called.
         call_log = {"n": 0}
