@@ -1,0 +1,47 @@
+INFO | 2026-12-10 12:05:58,300 | 46 mapping rules retrieved.
+INFO | 2026-12-10 12:05:58,332 | Mapping partition with 42 groups generated.
+INFO | 2026-12-10 12:05:58,334 | Maximum number of rules within mapping group: 3.
+INFO | 2026-12-10 12:05:58,334 | Mappings processed in 3.073 seconds.
+Traceback (most recent call last):
+  File "C:\Users\neu\AppData\Local\Programs\Python\Python313\Lib\xml\etree\ElementPath.py", line 370, in iterfind
+    selector = _cache[cache_key]
+               ~~~~~~^^^^^^^^^^^
+KeyError: ('quantitative-understanding-value[normalize-space() != ""]', ('', 'http://www.aopkb.org/aop-xml'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\neu\PycharmProjects\aop\AOPWikiRDF\prototypes\yarrrml_comparison\test_alternative_engines.py", line 119, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\neu\PycharmProjects\aop\AOPWikiRDF\prototypes\yarrrml_comparison\test_alternative_engines.py", line 110, in main
+    worker(*args.worker)
+    ~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\neu\PycharmProjects\aop\AOPWikiRDF\prototypes\yarrrml_comparison\test_alternative_engines.py", line 21, in worker
+    runpy.run_module("morph_kgc" if engine == "morph" else "rdfizer", run_name="__main__")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 229, in run_module
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\neu\PycharmProjects\aop\AOPWikiRDF\prototypes\yarrrml_comparison\.tools\morph-venv\Lib\site-packages\morph_kgc\__main__.py", line 89, in <module>
+    num_triples += _materialize_mapping_group_to_file(mapping_group, rml_df, fnml_df, config)
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\neu\PycharmProjects\aop\AOPWikiRDF\prototypes\yarrrml_comparison\.tools\morph-venv\Lib\site-packages\morph_kgc\materializer.py", line 364, in _materialize_mapping_group_to_file
+    data = _materialize_rml_rule(rml_rule, rml_df, fnml_df, config)
+  File "C:\Users\neu\PycharmProjects\aop\AOPWikiRDF\prototypes\yarrrml_comparison\.tools\morph-venv\Lib\site-packages\morph_kgc\materializer.py", line 330, in _materialize_rml_rule
+    data = _get_data(config, rml_rule, references, python_source)
+  File "C:\Users\neu\PycharmProjects\aop\AOPWikiRDF\prototypes\yarrrml_comparison\.tools\morph-venv\Lib\site-packages\morph_kgc\materializer.py", line 61, in _get_data
+    data = get_file_data(rml_rule, references)
+  File "C:\Users\neu\PycharmProjects\aop\AOPWikiRDF\prototypes\yarrrml_comparison\.tools\morph-venv\Lib\site-packages\morph_kgc\data_source\data_file.py", line 55, in get_file_data
+    return _read_xml(rml_rule, references)
+  File "C:\Users\neu\PycharmProjects\aop\AOPWikiRDF\prototypes\yarrrml_comparison\.tools\morph-venv\Lib\site-packages\morph_kgc\data_source\data_file.py", line 236, in _read_xml
+    for r in e.findall(element, namespaces=namespaces):
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\neu\AppData\Local\Programs\Python\Python313\Lib\xml\etree\ElementPath.py", line 411, in findall
+    return list(iterfind(elem, path, namespaces))
+                ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\neu\AppData\Local\Programs\Python\Python313\Lib\xml\etree\ElementPath.py", line 384, in iterfind
+    selector.append(ops[token[0]](next, token))
+                    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\neu\AppData\Local\Programs\Python\Python313\Lib\xml\etree\ElementPath.py", line 337, in prepare_predicate
+    raise SyntaxError("invalid predicate")
+SyntaxError: invalid predicate

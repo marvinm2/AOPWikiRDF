@@ -1,0 +1,197 @@
+prefixes:
+  aopo: http://aopkb.org/aop_ontology#
+  dc: http://purl.org/dc/elements/1.1/
+  dcterms: http://purl.org/dc/terms/
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  foaf: http://xmlns.com/foaf/0.1/
+sources:
+  aops: [input.xml~xpath, '/*:data/*:aop']
+  kes: [input.xml~xpath, '/*:data/*:key-event']
+  kers: [input.xml~xpath, '/*:data/*:key-event-relationship']
+  assessments: [input.xml~xpath, '/*:data/*:aop/*:key-event-relationships/*:relationship']
+  aop_ke_links: [input.xml~xpath, '/*:data/*:aop/*:key-events/*:key-event']
+  mie_link: [input.xml~xpath, '/*:data/*:aop/*:molecular-initiating-event']
+  ao_link: [input.xml~xpath, '/*:data/*:aop/*:adverse-outcome']
+mappings:
+  aop:
+    sources: aops
+    s: https://identifiers.org/aop/$(for $id in @id return ../*:vendor-specific/*:aop-reference[@id = $id]/@aop-wiki-id)
+    po:
+      - [a, 'aopo:AdverseOutcomePathway']
+      - p: dc:identifier
+        o:
+          value: https://identifiers.org/aop/$(for $id in @id return ../*:vendor-specific/*:aop-reference[@id = $id]/@aop-wiki-id)
+          type: iri
+      - p: foaf:page
+        o:
+          value: https://identifiers.org/aop/$(for $id in @id return ../*:vendor-specific/*:aop-reference[@id = $id]/@aop-wiki-id)
+          type: iri
+      - p: rdfs:seeAlso
+        o:
+          value: https://identifiers.org/aop/$(for $id in @id return ../*:vendor-specific/*:aop-reference[@id = $id]/@aop-wiki-id)
+          type: iri
+      - ['rdfs:label', 'AOP $(for $id in @id return ../vendor-specific/aop-reference[@id = $id]/@aop-wiki-id)']
+      - ['dc:title', $(title)]
+      - ['dcterms:alternative', $(short-name)]
+      - ['dc:source', $(source)]
+      - ['dcterms:created', $(creation-timestamp)]
+      - ['dcterms:modified', $(last-modification-timestamp)]
+      - ['dcterms:abstract', $(abstract)]
+      - ['dc:description', $(background)]
+      - ['dc:description', $(molecular-initiating-event/evidence-supporting-chemical-initiation)]
+      - ['dc:description', $(adverse-outcome/examples)]
+      - p: aopo:has_key_event_relationship_assessment
+        o:
+          mapping: assessment
+          condition:
+            function: equal
+            parameters:
+              - [str1, $(@id), s]
+              - [str2, $(../../@id), o]
+  ke:
+    sources: kes
+    s: https://identifiers.org/aop.events/$(for $id in @id return ../*:vendor-specific/*:key-event-reference[@id = $id]/@aop-wiki-id)
+    po:
+      - [a, 'aopo:KeyEvent']
+      - p: dc:identifier
+        o:
+          value: https://identifiers.org/aop.events/$(for $id in @id return ../*:vendor-specific/*:key-event-reference[@id = $id]/@aop-wiki-id)
+          type: iri
+      - p: foaf:page
+        o:
+          value: https://identifiers.org/aop.events/$(for $id in @id return ../*:vendor-specific/*:key-event-reference[@id = $id]/@aop-wiki-id)
+          type: iri
+      - p: rdfs:seeAlso
+        o:
+          value: https://identifiers.org/aop.events/$(for $id in @id return ../*:vendor-specific/*:key-event-reference[@id = $id]/@aop-wiki-id)
+          type: iri
+      - ['rdfs:label', 'KE $(for $id in @id return ../vendor-specific/key-event-reference[@id = $id]/@aop-wiki-id)']
+      - ['dc:title', $(title)]
+      - ['dcterms:alternative', $(short-name)]
+      - ['dc:source', $(source)]
+      - ['dc:description', $(description)]
+  ker:
+    sources: kers
+    s: https://identifiers.org/aop.relationships/$(for $id in @id return ../*:vendor-specific/*:key-event-relationship-reference[@id = $id]/@aop-wiki-id)
+    po:
+      - [a, 'aopo:KeyEventRelationship']
+      - p: dc:identifier
+        o:
+          value: https://identifiers.org/aop.relationships/$(for $id in @id return ../*:vendor-specific/*:key-event-relationship-reference[@id = $id]/@aop-wiki-id)
+          type: iri
+      - p: foaf:page
+        o:
+          value: https://identifiers.org/aop.relationships/$(for $id in @id return ../*:vendor-specific/*:key-event-relationship-reference[@id = $id]/@aop-wiki-id)
+          type: iri
+      - p: rdfs:seeAlso
+        o:
+          value: https://identifiers.org/aop.relationships/$(for $id in @id return ../*:vendor-specific/*:key-event-relationship-reference[@id = $id]/@aop-wiki-id)
+          type: iri
+      - ['rdfs:label', 'KER $(for $id in @id return ../vendor-specific/key-event-relationship-reference[@id = $id]/@aop-wiki-id)']
+      - ['dcterms:created', $(creation-timestamp)]
+      - ['dcterms:modified', $(last-modification-timestamp)]
+      - ['dc:description', $(description)]
+      - p: aopo:has_upstream_key_event
+        o:
+          mapping: ke
+          condition:
+            function: equal
+            parameters:
+              - [str1, $(title/upstream-id), s]
+              - [str2, $(@id), o]
+      - p: aopo:has_downstream_key_event
+        o:
+          mapping: ke
+          condition:
+            function: equal
+            parameters:
+              - [str1, $(title/downstream-id), s]
+              - [str2, $(@id), o]
+  assessment:
+    sources: assessments
+    s: https://identifiers.org/aop/$(for $id in ../../@id return ../../../*:vendor-specific/*:aop-reference[@id = $id]/@aop-wiki-id)#ker_$(for $id in @id return ../../../*:vendor-specific/*:key-event-relationship-reference[@id = $id]/@aop-wiki-id)
+    po:
+      - [a, 'aopo:KeyEventRelationshipAssessment']
+      - ['aopo:has_evidence', '$(evidence[normalize-space\(\) != ""])']
+      - ['aopo:has_quantitative_understanding_level', '$(quantitative-understanding-value[normalize-space\(\) != ""])']
+      - ['aopo:has_adjacency', '$(adjacency[normalize-space\(\) != ""])']
+      - p: aopo:assesses_key_event_relationship
+        o:
+          mapping: ker
+          condition:
+            function: equal
+            parameters:
+              - [str1, $(@id), s]
+              - [str2, $(@id), o]
+      - p: dcterms:isPartOf
+        o:
+          mapping: aop
+          condition:
+            function: equal
+            parameters:
+              - [str1, $(../../@id), s]
+              - [str2, $(@id), o]
+  aop_ke_link:
+    sources: aop_ke_links
+    s: https://identifiers.org/aop/$(for $id in ../../@id return ../../../*:vendor-specific/*:aop-reference[@id = $id]/@aop-wiki-id)
+    po:
+      - p: aopo:has_key_event
+        o:
+          mapping: ke
+          condition:
+            function: equal
+            parameters:
+              - [str1, $(@key-event-id | @id), s]
+              - [str2, $(@id), o]
+  aop_ker_link:
+    sources: assessments
+    s: https://identifiers.org/aop/$(for $id in ../../@id return ../../../*:vendor-specific/*:aop-reference[@id = $id]/@aop-wiki-id)
+    po:
+      - p: aopo:has_key_event_relationship
+        o:
+          mapping: ker
+          condition:
+            function: equal
+            parameters:
+              - [str1, $(@id), s]
+              - [str2, $(@id), o]
+  mie_link:
+    sources: mie_link
+    s: https://identifiers.org/aop/$(for $id in ../@id return ../../*:vendor-specific/*:aop-reference[@id = $id]/@aop-wiki-id)
+    po:
+      - p: aopo:has_key_event
+        o:
+          mapping: ke
+          condition:
+            function: equal
+            parameters:
+              - [str1, $(@key-event-id | @id), s]
+              - [str2, $(@id), o]
+      - p: aopo:has_molecular_initiating_event
+        o:
+          mapping: ke
+          condition:
+            function: equal
+            parameters:
+              - [str1, $(@key-event-id | @id), s]
+              - [str2, $(@id), o]
+  ao_link:
+    sources: ao_link
+    s: https://identifiers.org/aop/$(for $id in ../@id return ../../*:vendor-specific/*:aop-reference[@id = $id]/@aop-wiki-id)
+    po:
+      - p: aopo:has_key_event
+        o:
+          mapping: ke
+          condition:
+            function: equal
+            parameters:
+              - [str1, $(@key-event-id | @id), s]
+              - [str2, $(@id), o]
+      - p: aopo:has_adverse_outcome
+        o:
+          mapping: ke
+          condition:
+            function: equal
+            parameters:
+              - [str1, $(@key-event-id | @id), s]
+              - [str2, $(@id), o]

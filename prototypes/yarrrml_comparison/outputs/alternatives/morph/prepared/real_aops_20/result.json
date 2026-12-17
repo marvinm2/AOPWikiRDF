@@ -1,0 +1,47 @@
+{
+  "seconds": 10.0236,
+  "peak_resident_bytes": 204083200,
+  "peak_resident_mib": 194.63,
+  "peak_private_commit_bytes": 815452160,
+  "peak_private_commit_mib": 777.68,
+  "memory_samples": 325,
+  "exit_code": 0,
+  "pid": 1004,
+  "timed_out": false,
+  "success": true,
+  "log": "outputs\\alternatives\\morph\\prepared\\real_aops_20\\mapper.log",
+  "engine": "morph",
+  "case": "real_aops_20",
+  "variant": "prepared",
+  "original_input_sha256": "da59acb15d4e8b67cdd75bce2a2fd2f28e61fa5d90adfd5521a90be17aac7cf6",
+  "mapping_sha256": "cdebdb957104f3c3b32a85c64d8b3745d1bf790b162f838123c05ba6deefc09d",
+  "prepared_input_sha256": "5fcf5246b7c4be24ee95cf551c3b818fea16bf3bb681e459e3a7fdbb88393985",
+  "preparation": {
+    "seconds": 0.102,
+    "records": {
+      "aop": 20,
+      "key-event": 194,
+      "key-event-relationship": 195
+    },
+    "prepared_bytes": 6359720,
+    "empty_text_elements_omitted": 482,
+    "note": "Resolved IDs, parent links, endpoint attributes, and omission of empty text elements; no HTML cleanup"
+  },
+  "python_triples": 5691,
+  "engine_triples": 5691,
+  "exact_matches": 5504,
+  "missing_triples": 187,
+  "extra_triples": 187,
+  "matches_existing_rmlmapper_output": true,
+  "missing_vs_rmlmapper": 0,
+  "extra_vs_rmlmapper": 0,
+  "inspection": {
+    "missing_nonliteral_statements": 0,
+    "extra_nonliteral_statements": 0,
+    "classified_text_differences": {
+      "html_tags_and_line_endings": 187
+    }
+  },
+  "unclassified_missing_count": 0,
+  "unclassified_extra_count": 0
+}

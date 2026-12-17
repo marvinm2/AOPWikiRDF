@@ -1,0 +1,214 @@
+{
+  "versions": {
+    "python": "3.13.0",
+    "yarrrml_parser": "1.12.2",
+    "rmlmapper": "8.1.0-r380",
+    "rdflib": "7.6.0",
+    "pandas": "3.1.2",
+    "requests": "2.34.2"
+  },
+  "baseline": "Repository parser and RDF writer, ker_assessments=True; external enrichment disabled",
+  "mapping_sha256": "532c8e3468fe7e55a122b0806128909e49280fb060ad9f29b1068e611b4b5b3a",
+  "mapper_jar_sha256": "819371d49ca47d8ffddae0f34e95f38e8eaaf588ee023e3c2c7527a14d302f58",
+  "scope": {
+    "http://aopkb.org/aop_ontology#AdverseOutcomePathway": [
+      "http://aopkb.org/aop_ontology#has_adverse_outcome",
+      "http://aopkb.org/aop_ontology#has_key_event",
+      "http://aopkb.org/aop_ontology#has_key_event_relationship",
+      "http://aopkb.org/aop_ontology#has_key_event_relationship_assessment",
+      "http://aopkb.org/aop_ontology#has_molecular_initiating_event",
+      "http://purl.org/dc/elements/1.1/description",
+      "http://purl.org/dc/elements/1.1/identifier",
+      "http://purl.org/dc/elements/1.1/source",
+      "http://purl.org/dc/elements/1.1/title",
+      "http://purl.org/dc/terms/abstract",
+      "http://purl.org/dc/terms/alternative",
+      "http://purl.org/dc/terms/created",
+      "http://purl.org/dc/terms/modified",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.w3.org/2000/01/rdf-schema#label",
+      "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+      "http://xmlns.com/foaf/0.1/page"
+    ],
+    "http://aopkb.org/aop_ontology#KeyEvent": [
+      "http://purl.org/dc/elements/1.1/description",
+      "http://purl.org/dc/elements/1.1/identifier",
+      "http://purl.org/dc/elements/1.1/source",
+      "http://purl.org/dc/elements/1.1/title",
+      "http://purl.org/dc/terms/alternative",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.w3.org/2000/01/rdf-schema#label",
+      "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+      "http://xmlns.com/foaf/0.1/page"
+    ],
+    "http://aopkb.org/aop_ontology#KeyEventRelationship": [
+      "http://aopkb.org/aop_ontology#has_downstream_key_event",
+      "http://aopkb.org/aop_ontology#has_upstream_key_event",
+      "http://purl.org/dc/elements/1.1/description",
+      "http://purl.org/dc/elements/1.1/identifier",
+      "http://purl.org/dc/terms/created",
+      "http://purl.org/dc/terms/modified",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "http://www.w3.org/2000/01/rdf-schema#label",
+      "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+      "http://xmlns.com/foaf/0.1/page"
+    ],
+    "http://aopkb.org/aop_ontology#KeyEventRelationshipAssessment": [
+      "http://aopkb.org/aop_ontology#assesses_key_event_relationship",
+      "http://aopkb.org/aop_ontology#has_adjacency",
+      "http://aopkb.org/aop_ontology#has_evidence",
+      "http://aopkb.org/aop_ontology#has_quantitative_understanding_level",
+      "http://purl.org/dc/terms/isPartOf",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+    ]
+  },
+  "cases": [
+    {
+      "case": "fixture",
+      "input_sha256": "402bb30d2be62f52738ddb48ffbb03755fc6660121e28b6cef5958d657c3baf7",
+      "input_bytes": 9371,
+      "entities": {
+        "aops": 2,
+        "kes": 2,
+        "kers": 1
+      },
+      "python_full_triples": 318,
+      "python_scoped_triples": 66,
+      "yarrrml_triples": 66,
+      "missing_triples": 0,
+      "extra_triples": 0,
+      "graph_equal": true,
+      "python_parse_write_seconds": 0.0265,
+      "yarrrml_compile_seconds": 0.41,
+      "mapper_process_seconds_including_jvm_startup": 2.2948,
+      "expected_gap_probe": false,
+      "known_html_and_newline_gap_only": false
+    },
+    {
+      "case": "legacy_attributes",
+      "input_sha256": "72ab83db618a8a27f674828484a26f0a9c1e0dd0e7341d50bffa9790b8aefe5d",
+      "input_bytes": 9331,
+      "entities": {
+        "aops": 2,
+        "kes": 2,
+        "kers": 1
+      },
+      "python_full_triples": 318,
+      "python_scoped_triples": 66,
+      "yarrrml_triples": 66,
+      "missing_triples": 0,
+      "extra_triples": 0,
+      "graph_equal": true,
+      "python_parse_write_seconds": 0.0596,
+      "yarrrml_compile_seconds": 0.3046,
+      "mapper_process_seconds_including_jvm_startup": 2.2992,
+      "expected_gap_probe": false,
+      "known_html_and_newline_gap_only": false
+    },
+    {
+      "case": "missing_optional",
+      "input_sha256": "e9201a2cdf8e0b0603184cbc72ca9445cc05adecca04ce1dc8c696e701b73597",
+      "input_bytes": 9106,
+      "entities": {
+        "aops": 2,
+        "kes": 2,
+        "kers": 1
+      },
+      "python_full_triples": 314,
+      "python_scoped_triples": 62,
+      "yarrrml_triples": 62,
+      "missing_triples": 0,
+      "extra_triples": 0,
+      "graph_equal": true,
+      "python_parse_write_seconds": 0.0563,
+      "yarrrml_compile_seconds": 0.3545,
+      "mapper_process_seconds_including_jvm_startup": 2.2128,
+      "expected_gap_probe": false,
+      "known_html_and_newline_gap_only": false
+    },
+    {
+      "case": "shared_ker",
+      "input_sha256": "fc8475170ba76d9c75a594c8108f44f880efae50dc6e97f2fb5613fa30ab1e8e",
+      "input_bytes": 9571,
+      "entities": {
+        "aops": 2,
+        "kes": 2,
+        "kers": 1
+      },
+      "python_full_triples": 326,
+      "python_scoped_triples": 73,
+      "yarrrml_triples": 73,
+      "missing_triples": 0,
+      "extra_triples": 0,
+      "graph_equal": true,
+      "python_parse_write_seconds": 0.053,
+      "yarrrml_compile_seconds": 0.2509,
+      "mapper_process_seconds_including_jvm_startup": 2.1287,
+      "expected_gap_probe": false,
+      "known_html_and_newline_gap_only": false
+    },
+    {
+      "case": "html_probe",
+      "input_sha256": "f3446b822f7bb176b625eec15aeb401ffd150c7696919ceb2047b46fba3565e9",
+      "input_bytes": 9386,
+      "entities": {
+        "aops": 2,
+        "kes": 2,
+        "kers": 1
+      },
+      "python_full_triples": 318,
+      "python_scoped_triples": 66,
+      "yarrrml_triples": 66,
+      "missing_triples": 1,
+      "extra_triples": 1,
+      "graph_equal": false,
+      "python_parse_write_seconds": 0.0539,
+      "yarrrml_compile_seconds": 0.3253,
+      "mapper_process_seconds_including_jvm_startup": 2.3641,
+      "expected_gap_probe": true,
+      "known_html_and_newline_gap_only": true
+    },
+    {
+      "case": "real_aop_1",
+      "input_sha256": "20ed3291f84547bec8fd76c31a9d4c0ca8441494a3197814538163cc6951ebe2",
+      "input_bytes": 192820,
+      "entities": {
+        "aops": 1,
+        "kes": 4,
+        "kers": 3
+      },
+      "python_full_triples": 311,
+      "python_scoped_triples": 100,
+      "yarrrml_triples": 100,
+      "missing_triples": 1,
+      "extra_triples": 1,
+      "graph_equal": false,
+      "python_parse_write_seconds": 0.063,
+      "yarrrml_compile_seconds": 0.2955,
+      "mapper_process_seconds_including_jvm_startup": 2.2185,
+      "expected_gap_probe": true,
+      "known_html_and_newline_gap_only": true
+    },
+    {
+      "case": "real_aops_20",
+      "input_sha256": "da59acb15d4e8b67cdd75bce2a2fd2f28e61fa5d90adfd5521a90be17aac7cf6",
+      "input_bytes": 6296332,
+      "entities": {
+        "aops": 20,
+        "kes": 194,
+        "kers": 195
+      },
+      "python_full_triples": 11561,
+      "python_scoped_triples": 5691,
+      "yarrrml_triples": 5691,
+      "missing_triples": 187,
+      "extra_triples": 187,
+      "graph_equal": false,
+      "python_parse_write_seconds": 0.2171,
+      "yarrrml_compile_seconds": 0.3082,
+      "mapper_process_seconds_including_jvm_startup": 10.2967,
+      "expected_gap_probe": false,
+      "known_html_and_newline_gap_only": false
+    }
+  ]
+}

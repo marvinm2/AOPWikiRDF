@@ -1,0 +1,21 @@
+{
+  "case": "shared_ker",
+  "input_sha256": "fc8475170ba76d9c75a594c8108f44f880efae50dc6e97f2fb5613fa30ab1e8e",
+  "input_bytes": 9571,
+  "entities": {
+    "aops": 2,
+    "kes": 2,
+    "kers": 1
+  },
+  "python_full_triples": 326,
+  "python_scoped_triples": 73,
+  "yarrrml_triples": 73,
+  "missing_triples": 0,
+  "extra_triples": 0,
+  "graph_equal": true,
+  "python_parse_write_seconds": 0.053,
+  "yarrrml_compile_seconds": 0.2509,
+  "mapper_process_seconds_including_jvm_startup": 2.1287,
+  "expected_gap_probe": false,
+  "known_html_and_newline_gap_only": false
+}
