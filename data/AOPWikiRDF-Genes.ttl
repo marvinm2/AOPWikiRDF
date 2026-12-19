@@ -1771,6 +1771,9 @@ aop.events:2402	edam:data_1025	hgnc:11359,hgnc:2590,hgnc:2593,hgnc:2594,hgnc:112
 	:geneDetectedByRegex	hgnc:11359,hgnc:2590,hgnc:2593,hgnc:2594,hgnc:11285 ;
 	:geneDetectedByNER	hgnc:1103,hgnc:11285,hgnc:11359,hgnc:19719,hgnc:2590,hgnc:2593,hgnc:2594,hgnc:5210,hgnc:5217,hgnc:5218,hgnc:9081 .
 
+aop.events:2470	edam:data_1025	hgnc:13633 ;
+	:geneDetectedByRegex	hgnc:13633 .
+
 aop.events:2451	edam:data_1025	hgnc:11571 ;
 	:geneDetectedByRegex	hgnc:11571 ;
 	:geneDetectedByNER	hgnc:11571 .
@@ -9385,6 +9388,14 @@ hgnc:8091	a	edam:data_2298, edam:data_1025 ;
 	dc:source	"HGNC" ;
 	skos:exactMatch	ncbigene:4942,ensembl:ENSG00000065154,uniprot:A0A140VJQ4,uniprot:P04181 ;
 	owl:sameAs	ncbigene:4942,ensembl:ENSG00000065154,uniprot:A0A140VJQ4,uniprot:P04181.
+
+hgnc:13633	a	edam:data_2298, edam:data_1025 ;
+	rdfs:label	"ADIPOQ" ;
+	edam:data_2298	"13633" ;
+	dc:identifier	"hgnc:13633" ;
+	dc:source	"HGNC" ;
+	skos:exactMatch	ncbigene:9370,ensembl:ENSG00000181092,uniprot:Q15848,uniprot:A8K660 ;
+	owl:sameAs	ncbigene:9370,ensembl:ENSG00000181092,uniprot:Q15848,uniprot:A8K660.
 
 hgnc:11571	a	edam:data_2298, edam:data_1025 ;
 	rdfs:label	"TARDBP" ;
@@ -30200,6 +30211,12 @@ ncbigene:4942	a	edam:data_1027, edam:data_1025 ;
 	dc:source	"Entrez Gene" ;
 	rdfs:label	"OAT".
 
+ncbigene:9370	a	edam:data_1027, edam:data_1025 ;
+	edam:data_1027	"9370";
+	dc:identifier	"ncbigene:9370";
+	dc:source	"Entrez Gene" ;
+	rdfs:label	"ADIPOQ".
+
 ncbigene:23435	a	edam:data_1027, edam:data_1025 ;
 	edam:data_1027	"23435";
 	dc:identifier	"ncbigene:23435";
@@ -46807,6 +46824,12 @@ ensembl:ENSG00000065154	a	edam:data_1033, edam:data_1025 ;
 	dc:identifier	"ensembl:ENSG00000065154";
 	dc:source	"Ensembl" ;
 	rdfs:label	"OAT".
+
+ensembl:ENSG00000181092	a	edam:data_1033, edam:data_1025 ;
+	edam:data_1033	"ENSG00000181092";
+	dc:identifier	"ensembl:ENSG00000181092";
+	dc:source	"Ensembl" ;
+	rdfs:label	"ADIPOQ".
 
 ensembl:ENSG00000120948	a	edam:data_1033, edam:data_1025 ;
 	edam:data_1033	"ENSG00000120948";
@@ -81181,6 +81204,18 @@ uniprot:P04181	a	edam:data_2291, edam:data_1025 ;
 	dc:identifier	"uniprot:P04181";
 	dc:source	"UniProt" ;
 	rdfs:label	"OAT".
+
+uniprot:Q15848	a	edam:data_2291, edam:data_1025 ;
+	edam:data_2291	"Q15848";
+	dc:identifier	"uniprot:Q15848";
+	dc:source	"UniProt" ;
+	rdfs:label	"ADIPOQ".
+
+uniprot:A8K660	a	edam:data_2291, edam:data_1025 ;
+	edam:data_2291	"A8K660";
+	dc:identifier	"uniprot:A8K660";
+	dc:source	"UniProt" ;
+	rdfs:label	"ADIPOQ".
 
 uniprot:A0A087X260	a	edam:data_2291, edam:data_1025 ;
 	edam:data_2291	"A0A087X260";

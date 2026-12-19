@@ -1,1 +1,1 @@
-{"_error": "BERN2 not called (cache-only run)"}
+{"_error": "BERN2 skipped (circuit open after 3 failed calls: 405 Client Error: METHOD NOT ALLOWED for url: https://bern2.korea.ac.kr/plain)"}

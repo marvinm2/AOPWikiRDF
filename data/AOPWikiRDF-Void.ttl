@@ -25,16 +25,16 @@
 	dcat:accrualPeriodicity	freq:weekly ;
 	void:subset	:AOPWikiRDF.ttl, :AOPWikiRDF-Enriched.ttl, :AOPWikiRDF-Genes.ttl ;
 	void:exampleResource	aop:1, aop.events:1, aop.relationships:1, cas:83-79-4, aop.stressor:1 ;
-	pav:createdOn	"2026-12-14"^^xsd:date ;
-	pav:version	"2026.12.14" ;
+	pav:createdOn	"2026-12-19"^^xsd:date ;
+	pav:version	"2026.12.19" ;
 	foaf:homepage	<https://aopwiki.org> ;
 	pav:createdBy	<https://zenodo.org/badge/latestdoi/146466058> ;
-	pav:createdWith	<https://github.com/marvinm2/AOPWikiRDF/commit/ff4e699112f93a1716e9d78c959022c7989d253e> ;
-	void:entities	46065 ;
+	pav:createdWith	<https://github.com/marvinm2/AOPWikiRDF/commit/bbe4d04f1019b258bebd46374aa3a2689588c483> ;
+	void:entities	46074 ;
 	void:classes	53 ;
-	void:properties	162 ;
-	void:distinctSubjects	47094 ;
-	void:distinctObjects	144026 ;
+	void:properties	163 ;
+	void:distinctSubjects	47103 ;
+	void:distinctObjects	149426 ;
 	void:vocabulary	<http://aopkb.org/aop_ontology#> ;
 	void:vocabulary	<http://edamontology.org/> ;
 	void:vocabulary	<http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#> ;
@@ -254,6 +254,7 @@
 	void:propertyPartition	:void-p-f09743109da125a1 ;
 	void:propertyPartition	:void-p-7a11b38159342a15 ;
 	void:propertyPartition	:void-p-31d5c2a9776698c4 ;
+	void:propertyPartition	:void-p-ce1b53407ce4f3dd ;
 	void:propertyPartition	:void-p-4ff3902a6dd11f74 ;
 	void:propertyPartition	:void-p-600e32e62974367d ;
 	void:propertyPartition	:void-p-406811b6d16321cb ;
@@ -272,40 +273,40 @@
 
 :AOPWikiRDF.ttl	a	void:Dataset ;
 	dc:description	"AOP-Wiki source-derived triples" ;
-	void:triples	308833 ;
+	void:triples	308885 ;
 	dcterms:license	<https://creativecommons.org/licenses/by-sa/4.0/> ;
-	pav:createdOn	"2026-12-14"^^xsd:date ;
-	pav:createdWith	"aop-wiki-xml-2026-12-14", :Promapping ;
+	pav:createdOn	"2026-12-19"^^xsd:date ;
+	pav:createdWith	"aop-wiki-xml-2026-12-19", :Promapping ;
 	foaf:homepage	<https://aopwiki.org> ;
 	dcat:accrualPeriodicity	freq:weekly ;
-	dcat:downloadURL	<https://aopwiki.org/downloads/aop-wiki-xml-2026-12-14> .
+	dcat:downloadURL	<https://aopwiki.org/downloads/aop-wiki-xml-2026-12-19> .
 
 :AOPWikiRDF-Enriched.ttl	a	void:Dataset ;
 	dc:description	"Chemical and protein cross-reference enrichment triples" ;
 	void:triples	8436 ;
 	dcterms:license	<https://creativecommons.org/licenses/by-sa/4.0/> ;
 	pav:importedFrom	<https://webservice.bridgedb.org/Human/> ;
-	pav:createdOn	"2026-12-14"^^xsd:date .
+	pav:createdOn	"2026-12-19"^^xsd:date .
 
 :AOPWikiRDF-Genes.ttl	a	void:Dataset ;
 	dc:description	"Gene mapping enrichment triples" ;
-	void:triples	193477 ;
+	void:triples	193517 ;
 	dcterms:license	<https://creativecommons.org/licenses/by-sa/4.0/> ;
-	pav:createdOn	"2026-12-14"^^xsd:date ;
-	pav:createdWith	"aop-wiki-xml-2026-12-14", :HGNCgenes ;
+	pav:createdOn	"2026-12-19"^^xsd:date ;
+	pav:createdWith	"aop-wiki-xml-2026-12-19", :HGNCgenes ;
 	foaf:homepage	<https://aopwiki.org> ;
 	dcat:accrualPeriodicity	freq:weekly ;
-	dcat:downloadURL	<https://aopwiki.org/downloads/aop-wiki-xml-2026-12-14>, <https://www.genenames.org/download/custom/> .
+	dcat:downloadURL	<https://aopwiki.org/downloads/aop-wiki-xml-2026-12-19>, <https://www.genenames.org/download/custom/> .
 
 :HGNCgenes.txt	a	void:Dataset, void:Linkset ;
 	dc:description	"HGNC approved symbols and names for genes" ;
 	dcat:downloadURL	<https://www.genenames.org/download/custom/> ;
-	pav:importedOn	"2026-12-14T12:27:54"^^xsd:dateTime .
+	pav:importedOn	"2026-12-19T13:55:27"^^xsd:dateTime .
 
 <https://proconsortium.org/download/current/promapping.txt>	a	void:Dataset, void:Linkset ;
 	dc:description	"PRotein ontology mappings to protein database identifiers" ;
 	dcat:downloadURL	<https://proconsortium.org/download/current/promapping.txt> ;
-	pav:importedOn	"2026-12-14T12:27:52"^^xsd:dateTime .
+	pav:importedOn	"2026-12-19T13:54:41"^^xsd:dateTime .
 
 :void-cp-0e5aa7500705d536	void:class	<http://aopkb.org/aop_ontology#AdverseOutcomePathway> ;
 	void:entities	604 ;
@@ -861,29 +862,13 @@
 	void:triples	604 .
 
 :void-pp-559743a1a8db4790	void:property	<http://www.w3.org/2000/01/rdf-schema#seeAlso> ;
-	void:triples	604 ;
-	void:classPartition	:void-ocp-5c89111969e11dee ;
-	void:classPartition	:void-ocp-318cd4348a5f27c6 .
-
-:void-ocp-5c89111969e11dee	void:class	<http://aopkb.org/aop_ontology#AdverseOutcomePathway> ;
-	void:triples	604 .
-
-:void-ocp-318cd4348a5f27c6	void:class	<http://purl.obolibrary.org/obo/AOPO_0000062> ;
 	void:triples	604 .
 
 :void-pp-c256d47bce07aa44	void:property	<http://xmlns.com/foaf/0.1/page> ;
-	void:triples	604 ;
-	void:classPartition	:void-ocp-87c0d79004fba9cb ;
-	void:classPartition	:void-ocp-ee7e38747b814232 .
-
-:void-ocp-87c0d79004fba9cb	void:class	<http://aopkb.org/aop_ontology#AdverseOutcomePathway> ;
-	void:triples	604 .
-
-:void-ocp-ee7e38747b814232	void:class	<http://purl.obolibrary.org/obo/AOPO_0000062> ;
 	void:triples	604 .
 
 :void-cp-d67da82a101bd3d3	void:class	<http://aopkb.org/aop_ontology#ApplicabilityStatement> ;
-	void:entities	7360 ;
+	void:entities	7364 ;
 	void:propertyPartition	:void-pp-3c21aa167949b59b ;
 	void:propertyPartition	:void-pp-efb426cee213e516 ;
 	void:propertyPartition	:void-pp-1411fdf01cd12c34 ;
@@ -896,74 +881,74 @@
 	void:propertyPartition	:void-pp-4866daa30618ba71 .
 
 :void-pp-3c21aa167949b59b	void:property	<http://aopkb.org/aop_ontology#applies_to_life_stage> ;
-	void:triples	1432 ;
+	void:triples	1433 ;
 	void:classPartition	:void-ocp-cf21d74bc25c2238 .
 
 :void-ocp-cf21d74bc25c2238	void:class	<http://purl.obolibrary.org/obo/AOPO_0000242> ;
-	void:triples	1432 .
+	void:triples	1433 .
 
 :void-pp-efb426cee213e516	void:property	<http://aopkb.org/aop_ontology#applies_to_sex> ;
-	void:triples	1633 ;
+	void:triples	1634 ;
 	void:classPartition	:void-ocp-42ccf976c722b0ac .
 
 :void-ocp-42ccf976c722b0ac	void:class	<http://purl.obolibrary.org/obo/AOPO_0000241> ;
-	void:triples	1633 .
+	void:triples	1634 .
 
 :void-pp-1411fdf01cd12c34	void:property	<http://aopkb.org/aop_ontology#applies_to_taxon> ;
-	void:triples	3456 ;
+	void:triples	3458 ;
 	void:classPartition	:void-ocp-06ee79ca7d2c0bc5 .
 
 :void-ocp-06ee79ca7d2c0bc5	void:class	<http://purl.bioontology.org/ontology/NCBITAXON/131567> ;
-	void:triples	3456 .
+	void:triples	3458 .
 
 :void-pp-d8fcb1aa355c18e4	void:property	<http://aopkb.org/aop_ontology#has_evidence> ;
-	void:triples	7360 ;
+	void:triples	7364 ;
 	void:classPartition	:void-ocp-fcf3f1508be59e7f .
 
 :void-ocp-fcf3f1508be59e7f	void:class	<http://purl.obolibrary.org/obo/AOPO_0000235> ;
-	void:triples	7360 .
+	void:triples	7364 .
 
 :void-pp-ed11cc8d1c4df283	void:property	<http://purl.obolibrary.org/obo/AOPO_0100027> ;
-	void:triples	7360 ;
+	void:triples	7364 ;
 	void:classPartition	:void-ocp-8ec9fceba4ac190a .
 
 :void-ocp-8ec9fceba4ac190a	void:class	<http://purl.obolibrary.org/obo/AOPO_0000235> ;
-	void:triples	7360 .
+	void:triples	7364 .
 
 :void-pp-6120170fb292bf5c	void:property	<http://purl.obolibrary.org/obo/AOPO_0100075> ;
-	void:triples	3456 ;
+	void:triples	3458 ;
 	void:classPartition	:void-ocp-f8234021715123eb .
 
 :void-ocp-f8234021715123eb	void:class	<http://purl.bioontology.org/ontology/NCBITAXON/131567> ;
-	void:triples	3456 .
+	void:triples	3458 .
 
 :void-pp-9466f7120afbf4f5	void:property	<http://purl.obolibrary.org/obo/AOPO_0100076> ;
-	void:triples	1633 ;
+	void:triples	1634 ;
 	void:classPartition	:void-ocp-2844ea52a3a3ec0b .
 
 :void-ocp-2844ea52a3a3ec0b	void:class	<http://purl.obolibrary.org/obo/AOPO_0000241> ;
-	void:triples	1633 .
+	void:triples	1634 .
 
 :void-pp-457bcfe375220591	void:property	<http://purl.obolibrary.org/obo/AOPO_0100077> ;
-	void:triples	1432 ;
+	void:triples	1433 ;
 	void:classPartition	:void-ocp-831631c4f8bac096 .
 
 :void-ocp-831631c4f8bac096	void:class	<http://purl.obolibrary.org/obo/AOPO_0000242> ;
-	void:triples	1432 .
+	void:triples	1433 .
 
 :void-pp-3904d8906465fdbe	void:property	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
-	void:triples	14720 ;
+	void:triples	14728 ;
 	void:classPartition	:void-ocp-6e9412a12ea94e76 .
 
 :void-ocp-6e9412a12ea94e76	void:class	<http://www.w3.org/2002/07/owl#Class> ;
-	void:triples	14720 .
+	void:triples	14728 .
 
 :void-pp-4866daa30618ba71	void:property	<http://www.w3.org/2000/01/rdf-schema#label> ;
-	void:triples	7360 ;
+	void:triples	7364 ;
 	void-ext:datatypePartition	:void-dtp-77c4b41c8143da99 .
 
 :void-dtp-77c4b41c8143da99	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	7360 .
+	void:triples	7364 .
 
 :void-cp-c0a1c9d5f04373ad	void:class	<http://aopkb.org/aop_ontology#BiologicalEvent> ;
 	void:entities	1130 ;
@@ -1227,7 +1212,7 @@
 	void:propertyPartition	:void-pp-a254ec4f93e8f2d9 .
 
 :void-pp-7303812ad88545d7	void:property	<http://aopkb.org/aop_ontology#CellTypeContext> ;
-	void:triples	428 ;
+	void:triples	429 ;
 	void:classPartition	:void-ocp-9109340cca39a962 ;
 	void:classPartition	:void-ocp-af88d134784f5f56 ;
 	void:classPartition	:void-ocp-692cc5d7aeb217fa ;
@@ -1236,32 +1221,32 @@
 	void-ext:datatypePartition	:void-dtp-49874f2aba02654b .
 
 :void-ocp-9109340cca39a962	void:class	<http://aopkb.org/aop_ontology#CellTypeContext> ;
-	void:triples	427 .
+	void:triples	428 .
 
 :void-ocp-af88d134784f5f56	void:class	<http://aopkb.org/aop_ontology#OrganContext> ;
 	void:triples	1 .
 
 :void-ocp-692cc5d7aeb217fa	void:class	<http://purl.obolibrary.org/obo/AOPO_0000243> ;
-	void:triples	427 .
+	void:triples	428 .
 
 :void-ocp-77e3c06e28499e1a	void:class	<http://purl.obolibrary.org/obo/AOPO_0000244> ;
 	void:triples	1 .
 
 :void-ocp-f21027e9fb42b4d5	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	200 .
+	void:triples	201 .
 
 :void-dtp-49874f2aba02654b	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
 	void:triples	1 .
 
 :void-pp-53ca9a4ba22ba63f	void:property	<http://aopkb.org/aop_ontology#LifeStageContext> ;
-	void:triples	579 ;
+	void:triples	580 ;
 	void-ext:datatypePartition	:void-dtp-084d02d0e699cab5 .
 
 :void-dtp-084d02d0e699cab5	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	579 .
+	void:triples	580 .
 
 :void-pp-26ec78b0e64600a3	void:property	<http://aopkb.org/aop_ontology#OrganContext> ;
-	void:triples	345 ;
+	void:triples	346 ;
 	void:classPartition	:void-ocp-b3480ca663e5516d ;
 	void:classPartition	:void-ocp-10bb0ca9e0af9121 ;
 	void:classPartition	:void-ocp-db04b94927bd8339 ;
@@ -1273,16 +1258,16 @@
 	void:triples	2 .
 
 :void-ocp-10bb0ca9e0af9121	void:class	<http://aopkb.org/aop_ontology#OrganContext> ;
-	void:triples	344 .
+	void:triples	345 .
 
 :void-ocp-db04b94927bd8339	void:class	<http://purl.obolibrary.org/obo/AOPO_0000243> ;
 	void:triples	2 .
 
 :void-ocp-709760a137351322	void:class	<http://purl.obolibrary.org/obo/AOPO_0000244> ;
-	void:triples	344 .
+	void:triples	345 .
 
 :void-ocp-917d68b7b59ae28d	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	217 .
+	void:triples	218 .
 
 :void-dtp-3df43134650c4b69	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
 	void:triples	1 .
@@ -1303,15 +1288,15 @@
 	void:triples	1130 .
 
 :void-pp-496e7a1b7afbadaf	void:property	<http://aopkb.org/aop_ontology#has_applicability> ;
-	void:triples	2684 ;
+	void:triples	2688 ;
 	void:classPartition	:void-ocp-6213e59a4bdb823a ;
 	void:classPartition	:void-ocp-9d01181699df8e1b .
 
 :void-ocp-6213e59a4bdb823a	void:class	<http://aopkb.org/aop_ontology#ApplicabilityStatement> ;
-	void:triples	2684 .
+	void:triples	2688 .
 
 :void-ocp-9d01181699df8e1b	void:class	<http://purl.obolibrary.org/obo/AOPO_0000231> ;
-	void:triples	2684 .
+	void:triples	2688 .
 
 :void-pp-8f7022bd1c6dd281	void:property	<http://aopkb.org/aop_ontology#has_biological_event> ;
 	void:triples	1130 ;
@@ -1336,7 +1321,7 @@
 	void:triples	1611 .
 
 :void-pp-3b26a808057dff2f	void:property	<http://aopkb.org/aop_ontology#has_cell_term> ;
-	void:triples	427 ;
+	void:triples	428 ;
 	void:classPartition	:void-ocp-0a64d588616ad0a0 ;
 	void:classPartition	:void-ocp-f8ea77326bb38b2c ;
 	void:classPartition	:void-ocp-20df3c2faf89f087 ;
@@ -1344,22 +1329,22 @@
 	void:classPartition	:void-ocp-52f1f3af53c34a0e .
 
 :void-ocp-0a64d588616ad0a0	void:class	<http://aopkb.org/aop_ontology#CellTypeContext> ;
-	void:triples	427 .
+	void:triples	428 .
 
 :void-ocp-f8ea77326bb38b2c	void:class	<http://aopkb.org/aop_ontology#OrganContext> ;
 	void:triples	1 .
 
 :void-ocp-20df3c2faf89f087	void:class	<http://purl.obolibrary.org/obo/AOPO_0000243> ;
-	void:triples	427 .
+	void:triples	428 .
 
 :void-ocp-b6d79480ee38f945	void:class	<http://purl.obolibrary.org/obo/AOPO_0000244> ;
 	void:triples	1 .
 
 :void-ocp-52f1f3af53c34a0e	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	200 .
+	void:triples	201 .
 
 :void-pp-d906a4ee8c3a983a	void:property	<http://aopkb.org/aop_ontology#has_organ_term> ;
-	void:triples	344 ;
+	void:triples	345 ;
 	void:classPartition	:void-ocp-2cbc27fb44f4b901 ;
 	void:classPartition	:void-ocp-143ac18470308844 ;
 	void:classPartition	:void-ocp-73767ee76740b38e ;
@@ -1370,41 +1355,41 @@
 	void:triples	2 .
 
 :void-ocp-143ac18470308844	void:class	<http://aopkb.org/aop_ontology#OrganContext> ;
-	void:triples	344 .
+	void:triples	345 .
 
 :void-ocp-73767ee76740b38e	void:class	<http://purl.obolibrary.org/obo/AOPO_0000243> ;
 	void:triples	2 .
 
 :void-ocp-6b9b856587e29058	void:class	<http://purl.obolibrary.org/obo/AOPO_0000244> ;
-	void:triples	344 .
+	void:triples	345 .
 
 :void-ocp-f44cd394ca68b11d	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	217 .
+	void:triples	218 .
 
 :void-pp-53ce1c5ca984b34a	void:property	<http://aopkb.org/aop_ontology#references> ;
-	void:triples	611 ;
+	void:triples	612 ;
 	void-ext:datatypePartition	:void-dtp-63f02f80ec07f73b .
 
 :void-dtp-63f02f80ec07f73b	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	611 .
+	void:triples	612 .
 
 :void-pp-7a5973c01504d5ec	void:property	<http://edamontology.org/data_1025> ;
-	void:triples	3843 ;
+	void:triples	3844 ;
 	void:classPartition	:void-ocp-2a3fcdc8d9eedf7b ;
 	void:classPartition	:void-ocp-f7367bd42d5baa81 .
 
 :void-ocp-2a3fcdc8d9eedf7b	void:class	<http://edamontology.org/data_1025> ;
-	void:triples	3843 .
+	void:triples	3844 .
 
 :void-ocp-f7367bd42d5baa81	void:class	<http://edamontology.org/data_2298> ;
-	void:triples	3843 .
+	void:triples	3844 .
 
 :void-pp-b1d60b7bc95543f1	void:property	<http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17469> ;
-	void:triples	534 ;
+	void:triples	535 ;
 	void-ext:datatypePartition	:void-dtp-8f2ee0a990ef408b .
 
 :void-dtp-8f2ee0a990ef408b	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	534 .
+	void:triples	535 .
 
 :void-pp-fa73095e5873d9b9	void:property	<http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C25664> ;
 	void:triples	1611 ;
@@ -1414,12 +1399,12 @@
 	void:triples	1611 .
 
 :void-pp-c102ccfaf34cf8ab	void:property	<http://purl.bioontology.org/ontology/NCBITAXON/131567> ;
-	void:triples	1551 ;
+	void:triples	1553 ;
 	void:classPartition	:void-ocp-a93f591f46c18a96 ;
 	void-ext:datatypePartition	:void-dtp-dd0a4abfc9e2bc18 .
 
 :void-ocp-a93f591f46c18a96	void:class	<http://purl.bioontology.org/ontology/NCBITAXON/131567> ;
-	void:triples	1321 .
+	void:triples	1323 .
 
 :void-dtp-dd0a4abfc9e2bc18	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
 	void:triples	230 .
@@ -1447,7 +1432,7 @@
 	void:triples	1611 .
 
 :void-pp-92373024c0480d53	void:property	<http://purl.obolibrary.org/obo/AOPO_0100066> ;
-	void:triples	428 ;
+	void:triples	429 ;
 	void:classPartition	:void-ocp-79756a5d754c0b7f ;
 	void:classPartition	:void-ocp-c7ff613c97a58106 ;
 	void:classPartition	:void-ocp-b059be10c3060e26 ;
@@ -1455,22 +1440,22 @@
 	void:classPartition	:void-ocp-ae3c09efbf60fdc2 .
 
 :void-ocp-79756a5d754c0b7f	void:class	<http://aopkb.org/aop_ontology#CellTypeContext> ;
-	void:triples	427 .
+	void:triples	428 .
 
 :void-ocp-c7ff613c97a58106	void:class	<http://aopkb.org/aop_ontology#OrganContext> ;
 	void:triples	1 .
 
 :void-ocp-b059be10c3060e26	void:class	<http://purl.obolibrary.org/obo/AOPO_0000243> ;
-	void:triples	427 .
+	void:triples	428 .
 
 :void-ocp-bf71ddaa89db6470	void:class	<http://purl.obolibrary.org/obo/AOPO_0000244> ;
 	void:triples	1 .
 
 :void-ocp-ae3c09efbf60fdc2	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	200 .
+	void:triples	201 .
 
 :void-pp-c2d299042e86e242	void:property	<http://purl.obolibrary.org/obo/AOPO_0100067> ;
-	void:triples	345 ;
+	void:triples	346 ;
 	void:classPartition	:void-ocp-8d50dccb5f6bc1ff ;
 	void:classPartition	:void-ocp-baae340d3031e58d ;
 	void:classPartition	:void-ocp-a60e6f2bc2f9ab2c ;
@@ -1481,41 +1466,41 @@
 	void:triples	2 .
 
 :void-ocp-baae340d3031e58d	void:class	<http://aopkb.org/aop_ontology#OrganContext> ;
-	void:triples	344 .
+	void:triples	345 .
 
 :void-ocp-a60e6f2bc2f9ab2c	void:class	<http://purl.obolibrary.org/obo/AOPO_0000243> ;
 	void:triples	2 .
 
 :void-ocp-81f0c92c1cfdc60f	void:class	<http://purl.obolibrary.org/obo/AOPO_0000244> ;
-	void:triples	344 .
+	void:triples	345 .
 
 :void-ocp-e01b3cb800c5858f	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	217 .
+	void:triples	218 .
 
 :void-pp-fdd5537a6acda5fe	void:property	<http://purl.obolibrary.org/obo/AOPO_0100068> ;
-	void:triples	2684 ;
+	void:triples	2688 ;
 	void:classPartition	:void-ocp-5e7339fb47954ce0 ;
 	void:classPartition	:void-ocp-5b5ce8860c929be9 .
 
 :void-ocp-5e7339fb47954ce0	void:class	<http://aopkb.org/aop_ontology#ApplicabilityStatement> ;
-	void:triples	2684 .
+	void:triples	2688 .
 
 :void-ocp-5b5ce8860c929be9	void:class	<http://purl.obolibrary.org/obo/AOPO_0000231> ;
-	void:triples	2684 .
+	void:triples	2688 .
 
 :void-pp-1a9ea2013ed5b75a	void:property	<http://purl.obolibrary.org/obo/AOPO_0200008> ;
-	void:triples	611 ;
+	void:triples	612 ;
 	void-ext:datatypePartition	:void-dtp-e509e9058e2db649 .
 
 :void-dtp-e509e9058e2db649	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	611 .
+	void:triples	612 .
 
 :void-pp-1670451987b6ebfa	void:property	<http://purl.obolibrary.org/obo/AOPO_0200048> ;
-	void:triples	579 ;
+	void:triples	580 ;
 	void-ext:datatypePartition	:void-dtp-1cc8bc974192e3a6 .
 
 :void-dtp-1cc8bc974192e3a6	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	579 .
+	void:triples	580 .
 
 :void-pp-fbc16424550b3b06	void:property	<http://purl.obolibrary.org/obo/GO_0008150> ;
 	void:triples	921 ;
@@ -1529,11 +1514,11 @@
 	void:triples	6 .
 
 :void-pp-cfa769fd56549305	void:property	<http://purl.obolibrary.org/obo/MMO_0000000> ;
-	void:triples	611 ;
+	void:triples	612 ;
 	void-ext:datatypePartition	:void-dtp-93ad4ec86c3e4f2c .
 
 :void-dtp-93ad4ec86c3e4f2c	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	611 .
+	void:triples	612 .
 
 :void-pp-b00c9e5943f146a9	void:property	<http://purl.obolibrary.org/obo/PATO_0000001> ;
 	void:triples	943 ;
@@ -1543,11 +1528,11 @@
 	void:triples	943 .
 
 :void-pp-bd17f647032849da	void:property	<http://purl.obolibrary.org/obo/PATO_0000047> ;
-	void:triples	537 ;
+	void:triples	538 ;
 	void-ext:datatypePartition	:void-dtp-aef2ed258ba235b9 .
 
 :void-dtp-aef2ed258ba235b9	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	537 .
+	void:triples	538 .
 
 :void-pp-4427c5073f7ae654	void:property	<http://purl.obolibrary.org/obo/PATO_0001241> ;
 	void:triples	769 ;
@@ -1581,11 +1566,11 @@
 	void:triples	3 .
 
 :void-pp-2e5c1b8e2adcbcd7	void:property	<http://purl.org/dc/elements/1.1/description> ;
-	void:triples	646 ;
+	void:triples	647 ;
 	void-ext:datatypePartition	:void-dtp-3142364f2fbd6c7e .
 
 :void-dtp-3142364f2fbd6c7e	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	646 .
+	void:triples	647 .
 
 :void-pp-21f97a155e0b18a5	void:property	<http://purl.org/dc/elements/1.1/identifier> ;
 	void:triples	1611 ;
@@ -1659,25 +1644,9 @@
 	void:triples	1611 .
 
 :void-pp-caedfa893cb0096e	void:property	<http://www.w3.org/2000/01/rdf-schema#seeAlso> ;
-	void:triples	1611 ;
-	void:classPartition	:void-ocp-1b92b4babd0ea355 ;
-	void:classPartition	:void-ocp-ca1f3bd676df4805 .
-
-:void-ocp-1b92b4babd0ea355	void:class	<http://aopkb.org/aop_ontology#KeyEvent> ;
-	void:triples	1611 .
-
-:void-ocp-ca1f3bd676df4805	void:class	<http://purl.obolibrary.org/obo/AOPO_0000105> ;
 	void:triples	1611 .
 
 :void-pp-8170dd36028e11ad	void:property	<http://xmlns.com/foaf/0.1/page> ;
-	void:triples	1611 ;
-	void:classPartition	:void-ocp-ebec55ce4ec9a917 ;
-	void:classPartition	:void-ocp-7a0c6d8786a9a23f .
-
-:void-ocp-ebec55ce4ec9a917	void:class	<http://aopkb.org/aop_ontology#KeyEvent> ;
-	void:triples	1611 .
-
-:void-ocp-7a0c6d8786a9a23f	void:class	<http://purl.obolibrary.org/obo/AOPO_0000105> ;
 	void:triples	1611 .
 
 :void-pp-8ccf7b6817e8a4d2	void:property	<https://aopwiki.rdf.bigcat-bioinformatics.org/geneDetectedByNER> ;
@@ -1692,15 +1661,15 @@
 	void:triples	3650 .
 
 :void-pp-a254ec4f93e8f2d9	void:property	<https://aopwiki.rdf.bigcat-bioinformatics.org/geneDetectedByRegex> ;
-	void:triples	1262 ;
+	void:triples	1263 ;
 	void:classPartition	:void-ocp-45004c93fd339f93 ;
 	void:classPartition	:void-ocp-5d661238c0fa26f7 .
 
 :void-ocp-45004c93fd339f93	void:class	<http://edamontology.org/data_1025> ;
-	void:triples	1262 .
+	void:triples	1263 .
 
 :void-ocp-5d661238c0fa26f7	void:class	<http://edamontology.org/data_2298> ;
-	void:triples	1262 .
+	void:triples	1263 .
 
 :void-cp-66fa726d7835fa36	void:class	<http://aopkb.org/aop_ontology#KeyEventComponent> ;
 	void:entities	1130 ;
@@ -2189,25 +2158,9 @@
 	void:triples	2393 .
 
 :void-pp-005c3a2e84528da2	void:property	<http://www.w3.org/2000/01/rdf-schema#seeAlso> ;
-	void:triples	2393 ;
-	void:classPartition	:void-ocp-a2faaf9fb67705c1 ;
-	void:classPartition	:void-ocp-ecbf389570f86aa9 .
-
-:void-ocp-a2faaf9fb67705c1	void:class	<http://aopkb.org/aop_ontology#KeyEventRelationship> ;
-	void:triples	2393 .
-
-:void-ocp-ecbf389570f86aa9	void:class	<http://purl.obolibrary.org/obo/AOPO_0000107> ;
 	void:triples	2393 .
 
 :void-pp-bd55b6c0b0e7f2f5	void:property	<http://xmlns.com/foaf/0.1/page> ;
-	void:triples	2393 ;
-	void:classPartition	:void-ocp-10a5648f22996a7d ;
-	void:classPartition	:void-ocp-27ff13e1d6c0010c .
-
-:void-ocp-10a5648f22996a7d	void:class	<http://aopkb.org/aop_ontology#KeyEventRelationship> ;
-	void:triples	2393 .
-
-:void-ocp-27ff13e1d6c0010c	void:class	<http://purl.obolibrary.org/obo/AOPO_0000107> ;
 	void:triples	2393 .
 
 :void-pp-6514c5be0a831dca	void:property	<https://aopwiki.rdf.bigcat-bioinformatics.org/geneDetectedByNER> ;
@@ -2430,7 +2383,7 @@
 	void:triples	1798 .
 
 :void-cp-bb1bc8424b232908	void:class	<http://edamontology.org/data_1025> ;
-	void:entities	22412 ;
+	void:entities	22417 ;
 	void:propertyPartition	:void-pp-0620807671726508 ;
 	void:propertyPartition	:void-pp-8dc7d7d06031dc8b ;
 	void:propertyPartition	:void-pp-722a9960d18c714b ;
@@ -2444,104 +2397,104 @@
 	void:propertyPartition	:void-pp-6f48743ababee65e .
 
 :void-pp-0620807671726508	void:property	<http://edamontology.org/data_1027> ;
-	void:triples	2818 ;
+	void:triples	2819 ;
 	void-ext:datatypePartition	:void-dtp-f327bd5f3e74cdce .
 
 :void-dtp-f327bd5f3e74cdce	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	2818 .
+	void:triples	2819 .
 
 :void-pp-8dc7d7d06031dc8b	void:property	<http://edamontology.org/data_1033> ;
-	void:triples	2754 ;
+	void:triples	2755 ;
 	void-ext:datatypePartition	:void-dtp-47b3323075b6816a .
 
 :void-dtp-47b3323075b6816a	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	2754 .
+	void:triples	2755 .
 
 :void-pp-722a9960d18c714b	void:property	<http://edamontology.org/data_2291> ;
-	void:triples	14064 ;
+	void:triples	14066 ;
 	void-ext:datatypePartition	:void-dtp-4ea13020034bc301 .
 
 :void-dtp-4ea13020034bc301	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	14064 .
+	void:triples	14066 .
 
 :void-pp-1385ac11cccf3134	void:property	<http://edamontology.org/data_2298> ;
-	void:triples	2776 ;
+	void:triples	2777 ;
 	void-ext:datatypePartition	:void-dtp-997eb3aacda13b46 .
 
 :void-dtp-997eb3aacda13b46	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	2776 .
+	void:triples	2777 .
 
 :void-pp-f05608a68732730b	void:property	<http://purl.org/dc/elements/1.1/identifier> ;
-	void:triples	22412 ;
+	void:triples	22417 ;
 	void-ext:datatypePartition	:void-dtp-dd6ba083f33b225c .
 
 :void-dtp-dd6ba083f33b225c	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	22412 .
+	void:triples	22417 .
 
 :void-pp-f9f674ca1ea977c1	void:property	<http://purl.org/dc/elements/1.1/source> ;
-	void:triples	22412 ;
+	void:triples	22417 ;
 	void-ext:datatypePartition	:void-dtp-0a1a7d0804a85cc2 .
 
 :void-dtp-0a1a7d0804a85cc2	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	22412 .
+	void:triples	22417 .
 
 :void-pp-ddbfddb22ac1c907	void:property	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
-	void:triples	44824 ;
+	void:triples	44834 ;
 	void:classPartition	:void-ocp-459d534d2355996c .
 
 :void-ocp-459d534d2355996c	void:class	<http://www.w3.org/2002/07/owl#Class> ;
-	void:triples	44824 .
+	void:triples	44834 .
 
 :void-pp-38b690023ec4291f	void:property	<http://www.w3.org/2000/01/rdf-schema#label> ;
-	void:triples	21977 ;
+	void:triples	21982 ;
 	void-ext:datatypePartition	:void-dtp-2b34f350622efc72 .
 
 :void-dtp-2b34f350622efc72	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	21977 .
+	void:triples	21982 .
 
 :void-pp-efb098cecde2ddf7	void:property	<http://www.w3.org/2000/01/rdf-schema#seeAlso> ;
 	void:triples	501 .
 
 :void-pp-a0b1935166e295d5	void:property	<http://www.w3.org/2002/07/owl#sameAs> ;
-	void:triples	19709 ;
+	void:triples	19713 ;
 	void:classPartition	:void-ocp-2dff49a5cf049a0b ;
 	void:classPartition	:void-ocp-62d3ea6bae8fd0f0 ;
 	void:classPartition	:void-ocp-f7c1e86c124692f2 ;
 	void:classPartition	:void-ocp-ee6b84305df29413 .
 
 :void-ocp-2dff49a5cf049a0b	void:class	<http://edamontology.org/data_1025> ;
-	void:triples	19208 .
+	void:triples	19212 .
 
 :void-ocp-62d3ea6bae8fd0f0	void:class	<http://edamontology.org/data_1027> ;
-	void:triples	2776 .
+	void:triples	2777 .
 
 :void-ocp-f7c1e86c124692f2	void:class	<http://edamontology.org/data_1033> ;
-	void:triples	2754 .
+	void:triples	2755 .
 
 :void-ocp-ee6b84305df29413	void:class	<http://edamontology.org/data_2291> ;
-	void:triples	13678 .
+	void:triples	13680 .
 
 :void-pp-6f48743ababee65e	void:property	<http://www.w3.org/2004/02/skos/core#exactMatch> ;
-	void:triples	19208 ;
+	void:triples	19212 ;
 	void:classPartition	:void-ocp-9a732bbb6f685cfd ;
 	void:classPartition	:void-ocp-fa32ee4ab535b3a9 ;
 	void:classPartition	:void-ocp-18b3d169fbf2dbed ;
 	void:classPartition	:void-ocp-61cf1f2e8efd9dd5 .
 
 :void-ocp-9a732bbb6f685cfd	void:class	<http://edamontology.org/data_1025> ;
-	void:triples	19208 .
+	void:triples	19212 .
 
 :void-ocp-fa32ee4ab535b3a9	void:class	<http://edamontology.org/data_1027> ;
-	void:triples	2776 .
+	void:triples	2777 .
 
 :void-ocp-18b3d169fbf2dbed	void:class	<http://edamontology.org/data_1033> ;
-	void:triples	2754 .
+	void:triples	2755 .
 
 :void-ocp-61cf1f2e8efd9dd5	void:class	<http://edamontology.org/data_2291> ;
-	void:triples	13678 .
+	void:triples	13680 .
 
 :void-cp-8d21a9219a790934	void:class	<http://edamontology.org/data_1027> ;
-	void:entities	2818 ;
+	void:entities	2819 ;
 	void:propertyPartition	:void-pp-738585bdbca33667 ;
 	void:propertyPartition	:void-pp-eca488bd9dce1d76 ;
 	void:propertyPartition	:void-pp-d9a8dbe8b3278a55 ;
@@ -2549,42 +2502,42 @@
 	void:propertyPartition	:void-pp-8ca9b671811a2132 .
 
 :void-pp-738585bdbca33667	void:property	<http://edamontology.org/data_1027> ;
-	void:triples	2818 ;
+	void:triples	2819 ;
 	void-ext:datatypePartition	:void-dtp-817535804635e70e .
 
 :void-dtp-817535804635e70e	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	2818 .
+	void:triples	2819 .
 
 :void-pp-eca488bd9dce1d76	void:property	<http://purl.org/dc/elements/1.1/identifier> ;
-	void:triples	2818 ;
+	void:triples	2819 ;
 	void-ext:datatypePartition	:void-dtp-9855fb4a17718daf .
 
 :void-dtp-9855fb4a17718daf	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	2818 .
+	void:triples	2819 .
 
 :void-pp-d9a8dbe8b3278a55	void:property	<http://purl.org/dc/elements/1.1/source> ;
-	void:triples	2818 ;
+	void:triples	2819 ;
 	void-ext:datatypePartition	:void-dtp-50f748d74d1fdf02 .
 
 :void-dtp-50f748d74d1fdf02	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	2818 .
+	void:triples	2819 .
 
 :void-pp-67478ea3c268f166	void:property	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
-	void:triples	5636 ;
+	void:triples	5638 ;
 	void:classPartition	:void-ocp-444e7640cc6b2f9f .
 
 :void-ocp-444e7640cc6b2f9f	void:class	<http://www.w3.org/2002/07/owl#Class> ;
-	void:triples	5636 .
+	void:triples	5638 .
 
 :void-pp-8ca9b671811a2132	void:property	<http://www.w3.org/2000/01/rdf-schema#label> ;
-	void:triples	2774 ;
+	void:triples	2775 ;
 	void-ext:datatypePartition	:void-dtp-1388ce05012a2df0 .
 
 :void-dtp-1388ce05012a2df0	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	2774 .
+	void:triples	2775 .
 
 :void-cp-c17b3ea26ef579dd	void:class	<http://edamontology.org/data_1033> ;
-	void:entities	2754 ;
+	void:entities	2755 ;
 	void:propertyPartition	:void-pp-8de5f83e81234cc0 ;
 	void:propertyPartition	:void-pp-e1da3de58f56465e ;
 	void:propertyPartition	:void-pp-99515f15a330b932 ;
@@ -2592,42 +2545,42 @@
 	void:propertyPartition	:void-pp-45f746f4e6aabe43 .
 
 :void-pp-8de5f83e81234cc0	void:property	<http://edamontology.org/data_1033> ;
-	void:triples	2754 ;
+	void:triples	2755 ;
 	void-ext:datatypePartition	:void-dtp-6936404eb674528a .
 
 :void-dtp-6936404eb674528a	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	2754 .
+	void:triples	2755 .
 
 :void-pp-e1da3de58f56465e	void:property	<http://purl.org/dc/elements/1.1/identifier> ;
-	void:triples	2754 ;
+	void:triples	2755 ;
 	void-ext:datatypePartition	:void-dtp-6618c3fb1766906b .
 
 :void-dtp-6618c3fb1766906b	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	2754 .
+	void:triples	2755 .
 
 :void-pp-99515f15a330b932	void:property	<http://purl.org/dc/elements/1.1/source> ;
-	void:triples	2754 ;
+	void:triples	2755 ;
 	void-ext:datatypePartition	:void-dtp-addedcbd7e80cc23 .
 
 :void-dtp-addedcbd7e80cc23	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	2754 .
+	void:triples	2755 .
 
 :void-pp-5bee56a30502ba15	void:property	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
-	void:triples	5508 ;
+	void:triples	5510 ;
 	void:classPartition	:void-ocp-05135f65fc8cbc9f .
 
 :void-ocp-05135f65fc8cbc9f	void:class	<http://www.w3.org/2002/07/owl#Class> ;
-	void:triples	5508 .
+	void:triples	5510 .
 
 :void-pp-45f746f4e6aabe43	void:property	<http://www.w3.org/2000/01/rdf-schema#label> ;
-	void:triples	2754 ;
+	void:triples	2755 ;
 	void-ext:datatypePartition	:void-dtp-fd8f5d333fa44c15 .
 
 :void-dtp-fd8f5d333fa44c15	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	2754 .
+	void:triples	2755 .
 
 :void-cp-e12dabbc8f4a7eb4	void:class	<http://edamontology.org/data_2291> ;
-	void:entities	14064 ;
+	void:entities	14066 ;
 	void:propertyPartition	:void-pp-2b53d1f76061420d ;
 	void:propertyPartition	:void-pp-85515feaa5ce9c6d ;
 	void:propertyPartition	:void-pp-d94c17b876abd1f5 ;
@@ -2637,39 +2590,39 @@
 	void:propertyPartition	:void-pp-814114911187c2d0 .
 
 :void-pp-2b53d1f76061420d	void:property	<http://edamontology.org/data_2291> ;
-	void:triples	14064 ;
+	void:triples	14066 ;
 	void-ext:datatypePartition	:void-dtp-3fef54d41b12c2c0 .
 
 :void-dtp-3fef54d41b12c2c0	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	14064 .
+	void:triples	14066 .
 
 :void-pp-85515feaa5ce9c6d	void:property	<http://purl.org/dc/elements/1.1/identifier> ;
-	void:triples	14064 ;
+	void:triples	14066 ;
 	void-ext:datatypePartition	:void-dtp-c81a1f0ae627874e .
 
 :void-dtp-c81a1f0ae627874e	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	14064 .
+	void:triples	14066 .
 
 :void-pp-d94c17b876abd1f5	void:property	<http://purl.org/dc/elements/1.1/source> ;
-	void:triples	14064 ;
+	void:triples	14066 ;
 	void-ext:datatypePartition	:void-dtp-f48e12d7d67288d0 .
 
 :void-dtp-f48e12d7d67288d0	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	14064 .
+	void:triples	14066 .
 
 :void-pp-8d7138cc87cbde24	void:property	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
-	void:triples	28128 ;
+	void:triples	28132 ;
 	void:classPartition	:void-ocp-f22b38b84789ae36 .
 
 :void-ocp-f22b38b84789ae36	void:class	<http://www.w3.org/2002/07/owl#Class> ;
-	void:triples	28128 .
+	void:triples	28132 .
 
 :void-pp-7d09193d5b72452f	void:property	<http://www.w3.org/2000/01/rdf-schema#label> ;
-	void:triples	13673 ;
+	void:triples	13675 ;
 	void-ext:datatypePartition	:void-dtp-1687c9b3e2251e2a .
 
 :void-dtp-1687c9b3e2251e2a	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	13673 .
+	void:triples	13675 .
 
 :void-pp-843d99e4c5327bdc	void:property	<http://www.w3.org/2000/01/rdf-schema#seeAlso> ;
 	void:triples	501 .
@@ -2678,7 +2631,7 @@
 	void:triples	501 .
 
 :void-cp-256e6d864d94bcbf	void:class	<http://edamontology.org/data_2298> ;
-	void:entities	2776 ;
+	void:entities	2777 ;
 	void:propertyPartition	:void-pp-2d1b3759a591e40e ;
 	void:propertyPartition	:void-pp-6deb71f64f2a0a26 ;
 	void:propertyPartition	:void-pp-23092e69f1a84937 ;
@@ -2688,77 +2641,77 @@
 	void:propertyPartition	:void-pp-ae7c43e282a41aa5 .
 
 :void-pp-2d1b3759a591e40e	void:property	<http://edamontology.org/data_2298> ;
-	void:triples	2776 ;
+	void:triples	2777 ;
 	void-ext:datatypePartition	:void-dtp-8507c64238806338 .
 
 :void-dtp-8507c64238806338	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	2776 .
+	void:triples	2777 .
 
 :void-pp-6deb71f64f2a0a26	void:property	<http://purl.org/dc/elements/1.1/identifier> ;
-	void:triples	2776 ;
+	void:triples	2777 ;
 	void-ext:datatypePartition	:void-dtp-67fe32513d030c75 .
 
 :void-dtp-67fe32513d030c75	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	2776 .
+	void:triples	2777 .
 
 :void-pp-23092e69f1a84937	void:property	<http://purl.org/dc/elements/1.1/source> ;
-	void:triples	2776 ;
+	void:triples	2777 ;
 	void-ext:datatypePartition	:void-dtp-362bb2b73c028d64 .
 
 :void-dtp-362bb2b73c028d64	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	2776 .
+	void:triples	2777 .
 
 :void-pp-bd1495a0daef1c29	void:property	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
-	void:triples	5552 ;
+	void:triples	5554 ;
 	void:classPartition	:void-ocp-c50d165af37bde34 .
 
 :void-ocp-c50d165af37bde34	void:class	<http://www.w3.org/2002/07/owl#Class> ;
-	void:triples	5552 .
+	void:triples	5554 .
 
 :void-pp-b15761ae38ed76a0	void:property	<http://www.w3.org/2000/01/rdf-schema#label> ;
-	void:triples	2776 ;
+	void:triples	2777 ;
 	void-ext:datatypePartition	:void-dtp-f65d0e89f8eee296 .
 
 :void-dtp-f65d0e89f8eee296	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	2776 .
+	void:triples	2777 .
 
 :void-pp-435acd9bc5c1e804	void:property	<http://www.w3.org/2002/07/owl#sameAs> ;
-	void:triples	19208 ;
+	void:triples	19212 ;
 	void:classPartition	:void-ocp-445a2cc86ef09bf6 ;
 	void:classPartition	:void-ocp-bbe44d9027ca80b2 ;
 	void:classPartition	:void-ocp-740d618b493e19e6 ;
 	void:classPartition	:void-ocp-05613d1dad84305e .
 
 :void-ocp-445a2cc86ef09bf6	void:class	<http://edamontology.org/data_1025> ;
-	void:triples	19208 .
+	void:triples	19212 .
 
 :void-ocp-bbe44d9027ca80b2	void:class	<http://edamontology.org/data_1027> ;
-	void:triples	2776 .
+	void:triples	2777 .
 
 :void-ocp-740d618b493e19e6	void:class	<http://edamontology.org/data_1033> ;
-	void:triples	2754 .
+	void:triples	2755 .
 
 :void-ocp-05613d1dad84305e	void:class	<http://edamontology.org/data_2291> ;
-	void:triples	13678 .
+	void:triples	13680 .
 
 :void-pp-ae7c43e282a41aa5	void:property	<http://www.w3.org/2004/02/skos/core#exactMatch> ;
-	void:triples	19208 ;
+	void:triples	19212 ;
 	void:classPartition	:void-ocp-ef104eccb8e8ef44 ;
 	void:classPartition	:void-ocp-3c263eee4df77afd ;
 	void:classPartition	:void-ocp-4d56c0ab20ccfb48 ;
 	void:classPartition	:void-ocp-2e8e96d3a6092a23 .
 
 :void-ocp-ef104eccb8e8ef44	void:class	<http://edamontology.org/data_1025> ;
-	void:triples	19208 .
+	void:triples	19212 .
 
 :void-ocp-3c263eee4df77afd	void:class	<http://edamontology.org/data_1027> ;
-	void:triples	2776 .
+	void:triples	2777 .
 
 :void-ocp-4d56c0ab20ccfb48	void:class	<http://edamontology.org/data_1033> ;
-	void:triples	2754 .
+	void:triples	2755 .
 
 :void-ocp-2e8e96d3a6092a23	void:class	<http://edamontology.org/data_2291> ;
-	void:triples	13678 .
+	void:triples	13680 .
 
 :void-cp-a2c4ad01ba3de317	void:class	<http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C54571> ;
 	void:entities	768 ;
@@ -2893,10 +2846,6 @@
 	void:triples	768 .
 
 :void-pp-37442fa038da8c3e	void:property	<http://xmlns.com/foaf/0.1/page> ;
-	void:triples	768 ;
-	void:classPartition	:void-ocp-66646c32366edc40 .
-
-:void-ocp-66646c32366edc40	void:class	<http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C54571> ;
 	void:triples	768 .
 
 :void-cp-fef95b2aa4d8e2d2	void:class	<http://purl.bioontology.org/ontology/NCBITAXON/131567> ;
@@ -3496,25 +3445,9 @@
 	void:triples	604 .
 
 :void-pp-f405fab16545cb32	void:property	<http://www.w3.org/2000/01/rdf-schema#seeAlso> ;
-	void:triples	604 ;
-	void:classPartition	:void-ocp-fdd215ad7a0a6bef ;
-	void:classPartition	:void-ocp-cc8516dcc9aa66cb .
-
-:void-ocp-fdd215ad7a0a6bef	void:class	<http://aopkb.org/aop_ontology#AdverseOutcomePathway> ;
-	void:triples	604 .
-
-:void-ocp-cc8516dcc9aa66cb	void:class	<http://purl.obolibrary.org/obo/AOPO_0000062> ;
 	void:triples	604 .
 
 :void-pp-d8ca1adf4c958def	void:property	<http://xmlns.com/foaf/0.1/page> ;
-	void:triples	604 ;
-	void:classPartition	:void-ocp-14bf5c79f984e10e ;
-	void:classPartition	:void-ocp-a8142f427fbc39b5 .
-
-:void-ocp-14bf5c79f984e10e	void:class	<http://aopkb.org/aop_ontology#AdverseOutcomePathway> ;
-	void:triples	604 .
-
-:void-ocp-a8142f427fbc39b5	void:class	<http://purl.obolibrary.org/obo/AOPO_0000062> ;
 	void:triples	604 .
 
 :void-cp-08203288de8318f7	void:class	<http://purl.obolibrary.org/obo/AOPO_0000105> ;
@@ -3561,7 +3494,7 @@
 	void:propertyPartition	:void-pp-cfdaaabb35a57f75 .
 
 :void-pp-6df470876d5c9e18	void:property	<http://aopkb.org/aop_ontology#CellTypeContext> ;
-	void:triples	428 ;
+	void:triples	429 ;
 	void:classPartition	:void-ocp-27f448df7e435b0e ;
 	void:classPartition	:void-ocp-f039dd93a59d9124 ;
 	void:classPartition	:void-ocp-f3e84b7d72cbfc71 ;
@@ -3570,32 +3503,32 @@
 	void-ext:datatypePartition	:void-dtp-b164da0c5d21896d .
 
 :void-ocp-27f448df7e435b0e	void:class	<http://aopkb.org/aop_ontology#CellTypeContext> ;
-	void:triples	427 .
+	void:triples	428 .
 
 :void-ocp-f039dd93a59d9124	void:class	<http://aopkb.org/aop_ontology#OrganContext> ;
 	void:triples	1 .
 
 :void-ocp-f3e84b7d72cbfc71	void:class	<http://purl.obolibrary.org/obo/AOPO_0000243> ;
-	void:triples	427 .
+	void:triples	428 .
 
 :void-ocp-408e8ec1dff28042	void:class	<http://purl.obolibrary.org/obo/AOPO_0000244> ;
 	void:triples	1 .
 
 :void-ocp-0d3981c5d1b3b99a	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	200 .
+	void:triples	201 .
 
 :void-dtp-b164da0c5d21896d	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
 	void:triples	1 .
 
 :void-pp-8309045906052e29	void:property	<http://aopkb.org/aop_ontology#LifeStageContext> ;
-	void:triples	579 ;
+	void:triples	580 ;
 	void-ext:datatypePartition	:void-dtp-5bac29fc96437c7b .
 
 :void-dtp-5bac29fc96437c7b	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	579 .
+	void:triples	580 .
 
 :void-pp-9bbe23c91a263694	void:property	<http://aopkb.org/aop_ontology#OrganContext> ;
-	void:triples	345 ;
+	void:triples	346 ;
 	void:classPartition	:void-ocp-5dbf66029215f7fa ;
 	void:classPartition	:void-ocp-9510698f5994f1b6 ;
 	void:classPartition	:void-ocp-958a639b08fd2051 ;
@@ -3607,16 +3540,16 @@
 	void:triples	2 .
 
 :void-ocp-9510698f5994f1b6	void:class	<http://aopkb.org/aop_ontology#OrganContext> ;
-	void:triples	344 .
+	void:triples	345 .
 
 :void-ocp-958a639b08fd2051	void:class	<http://purl.obolibrary.org/obo/AOPO_0000243> ;
 	void:triples	2 .
 
 :void-ocp-6f246fcccd5604e7	void:class	<http://purl.obolibrary.org/obo/AOPO_0000244> ;
-	void:triples	344 .
+	void:triples	345 .
 
 :void-ocp-3fc8679b8ff49623	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	217 .
+	void:triples	218 .
 
 :void-dtp-da6e50c0bfbcf4ef	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
 	void:triples	1 .
@@ -3637,15 +3570,15 @@
 	void:triples	1130 .
 
 :void-pp-ab47102212a2151d	void:property	<http://aopkb.org/aop_ontology#has_applicability> ;
-	void:triples	2684 ;
+	void:triples	2688 ;
 	void:classPartition	:void-ocp-29d3115d33432d81 ;
 	void:classPartition	:void-ocp-ca187bea04c2a1b8 .
 
 :void-ocp-29d3115d33432d81	void:class	<http://aopkb.org/aop_ontology#ApplicabilityStatement> ;
-	void:triples	2684 .
+	void:triples	2688 .
 
 :void-ocp-ca187bea04c2a1b8	void:class	<http://purl.obolibrary.org/obo/AOPO_0000231> ;
-	void:triples	2684 .
+	void:triples	2688 .
 
 :void-pp-179f8f7ff23c7291	void:property	<http://aopkb.org/aop_ontology#has_biological_event> ;
 	void:triples	1130 ;
@@ -3670,7 +3603,7 @@
 	void:triples	1611 .
 
 :void-pp-0f3dc2bab25d4faa	void:property	<http://aopkb.org/aop_ontology#has_cell_term> ;
-	void:triples	427 ;
+	void:triples	428 ;
 	void:classPartition	:void-ocp-35ae323110381500 ;
 	void:classPartition	:void-ocp-510126b73be80fcd ;
 	void:classPartition	:void-ocp-1e6aa2e7e51d079d ;
@@ -3678,22 +3611,22 @@
 	void:classPartition	:void-ocp-2f6ac9316e44cc4a .
 
 :void-ocp-35ae323110381500	void:class	<http://aopkb.org/aop_ontology#CellTypeContext> ;
-	void:triples	427 .
+	void:triples	428 .
 
 :void-ocp-510126b73be80fcd	void:class	<http://aopkb.org/aop_ontology#OrganContext> ;
 	void:triples	1 .
 
 :void-ocp-1e6aa2e7e51d079d	void:class	<http://purl.obolibrary.org/obo/AOPO_0000243> ;
-	void:triples	427 .
+	void:triples	428 .
 
 :void-ocp-ee7253094a9b82a3	void:class	<http://purl.obolibrary.org/obo/AOPO_0000244> ;
 	void:triples	1 .
 
 :void-ocp-2f6ac9316e44cc4a	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	200 .
+	void:triples	201 .
 
 :void-pp-5fb84018c8f14562	void:property	<http://aopkb.org/aop_ontology#has_organ_term> ;
-	void:triples	344 ;
+	void:triples	345 ;
 	void:classPartition	:void-ocp-da0b36e209428305 ;
 	void:classPartition	:void-ocp-3e1d266e77e0396d ;
 	void:classPartition	:void-ocp-d7d287eff961a19a ;
@@ -3704,41 +3637,41 @@
 	void:triples	2 .
 
 :void-ocp-3e1d266e77e0396d	void:class	<http://aopkb.org/aop_ontology#OrganContext> ;
-	void:triples	344 .
+	void:triples	345 .
 
 :void-ocp-d7d287eff961a19a	void:class	<http://purl.obolibrary.org/obo/AOPO_0000243> ;
 	void:triples	2 .
 
 :void-ocp-23b4dc9345ad3d9e	void:class	<http://purl.obolibrary.org/obo/AOPO_0000244> ;
-	void:triples	344 .
+	void:triples	345 .
 
 :void-ocp-14aeb1d3e1a0f749	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	217 .
+	void:triples	218 .
 
 :void-pp-806156640c4d19bf	void:property	<http://aopkb.org/aop_ontology#references> ;
-	void:triples	611 ;
+	void:triples	612 ;
 	void-ext:datatypePartition	:void-dtp-5c25176e4765453f .
 
 :void-dtp-5c25176e4765453f	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	611 .
+	void:triples	612 .
 
 :void-pp-e4a53a8032ea2cdd	void:property	<http://edamontology.org/data_1025> ;
-	void:triples	3843 ;
+	void:triples	3844 ;
 	void:classPartition	:void-ocp-08d74268f45475be ;
 	void:classPartition	:void-ocp-e05143cdabafced0 .
 
 :void-ocp-08d74268f45475be	void:class	<http://edamontology.org/data_1025> ;
-	void:triples	3843 .
+	void:triples	3844 .
 
 :void-ocp-e05143cdabafced0	void:class	<http://edamontology.org/data_2298> ;
-	void:triples	3843 .
+	void:triples	3844 .
 
 :void-pp-5d37a7979bdfc4b0	void:property	<http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17469> ;
-	void:triples	534 ;
+	void:triples	535 ;
 	void-ext:datatypePartition	:void-dtp-80e45858574351d8 .
 
 :void-dtp-80e45858574351d8	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	534 .
+	void:triples	535 .
 
 :void-pp-ebfbae52d46fff40	void:property	<http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C25664> ;
 	void:triples	1611 ;
@@ -3748,12 +3681,12 @@
 	void:triples	1611 .
 
 :void-pp-935a4ddc2240ac15	void:property	<http://purl.bioontology.org/ontology/NCBITAXON/131567> ;
-	void:triples	1551 ;
+	void:triples	1553 ;
 	void:classPartition	:void-ocp-04ccbbe394ad75dc ;
 	void-ext:datatypePartition	:void-dtp-867aa410ae1237e5 .
 
 :void-ocp-04ccbbe394ad75dc	void:class	<http://purl.bioontology.org/ontology/NCBITAXON/131567> ;
-	void:triples	1321 .
+	void:triples	1323 .
 
 :void-dtp-867aa410ae1237e5	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
 	void:triples	230 .
@@ -3781,7 +3714,7 @@
 	void:triples	1611 .
 
 :void-pp-079f3abc89b7c03c	void:property	<http://purl.obolibrary.org/obo/AOPO_0100066> ;
-	void:triples	428 ;
+	void:triples	429 ;
 	void:classPartition	:void-ocp-1aca1e915d9e1baf ;
 	void:classPartition	:void-ocp-9433dffcca2a69e6 ;
 	void:classPartition	:void-ocp-ac6f904c4bf9e77e ;
@@ -3789,22 +3722,22 @@
 	void:classPartition	:void-ocp-56db055e621a94fa .
 
 :void-ocp-1aca1e915d9e1baf	void:class	<http://aopkb.org/aop_ontology#CellTypeContext> ;
-	void:triples	427 .
+	void:triples	428 .
 
 :void-ocp-9433dffcca2a69e6	void:class	<http://aopkb.org/aop_ontology#OrganContext> ;
 	void:triples	1 .
 
 :void-ocp-ac6f904c4bf9e77e	void:class	<http://purl.obolibrary.org/obo/AOPO_0000243> ;
-	void:triples	427 .
+	void:triples	428 .
 
 :void-ocp-87f5badbb3ea4c7b	void:class	<http://purl.obolibrary.org/obo/AOPO_0000244> ;
 	void:triples	1 .
 
 :void-ocp-56db055e621a94fa	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	200 .
+	void:triples	201 .
 
 :void-pp-61b6b4187019d74b	void:property	<http://purl.obolibrary.org/obo/AOPO_0100067> ;
-	void:triples	345 ;
+	void:triples	346 ;
 	void:classPartition	:void-ocp-1f859a3a52fecf3a ;
 	void:classPartition	:void-ocp-5fef3966d0e2a68a ;
 	void:classPartition	:void-ocp-85b70c541ea88581 ;
@@ -3815,41 +3748,41 @@
 	void:triples	2 .
 
 :void-ocp-5fef3966d0e2a68a	void:class	<http://aopkb.org/aop_ontology#OrganContext> ;
-	void:triples	344 .
+	void:triples	345 .
 
 :void-ocp-85b70c541ea88581	void:class	<http://purl.obolibrary.org/obo/AOPO_0000243> ;
 	void:triples	2 .
 
 :void-ocp-03ba2632cf3858cb	void:class	<http://purl.obolibrary.org/obo/AOPO_0000244> ;
-	void:triples	344 .
+	void:triples	345 .
 
 :void-ocp-fec54cd353e1568b	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	217 .
+	void:triples	218 .
 
 :void-pp-fefc5d22921c76b3	void:property	<http://purl.obolibrary.org/obo/AOPO_0100068> ;
-	void:triples	2684 ;
+	void:triples	2688 ;
 	void:classPartition	:void-ocp-868446c3499c9ed7 ;
 	void:classPartition	:void-ocp-d9eba932e2a75d72 .
 
 :void-ocp-868446c3499c9ed7	void:class	<http://aopkb.org/aop_ontology#ApplicabilityStatement> ;
-	void:triples	2684 .
+	void:triples	2688 .
 
 :void-ocp-d9eba932e2a75d72	void:class	<http://purl.obolibrary.org/obo/AOPO_0000231> ;
-	void:triples	2684 .
+	void:triples	2688 .
 
 :void-pp-91b987c5b0b5b78f	void:property	<http://purl.obolibrary.org/obo/AOPO_0200008> ;
-	void:triples	611 ;
+	void:triples	612 ;
 	void-ext:datatypePartition	:void-dtp-a64450cf9ae4e6fd .
 
 :void-dtp-a64450cf9ae4e6fd	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	611 .
+	void:triples	612 .
 
 :void-pp-592b7e59ca30a59d	void:property	<http://purl.obolibrary.org/obo/AOPO_0200048> ;
-	void:triples	579 ;
+	void:triples	580 ;
 	void-ext:datatypePartition	:void-dtp-601182a9a322d1dd .
 
 :void-dtp-601182a9a322d1dd	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	579 .
+	void:triples	580 .
 
 :void-pp-f9627be0a9d474c8	void:property	<http://purl.obolibrary.org/obo/GO_0008150> ;
 	void:triples	921 ;
@@ -3863,11 +3796,11 @@
 	void:triples	6 .
 
 :void-pp-c46fc88c90af1a9d	void:property	<http://purl.obolibrary.org/obo/MMO_0000000> ;
-	void:triples	611 ;
+	void:triples	612 ;
 	void-ext:datatypePartition	:void-dtp-613c87845e1c6308 .
 
 :void-dtp-613c87845e1c6308	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	611 .
+	void:triples	612 .
 
 :void-pp-40c6b79c46e24213	void:property	<http://purl.obolibrary.org/obo/PATO_0000001> ;
 	void:triples	943 ;
@@ -3877,11 +3810,11 @@
 	void:triples	943 .
 
 :void-pp-ccee47dd04c0f87d	void:property	<http://purl.obolibrary.org/obo/PATO_0000047> ;
-	void:triples	537 ;
+	void:triples	538 ;
 	void-ext:datatypePartition	:void-dtp-f1f6dab6b0079d00 .
 
 :void-dtp-f1f6dab6b0079d00	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	537 .
+	void:triples	538 .
 
 :void-pp-a81fcba1ea2497dc	void:property	<http://purl.obolibrary.org/obo/PATO_0001241> ;
 	void:triples	769 ;
@@ -3915,11 +3848,11 @@
 	void:triples	3 .
 
 :void-pp-75b705cf0b9a41e2	void:property	<http://purl.org/dc/elements/1.1/description> ;
-	void:triples	646 ;
+	void:triples	647 ;
 	void-ext:datatypePartition	:void-dtp-2c9845dacc0cc669 .
 
 :void-dtp-2c9845dacc0cc669	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	646 .
+	void:triples	647 .
 
 :void-pp-36bb3f7b23dca337	void:property	<http://purl.org/dc/elements/1.1/identifier> ;
 	void:triples	1611 ;
@@ -3993,25 +3926,9 @@
 	void:triples	1611 .
 
 :void-pp-77c9582575019b2c	void:property	<http://www.w3.org/2000/01/rdf-schema#seeAlso> ;
-	void:triples	1611 ;
-	void:classPartition	:void-ocp-e4d8416646865742 ;
-	void:classPartition	:void-ocp-fe88d5040826231f .
-
-:void-ocp-e4d8416646865742	void:class	<http://aopkb.org/aop_ontology#KeyEvent> ;
-	void:triples	1611 .
-
-:void-ocp-fe88d5040826231f	void:class	<http://purl.obolibrary.org/obo/AOPO_0000105> ;
 	void:triples	1611 .
 
 :void-pp-f0bf412da50baad3	void:property	<http://xmlns.com/foaf/0.1/page> ;
-	void:triples	1611 ;
-	void:classPartition	:void-ocp-03919b46c6dcb9ac ;
-	void:classPartition	:void-ocp-ddd90f1444204554 .
-
-:void-ocp-03919b46c6dcb9ac	void:class	<http://aopkb.org/aop_ontology#KeyEvent> ;
-	void:triples	1611 .
-
-:void-ocp-ddd90f1444204554	void:class	<http://purl.obolibrary.org/obo/AOPO_0000105> ;
 	void:triples	1611 .
 
 :void-pp-6e6ee02d55a87626	void:property	<https://aopwiki.rdf.bigcat-bioinformatics.org/geneDetectedByNER> ;
@@ -4026,15 +3943,15 @@
 	void:triples	3650 .
 
 :void-pp-cfdaaabb35a57f75	void:property	<https://aopwiki.rdf.bigcat-bioinformatics.org/geneDetectedByRegex> ;
-	void:triples	1262 ;
+	void:triples	1263 ;
 	void:classPartition	:void-ocp-bf309e38b4c11463 ;
 	void:classPartition	:void-ocp-2acd9c5dd8c3ff9e .
 
 :void-ocp-bf309e38b4c11463	void:class	<http://edamontology.org/data_1025> ;
-	void:triples	1262 .
+	void:triples	1263 .
 
 :void-ocp-2acd9c5dd8c3ff9e	void:class	<http://edamontology.org/data_2298> ;
-	void:triples	1262 .
+	void:triples	1263 .
 
 :void-cp-603995796497c376	void:class	<http://purl.obolibrary.org/obo/AOPO_0000106> ;
 	void:entities	1130 ;
@@ -4523,25 +4440,9 @@
 	void:triples	2393 .
 
 :void-pp-a8c1b8c671a690ca	void:property	<http://www.w3.org/2000/01/rdf-schema#seeAlso> ;
-	void:triples	2393 ;
-	void:classPartition	:void-ocp-9c160c0c68fa103a ;
-	void:classPartition	:void-ocp-cd36159afa534716 .
-
-:void-ocp-9c160c0c68fa103a	void:class	<http://aopkb.org/aop_ontology#KeyEventRelationship> ;
-	void:triples	2393 .
-
-:void-ocp-cd36159afa534716	void:class	<http://purl.obolibrary.org/obo/AOPO_0000107> ;
 	void:triples	2393 .
 
 :void-pp-41581a4cd1eefba5	void:property	<http://xmlns.com/foaf/0.1/page> ;
-	void:triples	2393 ;
-	void:classPartition	:void-ocp-cf3ea7861fa6581d ;
-	void:classPartition	:void-ocp-0db4ac8c009783f4 .
-
-:void-ocp-cf3ea7861fa6581d	void:class	<http://aopkb.org/aop_ontology#KeyEventRelationship> ;
-	void:triples	2393 .
-
-:void-ocp-0db4ac8c009783f4	void:class	<http://purl.obolibrary.org/obo/AOPO_0000107> ;
 	void:triples	2393 .
 
 :void-pp-bc56ce59567146da	void:property	<https://aopwiki.rdf.bigcat-bioinformatics.org/geneDetectedByNER> ;
@@ -4610,7 +4511,7 @@
 	void:triples	2 .
 
 :void-cp-614b81f7d1c8e151	void:class	<http://purl.obolibrary.org/obo/AOPO_0000231> ;
-	void:entities	7360 ;
+	void:entities	7364 ;
 	void:propertyPartition	:void-pp-4a6127cad06c695c ;
 	void:propertyPartition	:void-pp-3dd79ea9b782f6f0 ;
 	void:propertyPartition	:void-pp-ce4c229b659af108 ;
@@ -4623,74 +4524,74 @@
 	void:propertyPartition	:void-pp-3183f9204656dc30 .
 
 :void-pp-4a6127cad06c695c	void:property	<http://aopkb.org/aop_ontology#applies_to_life_stage> ;
-	void:triples	1432 ;
+	void:triples	1433 ;
 	void:classPartition	:void-ocp-221ad3d1136b8af9 .
 
 :void-ocp-221ad3d1136b8af9	void:class	<http://purl.obolibrary.org/obo/AOPO_0000242> ;
-	void:triples	1432 .
+	void:triples	1433 .
 
 :void-pp-3dd79ea9b782f6f0	void:property	<http://aopkb.org/aop_ontology#applies_to_sex> ;
-	void:triples	1633 ;
+	void:triples	1634 ;
 	void:classPartition	:void-ocp-24b7b4d3a92ccbf8 .
 
 :void-ocp-24b7b4d3a92ccbf8	void:class	<http://purl.obolibrary.org/obo/AOPO_0000241> ;
-	void:triples	1633 .
+	void:triples	1634 .
 
 :void-pp-ce4c229b659af108	void:property	<http://aopkb.org/aop_ontology#applies_to_taxon> ;
-	void:triples	3456 ;
+	void:triples	3458 ;
 	void:classPartition	:void-ocp-3e7caa47a7a95b7f .
 
 :void-ocp-3e7caa47a7a95b7f	void:class	<http://purl.bioontology.org/ontology/NCBITAXON/131567> ;
-	void:triples	3456 .
+	void:triples	3458 .
 
 :void-pp-c14845b7248102e3	void:property	<http://aopkb.org/aop_ontology#has_evidence> ;
-	void:triples	7360 ;
+	void:triples	7364 ;
 	void:classPartition	:void-ocp-1afbb925d9da89d4 .
 
 :void-ocp-1afbb925d9da89d4	void:class	<http://purl.obolibrary.org/obo/AOPO_0000235> ;
-	void:triples	7360 .
+	void:triples	7364 .
 
 :void-pp-d2038729b48e16db	void:property	<http://purl.obolibrary.org/obo/AOPO_0100027> ;
-	void:triples	7360 ;
+	void:triples	7364 ;
 	void:classPartition	:void-ocp-1037659d467e2620 .
 
 :void-ocp-1037659d467e2620	void:class	<http://purl.obolibrary.org/obo/AOPO_0000235> ;
-	void:triples	7360 .
+	void:triples	7364 .
 
 :void-pp-7b9ef1341d41b16a	void:property	<http://purl.obolibrary.org/obo/AOPO_0100075> ;
-	void:triples	3456 ;
+	void:triples	3458 ;
 	void:classPartition	:void-ocp-b2cddcbf607be910 .
 
 :void-ocp-b2cddcbf607be910	void:class	<http://purl.bioontology.org/ontology/NCBITAXON/131567> ;
-	void:triples	3456 .
+	void:triples	3458 .
 
 :void-pp-d39d82c6d52fb6fa	void:property	<http://purl.obolibrary.org/obo/AOPO_0100076> ;
-	void:triples	1633 ;
+	void:triples	1634 ;
 	void:classPartition	:void-ocp-499d108e632c9db3 .
 
 :void-ocp-499d108e632c9db3	void:class	<http://purl.obolibrary.org/obo/AOPO_0000241> ;
-	void:triples	1633 .
+	void:triples	1634 .
 
 :void-pp-a25f691aacdbb2b9	void:property	<http://purl.obolibrary.org/obo/AOPO_0100077> ;
-	void:triples	1432 ;
+	void:triples	1433 ;
 	void:classPartition	:void-ocp-08e72d93f974d444 .
 
 :void-ocp-08e72d93f974d444	void:class	<http://purl.obolibrary.org/obo/AOPO_0000242> ;
-	void:triples	1432 .
+	void:triples	1433 .
 
 :void-pp-d3e890e87e3c8d25	void:property	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
-	void:triples	14720 ;
+	void:triples	14728 ;
 	void:classPartition	:void-ocp-7a526f42166dcafe .
 
 :void-ocp-7a526f42166dcafe	void:class	<http://www.w3.org/2002/07/owl#Class> ;
-	void:triples	14720 .
+	void:triples	14728 .
 
 :void-pp-3183f9204656dc30	void:property	<http://www.w3.org/2000/01/rdf-schema#label> ;
-	void:triples	7360 ;
+	void:triples	7364 ;
 	void-ext:datatypePartition	:void-dtp-c61583b0f6ce5de7 .
 
 :void-dtp-c61583b0f6ce5de7	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	7360 .
+	void:triples	7364 .
 
 :void-cp-1a7ef959bf6dc6b9	void:class	<http://purl.obolibrary.org/obo/AOPO_0000232> ;
 	void:entities	899 ;
@@ -6090,7 +5991,8 @@
 	void:propertyPartition	:void-pp-30b2cd00d48b43b4 ;
 	void:propertyPartition	:void-pp-63fb01410d566b60 ;
 	void:propertyPartition	:void-pp-3ba81811e2092478 ;
-	void:propertyPartition	:void-pp-c71c8219633411d5 .
+	void:propertyPartition	:void-pp-c71c8219633411d5 ;
+	void:propertyPartition	:void-pp-64a9f7ad8ac81c7c .
 
 :void-pp-3b8706f3deb548c3	void:property	<http://purl.obolibrary.org/obo/IAO_0000115> ;
 	void:triples	25 ;
@@ -6117,11 +6019,11 @@
 	void:triples	24 .
 
 :void-pp-3ba81811e2092478	void:property	<http://www.w3.org/2000/01/rdf-schema#label> ;
-	void:triples	50 ;
+	void:triples	47 ;
 	void-ext:datatypePartition	:void-dtp-1dc41c1e9c1e3566 .
 
 :void-dtp-1dc41c1e9c1e3566	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	50 .
+	void:triples	47 .
 
 :void-pp-c71c8219633411d5	void:property	<http://www.w3.org/2002/07/owl#equivalentClass> ;
 	void:triples	7 ;
@@ -6129,6 +6031,13 @@
 
 :void-ocp-89e043bdcb76e32c	void:class	<http://www.w3.org/2002/07/owl#Class> ;
 	void:triples	7 .
+
+:void-pp-64a9f7ad8ac81c7c	void:property	<http://www.w3.org/2004/02/skos/core#prefLabel> ;
+	void:triples	3 ;
+	void-ext:datatypePartition	:void-dtp-8e146ca12da00493 .
+
+:void-dtp-8e146ca12da00493	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
+	void:triples	3 .
 
 :void-cp-8373d745e3ed9d12	void:class	<http://www.w3.org/2002/07/owl#DatatypeProperty> ;
 	void:entities	27 ;
@@ -6264,18 +6173,18 @@
 	void:distinctObjects	231 .
 
 :void-p-1d1e6fa8574d6f3e	void:property	<http://aopkb.org/aop_ontology#CellTypeContext> ;
-	void:triples	428 ;
-	void:distinctSubjects	428 ;
+	void:triples	429 ;
+	void:distinctSubjects	429 ;
 	void:distinctObjects	69 .
 
 :void-p-ba195fc1a1baaa5b	void:property	<http://aopkb.org/aop_ontology#LifeStageContext> ;
-	void:triples	1685 ;
-	void:distinctSubjects	1315 ;
+	void:triples	1686 ;
+	void:distinctSubjects	1316 ;
 	void:distinctObjects	30 .
 
 :void-p-45b105c50647a68b	void:property	<http://aopkb.org/aop_ontology#OrganContext> ;
-	void:triples	345 ;
-	void:distinctSubjects	345 ;
+	void:triples	346 ;
+	void:distinctSubjects	346 ;
 	void:distinctObjects	99 .
 
 :void-p-e06d6a2636841c0f	void:property	<http://aopkb.org/aop_ontology#applicability_description> ;
@@ -6284,18 +6193,18 @@
 	void:distinctObjects	231 .
 
 :void-p-3e8a59d006260548	void:property	<http://aopkb.org/aop_ontology#applies_to_life_stage> ;
-	void:triples	1432 ;
-	void:distinctSubjects	1432 ;
+	void:triples	1433 ;
+	void:distinctSubjects	1433 ;
 	void:distinctObjects	12 .
 
 :void-p-97fc0621b393ca63	void:property	<http://aopkb.org/aop_ontology#applies_to_sex> ;
-	void:triples	1633 ;
-	void:distinctSubjects	1633 ;
+	void:triples	1634 ;
+	void:distinctSubjects	1634 ;
 	void:distinctObjects	5 .
 
 :void-p-d3b95876ab885526	void:property	<http://aopkb.org/aop_ontology#applies_to_taxon> ;
-	void:triples	3456 ;
-	void:distinctSubjects	3456 ;
+	void:triples	3458 ;
+	void:distinctSubjects	3458 ;
 	void:distinctObjects	259 .
 
 :void-p-502191d2da4f30fc	void:property	<http://aopkb.org/aop_ontology#assesses_key_event_relationship> ;
@@ -6364,9 +6273,9 @@
 	void:distinctObjects	243 .
 
 :void-p-cc93677e032d9328	void:property	<http://aopkb.org/aop_ontology#has_applicability> ;
-	void:triples	7360 ;
-	void:distinctSubjects	1601 ;
-	void:distinctObjects	7360 .
+	void:triples	7364 ;
+	void:distinctSubjects	1602 ;
+	void:distinctObjects	7364 .
 
 :void-p-e5ff6be80f0d2112	void:property	<http://aopkb.org/aop_ontology#has_biological_event> ;
 	void:triples	1130 ;
@@ -6379,8 +6288,8 @@
 	void:distinctObjects	6 .
 
 :void-p-b6c5e032844bbfc0	void:property	<http://aopkb.org/aop_ontology#has_cell_term> ;
-	void:triples	427 ;
-	void:distinctSubjects	427 ;
+	void:triples	428 ;
+	void:distinctSubjects	428 ;
 	void:distinctObjects	68 .
 
 :void-p-be37b5f13322444e	void:property	<http://aopkb.org/aop_ontology#has_chemical_entity> ;
@@ -6394,8 +6303,8 @@
 	void:distinctObjects	1242 .
 
 :void-p-d536ad5342516dca	void:property	<http://aopkb.org/aop_ontology#has_evidence> ;
-	void:triples	11778 ;
-	void:distinctSubjects	11778 ;
+	void:triples	11782 ;
+	void:distinctSubjects	11782 ;
 	void:distinctObjects	216 .
 
 :void-p-e907e08fcb2e37ef	void:property	<http://aopkb.org/aop_ontology#has_key_event> ;
@@ -6429,8 +6338,8 @@
 	void:distinctObjects	3 .
 
 :void-p-29ee582a0f236ccc	void:property	<http://aopkb.org/aop_ontology#has_organ_term> ;
-	void:triples	344 ;
-	void:distinctSubjects	344 ;
+	void:triples	345 ;
+	void:distinctSubjects	345 ;
 	void:distinctObjects	98 .
 
 :void-p-1e69abcd96558d80	void:property	<http://aopkb.org/aop_ontology#has_process> ;
@@ -6479,9 +6388,9 @@
 	void:distinctObjects	401 .
 
 :void-p-4130fc5afadb669a	void:property	<http://aopkb.org/aop_ontology#references> ;
-	void:triples	1648 ;
-	void:distinctSubjects	1648 ;
-	void:distinctObjects	1629 .
+	void:triples	1649 ;
+	void:distinctSubjects	1649 ;
+	void:distinctObjects	1630 .
 
 :void-p-05038942e2ff6270	void:property	<http://aopkb.org/aop_ontology#user_term> ;
 	void:triples	459 ;
@@ -6499,19 +6408,19 @@
 	void:distinctObjects	224 .
 
 :void-p-bb1bc8424b232908	void:property	<http://edamontology.org/data_1025> ;
-	void:triples	10267 ;
-	void:distinctSubjects	1160 ;
-	void:distinctObjects	2758 .
+	void:triples	10268 ;
+	void:distinctSubjects	1161 ;
+	void:distinctObjects	2759 .
 
 :void-p-8d21a9219a790934	void:property	<http://edamontology.org/data_1027> ;
-	void:triples	2818 ;
-	void:distinctSubjects	2818 ;
-	void:distinctObjects	2818 .
+	void:triples	2819 ;
+	void:distinctSubjects	2819 ;
+	void:distinctObjects	2819 .
 
 :void-p-c17b3ea26ef579dd	void:property	<http://edamontology.org/data_1033> ;
-	void:triples	2754 ;
-	void:distinctSubjects	2754 ;
-	void:distinctObjects	2754 .
+	void:triples	2755 ;
+	void:distinctSubjects	2755 ;
+	void:distinctObjects	2755 .
 
 :void-p-5f5b808da619bf1c	void:property	<http://edamontology.org/data_2042> ;
 	void:triples	708 ;
@@ -6519,14 +6428,14 @@
 	void:distinctObjects	698 .
 
 :void-p-e12dabbc8f4a7eb4	void:property	<http://edamontology.org/data_2291> ;
-	void:triples	14064 ;
-	void:distinctSubjects	14064 ;
-	void:distinctObjects	14064 .
+	void:triples	14066 ;
+	void:distinctSubjects	14066 ;
+	void:distinctObjects	14066 .
 
 :void-p-256e6d864d94bcbf	void:property	<http://edamontology.org/data_2298> ;
-	void:triples	2776 ;
-	void:distinctSubjects	2776 ;
-	void:distinctObjects	2776 .
+	void:triples	2777 ;
+	void:distinctSubjects	2777 ;
+	void:distinctObjects	2777 .
 
 :void-p-57056b32c47cb872	void:property	<http://edamontology.org/operation_3438> ;
 	void:triples	263 ;
@@ -6544,9 +6453,9 @@
 	void:distinctObjects	206 .
 
 :void-p-69070c11332e6fe4	void:property	<http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17469> ;
-	void:triples	1114 ;
-	void:distinctSubjects	1114 ;
-	void:distinctObjects	1040 .
+	void:triples	1115 ;
+	void:distinctSubjects	1115 ;
+	void:distinctObjects	1041 .
 
 :void-p-bebdbf8682bd6996	void:property	<http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C25207> ;
 	void:triples	266 ;
@@ -6604,8 +6513,8 @@
 	void:distinctObjects	713 .
 
 :void-p-fef95b2aa4d8e2d2	void:property	<http://purl.bioontology.org/ontology/NCBITAXON/131567> ;
-	void:triples	4024 ;
-	void:distinctSubjects	1553 ;
+	void:triples	4026 ;
+	void:distinctSubjects	1554 ;
 	void:distinctObjects	286 .
 
 :void-p-f93ca8608b52155e	void:property	<http://purl.obolibrary.org/obo/AOPO_0000026> ;
@@ -6629,8 +6538,8 @@
 	void:distinctObjects	443 .
 
 :void-p-27fbd01cfcba44c1	void:property	<http://purl.obolibrary.org/obo/AOPO_0100027> ;
-	void:triples	11559 ;
-	void:distinctSubjects	11559 ;
+	void:triples	11563 ;
+	void:distinctSubjects	11563 ;
 	void:distinctObjects	4 .
 
 :void-p-9d1fc574f4f61a62	void:property	<http://purl.obolibrary.org/obo/AOPO_0100031> ;
@@ -6684,19 +6593,19 @@
 	void:distinctObjects	6 .
 
 :void-p-ab62bd58e158bed6	void:property	<http://purl.obolibrary.org/obo/AOPO_0100066> ;
-	void:triples	428 ;
-	void:distinctSubjects	428 ;
+	void:triples	429 ;
+	void:distinctSubjects	429 ;
 	void:distinctObjects	69 .
 
 :void-p-18704442ab0948ee	void:property	<http://purl.obolibrary.org/obo/AOPO_0100067> ;
-	void:triples	345 ;
-	void:distinctSubjects	345 ;
+	void:triples	346 ;
+	void:distinctSubjects	346 ;
 	void:distinctObjects	99 .
 
 :void-p-b5eb6ce2fc448fed	void:property	<http://purl.obolibrary.org/obo/AOPO_0100068> ;
-	void:triples	7360 ;
-	void:distinctSubjects	1601 ;
-	void:distinctObjects	7360 .
+	void:triples	7364 ;
+	void:distinctSubjects	1602 ;
+	void:distinctObjects	7364 .
 
 :void-p-6839bd92e5c7751d	void:property	<http://purl.obolibrary.org/obo/AOPO_0100069> ;
 	void:triples	3300 ;
@@ -6719,18 +6628,18 @@
 	void:distinctObjects	899 .
 
 :void-p-24ef4374128c38a5	void:property	<http://purl.obolibrary.org/obo/AOPO_0100075> ;
-	void:triples	3456 ;
-	void:distinctSubjects	3456 ;
+	void:triples	3458 ;
+	void:distinctSubjects	3458 ;
 	void:distinctObjects	259 .
 
 :void-p-ec6e7630b9f1d69e	void:property	<http://purl.obolibrary.org/obo/AOPO_0100076> ;
-	void:triples	1633 ;
-	void:distinctSubjects	1633 ;
+	void:triples	1634 ;
+	void:distinctSubjects	1634 ;
 	void:distinctObjects	5 .
 
 :void-p-79341bf1f8c5a11b	void:property	<http://purl.obolibrary.org/obo/AOPO_0100077> ;
-	void:triples	1432 ;
-	void:distinctSubjects	1432 ;
+	void:triples	1433 ;
+	void:distinctSubjects	1433 ;
 	void:distinctObjects	12 .
 
 :void-p-68d586254f3828da	void:property	<http://purl.obolibrary.org/obo/AOPO_0100078> ;
@@ -6744,9 +6653,9 @@
 	void:distinctObjects	549 .
 
 :void-p-68df70f5d1e42740	void:property	<http://purl.obolibrary.org/obo/AOPO_0200008> ;
-	void:triples	1648 ;
-	void:distinctSubjects	1648 ;
-	void:distinctObjects	1629 .
+	void:triples	1649 ;
+	void:distinctSubjects	1649 ;
+	void:distinctObjects	1630 .
 
 :void-p-720cae3991b5ba66	void:property	<http://purl.obolibrary.org/obo/AOPO_0200015> ;
 	void:triples	459 ;
@@ -6809,8 +6718,8 @@
 	void:distinctObjects	401 .
 
 :void-p-d08555d33bdebde7	void:property	<http://purl.obolibrary.org/obo/AOPO_0200048> ;
-	void:triples	1685 ;
-	void:distinctSubjects	1315 ;
+	void:triples	1686 ;
+	void:distinctSubjects	1316 ;
 	void:distinctObjects	30 .
 
 :void-p-2cc92ef00dc9a5af	void:property	<http://purl.obolibrary.org/obo/GO_0008150> ;
@@ -6824,9 +6733,9 @@
 	void:distinctObjects	54 .
 
 :void-p-4d06d4f0c20ad17c	void:property	<http://purl.obolibrary.org/obo/MMO_0000000> ;
-	void:triples	611 ;
-	void:distinctSubjects	611 ;
-	void:distinctObjects	608 .
+	void:triples	612 ;
+	void:distinctSubjects	612 ;
+	void:distinctObjects	609 .
 
 :void-p-cf5d04b0e2f409f2	void:property	<http://purl.obolibrary.org/obo/PATO_0000001> ;
 	void:triples	943 ;
@@ -6834,8 +6743,8 @@
 	void:distinctObjects	11 .
 
 :void-p-8790d0102d24bea4	void:property	<http://purl.obolibrary.org/obo/PATO_0000047> ;
-	void:triples	1633 ;
-	void:distinctSubjects	1355 ;
+	void:triples	1634 ;
+	void:distinctSubjects	1356 ;
 	void:distinctObjects	5 .
 
 :void-p-77a05044b2829d21	void:property	<http://purl.obolibrary.org/obo/PATO_0001241> ;
@@ -6849,18 +6758,18 @@
 	void:distinctObjects	309 .
 
 :void-p-2298d2f28daae5f0	void:property	<http://purl.org/dc/elements/1.1/description> ;
-	void:triples	2149 ;
-	void:distinctSubjects	1821 ;
-	void:distinctObjects	1742 .
+	void:triples	2150 ;
+	void:distinctSubjects	1822 ;
+	void:distinctObjects	1743 .
 
 :void-p-15d84f796008b7ac	void:property	<http://purl.org/dc/elements/1.1/identifier> ;
-	void:triples	33197 ;
-	void:distinctSubjects	33197 ;
-	void:distinctObjects	33197 .
+	void:triples	33202 ;
+	void:distinctSubjects	33202 ;
+	void:distinctObjects	33202 .
 
 :void-p-e5bfaa671e3963e2	void:property	<http://purl.org/dc/elements/1.1/source> ;
-	void:triples	33364 ;
-	void:distinctSubjects	33354 ;
+	void:triples	33369 ;
+	void:distinctSubjects	33359 ;
 	void:distinctObjects	88 .
 
 :void-p-5bb8348058bfded2	void:property	<http://purl.org/dc/elements/1.1/title> ;
@@ -6959,8 +6868,8 @@
 	void:distinctObjects	443 .
 
 :void-p-3c197cb1f6842dc4	void:property	<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ;
-	void:triples	87584 ;
-	void:distinctSubjects	46065 ;
+	void:triples	87602 ;
+	void:distinctSubjects	46074 ;
 	void:distinctObjects	53 .
 
 :void-p-9f60f23de250fb62	void:property	<http://www.w3.org/2000/01/rdf-schema#comment> ;
@@ -6969,9 +6878,9 @@
 	void:distinctObjects	44 .
 
 :void-p-9ac796fdb3c1f82a	void:property	<http://www.w3.org/2000/01/rdf-schema#label> ;
-	void:triples	41232 ;
-	void:distinctSubjects	41228 ;
-	void:distinctObjects	10331 .
+	void:triples	41238 ;
+	void:distinctSubjects	41237 ;
+	void:distinctObjects	10332 .
 
 :void-p-02f0e6a4fb4db018	void:property	<http://www.w3.org/2000/01/rdf-schema#seeAlso> ;
 	void:triples	5109 ;
@@ -6989,9 +6898,9 @@
 	void:distinctObjects	40 .
 
 :void-p-a58bb0b7b521b35d	void:property	<http://www.w3.org/2002/07/owl#sameAs> ;
-	void:triples	23927 ;
-	void:distinctSubjects	3836 ;
-	void:distinctObjects	23810 .
+	void:triples	23931 ;
+	void:distinctSubjects	3837 ;
+	void:distinctObjects	23814 .
 
 :void-p-f09743109da125a1	void:property	<http://www.w3.org/2004/02/skos/core#altLabel> ;
 	void:triples	52 ;
@@ -7004,9 +6913,14 @@
 	void:distinctObjects	14 .
 
 :void-p-31d5c2a9776698c4	void:property	<http://www.w3.org/2004/02/skos/core#exactMatch> ;
-	void:triples	23426 ;
-	void:distinctSubjects	3335 ;
-	void:distinctObjects	23309 .
+	void:triples	23430 ;
+	void:distinctSubjects	3336 ;
+	void:distinctObjects	23313 .
+
+:void-p-ce1b53407ce4f3dd	void:property	<http://www.w3.org/2004/02/skos/core#prefLabel> ;
+	void:triples	3 ;
+	void:distinctSubjects	3 ;
+	void:distinctObjects	3 .
 
 :void-p-4ff3902a6dd11f74	void:property	<http://www.w3.org/2004/02/skos/core#relatedMatch> ;
 	void:triples	8 ;
@@ -7054,9 +6968,9 @@
 	void:distinctObjects	2605 .
 
 :void-p-c555bc45b6b71624	void:property	<https://aopwiki.rdf.bigcat-bioinformatics.org/geneDetectedByRegex> ;
-	void:triples	3521 ;
-	void:distinctSubjects	886 ;
-	void:distinctObjects	1087 .
+	void:triples	3522 ;
+	void:distinctSubjects	887 ;
+	void:distinctObjects	1088 .
 
 :void-p-795420ae54b016bd	void:property	<https://aopwiki.rdf.bigcat-bioinformatics.org/isFeaturedMethod> ;
 	void:triples	2 ;
@@ -7072,13 +6986,13 @@
 	void:subjectsTarget	:AOPWikiRDF ;
 	void:objectsTarget	<http://purl.obolibrary.org/obo/aopo.owl> ;
 	void:linkPredicate	<http://aopkb.org/aop_ontology#applies_to_life_stage> ;
-	void:triples	1432 .
+	void:triples	1433 .
 
 :void-ls-128f7fd8a89c6f3e	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
 	void:objectsTarget	<http://purl.obolibrary.org/obo/aopo.owl> ;
 	void:linkPredicate	<http://aopkb.org/aop_ontology#applies_to_sex> ;
-	void:triples	1633 .
+	void:triples	1634 .
 
 :void-ls-3c70779e1b955f52	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
@@ -7102,7 +7016,7 @@
 	void:subjectsTarget	:AOPWikiRDF ;
 	void:objectsTarget	<http://purl.obolibrary.org/obo/aopo.owl> ;
 	void:linkPredicate	<http://aopkb.org/aop_ontology#has_evidence> ;
-	void:triples	11559 .
+	void:triples	11563 .
 
 :void-ls-5e11e30d935bdf15	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
@@ -7126,7 +7040,7 @@
 	void:subjectsTarget	:AOPWikiRDF ;
 	void:objectsTarget	<http://purl.obolibrary.org/obo/aopo.owl> ;
 	void:linkPredicate	<http://purl.obolibrary.org/obo/AOPO_0100027> ;
-	void:triples	11559 .
+	void:triples	11563 .
 
 :void-ls-fc26796866cbf8c2	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
@@ -7168,13 +7082,13 @@
 	void:subjectsTarget	:AOPWikiRDF ;
 	void:objectsTarget	<http://purl.obolibrary.org/obo/aopo.owl> ;
 	void:linkPredicate	<http://purl.obolibrary.org/obo/AOPO_0100076> ;
-	void:triples	1633 .
+	void:triples	1634 .
 
 :void-ls-df4307322809f4e8	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
 	void:objectsTarget	<http://purl.obolibrary.org/obo/aopo.owl> ;
 	void:linkPredicate	<http://purl.obolibrary.org/obo/AOPO_0100077> ;
-	void:triples	1432 .
+	void:triples	1433 .
 
 :void-ls-e85a0afdd7200ed4	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
@@ -7234,7 +7148,7 @@
 	void:subjectsTarget	:AOPWikiRDF ;
 	void:objectsTarget	<http://purl.obolibrary.org/obo/cl.owl> ;
 	void:linkPredicate	<http://aopkb.org/aop_ontology#CellTypeContext> ;
-	void:triples	426 .
+	void:triples	427 .
 
 :void-ls-b6a463ab9798b5c5	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
@@ -7246,7 +7160,7 @@
 	void:subjectsTarget	:AOPWikiRDF ;
 	void:objectsTarget	<http://purl.obolibrary.org/obo/cl.owl> ;
 	void:linkPredicate	<http://aopkb.org/aop_ontology#has_cell_term> ;
-	void:triples	426 .
+	void:triples	427 .
 
 :void-ls-000c87fd14f9e26c	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
@@ -7264,7 +7178,7 @@
 	void:subjectsTarget	:AOPWikiRDF ;
 	void:objectsTarget	<http://purl.obolibrary.org/obo/cl.owl> ;
 	void:linkPredicate	<http://purl.obolibrary.org/obo/AOPO_0100066> ;
-	void:triples	426 .
+	void:triples	427 .
 
 :void-ls-b99a5c6cbfe996a1	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
@@ -7672,7 +7586,7 @@
 	void:subjectsTarget	:AOPWikiRDF ;
 	void:objectsTarget	<http://purl.obolibrary.org/obo/uberon.owl> ;
 	void:linkPredicate	<http://aopkb.org/aop_ontology#OrganContext> ;
-	void:triples	344 .
+	void:triples	345 .
 
 :void-ls-ec2ccc75ab8dc3a4	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
@@ -7696,7 +7610,7 @@
 	void:subjectsTarget	:AOPWikiRDF ;
 	void:objectsTarget	<http://purl.obolibrary.org/obo/uberon.owl> ;
 	void:linkPredicate	<http://aopkb.org/aop_ontology#has_organ_term> ;
-	void:triples	344 .
+	void:triples	345 .
 
 :void-ls-60fbcad788564eac	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
@@ -7714,7 +7628,7 @@
 	void:subjectsTarget	:AOPWikiRDF ;
 	void:objectsTarget	<http://purl.obolibrary.org/obo/uberon.owl> ;
 	void:linkPredicate	<http://purl.obolibrary.org/obo/AOPO_0100067> ;
-	void:triples	345 .
+	void:triples	346 .
 
 :void-ls-6b729fc1c39e27d1	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
@@ -7834,19 +7748,19 @@
 	void:subjectsTarget	:AOPWikiRDF ;
 	void:objectsTarget	<https://registry.identifiers.org/registry/ensembl> ;
 	void:linkPredicate	<http://www.w3.org/2002/07/owl#sameAs> ;
-	void:triples	2754 .
+	void:triples	2755 .
 
 :void-ls-ddbf5f17a728be89	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
 	void:objectsTarget	<https://registry.identifiers.org/registry/ensembl> ;
 	void:linkPredicate	<http://www.w3.org/2004/02/skos/core#exactMatch> ;
-	void:triples	2754 .
+	void:triples	2755 .
 
 :void-ls-4de284056e1b1553	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
 	void:objectsTarget	<https://registry.identifiers.org/registry/hgnc> ;
 	void:linkPredicate	<http://edamontology.org/data_1025> ;
-	void:triples	10267 .
+	void:triples	10268 .
 
 :void-ls-fc7a36a87a0b6c82	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
@@ -7870,7 +7784,7 @@
 	void:subjectsTarget	:AOPWikiRDF ;
 	void:objectsTarget	<https://registry.identifiers.org/registry/hgnc> ;
 	void:linkPredicate	<https://aopwiki.rdf.bigcat-bioinformatics.org/geneDetectedByRegex> ;
-	void:triples	3521 .
+	void:triples	3522 .
 
 :void-ls-ec3675199a11cb94	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
@@ -7918,13 +7832,13 @@
 	void:subjectsTarget	:AOPWikiRDF ;
 	void:objectsTarget	<https://registry.identifiers.org/registry/ncbigene> ;
 	void:linkPredicate	<http://www.w3.org/2002/07/owl#sameAs> ;
-	void:triples	2820 .
+	void:triples	2821 .
 
 :void-ls-795e0f916b8527a6	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
 	void:objectsTarget	<https://registry.identifiers.org/registry/ncbigene> ;
 	void:linkPredicate	<http://www.w3.org/2004/02/skos/core#exactMatch> ;
-	void:triples	2820 .
+	void:triples	2821 .
 
 :void-ls-7f034b4a35cb54ec	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
@@ -7948,13 +7862,13 @@
 	void:subjectsTarget	:AOPWikiRDF ;
 	void:objectsTarget	<https://registry.identifiers.org/registry/uniprot> ;
 	void:linkPredicate	<http://www.w3.org/2002/07/owl#sameAs> ;
-	void:triples	14680 .
+	void:triples	14682 .
 
 :void-ls-88f60382cb1d0853	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
 	void:objectsTarget	<https://registry.identifiers.org/registry/uniprot> ;
 	void:linkPredicate	<http://www.w3.org/2004/02/skos/core#exactMatch> ;
-	void:triples	14179 .
+	void:triples	14181 .
 
 :void-ls-c27ea654114172a1	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
