@@ -1,6 +1,6 @@
 # SPARQL Example Queries for AOP-Wiki RDF
 
-This document provides curated SPARQL queries for querying the AOP-Wiki RDF dataset. These queries are designed to work against the current schema using `owl:sameAs` cross-references and numeric HGNC identifiers.
+This document provides curated SPARQL queries for querying the AOP-Wiki RDF dataset. These queries are designed to work against the current schema using SKOS cross-references (`skos:exactMatch|skos:closeMatch`, see `docs/schema.md`) and numeric HGNC identifiers.
 
 ## SPARQL Endpoint
 
@@ -69,7 +69,7 @@ SELECT DISTINCT ?aop ?aopTitle ?stressor ?chemName
 WHERE {
   ?chem a cheminf:000000 ;
         dc:title ?chemName ;
-        cheminf:000446 cas:80-05-7 .
+        cheminf:000446 "80-05-7" .
   ?stressor aopo:has_chemical_entity ?chem .
   ?aop a aopo:AdverseOutcomePathway ;
        nci:C54571 ?stressor ;
@@ -108,14 +108,14 @@ LIMIT 100
 
 ## 6. Find Chemicals with Cross-References to External Databases
 
-List chemicals that have `owl:sameAs` links to external identifiers (from `AOPWikiRDF-Enriched.ttl`).
+List chemicals that have cross-references to external identifiers (from `AOPWikiRDF-Enriched.ttl`).
 
 ```sparql
 SELECT ?chemical ?chemName (GROUP_CONCAT(DISTINCT ?xref; separator=", ") AS ?crossRefs)
 WHERE {
   ?chemical a cheminf:000000 ;
             dc:title ?chemName .
-  ?chemical owl:sameAs ?xref .
+  ?chemical skos:exactMatch|skos:closeMatch ?xref .
 }
 GROUP BY ?chemical ?chemName
 ORDER BY ?chemName
@@ -169,7 +169,7 @@ SELECT ?gene ?symbol ?xrefId ?xrefSource
 WHERE {
   ?gene a edam:data_2298 ;
         rdfs:label ?symbol ;
-        owl:sameAs ?xref .
+        skos:exactMatch|skos:closeMatch ?xref .
   ?xref dc:identifier ?xrefId ;
         dc:source ?xrefSource .
 }
@@ -242,7 +242,42 @@ WHERE {
 ORDER BY ?aop
 ```
 
-## 12. Cited Publications
+## 12. The same question on `aopo:` and on `AOPO:`
+
+From release 2026.12.10 on, the data says everything twice: on the legacy names (`aopo:`,
+`http://aopkb.org/aop_ontology#`) and on the AOP Ontology terms (`AOPO:`,
+`http://purl.obolibrary.org/obo/AOPO_`). The two prefixes differ only in case, and SPARQL prefixes are
+case-sensitive. The legacy names will be dropped in a later release; see
+[Migrating from `aopo:` to `AOPO:`](schema.md#migrating-from-aopo-to-aopo) for the plan and the table of
+old and new terms.
+
+The molecular initiating events of AOP 12, on the legacy names:
+
+```sparql
+PREFIX aopo: <http://aopkb.org/aop_ontology#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+SELECT ?mie ?title WHERE {
+  <https://identifiers.org/aop/12> aopo:has_molecular_initiating_event ?mie .
+  ?mie a aopo:KeyEvent ; dc:title ?title .
+}
+```
+
+The same question on the AOPO terms:
+
+```sparql
+PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+SELECT ?mie ?title WHERE {
+  <https://identifiers.org/aop/12> AOPO:0100036 ?mie .   # has molecular initiating event
+  ?mie a AOPO:0000105 ; dc:title ?title .                # key event
+}
+```
+
+Both return the same rows. Mixing the cases does not raise an error: `aopo:0100036` and
+`AOPO:has_molecular_initiating_event` are valid IRIs that nothing in the data uses, so a query with either
+returns 0 rows. Digits go with `AOPO:`, words with `aopo:`.
+
+## 13. Cited Publications
 
 These need a build with `--reference-nodes` (see `docs/schema.md`, "Cited publications"). Each
 publication is one `bibo:Document`, named by its `https://doi.org/` IRI or, without a DOI, by
@@ -254,7 +289,7 @@ PREFIX bibo: <http://purl.org/ontology/bibo/>
 PREFIX aop: <https://identifiers.org/aop/>
 ```
 
-### 12a. The publications behind an AOP, including its key events and KERs
+### 13a. The publications behind an AOP, including its key events and KERs
 
 ```sparql
 SELECT ?paper ?doi ?pmid (GROUP_CONCAT(DISTINCT STR(?record); separator=" ") AS ?citedBy)
@@ -272,7 +307,7 @@ ORDER BY ?paper
 
 On the 2026-12-14 export this gives 110 publications for AOP 3.
 
-### 12b. The publications cited by the most AOPs
+### 13b. The publications cited by the most AOPs
 
 Counts an AOP when it cites the paper itself or through one of its key events or KERs.
 
@@ -290,7 +325,7 @@ ORDER BY DESC(?aops)
 LIMIT 20
 ```
 
-### 12c. Which records cite a given paper
+### 13c. Which records cite a given paper
 
 Look the paper up by DOI (lower case) or by PubMed ID; both are plain strings.
 
@@ -303,7 +338,7 @@ WHERE {
 }
 ```
 
-### 12d. How many records cite at least one identified publication
+### 13d. How many records cite at least one identified publication
 
 ```sparql
 SELECT ?type (COUNT(DISTINCT ?record) AS ?records) (COUNT(*) AS ?links)

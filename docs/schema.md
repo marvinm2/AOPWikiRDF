@@ -10,7 +10,7 @@ The AOPWikiRDF dataset represents Adverse Outcome Pathways (AOPs) from the [AOP-
 |------|-------------|
 | `AOPWikiRDF.ttl` | Core entity data: AOPs, Key Events, Key Event Relationships, Stressors, Chemicals, Taxonomies, Biological Events, and mapped gene/chemical identifiers |
 | `AOPWikiRDF-Genes.ttl` | Gene association triples linking Key Events and KERs to genes found in their description text |
-| `AOPWikiRDF-Enriched.ttl` | Cross-reference triples (`owl:sameAs`) linking chemicals and biological objects to external database identifiers |
+| `AOPWikiRDF-Enriched.ttl` | Cross-reference triples (`skos:exactMatch` / `skos:closeMatch`, see [Cross-references](#cross-references-skos-tiers)) linking chemicals and Protein Ontology terms to external database identifiers |
 | `AOPWikiRDF-Void.ttl` | VoID metadata describing the dataset, its subsets, provenance, and linksets |
 
 Together these files provide a complete semantic web representation of AOP-Wiki content with enriched cross-references to external databases.
@@ -25,7 +25,11 @@ Together these files provide a complete semantic web representation of AOP-Wiki 
 | `aop.events` | `https://identifiers.org/aop.events/` | Key Event identifiers (e.g., `aop.events:1`) |
 | `aop.relationships` | `https://identifiers.org/aop.relationships/` | KER identifiers (e.g., `aop.relationships:1`) |
 | `aop.stressor` | `https://identifiers.org/aop.stressor/` | Stressor identifiers |
-| `aopo` | `http://aopkb.org/aop_ontology#` | AOP Ontology terms (entity types, relationships) |
+| `aopo` | `http://aopkb.org/aop_ontology#` | AOP Ontology terms under their legacy names (entity types, relationships) |
+| `AOPO` | `http://purl.obolibrary.org/obo/AOPO_` | AOP Ontology terms under their numeric identifiers |
+
+`aopo` and `AOPO` are two namespaces that differ only in case. The data carries both, and the legacy one will
+be dropped: see [Migrating from `aopo:` to `AOPO:`](#migrating-from-aopo-to-aopo).
 
 ### Ontology Namespaces
 
@@ -70,7 +74,7 @@ Together these files provide a complete semantic web representation of AOP-Wiki 
 | `dc` | `http://purl.org/dc/elements/1.1/` | Dublin Core elements |
 | `dcterms` | `http://purl.org/dc/terms/` | Dublin Core terms |
 | `rdfs` | `http://www.w3.org/2000/01/rdf-schema#` | RDF Schema |
-| `owl` | `http://www.w3.org/2002/07/owl#` | OWL (`owl:sameAs` cross-references) |
+| `owl` | `http://www.w3.org/2002/07/owl#` | OWL (ontology declarations; no longer used for cross-references, see #168) |
 | `foaf` | `http://xmlns.com/foaf/0.1/` | FOAF (homepage links) |
 | `skos` | `http://www.w3.org/2004/02/skos/core#` | SKOS (concept matching) |
 | `void` | `http://rdfs.org/ns/void#` | VoID dataset descriptions |
@@ -227,20 +231,31 @@ SELECT ?aop ?evidence ?qu ?adjacency WHERE {
 | `aopo:has_chemical_entity` | URI | 0..n | Associated chemicals |
 | `dcterms:isPartOf` | URI | 0..n | Parent AOPs and KEs |
 
-### Chemical (`cheminf:000000`, `cheminf:000446`)
+### Chemical (`cheminf:000000`)
 
 **File:** `AOPWikiRDF.ttl`
 **Subject pattern:** `cas:{cas-number}` (e.g., `cas:80-05-7`)
 
+The node stands for the chemical. Builds before `--xref-tiers` also typed it
+`cheminf:000446` (CAS registry number), an information content entity, which is
+inconsistent with `cheminf:000000` under BFO; that second type is gone (#168). The
+CAS number itself stays as the `cheminf:000446` literal.
+
 | Property | Type | Cardinality | Description |
 |----------|------|-------------|-------------|
 | `dc:identifier` | URI | 1 | Chemical identifier URI |
-| `cheminf:000446` | URI | 0..1 | CAS Registry Number |
+| `cheminf:000446` | Literal | 0..1 | CAS Registry Number |
 | `cheminf:000059` | URI | 0..1 | InChIKey |
 | `dc:title` | Literal | 0..1 | Chemical name |
 | `cheminf:000568` | Literal | 0..1 | CompTox identifier |
 | `dcterms:alternative` | Literal | 0..n | Alternative names/synonyms |
 | `dcterms:isPartOf` | URI | 0..n | Parent stressors |
+
+With `--type-xref-nodes` (off by default) the InChIKey and CompTox nodes are typed with the same
+CHEMINF IRIs, `cheminf:000059` (InChIKey) and `cheminf:000568` (DSSTOX substance identifier), as the
+other chemical identifier nodes are. On the 2026-12-14 export this adds 878 triples (424 InChIKey and
+450 CompTox nodes, plus the two classes' declarations and comments) and removes none. The
+placeholder node `inchikey:None`, written for chemicals without an InChIKey, stays untyped.
 
 Chemicals may also appear with mapped database identifier types:
 
@@ -271,7 +286,8 @@ Key Events and Key Event Relationships are linked to genes via the `edam:data_10
 | `edam:data_2298` | Literal | 1 | Numeric HGNC ID |
 | `dc:identifier` | Literal | 1 | Full HGNC identifier string |
 | `dc:source` | Literal | 1 | "HGNC" |
-| `owl:sameAs` | URI | 0..n | Cross-references to Entrez, Ensembl, UniProt |
+| `skos:exactMatch` | URI | 0..n | NCBI Gene and Ensembl gene ids (and, during the transition, a one-to-one UniProt entry) |
+| `skos:closeMatch` | URI | 0..n | Reviewed UniProt entries that are this gene's product |
 
 **Entrez Gene identifiers** (subject pattern: `ncbigene:{id}`):
 
@@ -357,15 +373,61 @@ output has no label.
 The authoritative source for the minted-predicate labels is
 `src/aopwiki_rdf/rdf/namespaces.py` (`GENES_MINTED_PREDICATE_LABELS`).
 
-### Enriched Cross-References (`owl:sameAs`)
+### Enriched Cross-References
 
 **File:** `AOPWikiRDF-Enriched.ttl`
 
-This file contains `owl:sameAs` triples that link AOP-Wiki entities to external database identifiers. Two categories of cross-references are included:
+This file links AOP-Wiki entities to external database identifiers with the two
+SKOS tiers described under [Cross-references](#cross-references-skos-tiers):
 
-**Chemical cross-references:** Link CAS-identified chemicals to ChEBI, ChemSpider, Wikidata, ChEMBL, PubChem, DrugBank, KEGG, LIPID MAPS, and HMDB identifiers via `owl:sameAs`.
+**Chemical cross-references:** CAS-identified chemicals to ChEBI, ChemSpider, Wikidata, ChEMBL, PubChem, DrugBank, KEGG (COMPOUND and DRUG), LIPID MAPS and HMDB identifiers.
 
-**Protein ontology cross-references:** Link biological objects (from Protein Ontology mapping) to external identifiers via `owl:sameAs`.
+**Protein ontology cross-references:** Protein Ontology terms to HGNC, NCBI Gene and UniProt identifiers.
+
+## Cross-references (SKOS tiers)
+
+Since #168 (`--xref-tiers`) no cross-reference is written as `owl:sameAs`. Every
+link is one of two SKOS predicates, so one property path finds them all:
+`?x skos:exactMatch|skos:closeMatch ?y`.
+
+| Link | Predicate | Rule |
+|------|-----------|------|
+| HGNC gene -> NCBI Gene, Ensembl | `skos:exactMatch` | BridgeDb, as returned |
+| HGNC gene -> UniProt | `skos:closeMatch` | BridgeDb accessions kept only if they are human Swiss-Prot entries whose UniProt HGNC cross-reference is this gene; a gene left without one gets UniProt's own reviewed entries for its HGNC id |
+| PR term -> HGNC, NCBI Gene, UniProt | `skos:exactMatch` / `skos:closeMatch` | column 3 of `promapping.txt`: `exact` / `is_a`; rows for modified forms (`UniProtKB:P37173, Leu-308, ...`) are left out |
+| CAS chemical -> ChEBI, PubChem, ChEMBL, DrugBank, HMDB, KEGG, LIPID MAPS, Wikidata | `skos:exactMatch` | the target has the same InChIKey as the AOP-Wiki chemical, ignoring the standard/non-standard flag (UniChem; Wikidata P235) |
+| CAS chemical -> any other BridgeDb target (incl. ChemSpider) | `skos:closeMatch` | |
+| identifiers.org UniProt -> purl.uniprot.org | `rdfs:seeAlso` | (main file) |
+
+Why: `owl:sameAs` is identity and `skos:exactMatch` is transitive (SKOS S45). On
+release 2026.12.09 the old links closed into 3,218 identity components that merged
+a gene with all its proteins, different genes (HLA-DQA1/HLA-DQA2), different
+species (through PRO `is_a` rows) and different chemicals (Lead with
+phytosphingosine). `skos:closeMatch` does not chain.
+
+Clean-up of the chemical targets: HMDB ids are written in the 7-digit form, KEGG
+D-numbers under `kegg.drug:`, repeated targets once, and the pairs in
+`vocab/xref-exclusions.tsv` (confirmed BridgeDb errors) are left out. Each build
+writes `xref-tiers-report.json` with the counts per tier, the excluded pairs, the
+UniProt filter result and the coverage of the InChIKey lookups. The lookups are
+cached in `data/cache/xref/inchikey-lookups.json`; a failed lookup keeps the
+cached answer, or leaves the pair at `skos:closeMatch`.
+
+**Transition.** For 12 weekly builds after the switch, a `skos:closeMatch` pair
+that is one-to-one within its namespace (the subject has no other target in that
+database and the target belongs to no other subject) also carries the old
+`skos:exactMatch`, so queries written for `skos:exactMatch` keep working for
+those pairs. That is consistent with SKOS S46 because `exactMatch` is a
+sub-property of `closeMatch`. The window ends with `--no-legacy-exactmatch`; the
+dates are in the release notes and #168. Queries that use `owl:sameAs` return no
+rows from the first tiered build.
+
+**First tiered build.** It shrinks `AOPWikiRDF-Genes.ttl` by about half (193,477 to
+99,836 triples on the 2026-12-14 export; the 10,267 gene associations stay), and the
+publish gate in `rdfgeneration.yml` blocks any file that loses more than 5% of its
+triples. A scheduled run fails there and commits nothing. Run that one build by hand
+(Actions, RDF Generation, Run workflow) with `expect_gene_change` set to `drop`; later
+weekly builds compare against it and pass as usual.
 
 ## Taxonomic applicability
 
@@ -412,6 +474,14 @@ Every term comes from `vocab/aopo-terms.tsv`, generated from `aopo.owl` in
 [InSilicoVida-Research-Lab/aopo](https://github.com/InSilicoVida-Research-Lab/aopo) (not yet registered),
 and resolved through `src/aopwiki_rdf/rdf/aopo.py`. The emitted form is one column of that file,
 so switching to OBO PURLs later is a change there rather than in the writer.
+
+The registry is built by `scripts/build_aopo_registry.py` from `aopo.owl` at a pinned aopo commit,
+which its header records with the ontology's version IRI. Labels, definitions and value classes are
+refreshed from the ontology; the other columns are curated in the script by AOPO identifier. The
+build fails when a term this converter emits is missing from the ontology or deprecated there. The
+`AOPO registry refresh` workflow (Mondays) regenerates it from aopo's `main` and opens a pull request
+when the rows or the ontology version change. `--aopo-void-provenance` (off by default, needs
+`--aopo-terms`) adds the ontology version to the VoID as `pav:importedFrom` of the dataset.
 
 **Three rules.**
 
@@ -607,9 +677,9 @@ AOPO was first published in, while the AOPO terms the values now use are OBO PUR
 
 | mode | the assertion layer | in the weekly build |
 |---|---|---|
-| `legacy` | the `aopo:` names only, as every release so far | **the default** |
-| `aopo` | the AOPO PURLs only; `http://aopkb.org/aop_ontology#` does not occur | off |
-| `both` | the AOPO assertion beside the legacy one, for the transition window | off, next |
+| `legacy` | the `aopo:` names only, as every release before 2026.12.10. The default of the command line | off |
+| `aopo` | the AOPO PURLs only; `http://aopkb.org/aop_ontology#` does not occur | off, after the window |
+| `both` | the AOPO assertion beside the legacy one, for the transition window | **on**, since 2026.12.10 |
 
 `--obo-iris` is the older spelling of `--vocabulary aopo`. The rewrite runs on the finished main file
 rather than in the writer, because the parser holds the `aopo:` names as dictionary keys that the
@@ -637,7 +707,10 @@ Every `aopo:` IRI becomes the AOPO OBO PURL it stands for. It breaks every query
   KEC carries the action individual, whose `skos:altLabel` is the wording), the 219 AOP summaries on
   `has_evidence` (kept on `weight_of_evidence_summary`), 7 `"NOCAS"` chemicals and 2 `"N/A"` objects.
   Two OBO CURIEs written as strings (`"UBERON:0001255"`, `"UBERON:0001283"`) become IRIs. One value is
-  lost: `"TAIR:AT5G64350"` as a biological object. The run reports all of these.
+  lost: `"TAIR:AT5G64350"` as a biological object. The run reports all of these, and writes
+  `aopo-only-report.json` beside the file: each dropped literal with no other form on its subject
+  (subject, property, value), counts of those kept elsewhere, the CURIEs written as IRIs, and the AOPO
+  terms the file uses that `aopo.owl` does not define yet, with their triple counts.
 * An `aopo:` IRI that neither column covers stops the run.
 
 On the 2026-12-08 export (weekly flags plus `--aopo-terms --vocabulary aopo`, no gene labels):
@@ -676,6 +749,206 @@ ones, 5,045 twin mirrors collapsed, 172 declaration lines for 59 AOPO terms, and
 The legacy layer is untouched to the triple: 48 predicates with 73,076 triples and 10 classes with
 18,592 `rdf:type` triples, exactly as in a `legacy` build. Such a file conforms against **both**
 `shapes/` and `shapes-obo/`.
+
+### Migrating from `aopo:` to `AOPO:`
+
+Every release from 2026.12.10 on says everything twice: once on the legacy names in
+`http://aopkb.org/aop_ontology#`, once on the AOP Ontology terms in
+`http://purl.obolibrary.org/obo/AOPO_`. A later release will drop the legacy names. **That release has not
+been chosen.** The date and the work that comes first are tracked in
+[#174](https://github.com/marvinm2/AOPWikiRDF/issues/174), and the release notes and this section will
+name the release once it is fixed. Queries on the legacy names work until then, and then return nothing.
+
+What changes is limited to the `aopo:` predicates and classes. Entity IRIs (`aop:12`, `aop.events:888`)
+and the predicates from other vocabularies (`dc:title`, `nci:C25688`, `pato:0000047`, ...) stay.
+
+To port a query, replace each `aopo:` name by its term in the [table](#old-and-new-terms) below and check
+the [values](#trap-2-some-values-are-individuals-not-strings) it compares with. Before:
+
+```sparql
+# Key events of AOP 12, on the legacy name
+PREFIX aopo: <http://aopkb.org/aop_ontology#>
+SELECT ?ke WHERE { <https://identifiers.org/aop/12> aopo:has_key_event ?ke }
+```
+
+After:
+
+```sparql
+# Key events of AOP 12, on the AOPO term
+PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
+SELECT ?ke WHERE { <https://identifiers.org/aop/12> AOPO:0100031 ?ke }  # has key event
+```
+
+Both return the same 8 key events in release 2026.12.19.
+
+#### Trap 1: `aopo:` and `AOPO:` differ only in case
+
+SPARQL prefixes are case-sensitive, so these are two namespaces that look alike:
+
+| Prefix | Namespace | Local names |
+|---|---|---|
+| `aopo:` | `http://aopkb.org/aop_ontology#` | readable: `aopo:has_key_event`, `aopo:KeyEvent` |
+| `AOPO:` | `http://purl.obolibrary.org/obo/AOPO_` | seven digits: `AOPO:0100031`, `AOPO:0000105` |
+
+Mixing them up is not an error. `aopo:0100031` is a valid IRI that occurs nowhere in the data, so the query
+returns 0 rows, and so does `AOPO:has_key_event`. Digits go with capitals, words with lower case. The
+query examples ask [one question both ways](sparql-examples.md#12-the-same-question-on-aopo-and-on-aopo).
+
+The [Bioregistry](https://bioregistry.io/aopo) record `aopo` still has the legacy namespace and a pattern
+that allows letters only, so the numeric AOPO ids are not registered there
+([bioregistry#2268](https://github.com/biopragmatics/bioregistry/issues/2268)). Bioregistry matches prefixes
+without regard to case, so a tool that takes its prefixes from there can read `AOPO:` as `aopo:`. Declare
+both prefixes in the query yourself.
+
+#### Trap 2: some values are individuals, not strings
+
+The categorical AOP-Wiki values ("High", "Adult", "WPHA/WNT Endorsed") are AOPO individuals on the AOPO
+terms. Comparing them with a string returns 0 rows. Match one by its IRI, or by the AOP-Wiki wording in
+`skos:altLabel`. The `rdfs:label` is AOPO's own name and is often different ("high evidence level" for
+"High").
+
+```sparql
+# KER assessments with high evidence. By IRI:
+PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
+SELECT (COUNT(*) AS ?n) WHERE { ?a a AOPO:0000245 ; AOPO:0100027 AOPO:0300012 }
+```
+
+```sparql
+# The same, by the AOP-Wiki wording:
+PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT (COUNT(*) AS ?n) WHERE { ?a a AOPO:0000245 ; AOPO:0100027/skos:altLabel "High" }
+```
+
+Both count 1,325 in release 2026.12.19; `AOPO:0100027 "High"` counts 0. `High` is the wording of two
+individuals, one for evidence (`AOPO:0300012`) and one for quantitative understanding (`AOPO:0300026`), so
+keep the predicate in the pattern.
+
+Where the string went depends on the field:
+
+| Field | String | AOPO individual |
+|---|---|---|
+| KER evidence, quantitative understanding, adjacency | gone, also from the `aopo:` names | `AOPO:0100027`, `AOPO:0100071`, `AOPO:0100070` on the KER assessment |
+| Biological action | `aopo:hasAction`, goes with the legacy names | `AOPO:0100064` on the biological event |
+| OECD status | stays on `nci:C25688` | `AOPO:0100058` on the AOP |
+| Level of biological organisation | stays on `nci:C25664` | `AOPO:0100065` on the KE |
+| Sex | stays on `pato:0000047` | `AOPO:0100076` on the applicability statement |
+| Life stage | stays, on `AOPO:0200048` instead of `aopo:LifeStageContext` | `AOPO:0100077` on the applicability statement |
+
+Sex and life stage individuals are one step further away, because AOPO puts them on the applicability
+statement that also carries the rating. Not every life stage has an individual (see
+[Free-text fields](#free-text-fields-mapped-once-not-duplicated)); the strings on `AOPO:0200048` are complete.
+
+```sparql
+# Key events that apply to adults
+PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
+SELECT DISTINCT ?ke WHERE {
+  ?ke a AOPO:0000105 ; AOPO:0100068 ?statement .   # key event; has applicability
+  ?statement AOPO:0100077 AOPO:0300050 .           # applies to life stage: adult
+}
+```
+
+This finds 79 key events in release 2026.12.19. The legacy string, `aopo:LifeStageContext "Adult"` on a key event, finds 62, because AOP-Wiki
+also writes the stage as "Adults".
+
+One legacy predicate held two fields: `aopo:has_evidence` is the evidence level on an assessment and the
+free-text weight-of-evidence summary on an AOP. The summary is on `AOPO:0200033`, not on `AOPO:0100027`.
+
+#### Old and new terms
+
+`OrganContext` and `CellTypeContext` are listed twice, because they were used both as a class and as a
+predicate. The table is generated from `vocab/aopo-terms.tsv`.
+
+<!-- BEGIN legacy-to-AOPO table: generated by scripts/generate_aopo_mapping.py, do not edit -->
+
+58 legacy terms: 10 classes and 48 predicates.
+
+| Legacy term | Used as | AOPO term | AOPO label | Value on the AOPO term | Note |
+|---|---|---|---|---|---|
+| `aopo:AdverseOutcomePathway` | class | `AOPO:0000062` | adverse outcome pathway |  |  |
+| `aopo:ApplicabilityStatement` | class | `AOPO:0000231` | applicability statement |  |  |
+| `aopo:BiologicalEvent` | class | `AOPO:0000106` | key event component |  | same AOPO term as `aopo:KeyEventComponent` |
+| `aopo:CellTypeContext` | class | `AOPO:0000243` | cell term |  |  |
+| `aopo:KeyEvent` | class | `AOPO:0000105` | key event |  |  |
+| `aopo:KeyEventComponent` | class | `AOPO:0000106` | key event component |  |  |
+| `aopo:KeyEventRelationship` | class | `AOPO:0000107` | key event relationship |  |  |
+| `aopo:KeyEventRelationshipAssessment` | class | `AOPO:0000245` | key event relationship assessment |  |  |
+| `aopo:OrganContext` | class | `AOPO:0000244` | organ term |  |  |
+| `aopo:StressorAssociation` | class | `AOPO:0000232` | stressor association |  |  |
+| `aopo:AopContext` | predicate | `AOPO:0200035` | applicability description | literal | same AOPO term as `aopo:applicability_description` |
+| `aopo:applicability_description` | predicate | `AOPO:0200035` | applicability description | literal |  |
+| `aopo:applies_to_life_stage` | predicate | `AOPO:0100077` | applies to life stage | individual: life stage |  |
+| `aopo:applies_to_sex` | predicate | `AOPO:0100076` | applies to sex | individual: sex |  |
+| `aopo:applies_to_taxon` | predicate | `AOPO:0100075` | applies to taxon | IRI |  |
+| `aopo:assesses_key_event_relationship` | predicate | `AOPO:0100078` | assesses key event relationship | IRI |  |
+| `aopo:associates_stressor` | predicate | `AOPO:0100079` | associates stressor | IRI |  |
+| `aopo:CellTypeContext` | predicate | `AOPO:0100066` | has cell term | IRI | same AOPO term as `aopo:has_cell_term` |
+| `aopo:coach` | predicate | `AOPO:0200041` | coach | literal |  |
+| `aopo:development_strategy` | predicate | `AOPO:0200037` | development strategy | literal |  |
+| `aopo:exposure_characterization` | predicate | `AOPO:0200016` | exposure characterization | literal |  |
+| `aopo:handbook_version` | predicate | `AOPO:0200043` | handbook version | literal |  |
+| `aopo:has_action` | predicate | `AOPO:0100064` | has action | individual: biological action |  |
+| `aopo:has_adjacency` | predicate | `AOPO:0100070` | has adjacency | individual: adjacency |  |
+| `aopo:has_adverse_outcome` | predicate | `AOPO:0100007` | has adverse outcome | IRI |  |
+| `aopo:has_applicability` | predicate | `AOPO:0100068` | has applicability | IRI |  |
+| `aopo:has_biological_event` | predicate | `AOPO:0100061` | has biological event | IRI |  |
+| `aopo:has_biological_organization_level` | predicate | `AOPO:0100065` | has biological organization level | individual: biological organization level |  |
+| `aopo:has_cell_term` | predicate | `AOPO:0100066` | has cell term | IRI |  |
+| `aopo:has_chemical_entity` | predicate | `AOPO:0100021` | has chemical entity | IRI |  |
+| `aopo:has_downstream_key_event` | predicate | `AOPO:0000026` | has downstream key event | IRI |  |
+| `aopo:has_evidence` | predicate | `AOPO:0100027` | has evidence | individual: evidence level | the free text on an AOP is on `AOPO:0200033` (weight of evidence summary) |
+| `aopo:has_key_event` | predicate | `AOPO:0100031` | has key event | IRI |  |
+| `aopo:has_key_event_relationship` | predicate | `AOPO:0100032` | has key event relationship | IRI |  |
+| `aopo:has_key_event_relationship_assessment` | predicate | `AOPO:0100069` | has key event relationship assessment | IRI |  |
+| `aopo:has_molecular_initiating_event` | predicate | `AOPO:0100036` | has molecular initiating event | IRI |  |
+| `aopo:has_object` | predicate | `AOPO:0100063` | has object | IRI |  |
+| `aopo:has_oecd_status` | predicate | `AOPO:0100058` | has OECD status | individual: OECD status |  |
+| `aopo:has_organ_term` | predicate | `AOPO:0100067` | has organ term | IRI |  |
+| `aopo:has_process` | predicate | `AOPO:0100062` | has process | IRI |  |
+| `aopo:has_quantitative_understanding_level` | predicate | `AOPO:0100071` | has quantitative understanding level | individual: quantitative understanding level |  |
+| `aopo:has_stressor_association` | predicate | `AOPO:0100074` | has stressor association | IRI |  |
+| `aopo:has_upstream_key_event` | predicate | `AOPO:0000048` | has upstream key event | IRI |  |
+| `aopo:has_wiki_license` | predicate | `AOPO:0100059` | has wiki license | individual: wiki license |  |
+| `aopo:hasAction` | predicate | `AOPO:0100064` | has action | individual: biological action | same AOPO term as `aopo:has_action`; the legacy name carries the AOP-Wiki string |
+| `aopo:hasBiologicalEvent` | predicate | `AOPO:0100061` | has biological event | IRI | same AOPO term as `aopo:has_biological_event` |
+| `aopo:hasObject` | predicate | `AOPO:0100063` | has object | IRI | same AOPO term as `aopo:has_object` |
+| `aopo:hasProcess` | predicate | `AOPO:0100062` | has process | IRI | same AOPO term as `aopo:has_process` |
+| `aopo:LifeStageContext` | predicate | `AOPO:0200048` | life stage description | literal | the coded value is on `AOPO:0100077` (applies to life stage); not in `aopo.owl` yet |
+| `aopo:oecd_project` | predicate | `AOPO:0200042` | OECD project | literal |  |
+| `aopo:OrganContext` | predicate | `AOPO:0100067` | has organ term | IRI | same AOPO term as `aopo:has_organ_term` |
+| `aopo:point_of_contact` | predicate | `AOPO:0200039` | point of contact | literal |  |
+| `aopo:quantitative_considerations` | predicate | `AOPO:0200034` | quantitative considerations | literal |  |
+| `aopo:quantitative_understanding_description` | predicate | `AOPO:0200047` | quantitative understanding description | literal | not in `aopo.owl` yet |
+| `aopo:references` | predicate | `AOPO:0200008` | references | literal |  |
+| `aopo:user_term` | predicate | `AOPO:0200015` | user term | literal |  |
+| `aopo:weight_of_evidence_summary` | predicate | `AOPO:0200033` | weight of evidence summary | literal |  |
+| `aopo:weight_of_evidence_value` | predicate | `AOPO:0200025` | weight of evidence value | literal |  |
+
+<!-- END legacy-to-AOPO table -->
+
+#### The mapping as a file
+
+The same mapping is in the repository in two forms, generated together with the table
+(`scripts/generate_aopo_mapping.py`):
+
+* [`vocab/aopo-legacy.sssom.tsv`](../vocab/aopo-legacy.sssom.tsv), in
+  [SSSOM](https://mapping-commons.github.io/sssom/) format, with the role of each term in `subject_type` and
+  `object_type`;
+* [`vocab/aopo-legacy.ttl`](../vocab/aopo-legacy.ttl), the pairs as `skos:exactMatch` triples. Loaded beside
+  the data in your own triple store, it lets a query keep the old name and look up the new one. The public
+  endpoint does not hold this file.
+
+```sparql
+# Needs vocab/aopo-legacy.ttl in the store
+PREFIX aopo: <http://aopkb.org/aop_ontology#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?ke WHERE {
+  aopo:has_key_event skos:exactMatch ?hasKeyEvent .
+  <https://identifiers.org/aop/12> ?hasKeyEvent ?ke .
+}
+```
+
+The join replaces names only. Values that became individuals still need the change described under trap 2.
 
 ## Cited publications (`--reference-nodes`)
 
@@ -730,7 +1003,7 @@ paper and its correction in one line, where both are linked. A DOI that is alrea
 AOP-Wiki is copied as it is: about ten on this export end early or carry a stray suffix and still
 look complete (`10.18632/oncotarget.153` for `.1537`, `10.3390/cancers1414331`), and some of
 those are another paper's DOI. Example queries are in
-`docs/sparql-examples.md` (section 12).
+`docs/sparql-examples.md` (section 13).
 
 ## Entity Relationship Diagram
 
@@ -742,7 +1015,7 @@ graph TD
     STR["nci:C54571 Stressor<br/>(aop.stressor:{id})"]
     CHE["cheminf:000000 Chemical<br/>(cas:{cas})"]
     GENE["edam:data_1025 Gene<br/>(hgnc:{id})"]
-    XREF["owl:sameAs<br/>Cross-references"]
+    XREF["skos:exactMatch / skos:closeMatch<br/>Cross-references"]
 
     AOP -->|aopo:has_key_event| KE
     AOP -->|aopo:has_key_event_relationship| KER
@@ -754,8 +1027,8 @@ graph TD
     STR -->|aopo:has_chemical_entity| CHE
     KE -->|edam:data_1025| GENE
     KER -->|edam:data_1025| GENE
-    CHE -.->|owl:sameAs| XREF
-    GENE -.->|owl:sameAs| XREF
+    CHE -.->|skos:exactMatch / closeMatch| XREF
+    GENE -.->|skos:exactMatch / closeMatch| XREF
 ```
 
 ## File Structure
@@ -786,7 +1059,7 @@ Contains gene mapping associations:
 1. Gene prefix declarations
 2. Key Event gene mappings (`aop.events:{id} edam:data_1025 hgnc:{id}, ...`)
 3. KER gene mappings (`aop.relationships:{id} edam:data_1025 hgnc:{id}, ...`)
-4. HGNC gene identifier triples with `owl:sameAs` cross-references to Entrez, Ensembl, UniProt
+4. HGNC gene identifier triples with `skos:exactMatch` (Entrez, Ensembl) and `skos:closeMatch` (UniProt) cross-references
 5. Entrez Gene identifier triples
 6. Ensembl identifier triples
 7. UniProt identifier triples
@@ -797,8 +1070,8 @@ Contains cross-reference enrichment triples:
 
 1. Header comment with generation date
 2. Enriched prefix declarations
-3. Chemical `owl:sameAs` cross-references (CAS chemicals to external databases)
-4. Protein ontology `owl:sameAs` cross-references (biological objects to external identifiers)
+3. Chemical cross-references (CAS chemicals to external databases)
+4. Protein ontology cross-references (PR terms to external identifiers)
 
 ### AOPWikiRDF-Void.ttl
 
@@ -914,6 +1187,42 @@ the *subset* nodes with string literals naming the input files.
 `dcat:accrualPeriodicity` is `freq:weekly`, matching the actual regeneration
 cadence (Saturdays 08:00 UTC). It previously read `freq:quarterly`, which told
 consumers to expect refreshes four times less often than they actually happen.
+
+#### HCLS levels and the run activity (`--void-hcls`, off by default)
+
+With `--void-hcls` (config `void_hcls`) the VoID also follows the three levels of the
+[W3C HCLS dataset description profile](https://www.w3.org/TR/hcls-dataset/) and records
+the run with PROV-O (issues #122, #123). The data files are unchanged.
+
+| Level | Node | Adds |
+|---|---|---|
+| Summary | `:AOPWikiRDF` (existing) | `dctypes:Dataset`, title, description, concept DOI, paper, keywords, contact (the issue tracker), `pav:hasCurrentVersion` |
+| Version | `:AOPWikiRDF-<version>` (new) | `dcterms:isVersionOf :AOPWikiRDF`, `pav:version`, created/issued, creators (ORCID), publisher, licence, `dcat:distribution` to the three files, `prov:wasGeneratedBy`, `prov:wasDerivedFrom` the inputs |
+| Distribution | `:AOPWikiRDF.ttl`, `:AOPWikiRDF-Enriched.ttl`, `:AOPWikiRDF-Genes.ttl` (existing subsets) | `dcat:Distribution`, `dcat:downloadURL`/`void:dataDump` (the file under `data_dump_base`), `dcat:mediaType` text/turtle, `dcat:byteSize`, `dcat:accessService` the endpoint |
+
+The SPARQL endpoint becomes a `dcat:DataService` (`dcat:endpointURL`, `dcat:servesDataset
+:AOPWikiRDF`). The run is a `prov:Activity` `:AOPWikiRDF-<version>-run` with
+`prov:startedAtTime`/`prov:endedAtTime`, `prov:used` for the XML export (with its
+`pav:version` and, when the run downloaded it, `pav:retrievedFrom`), HGNC, the Protein
+Ontology mapping and BridgeDb (one `dcterms:hasPart` per gene and chemical database with
+its version and build date), `prov:wasAssociatedWith` the generating commit, and
+`rdfs:seeAlso` the GitHub Actions run when there is one. HGNC and promapping publish no
+release number; their date is the linksets' `pav:importedOn`.
+
+Three things consumers should know:
+
+- `:AOPWikiRDF` keeps everything it had (`pav:version`, `void:subset`, partitions, ...),
+  although HCLS keeps those off the summary level. Every known consumer names this IRI.
+- `void:triples` stays on the three subset nodes only, and the version node is not a
+  `void:Dataset`, so tools that sum `void:triples` over `void:Dataset` do not count twice.
+- The subsets' old `dcat:downloadURL`s pointed at the AOP-Wiki XML export (and 404); with
+  the option on they are replaced by the TTL file URLs. The version node also carries the
+  commit as `pav:createdWith`, so the `isIRI` note above no longer holds for every subject.
+
+Nothing is added when the XML file name gives no dataset version. Every constant
+(DOI, paper, keywords, creators, licence) is taken from `CITATION.cff`, `README.md`,
+`data/LICENSE-DATA` or the Zenodo upload workflow, and `tests/unit/test_void_hcls.py`
+checks it against them.
 
 ### ServiceDescription.ttl
 

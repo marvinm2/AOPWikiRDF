@@ -1,0 +1,9 @@
+{
+  "AOP-Wiki-Queries": "../AOP-Wiki-Queries",
+  "AOP-Wiki-API": "../AOP-Wiki-API",
+  "AOP-Wiki-RDF-dashboard": "../AOP-Wiki-RDF-dashboard",
+  "AOP-Wiki-Snorql-UI": "../AOP-Wiki-Snorql-UI",
+  "molAOP-builder": "../molAOP-builder",
+  "molAOP-analyser": "../molAOP-analyser",
+  "sparql-mcp": "../sparql-mcp"
+}

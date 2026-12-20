@@ -53,6 +53,7 @@ from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.namespace import OWL, RDF, RDFS, SH, XSD
 
 from aopwiki_rdf.rdf.aopo import NS_AOPO_LEGACY, NS_AOPO_TERM, AopoRegistry
+from aopwiki_rdf.rdf.vocabulary_report import write_report
 
 logger = logging.getLogger(__name__)
 
@@ -228,6 +229,7 @@ def rewrite_graph(g: Graph, reg: AopoRegistry, declare: bool = True,
     # a dropped literal counts as lost when the subject has it under no other predicate
     dropped_literals: Counter = Counter()
     lost_literals: Counter = Counter()
+    lost_triples: list[tuple] = []
     for s, p, o in literal_drops:
         dropped_literals[p] += 1
         if any(True for _ in out.predicates(s, o)):
@@ -236,6 +238,7 @@ def rewrite_graph(g: Graph, reg: AopoRegistry, declare: bool = True,
         if any(text in wording.get(v, ()) for v in out.objects(s, p)):
             continue  # the subject carries the value individual for this wording
         lost_literals[(p, str(o))] += 1
+        lost_triples.append((s, p, o))
 
     used = (set(out.predicates()) | set(out.objects(None, RDF.type))) if declare else set()
     declared = _declare_terms(out, kind_by_purl, used)
@@ -248,6 +251,7 @@ def rewrite_graph(g: Graph, reg: AopoRegistry, declare: bool = True,
         "dropped_literals": {str(k): v for k, v in dropped_literals.items()},
         "curies_to_iris": dict(curies_to_iris),
         "lost_literals": {f"{k[0]} {k[1]!r}": v for k, v in lost_literals.items()},
+        "lost_literal_triples": lost_triples,
         "declared_terms": declared,
         "literals_naming_aopo": stale_text,
     }
@@ -370,11 +374,14 @@ def rewrite_shapes(g: Graph, reg: AopoRegistry) -> Graph:
     return out
 
 
-def rewrite_file(path: str, reg: AopoRegistry | None = None, mode: str = "aopo") -> dict:
+def rewrite_file(path: str, reg: AopoRegistry | None = None, mode: str = "aopo",
+                 report_path: str | None = None) -> dict:
     """Rewrite a Turtle file in place; returns the report.
 
     ``mode="aopo"`` replaces the ``aopo:`` names by the AOPO PURLs; ``mode="both"``
-    keeps them and writes the AOPO assertion beside each one.
+    keeps them and writes the AOPO assertion beside each one. In ``aopo`` mode,
+    ``report_path`` names a JSON file for what the output leaves out
+    (``vocabulary_report``); ``both`` leaves nothing out and writes none.
     """
     reg = reg or AopoRegistry()
     g = Graph()
@@ -410,6 +417,8 @@ def rewrite_file(path: str, reg: AopoRegistry | None = None, mode: str = "aopo")
         logger.warning("OBO IRIs: literal not kept elsewhere on its subject (%d x): %s", count, what)
     if report["literals_naming_aopo"]:
         logger.warning("OBO IRIs: %d literal(s) still mention 'aopo:'", report["literals_naming_aopo"])
+    if report_path:
+        write_report(report_path, out, reg, report)
     return report
 
 
@@ -429,11 +438,16 @@ def main(argv=None) -> int:
         "--vocabulary", choices=("aopo", "both"), default="aopo",
         help=("aopo (default): the AOPO PURLs replace the aopo: names. "
               "both: the AOPO assertion is written beside each legacy one."))
+    parser.add_argument(
+        "--report", default=None, metavar="JSON",
+        help="With --vocabulary aopo and one file: where to write what the output leaves out.")
     args = parser.parse_args(argv)
+    if args.report and (args.vocabulary != "aopo" or len(args.files) != 1):
+        parser.error("--report goes with --vocabulary aopo and a single file")
     logging.basicConfig(level=logging.INFO, format="%(levelname)s - %(message)s")
     reg = AopoRegistry()
     for path in args.files:
-        rewrite_file(path, reg, mode=args.vocabulary)
+        rewrite_file(path, reg, mode=args.vocabulary, report_path=args.report)
     return 0
 
 

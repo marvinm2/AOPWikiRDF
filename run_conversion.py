@@ -93,6 +93,15 @@ def build_config(argv=None):
         ),
     )
     parser.add_argument(
+        "--type-xref-nodes",
+        action="store_true",
+        help=(
+            "Give the InChIKey and CompTox nodes a class (cheminf:000059, "
+            "cheminf:000568), as the other chemical cross-reference nodes have. "
+            "Only adds triples. OFF by default."
+        ),
+    )
+    parser.add_argument(
         "--aopo-terms",
         action="store_true",
         help=(
@@ -110,6 +119,15 @@ def build_config(argv=None):
             "Write one node per publication cited by an AOP, KE or KER (from the "
             "DOIs and PubMed IDs in the reference sections) and link it with "
             "dcterms:references. No network calls. OFF by default."
+        ),
+    )
+    parser.add_argument(
+        "--aopo-void-provenance",
+        action="store_true",
+        help=(
+            "Record in the VoID the AOPO version vocab/aopo-terms.tsv was built "
+            "from (pav:importedFrom its version IRI). Requires --aopo-terms. "
+            "OFF by default."
         ),
     )
     parser.add_argument(
@@ -131,6 +149,43 @@ def build_config(argv=None):
         "--obo-iris",
         action="store_true",
         help="The older spelling of --vocabulary aopo.",
+    )
+    parser.add_argument(
+        "--void-hcls",
+        action="store_true",
+        help=(
+            "Add to AOPWikiRDF-Void.ttl the HCLS summary/version/distribution "
+            "levels, DCAT distributions and data service, and a PROV-O run "
+            "activity (#122, #123). Off by default; the data files are unchanged."
+        ),
+    )
+    parser.add_argument(
+        "--xref-tiers",
+        action="store_true",
+        help=(
+            "Write cross-references as two SKOS tiers instead of owl:sameAs "
+            "(#168): skos:exactMatch for gene -> NCBI Gene/Ensembl, PRO 'exact' "
+            "rows and InChIKey-identical chemical targets; skos:closeMatch for "
+            "gene -> reviewed UniProt entries, PRO 'is_a' rows and other chemical "
+            "targets. OFF by default."
+        ),
+    )
+    parser.add_argument(
+        "--no-legacy-exactmatch",
+        action="store_true",
+        help=(
+            "With --xref-tiers: do not write the legacy skos:exactMatch beside "
+            "skos:closeMatch on one-to-one pairs (ends the transition window). "
+            "Without --xref-tiers: write only owl:sameAs, no skos:exactMatch."
+        ),
+    )
+    parser.add_argument(
+        "--xref-cache-only",
+        action="store_true",
+        help=(
+            "With --xref-tiers: answer the chemical InChIKey lookups from "
+            "data/cache/xref/ only, without calling UniChem or Wikidata."
+        ),
     )
     parser.add_argument(
         "--skip-gene-mapping",
@@ -158,6 +213,8 @@ def build_config(argv=None):
     vocabulary = "aopo" if args.obo_iris else args.vocabulary
     if args.obo_iris and args.vocabulary not in ("legacy", "aopo"):
         parser.error(f"--obo-iris and --vocabulary {args.vocabulary} ask for two vocabularies")
+    if args.aopo_void_provenance and not args.aopo_terms:
+        parser.error("--aopo-void-provenance requires --aopo-terms")
     if vocabulary != "legacy" and not args.aopo_terms:
         parser.error(f"--vocabulary {vocabulary} requires --aopo-terms")
 
@@ -170,9 +227,15 @@ def build_config(argv=None):
         typed_dates=args.typed_dates,
         normalise_taxa=args.normalise_taxa,
         ker_assessments=args.ker_assessments,
+        type_xref_nodes=args.type_xref_nodes,
         aopo_terms=args.aopo_terms,
         reference_nodes=args.reference_nodes,
+        aopo_void_provenance=args.aopo_void_provenance,
         vocabulary=vocabulary,
+        void_hcls=args.void_hcls,
+        xref_tiers=args.xref_tiers,
+        emit_legacy_predicates=not args.no_legacy_exactmatch,
+        xref_cache_only=args.xref_cache_only,
         skip_gene_mapping=args.skip_gene_mapping,
         xml_file=Path(args.xml_file) if args.xml_file else None,
     )

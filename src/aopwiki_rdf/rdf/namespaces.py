@@ -241,6 +241,11 @@ ENRICHED_PREFIXES = (
     "@prefix comptox: <https://identifiers.org/comptox/> .\n"
 )
 
+# KEGG DRUG identifiers (D-numbers), written under their own collection with
+# --xref-tiers (#168) instead of kegg.compound. Appended to the main and enriched
+# prefix blocks only when that flag is on, so flag-off output is unchanged.
+KEGG_DRUG_PREFIX = "@prefix kegg.drug: <https://identifiers.org/kegg.drug/> .\n"
+
 # ---------------------------------------------------------------------------
 # VoID RDF prefixes (hardcoded, matching pipeline.py line 2279)
 # ---------------------------------------------------------------------------

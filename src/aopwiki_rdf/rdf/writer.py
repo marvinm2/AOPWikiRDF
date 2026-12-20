@@ -16,10 +16,13 @@ import pandas as pd
 from aopwiki_rdf.rdf.namespaces import (
     get_main_prefixes, GENES_PREFIXES, GENES_PROVENANCE_PREFIX,
     GENES_PROVENANCE_ACTIVITIES, GENES_MINTED_PREDICATE_LABELS,
-    VOID_PREFIXES, ENRICHED_PREFIXES,
+    VOID_PREFIXES, ENRICHED_PREFIXES, KEGG_DRUG_PREFIX,
 )
 from aopwiki_rdf.rdf import aopo
+from aopwiki_rdf.rdf.void_hcls import VOID_HCLS_PREFIXES, write_release_description
 from aopwiki_rdf.rdf.void_stats import partition_id
+from aopwiki_rdf.rdf.xref_types import (
+    COMPTOX_CLASS, INCHIKEY_CLASS, XREF_CLASS_COMMENTS, xref_type_clause)
 from aopwiki_rdf.utils import clean_html_tags
 
 logger = logging.getLogger(__name__)
@@ -740,6 +743,8 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
     # Per-AOP KER assessments (#152). Off -> no node, no link, byte-identical.
     ker_assessments = bool(config and getattr(config, 'ker_assessments', False))
     ker_assessment_blocks = []
+    # Classes on the InChIKey and CompTox nodes (#133). Off -> no type clause.
+    type_xref_nodes = bool(config and getattr(config, 'type_xref_nodes', False))
     # AOP Ontology terms (#TBD, behind ``aopo_terms``). The registry is loaded
     # once and passed to the write helpers; it is None when the flag is off, and
     # every AOPO call site then writes nothing, so output stays byte-identical.
@@ -748,6 +753,8 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
     aopo_node_blocks = []
     chem_label_by_iri = entities.get('chem_label_by_iri', {})
     gene_label_by_iri = entities.get('gene_label_by_iri', {})
+    # Graded cross-references (#168). Off -> unchanged output.
+    xref_tiers = bool(config and getattr(config, 'xref_tiers', False))
 
     logger.info(f"Writing main RDF file: {filepath}")
 
@@ -755,6 +762,9 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
         # --- Prefixes ---
         rdf_prefixes = get_main_prefixes(prefix_csv_path)
         g.write(rdf_prefixes + "\n")
+        if xref_tiers:
+            # Inline, not prefixes.csv, for the same reason as the AOPO prefix below.
+            g.write(KEGG_DRUG_PREFIX)
         if aopo_reg is not None:
             # Inline, not prefixes.csv: that file is iterated into unconditional
             # sh:declare lines, so a row there would change flag-off bytes.
@@ -1157,7 +1167,14 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
             g.write(f"{che_data['dc:identifier']}\n\tdc:identifier\t{che_data['dc:identifier']}")
 
             if 'cheminf:000446' in che_data:
-                g.write(' ;\n\ta\tcheminf:000000, cheminf:000446')
+                # Under xref_tiers the node stands for the chemical only: it keeps
+                # the CAS number as a literal but is no longer also typed as the
+                # number (CHEMINF_000446, an information content entity), which
+                # is inconsistent with CHEMINF_000000 under BFO (#168).
+                if xref_tiers:
+                    g.write(' ;\n\ta\tcheminf:000000')
+                else:
+                    g.write(' ;\n\ta\tcheminf:000000, cheminf:000446')
                 g.write(f' ;\n\tcheminf:000446\t{che_data["cheminf:000446"]}')
 
             if che_data.get('cheminf:000059') != 'inchikey:None':
@@ -1195,12 +1212,12 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
             n += 1
         logger.debug(f"Counter: {n}")
         for inchikey in listofinchikey:
-            g.write(inchikey + '\tdc:source\t"InChIKey"' + _iri_label_clause(emit_labels, inchikey, chem_label_by_iri) + '.\n\n')
+            g.write(inchikey + xref_type_clause(type_xref_nodes and inchikey != 'inchikey:None', INCHIKEY_CLASS) + '\tdc:source\t"InChIKey"' + _iri_label_clause(emit_labels, inchikey, chem_label_by_iri) + '.\n\n')
             n += 1
         logger.debug(f"Counter: {n}")
 
         for comptox in listofcomptox:
-            g.write(comptox + '\tdc:source\t"CompTox"' + _iri_label_clause(emit_labels, comptox, chem_label_by_iri) + '.\n\n')
+            g.write(comptox + xref_type_clause(type_xref_nodes, COMPTOX_CLASS) + '\tdc:source\t"CompTox"' + _iri_label_clause(emit_labels, comptox, chem_label_by_iri) + '.\n\n')
             n += 1
         logger.debug(f"Counter: {n}")
 
@@ -1229,7 +1246,7 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
             n += 1
         logger.debug(f"Counter: {n}")
         for kegg in listofkegg:
-            g.write(kegg + '\ta\tcheminf:000409 ;\n\tcheminf:000409\t"' + kegg[14:] + '";\n\tdc:identifier\t"' + kegg + '";\n\tdc:source\t"KEGG"' + _iri_label_clause(emit_labels, kegg, chem_label_by_iri) + '.\n\n')
+            g.write(kegg + '\ta\tcheminf:000409 ;\n\tcheminf:000409\t"' + kegg.split(':', 1)[1] + '";\n\tdc:identifier\t"' + kegg + '";\n\tdc:source\t"KEGG"' + _iri_label_clause(emit_labels, kegg, chem_label_by_iri) + '.\n\n')
             n += 1
         logger.debug(f"Counter: {n}")
         for lipidmaps in listoflipidmaps:
@@ -1257,7 +1274,7 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
             g.write(entrez + '\ta\tedam:data_1027, edam:data_1025 ;\n\tedam:data_1027\t"' + entrez[9:] + '";\n\tdc:identifier\t"' + entrez + '";\n\tdc:source\t"Entrez Gene"' + _iri_label_clause(emit_labels, entrez, gene_label_by_iri) + '.\n\n')
 
         for uniprot in uniprotlist:
-            g.write(uniprot + '\ta\tedam:data_2291, edam:data_1025 ;\n\trdfs:seeAlso <http://purl.uniprot.org/uniprot/' + uniprot[8:] + '>;\n\towl:sameAs <http://purl.uniprot.org/uniprot/' + uniprot[8:] + '>;\n\tedam:data_2291\t"' + uniprot[8:] + '";\n\tdc:identifier\t"' + uniprot + '";\n\tdc:source\t"UniProt"' + _iri_label_clause(emit_labels, uniprot, gene_label_by_iri) + '.\n\n')
+            g.write(uniprot + '\ta\tedam:data_2291, edam:data_1025 ;\n\trdfs:seeAlso <http://purl.uniprot.org/uniprot/' + uniprot[8:] + '>;' + ('' if xref_tiers else '\n\towl:sameAs <http://purl.uniprot.org/uniprot/' + uniprot[8:] + '>;') + '\n\tedam:data_2291\t"' + uniprot[8:] + '";\n\tdc:identifier\t"' + uniprot + '";\n\tdc:source\t"UniProt"' + _iri_label_clause(emit_labels, uniprot, gene_label_by_iri) + '.\n\n')
 
         logger.info("Section completed")
 
@@ -1310,6 +1327,9 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
                 if iri not in _TYPELABELS_NOT_CLASSES and isinstance(desc, str) and desc != '-'
                 and iri not in commented
             ]
+            if type_xref_nodes:
+                class_terms += [INCHIKEY_CLASS, COMPTOX_CLASS]
+                extra_comments += XREF_CLASS_COMMENTS
             g.write(_external_predicate_label_block(
                 emit_labels, set(prefixes['prefix'].astype(str)),
                 already_labelled=already_labelled, class_terms=class_terms,
@@ -1356,24 +1376,30 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
 def write_enriched_rdf(filepath, enrichment_data, config=None):
     """Write AOPWikiRDF-Enriched.ttl with cross-reference triples.
 
-    This file contains owl:sameAs (and optionally skos:exactMatch) triples
-    that link AOP-Wiki entities to external identifiers via BridgeDb and
-    protein ontology mappings.
+    This file links AOP-Wiki chemicals (CAS) and Protein Ontology terms to
+    external identifiers from BridgeDb and promapping.txt.
 
     Parameters
     ----------
     filepath : str
         Output file path (full path including filename).
     enrichment_data : dict
-        Dict with keys: 'chedict', 'bioobjdict', 'prodict'.
+        Dict with keys: 'chedict', 'bioobjdict', 'prodict', and under
+        ``config.xref_tiers`` 'chem_links' and 'pro_links'
+        (``{subject: [xref_tiers.Link]}``).
     config : PipelineConfig, optional
         Pipeline configuration. When None, only owl:sameAs is emitted.
         When config.emit_legacy_predicates is True, both skos:exactMatch
-        and owl:sameAs are emitted.
+        and owl:sameAs are emitted. Under config.xref_tiers the links are
+        skos:exactMatch / skos:closeMatch per pair, and
+        emit_legacy_predicates adds the legacy skos:exactMatch on one-to-one
+        closeMatch pairs.
     """
     chedict = enrichment_data['chedict']
     bioobjdict = enrichment_data['bioobjdict']
     prodict = enrichment_data['prodict']
+    xref_tiers = bool(config and getattr(config, 'xref_tiers', False))
+    legacy_on = bool(config and config.emit_legacy_predicates)
 
     logger.info(f"Writing enriched RDF file: {filepath}")
 
@@ -1381,13 +1407,21 @@ def write_enriched_rdf(filepath, enrichment_data, config=None):
         # Header comment and prefixes
         g.write(f"# Generated: {datetime.date.today()}\n")
         g.write("# Load alongside AOPWikiRDF.ttl for full cross-reference capability\n")
-        g.write(ENRICHED_PREFIXES + '\n')
+        g.write(ENRICHED_PREFIXES + (KEGG_DRUG_PREFIX if xref_tiers else '') + '\n')
 
         # --- Chemical cross-reference triples ---
         chem_count = 0
+        chem_links = enrichment_data.get('chem_links') or {}
         for che in chedict:
             che_data = chedict[che]
             if 'dc:identifier' not in che_data or '"' in che_data['dc:identifier']:
+                continue
+
+            if xref_tiers:
+                if _write_tiered_links(g, che_data['dc:identifier'],
+                                       chem_links.get(che_data['dc:identifier'], []),
+                                       legacy_on):
+                    chem_count += 1
                 continue
 
             cheminf_keys = [
@@ -1414,12 +1448,19 @@ def write_enriched_rdf(filepath, enrichment_data, config=None):
 
         # --- Protein ontology cross-reference triples ---
         pro_count = 0
+        pro_links = enrichment_data.get('pro_links') or {}
         for obj in bioobjdict:
             if obj is None:
                 continue
             if "N/A" in bioobjdict[obj]['dc:identifier'] or 'TAIR' in bioobjdict[obj]['dc:identifier']:
                 continue
             if bioobjdict[obj]['dc:identifier'] in prodict:
+                if xref_tiers:
+                    if _write_tiered_links(g, bioobjdict[obj]['dc:identifier'],
+                                           pro_links.get(bioobjdict[obj]['dc:identifier'], []),
+                                           legacy_on):
+                        pro_count += 1
+                    continue
                 identifiers = ','.join(prodict[bioobjdict[obj]['dc:identifier']])
                 g.write(f"\n{bioobjdict[obj]['dc:identifier']}")
                 if config and config.emit_legacy_predicates:
@@ -1433,6 +1474,33 @@ def write_enriched_rdf(filepath, enrichment_data, config=None):
         logger.info(f"Protein ontology cross-references written: {pro_count}")
 
     logger.info(f"Enriched RDF file created: {filepath}")
+
+
+def _tiered_clause(links, legacy_on):
+    """The ``skos:exactMatch`` / ``skos:closeMatch`` part of a block (#168).
+
+    Returns ``''`` when there is nothing to write, else
+    ``skos:exactMatch\t<objects> ;\n\tskos:closeMatch\t<objects>`` (either part
+    may be absent) without leading or trailing separators.
+    """
+    from aopwiki_rdf.mapping.xref_tiers import split_links
+
+    exact, close = split_links(links, legacy_on)
+    parts = []
+    if exact:
+        parts.append('skos:exactMatch\t' + ', '.join(exact))
+    if close:
+        parts.append('skos:closeMatch\t' + ', '.join(close))
+    return ' ;\n\t'.join(parts)
+
+
+def _write_tiered_links(g, subject, links, legacy_on):
+    """Write one subject block of tiered links; False when there are none."""
+    clause = _tiered_clause(links, legacy_on)
+    if not clause:
+        return False
+    g.write(f"\n{subject}\n\t{clause} .\n\n")
+    return True
 
 
 # ---------------------------------------------------------------------------
@@ -1477,6 +1545,10 @@ def write_genes_rdf(filepath, gene_data, config=None):
     # the pipeline (Plan 08-01); absent in unit tests, defaulting to {}.
     emit_labels = bool(config and getattr(config, 'enable_iri_labels', False))
     gene_label_by_iri = gene_data.get('gene_label_by_iri', {})
+    # Graded cross-references (#168): gene_links is {hgnc: [xref_tiers.Link]}.
+    xref_tiers = bool(config and getattr(config, 'xref_tiers', False))
+    legacy_on = bool(config and config.emit_legacy_predicates)
+    gene_links = gene_data.get('gene_links') or {}
 
     with open(filepath, 'w', encoding='utf-8') as g:
         if genes_provenance:
@@ -1521,7 +1593,11 @@ def write_genes_rdf(filepath, gene_data, config=None):
             g.write(' ;\n\tedam:data_2298\t"' + numeric_id + '"')
             g.write(' ;\n\tdc:identifier\t"' + hgnc + '"')
             g.write(' ;\n\tdc:source\t"HGNC"')
-            if not geneiddict[hgnc] == []:
+            if xref_tiers:
+                clause = _tiered_clause(gene_links.get(hgnc, []), legacy_on)
+                if clause:
+                    g.write(' ;\n\t' + clause)
+            elif not geneiddict[hgnc] == []:
                 xrefs = ','.join(geneiddict[hgnc])
                 if config and config.emit_legacy_predicates:
                     g.write(' ;\n\tskos:exactMatch\t' + xrefs)
@@ -1563,7 +1639,8 @@ def write_void_rdf(filepath, metadata):
         Optional: 'triple_counts' dict with 'main', 'enriched', 'genes' keys,
         'bridgedb_url' string, 'void_stats' (see void_stats.compute_void_stats),
         'data_graph', 'void_graph' and 'service_description_graph' IRIs for
-        the ServiceDescription.
+        the ServiceDescription, 'release_description' (see
+        void_hcls.release_description).
     """
     aopwikixmlfilename = metadata['aopwikixmlfilename']
     x = metadata['datetime_obj']
@@ -1586,6 +1663,8 @@ def write_void_rdf(filepath, metadata):
     dataset_version = metadata.get('dataset_version')
     source_commit = metadata.get('source_commit_url')
     void_stats = metadata.get('void_stats')
+    # HCLS levels and run provenance (issues #122, #123); None leaves them out.
+    release = metadata.get('release_description')
     data_graph = metadata.get('data_graph', 'http://aopwiki.org/')
     void_graph = metadata.get('void_graph', 'http://aopwiki.org/void')
     sd_graph = metadata.get('service_description_graph', 'http://aopwiki.org/servicedescription')
@@ -1594,6 +1673,8 @@ def write_void_rdf(filepath, metadata):
 
     with open(filepath, 'w', encoding='utf-8') as g:
         g.write(VOID_PREFIXES)
+        if release:
+            g.write(VOID_HCLS_PREFIXES)
 
         # --- Parent dataset ---
         g.write('\n\n:AOPWikiRDF\ta\tvoid:Dataset, dcat:Dataset')
@@ -1640,7 +1721,10 @@ def write_void_rdf(filepath, metadata):
         g.write(' ;\n\tpav:createdWith\t"' + str(aopwikixmlfilename) + '", :Promapping')
         g.write(' ;\n\tfoaf:homepage\t<https://aopwiki.org>')
         g.write(' ;\n\tdcat:accrualPeriodicity\tfreq:weekly')
-        g.write(' ;\n\tdcat:downloadURL\t<https://aopwiki.org/downloads/' + str(aopwikixmlfilename) + '>')
+        # The subsets' own files are described in the release description; these
+        # URLs point at the XML source (and 404), so they give way to it (#122).
+        if not release:
+            g.write(' ;\n\tdcat:downloadURL\t<https://aopwiki.org/downloads/' + str(aopwikixmlfilename) + '>')
         g.write(' .\n')
 
         # --- Enriched subset ---
@@ -1663,7 +1747,8 @@ def write_void_rdf(filepath, metadata):
         g.write(' ;\n\tpav:createdWith\t"' + str(aopwikixmlfilename) + '", :HGNCgenes')
         g.write(' ;\n\tfoaf:homepage\t<https://aopwiki.org>')
         g.write(' ;\n\tdcat:accrualPeriodicity\tfreq:weekly')
-        g.write(' ;\n\tdcat:downloadURL\t<https://aopwiki.org/downloads/' + str(aopwikixmlfilename) + '>, <https://www.genenames.org/download/custom/>')
+        if not release:
+            g.write(' ;\n\tdcat:downloadURL\t<https://aopwiki.org/downloads/' + str(aopwikixmlfilename) + '>, <https://www.genenames.org/download/custom/>')
         g.write(' .\n')
 
         # --- HGNC linkset ---
@@ -1679,6 +1764,9 @@ def write_void_rdf(filepath, metadata):
         g.write(' ;\n\tdcat:downloadURL\t<https://proconsortium.org/download/current/promapping.txt>')
         g.write(' ;\n\tpav:importedOn\t' + _imported_on_literal(PromodificationTime))
         g.write(' .\n')
+
+        if release:
+            write_release_description(g, {**release, 'publisher': PUBLISHER})
 
         # --- Class / property partitions (issue #121) ---
         if void_stats:
