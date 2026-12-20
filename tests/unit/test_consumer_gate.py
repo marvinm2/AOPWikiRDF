@@ -221,3 +221,18 @@ def test_parse_clones(tmp_path):
     assert clones["sparql-mcp"] == Path("/x/mcp")
     with pytest.raises(cc.CorpusError, match="unknown consumer"):
         cc.parse_clones(None, ["nope=/x"])
+
+
+def test_consumer_code_failures_are_corpus_errors(tmp_path, monkeypatch):
+    """A hung or silent consumer leaves that section unchecked; it must not abort the run."""
+    with pytest.raises(cc.CorpusError, match="no JSON"):
+        cc._run_in_tree("pass", tmp_path)
+
+    def hang(*args, **kwargs):
+        raise subprocess.TimeoutExpired(args[0], kwargs.get("timeout"))
+
+    monkeypatch.setattr(cc.subprocess, "run", hang)
+    with pytest.raises(cc.CorpusError, match="300 s"):
+        cc._run_in_tree("pass", tmp_path)
+    with pytest.raises(cc.CorpusError, match="timed out"):
+        cc._git(tmp_path, "fetch")

@@ -65,8 +65,11 @@ class CloneState:
 def _git(path: Path, *args: str, binary: bool = False, timeout: int = 120):
     # Never prompt for credentials: an unreachable remote has to fail, not hang.
     env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
-    proc = subprocess.run(["git", "-C", str(path), *args], capture_output=True,
-                          timeout=timeout, env=env)
+    try:
+        proc = subprocess.run(["git", "-C", str(path), *args], capture_output=True,
+                              timeout=timeout, env=env)
+    except subprocess.TimeoutExpired:
+        raise CorpusError(f"git {args[0]} timed out after {timeout} s") from None
     if proc.returncode:
         lines = proc.stderr.decode("utf-8", "replace").strip().splitlines()
         raise CorpusError(f"git {args[0]} failed: {lines[-1] if lines else proc.returncode}")
@@ -317,11 +320,18 @@ def load_analyser(root: Path, _ctx: LoadContext):
 def _run_in_tree(code: str, root: Path, *args: str) -> dict:
     """Run ``code`` with the archived tree importable; it prints one JSON object."""
     env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
-    proc = subprocess.run([sys.executable, "-c", code, str(root), *args], capture_output=True,
-                          text=True, cwd=root, env=env, timeout=300)
+    try:
+        proc = subprocess.run([sys.executable, "-c", code, str(root), *args], capture_output=True,
+                              text=True, cwd=root, env=env, timeout=300)
+    except subprocess.TimeoutExpired:
+        raise CorpusError("its own code did not finish within 300 s") from None
     if proc.returncode:
         raise CorpusError("its own code did not run: " + (proc.stderr.strip().splitlines() or ["?"])[-1])
-    return json.loads(proc.stdout.strip().splitlines()[-1])
+    lines = proc.stdout.strip().splitlines()
+    try:
+        return json.loads(lines[-1])
+    except (IndexError, ValueError):
+        raise CorpusError("its own code printed no JSON result") from None
 
 
 # Renders each template with AOP-Wiki-API's own loader: once with its required
@@ -474,9 +484,12 @@ def load_dashboard(root: Path, ctx: LoadContext) -> tuple[list[dict], list[str]]
     store = ctx.workdir / "dashboard-query-store"
     env = {**os.environ, "SPARQL_ENDPOINT": ctx.versioned_endpoint, "PYTHONDONTWRITEBYTECODE": "1",
            "QUERY_STORE_DIR": ""}
-    proc = subprocess.run([sys.executable, "scripts/build_query_store.py", "--store", str(store),
-                           "--versions", ctx.version, "--no-prune"],
-                          capture_output=True, text=True, cwd=root, env=env, timeout=3600)
+    try:
+        proc = subprocess.run([sys.executable, "scripts/build_query_store.py", "--store", str(store),
+                               "--versions", ctx.version, "--no-prune"],
+                              capture_output=True, text=True, cwd=root, env=env, timeout=3600)
+    except subprocess.TimeoutExpired:
+        raise CorpusError("plot queries not captured, build_query_store.py ran over 3600 s") from None
     manifest = store / "manifest.json"
     if not manifest.is_file():
         raise CorpusError("plot queries not captured, build_query_store.py failed: "
