@@ -859,6 +859,42 @@ the *subset* nodes with string literals naming the input files.
 cadence (Saturdays 08:00 UTC). It previously read `freq:quarterly`, which told
 consumers to expect refreshes four times less often than they actually happen.
 
+#### HCLS levels and the run activity (`--void-hcls`, off by default)
+
+With `--void-hcls` (config `void_hcls`) the VoID also follows the three levels of the
+[W3C HCLS dataset description profile](https://www.w3.org/TR/hcls-dataset/) and records
+the run with PROV-O (issues #122, #123). The data files are unchanged.
+
+| Level | Node | Adds |
+|---|---|---|
+| Summary | `:AOPWikiRDF` (existing) | `dctypes:Dataset`, title, description, concept DOI, paper, keywords, contact (the issue tracker), `pav:hasCurrentVersion` |
+| Version | `:AOPWikiRDF-<version>` (new) | `dcterms:isVersionOf :AOPWikiRDF`, `pav:version`, created/issued, creators (ORCID), publisher, licence, `dcat:distribution` to the three files, `prov:wasGeneratedBy`, `prov:wasDerivedFrom` the inputs |
+| Distribution | `:AOPWikiRDF.ttl`, `:AOPWikiRDF-Enriched.ttl`, `:AOPWikiRDF-Genes.ttl` (existing subsets) | `dcat:Distribution`, `dcat:downloadURL`/`void:dataDump` (the file under `data_dump_base`), `dcat:mediaType` text/turtle, `dcat:byteSize`, `dcat:accessService` the endpoint |
+
+The SPARQL endpoint becomes a `dcat:DataService` (`dcat:endpointURL`, `dcat:servesDataset
+:AOPWikiRDF`). The run is a `prov:Activity` `:AOPWikiRDF-<version>-run` with
+`prov:startedAtTime`/`prov:endedAtTime`, `prov:used` for the XML export (with its
+`pav:version` and, when the run downloaded it, `pav:retrievedFrom`), HGNC, the Protein
+Ontology mapping and BridgeDb (one `dcterms:hasPart` per gene and chemical database with
+its version and build date), `prov:wasAssociatedWith` the generating commit, and
+`rdfs:seeAlso` the GitHub Actions run when there is one. HGNC and promapping publish no
+release number; their date is the linksets' `pav:importedOn`.
+
+Three things consumers should know:
+
+- `:AOPWikiRDF` keeps everything it had (`pav:version`, `void:subset`, partitions, ...),
+  although HCLS keeps those off the summary level. Every known consumer names this IRI.
+- `void:triples` stays on the three subset nodes only, and the version node is not a
+  `void:Dataset`, so tools that sum `void:triples` over `void:Dataset` do not count twice.
+- The subsets' old `dcat:downloadURL`s pointed at the AOP-Wiki XML export (and 404); with
+  the option on they are replaced by the TTL file URLs. The version node also carries the
+  commit as `pav:createdWith`, so the `isIRI` note above no longer holds for every subject.
+
+Nothing is added when the XML file name gives no dataset version. Every constant
+(DOI, paper, keywords, creators, licence) is taken from `CITATION.cff`, `README.md`,
+`data/LICENSE-DATA` or the Zenodo upload workflow, and `tests/unit/test_void_hcls.py`
+checks it against them.
+
 ### ServiceDescription.ttl
 
 SPARQL service description for the public endpoint at `https://aopwiki.rdf.bigcat-bioinformatics.org/sparql`.
