@@ -241,3 +241,38 @@ WHERE {
 }
 ORDER BY ?aop
 ```
+
+## 12. The same question on `aopo:` and on `AOPO:`
+
+From release 2026.12.10 on, the data says everything twice: on the legacy names (`aopo:`,
+`http://aopkb.org/aop_ontology#`) and on the AOP Ontology terms (`AOPO:`,
+`http://purl.obolibrary.org/obo/AOPO_`). The two prefixes differ only in case, and SPARQL prefixes are
+case-sensitive. The legacy names will be dropped in a later release; see
+[Migrating from `aopo:` to `AOPO:`](schema.md#migrating-from-aopo-to-aopo) for the plan and the table of
+old and new terms.
+
+The molecular initiating events of AOP 12, on the legacy names:
+
+```sparql
+PREFIX aopo: <http://aopkb.org/aop_ontology#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+SELECT ?mie ?title WHERE {
+  <https://identifiers.org/aop/12> aopo:has_molecular_initiating_event ?mie .
+  ?mie a aopo:KeyEvent ; dc:title ?title .
+}
+```
+
+The same question on the AOPO terms:
+
+```sparql
+PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+SELECT ?mie ?title WHERE {
+  <https://identifiers.org/aop/12> AOPO:0100036 ?mie .   # has molecular initiating event
+  ?mie a AOPO:0000105 ; dc:title ?title .                # key event
+}
+```
+
+Both return the same rows. Mixing the cases does not raise an error: `aopo:0100036` and
+`AOPO:has_molecular_initiating_event` are valid IRIs that nothing in the data uses, so a query with either
+returns 0 rows. Digits go with `AOPO:`, words with `aopo:`.
