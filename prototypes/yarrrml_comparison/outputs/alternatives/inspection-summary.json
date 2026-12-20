@@ -1,0 +1,277 @@
+[
+  {
+    "case": "fixture",
+    "matching_prepared_inputs_and_mapping": true,
+    "morph_matches_rmlmapper_exactly": true,
+    "rdfizer_missing_vs_rmlmapper": 0,
+    "rdfizer_extra_vs_rmlmapper": 0,
+    "rdfizer_explanations": {},
+    "apostrophe_changes": [],
+    "unexplained_missing": [],
+    "unexplained_extra_count": 0,
+    "note": "Diagnostic normalization only; saved RDF and exact comparison results are unchanged."
+  },
+  {
+    "case": "legacy_attributes",
+    "matching_prepared_inputs_and_mapping": true,
+    "morph_matches_rmlmapper_exactly": true,
+    "rdfizer_missing_vs_rmlmapper": 0,
+    "rdfizer_extra_vs_rmlmapper": 0,
+    "rdfizer_explanations": {},
+    "apostrophe_changes": [],
+    "unexplained_missing": [],
+    "unexplained_extra_count": 0,
+    "note": "Diagnostic normalization only; saved RDF and exact comparison results are unchanged."
+  },
+  {
+    "case": "missing_optional",
+    "matching_prepared_inputs_and_mapping": true,
+    "morph_matches_rmlmapper_exactly": true,
+    "rdfizer_missing_vs_rmlmapper": 0,
+    "rdfizer_extra_vs_rmlmapper": 0,
+    "rdfizer_explanations": {},
+    "apostrophe_changes": [],
+    "unexplained_missing": [],
+    "unexplained_extra_count": 0,
+    "note": "Diagnostic normalization only; saved RDF and exact comparison results are unchanged."
+  },
+  {
+    "case": "shared_ker",
+    "matching_prepared_inputs_and_mapping": true,
+    "morph_matches_rmlmapper_exactly": true,
+    "rdfizer_missing_vs_rmlmapper": 0,
+    "rdfizer_extra_vs_rmlmapper": 0,
+    "rdfizer_explanations": {},
+    "apostrophe_changes": [],
+    "unexplained_missing": [],
+    "unexplained_extra_count": 0,
+    "note": "Diagnostic normalization only; saved RDF and exact comparison results are unchanged."
+  },
+  {
+    "case": "real_aops_20",
+    "matching_prepared_inputs_and_mapping": true,
+    "morph_matches_rmlmapper_exactly": true,
+    "rdfizer_missing_vs_rmlmapper": 197,
+    "rdfizer_extra_vs_rmlmapper": 197,
+    "rdfizer_explanations": {
+      "surrounding_whitespace_and_line_endings": 190,
+      "added_backslashes_before_apostrophes_also_allowing_whitespace": 7
+    },
+    "apostrophe_changes": [
+      {
+        "subject": "https://identifiers.org/aop.events/1523",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 26
+      },
+      {
+        "subject": "https://identifiers.org/aop.events/1554",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 28
+      },
+      {
+        "subject": "https://identifiers.org/aop.relationships/1743",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 46
+      },
+      {
+        "subject": "https://identifiers.org/aop.relationships/1931",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 20
+      },
+      {
+        "subject": "https://identifiers.org/aop.relationships/1939",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 10
+      },
+      {
+        "subject": "https://identifiers.org/aop.relationships/1981",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 10
+      },
+      {
+        "subject": "https://identifiers.org/aop.relationships/1982",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 30
+      }
+    ],
+    "unexplained_missing": [],
+    "unexplained_extra_count": 0,
+    "note": "Diagnostic normalization only; saved RDF and exact comparison results are unchanged."
+  },
+  {
+    "case": "full_export",
+    "matching_prepared_inputs_and_mapping": true,
+    "morph_matches_rmlmapper_exactly": true,
+    "rdfizer_missing_vs_rmlmapper": 2567,
+    "rdfizer_extra_vs_rmlmapper": 2567,
+    "rdfizer_explanations": {
+      "surrounding_whitespace_and_line_endings": 2535,
+      "added_backslashes_before_apostrophes_also_allowing_whitespace": 32
+    },
+    "apostrophe_changes": [
+      {
+        "subject": "https://identifiers.org/aop.events/1386",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 4
+      },
+      {
+        "subject": "https://identifiers.org/aop.events/1523",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 26
+      },
+      {
+        "subject": "https://identifiers.org/aop.events/1554",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 28
+      },
+      {
+        "subject": "https://identifiers.org/aop.events/1755",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 46
+      },
+      {
+        "subject": "https://identifiers.org/aop.events/1771",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 12
+      },
+      {
+        "subject": "https://identifiers.org/aop.events/1888",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 1
+      },
+      {
+        "subject": "https://identifiers.org/aop.events/382",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 1
+      },
+      {
+        "subject": "https://identifiers.org/aop.events/593",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 7
+      },
+      {
+        "subject": "https://identifiers.org/aop.events/856",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 1
+      },
+      {
+        "subject": "https://identifiers.org/aop.relationships/1743",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 46
+      },
+      {
+        "subject": "https://identifiers.org/aop.relationships/1909",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 30
+      },
+      {
+        "subject": "https://identifiers.org/aop.relationships/1910",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 10
+      },
+      {
+        "subject": "https://identifiers.org/aop.relationships/1914",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 10
+      },
+      {
+        "subject": "https://identifiers.org/aop.relationships/1931",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 20
+      },
+      {
+        "subject": "https://identifiers.org/aop.relationships/1939",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 10
+      },
+      {
+        "subject": "https://identifiers.org/aop.relationships/1981",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 10
+      },
+      {
+        "subject": "https://identifiers.org/aop.relationships/1982",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 30
+      },
+      {
+        "subject": "https://identifiers.org/aop.relationships/2070",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 12
+      },
+      {
+        "subject": "https://identifiers.org/aop.relationships/2201",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 18
+      },
+      {
+        "subject": "https://identifiers.org/aop.relationships/2569",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 2
+      },
+      {
+        "subject": "https://identifiers.org/aop.relationships/2574",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 1
+      },
+      {
+        "subject": "https://identifiers.org/aop/139",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 1
+      },
+      {
+        "subject": "https://identifiers.org/aop/141",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 1
+      },
+      {
+        "subject": "https://identifiers.org/aop/15",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 1
+      },
+      {
+        "subject": "https://identifiers.org/aop/220",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 84
+      },
+      {
+        "subject": "https://identifiers.org/aop/282",
+        "predicate": "http://purl.org/dc/terms/abstract",
+        "added_backslashes": 54
+      },
+      {
+        "subject": "https://identifiers.org/aop/296",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 60
+      },
+      {
+        "subject": "https://identifiers.org/aop/322",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 1
+      },
+      {
+        "subject": "https://identifiers.org/aop/429",
+        "predicate": "http://purl.org/dc/elements/1.1/title",
+        "added_backslashes": 2
+      },
+      {
+        "subject": "https://identifiers.org/aop/439",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 4
+      },
+      {
+        "subject": "https://identifiers.org/aop/569",
+        "predicate": "http://purl.org/dc/elements/1.1/description",
+        "added_backslashes": 10
+      },
+      {
+        "subject": "https://identifiers.org/aop/569",
+        "predicate": "http://purl.org/dc/terms/abstract",
+        "added_backslashes": 18
+      }
+    ],
+    "unexplained_missing": [],
+    "unexplained_extra_count": 0,
+    "note": "Diagnostic normalization only; saved RDF and exact comparison results are unchanged."
+  }
+]

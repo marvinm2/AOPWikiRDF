@@ -1,0 +1,21 @@
+{
+  "case": "missing_optional",
+  "input_sha256": "e9201a2cdf8e0b0603184cbc72ca9445cc05adecca04ce1dc8c696e701b73597",
+  "input_bytes": 9106,
+  "entities": {
+    "aops": 2,
+    "kes": 2,
+    "kers": 1
+  },
+  "python_full_triples": 314,
+  "python_scoped_triples": 62,
+  "yarrrml_triples": 62,
+  "missing_triples": 0,
+  "extra_triples": 0,
+  "graph_equal": true,
+  "python_parse_write_seconds": 0.0563,
+  "yarrrml_compile_seconds": 0.3545,
+  "mapper_process_seconds_including_jvm_startup": 2.2128,
+  "expected_gap_probe": false,
+  "known_html_and_newline_gap_only": false
+}

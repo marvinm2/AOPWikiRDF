@@ -1,0 +1,567 @@
+{
+  "question": "Do repeated public-ID searches or relationship joins account for the observed runtime?",
+  "java_maximum_heap_mib": 1024,
+  "timeout_seconds": 900,
+  "runtime_method": "Fresh sequential Java processes with identical heap/settings; preprocessing included in variant totals; mapping compilation reported separately",
+  "full_input_runs": 1,
+  "sample_runs_per_variant": 3,
+  "rmlmapper_version": "8.1.0-r380",
+  "yarrrml_parser_version": "1.12.2",
+  "source_mapping_sha256": "532c8e3468fe7e55a122b0806128909e49280fb060ad9f29b1068e611b4b5b3a",
+  "cases": [
+    {
+      "case": "real_aops_20",
+      "source_sha256": "da59acb15d4e8b67cdd75bce2a2fd2f28e61fa5d90adfd5521a90be17aac7cf6",
+      "input_bytes": 6296332,
+      "variants": {
+        "original": {
+          "compile": {
+            "seconds": 0.2873,
+            "peak_resident_bytes": 56078336,
+            "peak_resident_mib": 53.48,
+            "peak_private_commit_bytes": 72339456,
+            "peak_private_commit_mib": 68.99,
+            "memory_samples": 10,
+            "exit_code": 0,
+            "pid": 21916,
+            "timed_out": false,
+            "success": true,
+            "log": "outputs\\id_resolution\\real_aops_20\\original\\compiler.log"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "mapping": {
+                "seconds": 5.178,
+                "peak_resident_bytes": 600944640,
+                "peak_resident_mib": 573.11,
+                "peak_private_commit_bytes": 659533824,
+                "peak_private_commit_mib": 628.98,
+                "memory_samples": 171,
+                "exit_code": 0,
+                "pid": 19984,
+                "timed_out": false,
+                "success": true,
+                "log": "outputs\\id_resolution\\real_aops_20\\original\\mapper-1.log"
+              },
+              "total_seconds": 5.178,
+              "rdf_sha256": "0bb57ec64609895cab534d30e1afa941848f7dadb7b0f3cff8b25b64e4aa1581"
+            },
+            {
+              "run": 2,
+              "mapping": {
+                "seconds": 4.666,
+                "peak_resident_bytes": 567709696,
+                "peak_resident_mib": 541.41,
+                "peak_private_commit_bytes": 623226880,
+                "peak_private_commit_mib": 594.36,
+                "memory_samples": 154,
+                "exit_code": 0,
+                "pid": 32308,
+                "timed_out": false,
+                "success": true,
+                "log": "outputs\\id_resolution\\real_aops_20\\original\\mapper-2.log"
+              },
+              "total_seconds": 4.666,
+              "rdf_sha256": "0bb57ec64609895cab534d30e1afa941848f7dadb7b0f3cff8b25b64e4aa1581"
+            },
+            {
+              "run": 3,
+              "mapping": {
+                "seconds": 4.5019,
+                "peak_resident_bytes": 583995392,
+                "peak_resident_mib": 556.94,
+                "peak_private_commit_bytes": 642125824,
+                "peak_private_commit_mib": 612.38,
+                "memory_samples": 149,
+                "exit_code": 0,
+                "pid": 31068,
+                "timed_out": false,
+                "success": true,
+                "log": "outputs\\id_resolution\\real_aops_20\\original\\mapper-3.log"
+              },
+              "total_seconds": 4.5019,
+              "rdf_sha256": "0bb57ec64609895cab534d30e1afa941848f7dadb7b0f3cff8b25b64e4aa1581"
+            }
+          ],
+          "comparison": {
+            "reference_triples": 5691,
+            "variant_triples": 5691,
+            "missing_triples": 0,
+            "extra_triples": 0,
+            "exact_graph_equal": true
+          },
+          "summary": {
+            "runs": 3,
+            "median_conversion_seconds": 4.666,
+            "median_preprocessing_seconds": 0,
+            "median_total_seconds": 4.666,
+            "maximum_peak_resident_mib": 573.11,
+            "maximum_peak_private_commit_mib": 628.98
+          },
+          "mapping_sha256": "e0a663962ad5b9af0ca10460a79e44f42489c19d09f1ac89ff7e920f4fa70e62",
+          "input_sha256": "da59acb15d4e8b67cdd75bce2a2fd2f28e61fa5d90adfd5521a90be17aac7cf6"
+        },
+        "ids_only": {
+          "compile": {
+            "seconds": 0.2791,
+            "peak_resident_bytes": 55844864,
+            "peak_resident_mib": 53.26,
+            "peak_private_commit_bytes": 71933952,
+            "peak_private_commit_mib": 68.6,
+            "memory_samples": 10,
+            "exit_code": 0,
+            "pid": 2996,
+            "timed_out": false,
+            "success": true,
+            "log": "outputs\\id_resolution\\real_aops_20\\ids_only\\compiler.log"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "preprocessing": {
+                "seconds": 0.2888,
+                "peak_resident_bytes": 36499456,
+                "peak_resident_mib": 34.81,
+                "peak_private_commit_bytes": 28557312,
+                "peak_private_commit_mib": 27.23,
+                "memory_samples": 10,
+                "exit_code": 0,
+                "pid": 12868,
+                "timed_out": false,
+                "success": true,
+                "log": "outputs\\id_resolution\\real_aops_20\\ids_only\\preprocess-1.log"
+              },
+              "mapping": {
+                "seconds": 5.0657,
+                "peak_resident_bytes": 555802624,
+                "peak_resident_mib": 530.05,
+                "peak_private_commit_bytes": 610934784,
+                "peak_private_commit_mib": 582.63,
+                "memory_samples": 167,
+                "exit_code": 0,
+                "pid": 25312,
+                "timed_out": false,
+                "success": true,
+                "log": "outputs\\id_resolution\\real_aops_20\\ids_only\\mapper-1.log"
+              },
+              "total_seconds": 5.3545,
+              "rdf_sha256": "0bb57ec64609895cab534d30e1afa941848f7dadb7b0f3cff8b25b64e4aa1581"
+            },
+            {
+              "run": 2,
+              "preprocessing": {
+                "seconds": 0.4003,
+                "peak_resident_bytes": 36737024,
+                "peak_resident_mib": 35.04,
+                "peak_private_commit_bytes": 28930048,
+                "peak_private_commit_mib": 27.59,
+                "memory_samples": 14,
+                "exit_code": 0,
+                "pid": 16696,
+                "timed_out": false,
+                "success": true,
+                "log": "outputs\\id_resolution\\real_aops_20\\ids_only\\preprocess-2.log"
+              },
+              "mapping": {
+                "seconds": 6.9124,
+                "peak_resident_bytes": 493527040,
+                "peak_resident_mib": 470.66,
+                "peak_private_commit_bytes": 548773888,
+                "peak_private_commit_mib": 523.35,
+                "memory_samples": 228,
+                "exit_code": 0,
+                "pid": 18692,
+                "timed_out": false,
+                "success": true,
+                "log": "outputs\\id_resolution\\real_aops_20\\ids_only\\mapper-2.log"
+              },
+              "total_seconds": 7.3127,
+              "rdf_sha256": "0bb57ec64609895cab534d30e1afa941848f7dadb7b0f3cff8b25b64e4aa1581"
+            },
+            {
+              "run": 3,
+              "preprocessing": {
+                "seconds": 0.2463,
+                "peak_resident_bytes": 36618240,
+                "peak_resident_mib": 34.92,
+                "peak_private_commit_bytes": 28807168,
+                "peak_private_commit_mib": 27.47,
+                "memory_samples": 9,
+                "exit_code": 0,
+                "pid": 17412,
+                "timed_out": false,
+                "success": true,
+                "log": "outputs\\id_resolution\\real_aops_20\\ids_only\\preprocess-3.log"
+              },
+              "mapping": {
+                "seconds": 4.0174,
+                "peak_resident_bytes": 561004544,
+                "peak_resident_mib": 535.02,
+                "peak_private_commit_bytes": 616435712,
+                "peak_private_commit_mib": 587.88,
+                "memory_samples": 133,
+                "exit_code": 0,
+                "pid": 2940,
+                "timed_out": false,
+                "success": true,
+                "log": "outputs\\id_resolution\\real_aops_20\\ids_only\\mapper-3.log"
+              },
+              "total_seconds": 4.2637,
+              "rdf_sha256": "0bb57ec64609895cab534d30e1afa941848f7dadb7b0f3cff8b25b64e4aa1581"
+            }
+          ],
+          "comparison": {
+            "reference_triples": 5691,
+            "variant_triples": 5691,
+            "missing_triples": 0,
+            "extra_triples": 0,
+            "exact_graph_equal": true
+          },
+          "xml_verification": {
+            "original_content_preserved": true,
+            "canonical_xml_sha256": "ce9d313e16179e74e7441780a4769c5cc2297d270d3f06ce61d4d0fab02e66c3"
+          },
+          "summary": {
+            "runs": 3,
+            "median_conversion_seconds": 5.0657,
+            "median_preprocessing_seconds": 0.2888,
+            "median_total_seconds": 5.3545,
+            "maximum_peak_resident_mib": 535.02,
+            "maximum_peak_private_commit_mib": 587.88
+          },
+          "mapping_sha256": "bf3c92124fabf717067f3e017e3bfe36b6b68a9bdb41012f3e03320351a6445b",
+          "input_sha256": "1652f28271c05e738a8853effc80aa7b2594a32a9e3946a9fbec9e8451fc7f3d"
+        },
+        "ids_and_links": {
+          "compile": {
+            "seconds": 0.2472,
+            "peak_resident_bytes": 55566336,
+            "peak_resident_mib": 52.99,
+            "peak_private_commit_bytes": 72101888,
+            "peak_private_commit_mib": 68.76,
+            "memory_samples": 9,
+            "exit_code": 0,
+            "pid": 26000,
+            "timed_out": false,
+            "success": true,
+            "log": "outputs\\id_resolution\\real_aops_20\\ids_and_links\\compiler.log"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "preprocessing": {
+                "seconds": 0.2251,
+                "peak_resident_bytes": 36777984,
+                "peak_resident_mib": 35.07,
+                "peak_private_commit_bytes": 28971008,
+                "peak_private_commit_mib": 27.63,
+                "memory_samples": 8,
+                "exit_code": 0,
+                "pid": 29636,
+                "timed_out": false,
+                "success": true,
+                "log": "outputs\\id_resolution\\real_aops_20\\ids_and_links\\preprocess-1.log"
+              },
+              "mapping": {
+                "seconds": 3.3126,
+                "peak_resident_bytes": 414969856,
+                "peak_resident_mib": 395.75,
+                "peak_private_commit_bytes": 470503424,
+                "peak_private_commit_mib": 448.71,
+                "memory_samples": 109,
+                "exit_code": 0,
+                "pid": 25188,
+                "timed_out": false,
+                "success": true,
+                "log": "outputs\\id_resolution\\real_aops_20\\ids_and_links\\mapper-1.log"
+              },
+              "total_seconds": 3.5377,
+              "rdf_sha256": "0bb57ec64609895cab534d30e1afa941848f7dadb7b0f3cff8b25b64e4aa1581"
+            },
+            {
+              "run": 2,
+              "preprocessing": {
+                "seconds": 0.8358,
+                "peak_resident_bytes": 36823040,
+                "peak_resident_mib": 35.12,
+                "peak_private_commit_bytes": 28856320,
+                "peak_private_commit_mib": 27.52,
+                "memory_samples": 21,
+                "exit_code": 0,
+                "pid": 25284,
+                "timed_out": false,
+                "success": true,
+                "log": "outputs\\id_resolution\\real_aops_20\\ids_and_links\\preprocess-2.log"
+              },
+              "mapping": {
+                "seconds": 4.3153,
+                "peak_resident_bytes": 365686784,
+                "peak_resident_mib": 348.75,
+                "peak_private_commit_bytes": 422248448,
+                "peak_private_commit_mib": 402.69,
+                "memory_samples": 142,
+                "exit_code": 0,
+                "pid": 9140,
+                "timed_out": false,
+                "success": true,
+                "log": "outputs\\id_resolution\\real_aops_20\\ids_and_links\\mapper-2.log"
+              },
+              "total_seconds": 5.1511,
+              "rdf_sha256": "0bb57ec64609895cab534d30e1afa941848f7dadb7b0f3cff8b25b64e4aa1581"
+            },
+            {
+              "run": 3,
+              "preprocessing": {
+                "seconds": 0.1841,
+                "peak_resident_bytes": 36577280,
+                "peak_resident_mib": 34.88,
+                "peak_private_commit_bytes": 28655616,
+                "peak_private_commit_mib": 27.33,
+                "memory_samples": 7,
+                "exit_code": 0,
+                "pid": 32312,
+                "timed_out": false,
+                "success": true,
+                "log": "outputs\\id_resolution\\real_aops_20\\ids_and_links\\preprocess-3.log"
+              },
+              "mapping": {
+                "seconds": 2.8889,
+                "peak_resident_bytes": 418615296,
+                "peak_resident_mib": 399.22,
+                "peak_private_commit_bytes": 471490560,
+                "peak_private_commit_mib": 449.65,
+                "memory_samples": 96,
+                "exit_code": 0,
+                "pid": 1860,
+                "timed_out": false,
+                "success": true,
+                "log": "outputs\\id_resolution\\real_aops_20\\ids_and_links\\mapper-3.log"
+              },
+              "total_seconds": 3.073,
+              "rdf_sha256": "0bb57ec64609895cab534d30e1afa941848f7dadb7b0f3cff8b25b64e4aa1581"
+            }
+          ],
+          "comparison": {
+            "reference_triples": 5691,
+            "variant_triples": 5691,
+            "missing_triples": 0,
+            "extra_triples": 0,
+            "exact_graph_equal": true
+          },
+          "xml_verification": {
+            "original_content_preserved": true,
+            "canonical_xml_sha256": "ce9d313e16179e74e7441780a4769c5cc2297d270d3f06ce61d4d0fab02e66c3"
+          },
+          "summary": {
+            "runs": 3,
+            "median_conversion_seconds": 3.3126,
+            "median_preprocessing_seconds": 0.2251,
+            "median_total_seconds": 3.5377,
+            "maximum_peak_resident_mib": 399.22,
+            "maximum_peak_private_commit_mib": 449.65
+          },
+          "mapping_sha256": "a1ed1b19f203f69aee8c200aabdf3da59113992f01ab7932b444885f261287ef",
+          "input_sha256": "1652f28271c05e738a8853effc80aa7b2594a32a9e3946a9fbec9e8451fc7f3d"
+        }
+      }
+    },
+    {
+      "case": "full_export",
+      "source_sha256": "0ef77cf2b2836b1432cc35f09e822c4661c67f4942eb4385f8569c8fdef50554",
+      "input_bytes": 49642635,
+      "variants": {
+        "original": {
+          "compile": {
+            "seconds": 0.2558,
+            "peak_resident_bytes": 55853056,
+            "peak_resident_mib": 53.27,
+            "peak_private_commit_bytes": 72396800,
+            "peak_private_commit_mib": 69.04,
+            "memory_samples": 9,
+            "exit_code": 0,
+            "pid": 15796,
+            "timed_out": false,
+            "success": true,
+            "log": "outputs\\id_resolution\\full_export\\original\\compiler.log"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "mapping": {
+                "seconds": 253.0265,
+                "peak_resident_bytes": 1069084672,
+                "peak_resident_mib": 1019.56,
+                "peak_private_commit_bytes": 1336840192,
+                "peak_private_commit_mib": 1274.91,
+                "memory_samples": 8146,
+                "exit_code": 0,
+                "pid": 9132,
+                "timed_out": false,
+                "success": true,
+                "log": "outputs\\id_resolution\\full_export\\original\\mapper-1.log"
+              },
+              "total_seconds": 253.0265,
+              "rdf_sha256": "4e7515dfc3ed9f07b8eb518614aee20cb5d0289a67ea655eeb14aa756f66fa76"
+            }
+          ],
+          "comparison": {
+            "reference_triples": 73065,
+            "variant_triples": 73065,
+            "missing_triples": 0,
+            "extra_triples": 0,
+            "exact_graph_equal": true
+          },
+          "summary": {
+            "runs": 1,
+            "median_conversion_seconds": 253.0265,
+            "median_preprocessing_seconds": 0,
+            "median_total_seconds": 253.0265,
+            "maximum_peak_resident_mib": 1019.56,
+            "maximum_peak_private_commit_mib": 1274.91
+          },
+          "mapping_sha256": "e0a663962ad5b9af0ca10460a79e44f42489c19d09f1ac89ff7e920f4fa70e62",
+          "input_sha256": "0ef77cf2b2836b1432cc35f09e822c4661c67f4942eb4385f8569c8fdef50554"
+        },
+        "ids_only": {
+          "compile": {
+            "seconds": 0.1879,
+            "peak_resident_bytes": 55836672,
+            "peak_resident_mib": 53.25,
+            "peak_private_commit_bytes": 72212480,
+            "peak_private_commit_mib": 68.87,
+            "memory_samples": 7,
+            "exit_code": 0,
+            "pid": 8156,
+            "timed_out": false,
+            "success": true,
+            "log": "outputs\\id_resolution\\full_export\\ids_only\\compiler.log"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "preprocessing": {
+                "seconds": 0.7102,
+                "peak_resident_bytes": 150650880,
+                "peak_resident_mib": 143.67,
+                "peak_private_commit_bytes": 147492864,
+                "peak_private_commit_mib": 140.66,
+                "memory_samples": 24,
+                "exit_code": 0,
+                "pid": 20412,
+                "timed_out": false,
+                "success": true,
+                "log": "outputs\\id_resolution\\full_export\\ids_only\\preprocess-1.log"
+              },
+              "mapping": {
+                "seconds": 175.3458,
+                "peak_resident_bytes": 1255718912,
+                "peak_resident_mib": 1197.55,
+                "peak_private_commit_bytes": 1327071232,
+                "peak_private_commit_mib": 1265.59,
+                "memory_samples": 5744,
+                "exit_code": 0,
+                "pid": 28532,
+                "timed_out": false,
+                "success": true,
+                "log": "outputs\\id_resolution\\full_export\\ids_only\\mapper-1.log"
+              },
+              "total_seconds": 176.056,
+              "rdf_sha256": "4e7515dfc3ed9f07b8eb518614aee20cb5d0289a67ea655eeb14aa756f66fa76"
+            }
+          ],
+          "comparison": {
+            "reference_triples": 73065,
+            "variant_triples": 73065,
+            "missing_triples": 0,
+            "extra_triples": 0,
+            "exact_graph_equal": true
+          },
+          "xml_verification": {
+            "original_content_preserved": true,
+            "canonical_xml_sha256": "7d64cfd8be777b59850186d574747b198e454fbefe957b4d185d3c319ef9d7cf"
+          },
+          "summary": {
+            "runs": 1,
+            "median_conversion_seconds": 175.3458,
+            "median_preprocessing_seconds": 0.7102,
+            "median_total_seconds": 176.056,
+            "maximum_peak_resident_mib": 1197.55,
+            "maximum_peak_private_commit_mib": 1265.59
+          },
+          "mapping_sha256": "bf3c92124fabf717067f3e017e3bfe36b6b68a9bdb41012f3e03320351a6445b",
+          "input_sha256": "4dc8fc305f5b3afbc6f7de919f445a18b6a9f7c1c192e6f32694b50d1c423c16"
+        },
+        "ids_and_links": {
+          "compile": {
+            "seconds": 0.1897,
+            "peak_resident_bytes": 55676928,
+            "peak_resident_mib": 53.1,
+            "peak_private_commit_bytes": 72134656,
+            "peak_private_commit_mib": 68.79,
+            "memory_samples": 7,
+            "exit_code": 0,
+            "pid": 34080,
+            "timed_out": false,
+            "success": true,
+            "log": "outputs\\id_resolution\\full_export\\ids_and_links\\compiler.log"
+          },
+          "runs": [
+            {
+              "run": 1,
+              "preprocessing": {
+                "seconds": 0.8326,
+                "peak_resident_bytes": 150372352,
+                "peak_resident_mib": 143.41,
+                "peak_private_commit_bytes": 147050496,
+                "peak_private_commit_mib": 140.24,
+                "memory_samples": 28,
+                "exit_code": 0,
+                "pid": 6468,
+                "timed_out": false,
+                "success": true,
+                "log": "outputs\\id_resolution\\full_export\\ids_and_links\\preprocess-1.log"
+              },
+              "mapping": {
+                "seconds": 7.722,
+                "peak_resident_bytes": 1261764608,
+                "peak_resident_mib": 1203.31,
+                "peak_private_commit_bytes": 1329504256,
+                "peak_private_commit_mib": 1267.91,
+                "memory_samples": 253,
+                "exit_code": 0,
+                "pid": 10788,
+                "timed_out": false,
+                "success": true,
+                "log": "outputs\\id_resolution\\full_export\\ids_and_links\\mapper-1.log"
+              },
+              "total_seconds": 8.5546,
+              "rdf_sha256": "4e7515dfc3ed9f07b8eb518614aee20cb5d0289a67ea655eeb14aa756f66fa76"
+            }
+          ],
+          "comparison": {
+            "reference_triples": 73065,
+            "variant_triples": 73065,
+            "missing_triples": 0,
+            "extra_triples": 0,
+            "exact_graph_equal": true
+          },
+          "xml_verification": {
+            "original_content_preserved": true,
+            "canonical_xml_sha256": "7d64cfd8be777b59850186d574747b198e454fbefe957b4d185d3c319ef9d7cf"
+          },
+          "summary": {
+            "runs": 1,
+            "median_conversion_seconds": 7.722,
+            "median_preprocessing_seconds": 0.8326,
+            "median_total_seconds": 8.5546,
+            "maximum_peak_resident_mib": 1203.31,
+            "maximum_peak_private_commit_mib": 1267.91
+          },
+          "mapping_sha256": "a1ed1b19f203f69aee8c200aabdf3da59113992f01ab7932b444885f261287ef",
+          "input_sha256": "4dc8fc305f5b3afbc6f7de919f445a18b6a9f7c1c192e6f32694b50d1c423c16"
+        }
+      }
+    }
+  ]
+}
