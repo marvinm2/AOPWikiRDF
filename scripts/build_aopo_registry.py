@@ -433,9 +433,10 @@ def ontology_meta(g: rdflib.Graph) -> dict:
     """Ontology IRI, version IRI and versionInfo of the owl:Ontology header."""
     meta = {"ontology_iri": "", "ontology_version_iri": "", "ontology_version_info": ""}
     for onto in g.subjects(RDF.type, OWL.Ontology):
-        meta["ontology_iri"] = str(onto)
-        meta["ontology_version_iri"] = str(g.value(onto, OWL.versionIRI) or "")
-        meta["ontology_version_info"] = str(g.value(onto, OWL.versionInfo) or "")
+        # one line each: a newline from upstream would end the header early
+        meta["ontology_iri"] = one_line(onto)
+        meta["ontology_version_iri"] = one_line(g.value(onto, OWL.versionIRI))
+        meta["ontology_version_info"] = one_line(g.value(onto, OWL.versionInfo))
         break
     return meta
 
@@ -460,7 +461,7 @@ def ontology_terms(g: rdflib.Graph) -> dict:
         terms[ident] = {
             "iri": iri,
             "kind": kind,
-            "label": str(label) if label else "",
+            "label": one_line(label),
             "definition": one_line(g.value(subject, DEFINITION)),
             "deprecated": str(g.value(subject, OWL.deprecated) or "").lower() == "true",
             "value_class": value_class,

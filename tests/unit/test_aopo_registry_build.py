@@ -184,3 +184,18 @@ def test_cli_flag_is_off_by_default_and_needs_aopo_terms():
     assert build_config(["--aopo-terms", "--aopo-void-provenance"]).aopo_void_provenance
     with pytest.raises(SystemExit):
         build_config(["--aopo-void-provenance"])
+
+
+def test_line_breaks_from_upstream_cannot_break_the_tsv(tmp_path):
+    """A label or versionInfo with a line break or tab stays on one header line or row."""
+    owl = _owl(tmp_path, relabel={"AOPO:0100061": "has\nbiological\tevent"})
+    owl.write_text(owl.read_text(encoding="utf-8").replace(
+        "<owl:versionInfo>2026-12-16</owl:versionInfo>",
+        "<owl:versionInfo>2026-12-16\nnot a header</owl:versionInfo>"), encoding="utf-8")
+    rc, out = _run(tmp_path, owl)
+    assert rc == 0
+    header, rows = reg.read_registry(out)
+    assert header["ontology_version_info"] == "2026-12-16 not a header"
+    assert rows["AOPO:0100061"]["label"] == "has biological event"
+    assert all(line.startswith("#") or line.count("\t") == len(reg.COLUMNS) - 1
+               for line in out.read_text(encoding="utf-8").splitlines())
