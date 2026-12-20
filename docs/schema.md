@@ -411,6 +411,13 @@ sub-property of `closeMatch`. The window ends with `--no-legacy-exactmatch`; the
 dates are in the release notes and #168. Queries that use `owl:sameAs` return no
 rows from the first tiered build.
 
+**First tiered build.** It shrinks `AOPWikiRDF-Genes.ttl` by about half (193,477 to
+99,836 triples on the 2026-12-14 export; the 10,267 gene associations stay), and the
+publish gate in `rdfgeneration.yml` blocks any file that loses more than 5% of its
+triples. A scheduled run fails there and commits nothing. Run that one build by hand
+(Actions, RDF Generation, Run workflow) with `expect_gene_change` set to `drop`; later
+weekly builds compare against it and pass as usual.
+
 ## Taxonomic applicability
 
 AOP-Wiki taxonomy terms come from several sources, and only `NCBI`-sourced terms are written as
