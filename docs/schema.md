@@ -956,7 +956,7 @@ Each AOP, key event and KER has a reference section in AOP-Wiki: one HTML text f
 or pasted from a reference manager. With `--aopo-terms` it is written as one text block
 (`AOPO:0200008`). `--reference-nodes` also reads the DOIs and PubMed IDs out of it and gives each
 publication one node, shared by every record that cites it. The flag is off by default (flag-off
-output is unchanged) and the weekly build does not use it yet.
+output is unchanged); the weekly build uses it since 2026-12-20.
 
 ```turtle
 aop.events:177            dcterms:references  <https://doi.org/10.1002/cpz1.75> .
