@@ -93,6 +93,15 @@ def build_config(argv=None):
         ),
     )
     parser.add_argument(
+        "--type-xref-nodes",
+        action="store_true",
+        help=(
+            "Give the InChIKey and CompTox nodes a class (cheminf:000059, "
+            "cheminf:000568), as the other chemical cross-reference nodes have. "
+            "Only adds triples. OFF by default."
+        ),
+    )
+    parser.add_argument(
         "--aopo-terms",
         action="store_true",
         help=(
@@ -161,6 +170,7 @@ def build_config(argv=None):
         typed_dates=args.typed_dates,
         normalise_taxa=args.normalise_taxa,
         ker_assessments=args.ker_assessments,
+        type_xref_nodes=args.type_xref_nodes,
         aopo_terms=args.aopo_terms,
         vocabulary=vocabulary,
         skip_gene_mapping=args.skip_gene_mapping,
