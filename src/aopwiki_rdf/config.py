@@ -36,6 +36,12 @@ class PipelineConfig:
     data_graph: str = "http://aopwiki.org/"
     void_graph: str = "http://aopwiki.org/void"
     service_description_graph: str = "http://aopwiki.org/servicedescription"
+    # HCLS dataset description levels, DCAT distributions and data service, and a
+    # PROV-O run activity in the VoID (#122, #123). Touches AOPWikiRDF-Void.ttl
+    # only. When on, the subsets' dcat:downloadURLs to the XML source (dead
+    # links) give way to the TTL distributions. Nothing is added when the XML
+    # file name gives no dataset version. Off by default: the owner switches it on.
+    void_hcls: bool = False
     max_retries: int = 3
     request_timeout: int = 30
     log_level: str = "INFO"

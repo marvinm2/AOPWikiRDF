@@ -124,6 +124,15 @@ def build_config(argv=None):
         help="The older spelling of --vocabulary aopo.",
     )
     parser.add_argument(
+        "--void-hcls",
+        action="store_true",
+        help=(
+            "Add to AOPWikiRDF-Void.ttl the HCLS summary/version/distribution "
+            "levels, DCAT distributions and data service, and a PROV-O run "
+            "activity (#122, #123). Off by default; the data files are unchanged."
+        ),
+    )
+    parser.add_argument(
         "--xref-tiers",
         action="store_true",
         help=(
@@ -191,6 +200,7 @@ def build_config(argv=None):
         ker_assessments=args.ker_assessments,
         aopo_terms=args.aopo_terms,
         vocabulary=vocabulary,
+        void_hcls=args.void_hcls,
         xref_tiers=args.xref_tiers,
         emit_legacy_predicates=not args.no_legacy_exactmatch,
         xref_cache_only=args.xref_cache_only,

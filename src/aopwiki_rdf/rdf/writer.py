@@ -19,6 +19,7 @@ from aopwiki_rdf.rdf.namespaces import (
     VOID_PREFIXES, ENRICHED_PREFIXES, KEGG_DRUG_PREFIX,
 )
 from aopwiki_rdf.rdf import aopo
+from aopwiki_rdf.rdf.void_hcls import VOID_HCLS_PREFIXES, write_release_description
 from aopwiki_rdf.rdf.void_stats import partition_id
 from aopwiki_rdf.utils import clean_html_tags
 
@@ -1631,7 +1632,8 @@ def write_void_rdf(filepath, metadata):
         Optional: 'triple_counts' dict with 'main', 'enriched', 'genes' keys,
         'bridgedb_url' string, 'void_stats' (see void_stats.compute_void_stats),
         'data_graph', 'void_graph' and 'service_description_graph' IRIs for
-        the ServiceDescription.
+        the ServiceDescription, 'release_description' (see
+        void_hcls.release_description).
     """
     aopwikixmlfilename = metadata['aopwikixmlfilename']
     x = metadata['datetime_obj']
@@ -1654,6 +1656,8 @@ def write_void_rdf(filepath, metadata):
     dataset_version = metadata.get('dataset_version')
     source_commit = metadata.get('source_commit_url')
     void_stats = metadata.get('void_stats')
+    # HCLS levels and run provenance (issues #122, #123); None leaves them out.
+    release = metadata.get('release_description')
     data_graph = metadata.get('data_graph', 'http://aopwiki.org/')
     void_graph = metadata.get('void_graph', 'http://aopwiki.org/void')
     sd_graph = metadata.get('service_description_graph', 'http://aopwiki.org/servicedescription')
@@ -1662,6 +1666,8 @@ def write_void_rdf(filepath, metadata):
 
     with open(filepath, 'w', encoding='utf-8') as g:
         g.write(VOID_PREFIXES)
+        if release:
+            g.write(VOID_HCLS_PREFIXES)
 
         # --- Parent dataset ---
         g.write('\n\n:AOPWikiRDF\ta\tvoid:Dataset, dcat:Dataset')
@@ -1708,7 +1714,10 @@ def write_void_rdf(filepath, metadata):
         g.write(' ;\n\tpav:createdWith\t"' + str(aopwikixmlfilename) + '", :Promapping')
         g.write(' ;\n\tfoaf:homepage\t<https://aopwiki.org>')
         g.write(' ;\n\tdcat:accrualPeriodicity\tfreq:weekly')
-        g.write(' ;\n\tdcat:downloadURL\t<https://aopwiki.org/downloads/' + str(aopwikixmlfilename) + '>')
+        # The subsets' own files are described in the release description; these
+        # URLs point at the XML source (and 404), so they give way to it (#122).
+        if not release:
+            g.write(' ;\n\tdcat:downloadURL\t<https://aopwiki.org/downloads/' + str(aopwikixmlfilename) + '>')
         g.write(' .\n')
 
         # --- Enriched subset ---
@@ -1731,7 +1740,8 @@ def write_void_rdf(filepath, metadata):
         g.write(' ;\n\tpav:createdWith\t"' + str(aopwikixmlfilename) + '", :HGNCgenes')
         g.write(' ;\n\tfoaf:homepage\t<https://aopwiki.org>')
         g.write(' ;\n\tdcat:accrualPeriodicity\tfreq:weekly')
-        g.write(' ;\n\tdcat:downloadURL\t<https://aopwiki.org/downloads/' + str(aopwikixmlfilename) + '>, <https://www.genenames.org/download/custom/>')
+        if not release:
+            g.write(' ;\n\tdcat:downloadURL\t<https://aopwiki.org/downloads/' + str(aopwikixmlfilename) + '>, <https://www.genenames.org/download/custom/>')
         g.write(' .\n')
 
         # --- HGNC linkset ---
@@ -1747,6 +1757,9 @@ def write_void_rdf(filepath, metadata):
         g.write(' ;\n\tdcat:downloadURL\t<https://proconsortium.org/download/current/promapping.txt>')
         g.write(' ;\n\tpav:importedOn\t' + _imported_on_literal(PromodificationTime))
         g.write(' .\n')
+
+        if release:
+            write_release_description(g, {**release, 'publisher': PUBLISHER})
 
         # --- Class / property partitions (issue #121) ---
         if void_stats:
