@@ -276,3 +276,79 @@ SELECT ?mie ?title WHERE {
 Both return the same rows. Mixing the cases does not raise an error: `aopo:0100036` and
 `AOPO:has_molecular_initiating_event` are valid IRIs that nothing in the data uses, so a query with either
 returns 0 rows. Digits go with `AOPO:`, words with `aopo:`.
+
+## 13. Cited Publications
+
+These need a build with `--reference-nodes` (see `docs/schema.md`, "Cited publications"). Each
+publication is one `bibo:Document`, named by its `https://doi.org/` IRI or, without a DOI, by
+`https://identifiers.org/pubmed/<pmid>`. AOPs, key events and KERs point at it with
+`dcterms:references`.
+
+```sparql
+PREFIX bibo: <http://purl.org/ontology/bibo/>
+PREFIX aop: <https://identifiers.org/aop/>
+```
+
+### 13a. The publications behind an AOP, including its key events and KERs
+
+```sparql
+SELECT ?paper ?doi ?pmid (GROUP_CONCAT(DISTINCT STR(?record); separator=" ") AS ?citedBy)
+WHERE {
+  VALUES ?aop { aop:3 }
+  { ?aop dcterms:references ?paper . BIND(?aop AS ?record) }
+  UNION { ?aop aopo:has_key_event ?record . ?record dcterms:references ?paper }
+  UNION { ?aop aopo:has_key_event_relationship ?record . ?record dcterms:references ?paper }
+  OPTIONAL { ?paper bibo:doi ?doi }
+  OPTIONAL { ?paper bibo:pmid ?pmid }
+}
+GROUP BY ?paper ?doi ?pmid
+ORDER BY ?paper
+```
+
+On the 2026-12-14 export this gives 110 publications for AOP 3.
+
+### 13b. The publications cited by the most AOPs
+
+Counts an AOP when it cites the paper itself or through one of its key events or KERs.
+
+```sparql
+SELECT ?paper ?citation (COUNT(DISTINCT ?aop) AS ?aops)
+WHERE {
+  ?aop a aopo:AdverseOutcomePathway .
+  { ?aop dcterms:references ?paper }
+  UNION { ?aop aopo:has_key_event/dcterms:references ?paper }
+  UNION { ?aop aopo:has_key_event_relationship/dcterms:references ?paper }
+  OPTIONAL { ?paper dcterms:bibliographicCitation ?citation }
+}
+GROUP BY ?paper ?citation
+ORDER BY DESC(?aops)
+LIMIT 20
+```
+
+### 13c. Which records cite a given paper
+
+Look the paper up by DOI (lower case) or by PubMed ID; both are plain strings.
+
+```sparql
+SELECT ?record ?title
+WHERE {
+  ?paper bibo:doi "10.1002/ana.10728" .     # or: ?paper bibo:pmid "33735523"
+  ?record dcterms:references ?paper .
+  OPTIONAL { ?record dc:title ?title }      # KERs have no title
+}
+```
+
+### 13d. How many records cite at least one identified publication
+
+```sparql
+SELECT ?type (COUNT(DISTINCT ?record) AS ?records) (COUNT(*) AS ?links)
+WHERE {
+  ?record dcterms:references ?paper ;
+          a ?type .
+  FILTER(?type IN (aopo:AdverseOutcomePathway, aopo:KeyEvent, aopo:KeyEventRelationship))
+}
+GROUP BY ?type
+```
+
+References without a DOI or PubMed ID are not publication nodes; they are still in the reference
+text block (`AOPO:0200008`, with `--aopo-terms`).

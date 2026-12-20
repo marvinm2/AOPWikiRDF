@@ -113,6 +113,15 @@ def build_config(argv=None):
         ),
     )
     parser.add_argument(
+        "--reference-nodes",
+        action="store_true",
+        help=(
+            "Write one node per publication cited by an AOP, KE or KER (from the "
+            "DOIs and PubMed IDs in the reference sections) and link it with "
+            "dcterms:references. No network calls. OFF by default."
+        ),
+    )
+    parser.add_argument(
         "--aopo-void-provenance",
         action="store_true",
         help=(
@@ -220,6 +229,7 @@ def build_config(argv=None):
         ker_assessments=args.ker_assessments,
         type_xref_nodes=args.type_xref_nodes,
         aopo_terms=args.aopo_terms,
+        reference_nodes=args.reference_nodes,
         aopo_void_provenance=args.aopo_void_provenance,
         vocabulary=vocabulary,
         void_hcls=args.void_hcls,
