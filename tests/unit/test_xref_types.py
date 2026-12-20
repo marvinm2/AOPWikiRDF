@@ -57,3 +57,14 @@ def test_clause():
 def test_cli_flag():
     assert build_config(['--type-xref-nodes']).type_xref_nodes is True
     assert build_config([]).type_xref_nodes is False
+
+
+def test_placeholder_for_a_missing_inchikey_is_not_typed(monkeypatch):
+    # A chemical without an InChIKey yields the node inchikey:None (written before #133).
+    entities = base._entities()
+    entities['listofinchikey'] = ['inchikey:XLYOFNOQVPJJNP-UHFFFAOYSA-N', 'inchikey:None']
+    entities['listofcomptox'] = []
+    monkeypatch.setattr(base, '_entities', lambda: entities)
+    g, _ = base._graph(type_xref_nodes=True)
+    assert (URIRef('https://identifiers.org/inchikey/None'), RDF.type, None) not in g
+    assert (INCHIKEY, RDF.type, CHEMINF['000059']) in g

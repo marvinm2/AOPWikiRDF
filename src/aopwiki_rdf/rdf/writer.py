@@ -1199,7 +1199,7 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
             n += 1
         logger.debug(f"Counter: {n}")
         for inchikey in listofinchikey:
-            g.write(inchikey + xref_type_clause(type_xref_nodes, INCHIKEY_CLASS) + '\tdc:source\t"InChIKey"' + _iri_label_clause(emit_labels, inchikey, chem_label_by_iri) + '.\n\n')
+            g.write(inchikey + xref_type_clause(type_xref_nodes and inchikey != 'inchikey:None', INCHIKEY_CLASS) + '\tdc:source\t"InChIKey"' + _iri_label_clause(emit_labels, inchikey, chem_label_by_iri) + '.\n\n')
             n += 1
         logger.debug(f"Counter: {n}")
 

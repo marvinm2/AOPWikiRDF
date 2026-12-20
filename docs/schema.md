@@ -243,8 +243,9 @@ SELECT ?aop ?evidence ?qu ?adjacency WHERE {
 
 With `--type-xref-nodes` (off by default) the InChIKey and CompTox nodes are typed with the same
 CHEMINF IRIs, `cheminf:000059` (InChIKey) and `cheminf:000568` (DSSTOX substance identifier), as the
-other chemical identifier nodes are. On the 2026-12-14 export this adds 879 triples (425 InChIKey and
-450 CompTox nodes, plus the two classes' declarations and comments) and removes none.
+other chemical identifier nodes are. On the 2026-12-14 export this adds 878 triples (424 InChIKey and
+450 CompTox nodes, plus the two classes' declarations and comments) and removes none. The
+placeholder node `inchikey:None`, written for chemicals without an InChIKey, stays untyped.
 
 Chemicals may also appear with mapped database identifier types:
 
