@@ -487,6 +487,8 @@ def _stage_write_aop_rdf(config, context):
             raise ValueError(f"vocabulary={vocabulary!r} requires aopo_terms")
         from aopwiki_rdf.rdf.obo_iris import rewrite_file
         context["vocabulary_report"] = rewrite_file(filepath + "AOPWikiRDF.ttl", mode=vocabulary)
+    from aopwiki_rdf.rdf.references import append_if_enabled  # --reference-nodes, after the rewrite
+    append_if_enabled(config, context, filepath + "AOPWikiRDF.ttl", entities)
     # Always-on count of taxonomic-applicability references by kind (#145),
     # next to qc-status.txt. Not one of the TTL corpus files, so flag-off TTL
     # output is unaffected.

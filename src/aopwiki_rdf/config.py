@@ -108,6 +108,13 @@ class PipelineConfig:
     # output unchanged (COMPAT-01).
     aopo_terms: bool = False
 
+    # Cited publications (#115, #182). When True, the DOIs and PubMed IDs in the
+    # reference sections of AOPs, KEs and KERs become one bibo:Document node per
+    # publication, linked from each citing record with dcterms:references. No
+    # network; the text block from aopo_terms stays. Default False keeps the
+    # output unchanged (COMPAT-01).
+    reference_nodes: bool = False
+
     # Which vocabulary the assertion layer carries (T18, amended 2026-12-10).
     # Requires aopo_terms for anything but "legacy":
     #   "legacy" -- today's output: the http://aopkb.org/aop_ontology# names only.

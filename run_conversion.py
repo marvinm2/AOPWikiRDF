@@ -104,6 +104,15 @@ def build_config(argv=None):
         ),
     )
     parser.add_argument(
+        "--reference-nodes",
+        action="store_true",
+        help=(
+            "Write one node per publication cited by an AOP, KE or KER (from the "
+            "DOIs and PubMed IDs in the reference sections) and link it with "
+            "dcterms:references. No network calls. OFF by default."
+        ),
+    )
+    parser.add_argument(
         "--vocabulary",
         choices=("legacy", "aopo", "both"),
         default="legacy",
@@ -162,6 +171,7 @@ def build_config(argv=None):
         normalise_taxa=args.normalise_taxa,
         ker_assessments=args.ker_assessments,
         aopo_terms=args.aopo_terms,
+        reference_nodes=args.reference_nodes,
         vocabulary=vocabulary,
         skip_gene_mapping=args.skip_gene_mapping,
         xml_file=Path(args.xml_file) if args.xml_file else None,
