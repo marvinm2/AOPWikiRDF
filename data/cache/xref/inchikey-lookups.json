@@ -1447,6 +1447,16 @@
     "pubchem.compound:1639"
    ]
   },
+  "KNAHARQHSZJURB-UHFFFAOYSA-N": {
+   "fetched": "2026-12-20",
+   "value": [
+    "chebi:8502",
+    "chembl.compound:CHEMBL1518",
+    "drugbank:DB00550",
+    "hmdb:HMDB0014690",
+    "pubchem.compound:657298"
+   ]
+  },
   "KNHUKKLJHYUCFP-UHFFFAOYSA-N": {
    "fetched": "2026-12-10",
    "value": [
@@ -1563,6 +1573,15 @@
     "drugbank:DB00898",
     "hmdb:HMDB0000108",
     "pubchem.compound:702"
+   ]
+  },
+  "LFULEKSKNZEWOE-UHFFFAOYSA-N": {
+   "fetched": "2026-12-20",
+   "value": [
+    "chebi:34936",
+    "chembl.compound:CHEMBL1222498",
+    "hmdb:HMDB0256817",
+    "pubchem.compound:4933"
    ]
   },
   "LHRCREOYAASXPZ-UHFFFAOYSA-N": {
@@ -5442,6 +5461,12 @@
    "fetched": "2026-12-10",
    "value": [
     "UDHXJZHVNHGCEC-UHFFFAOYSA-N"
+   ]
+  },
+  "Q413507": {
+   "fetched": "2026-12-20",
+   "value": [
+    "LFULEKSKNZEWOE-UHFFFAOYSA-N"
    ]
   },
   "Q413546": {
