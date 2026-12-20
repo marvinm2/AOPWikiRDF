@@ -104,6 +104,15 @@ def build_config(argv=None):
         ),
     )
     parser.add_argument(
+        "--aopo-void-provenance",
+        action="store_true",
+        help=(
+            "Record in the VoID the AOPO version vocab/aopo-terms.tsv was built "
+            "from (pav:importedFrom its version IRI). Requires --aopo-terms. "
+            "OFF by default."
+        ),
+    )
+    parser.add_argument(
         "--vocabulary",
         choices=("legacy", "aopo", "both"),
         default="legacy",
@@ -149,6 +158,8 @@ def build_config(argv=None):
     vocabulary = "aopo" if args.obo_iris else args.vocabulary
     if args.obo_iris and args.vocabulary not in ("legacy", "aopo"):
         parser.error(f"--obo-iris and --vocabulary {args.vocabulary} ask for two vocabularies")
+    if args.aopo_void_provenance and not args.aopo_terms:
+        parser.error("--aopo-void-provenance requires --aopo-terms")
     if vocabulary != "legacy" and not args.aopo_terms:
         parser.error(f"--vocabulary {vocabulary} requires --aopo-terms")
 
@@ -162,6 +173,7 @@ def build_config(argv=None):
         normalise_taxa=args.normalise_taxa,
         ker_assessments=args.ker_assessments,
         aopo_terms=args.aopo_terms,
+        aopo_void_provenance=args.aopo_void_provenance,
         vocabulary=vocabulary,
         skip_gene_mapping=args.skip_gene_mapping,
         xml_file=Path(args.xml_file) if args.xml_file else None,

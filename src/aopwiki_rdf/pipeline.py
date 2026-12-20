@@ -603,6 +603,9 @@ def _stage_write_void_rdf(config, context):
     metadata.update(release_metadata(aopwikixmlfilename))
 
     write_void_rdf(filepath + "AOPWikiRDF-Void.ttl", metadata)
+    if getattr(config, "aopo_void_provenance", False) and config.aopo_terms:
+        from aopwiki_rdf.rdf.aopo_provenance import append_aopo_provenance
+        append_aopo_provenance(filepath + "AOPWikiRDF-Void.ttl")
 
 
 # ---------------------------------------------------------------------------

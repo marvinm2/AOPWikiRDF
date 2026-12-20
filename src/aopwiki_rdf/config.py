@@ -107,6 +107,9 @@ class PipelineConfig:
     # the string. Default False keeps the
     # output unchanged (COMPAT-01).
     aopo_terms: bool = False
+    # Append to the VoID which AOPO version vocab/aopo-terms.tsv was built from
+    # (#178, rdf/aopo_provenance.py). Only with aopo_terms. Default False.
+    aopo_void_provenance: bool = False
 
     # Which vocabulary the assertion layer carries (T18, amended 2026-12-10).
     # Requires aopo_terms for anything but "legacy":
