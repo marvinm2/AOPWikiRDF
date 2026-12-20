@@ -414,7 +414,10 @@ def resolve_commit(ref: str, repo: str = UPSTREAM) -> str:
     headers = {"Accept": "application/vnd.github+json"}
     if os.environ.get("GITHUB_TOKEN"):
         headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
-    return json.loads(_get(COMMIT_API.format(repo=repo, ref=ref), headers))["sha"]
+    sha = json.loads(_get(COMMIT_API.format(repo=repo, ref=ref), headers)).get("sha", "")
+    if not SHA.fullmatch(sha):
+        raise SystemExit(f"cannot resolve {ref!r} in {repo} to a commit")
+    return sha
 
 
 def load_ontology(source) -> rdflib.Graph:
