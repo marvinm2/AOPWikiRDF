@@ -61,6 +61,7 @@ Together these files provide a complete semantic web representation of AOP-Wiki 
 | `uniprot` | `https://identifiers.org/uniprot/` | UniProt identifiers |
 | `ensembl` | `https://identifiers.org/ensembl/` | Ensembl identifiers |
 | `comptox` | `https://identifiers.org/comptox/` | CompTox identifiers |
+| `pubmed` | `https://identifiers.org/pubmed/` | PubMed IDs of cited publications (with `--reference-nodes`) |
 
 ### Metadata Namespaces
 
@@ -675,6 +676,58 @@ ones, 5,045 twin mirrors collapsed, 172 declaration lines for 59 AOPO terms, and
 The legacy layer is untouched to the triple: 48 predicates with 73,076 triples and 10 classes with
 18,592 `rdf:type` triples, exactly as in a `legacy` build. Such a file conforms against **both**
 `shapes/` and `shapes-obo/`.
+
+## Cited publications (`--reference-nodes`)
+
+Each AOP, key event and KER has a reference section in AOP-Wiki: one HTML text field, typed by hand
+or pasted from a reference manager. With `--aopo-terms` it is written as one text block
+(`AOPO:0200008`). `--reference-nodes` also reads the DOIs and PubMed IDs out of it and gives each
+publication one node, shared by every record that cites it. The flag is off by default (flag-off
+output is unchanged) and the weekly build does not use it yet.
+
+```turtle
+aop.events:177            dcterms:references  <https://doi.org/10.1002/cpz1.75> .
+
+<https://doi.org/10.1002/cpz1.75>
+    a                              bibo:Document ;
+    bibo:doi                       "10.1002/cpz1.75" ;
+    bibo:pmid                      "33735523" ;
+    skos:exactMatch                pubmed:33735523 ;
+    dcterms:bibliographicCitation  "..." .
+```
+
+* **Node IRI.** `https://doi.org/<doi>` when the publication has a DOI, otherwise
+  `https://identifiers.org/pubmed/<pmid>` (prefix `pubmed:`). DOIs are written in lower case, as
+  DOIs are case-insensitive; characters an IRI cannot hold (`<`, `>` in old Wiley DOIs) are
+  percent-encoded in the IRI and kept as they are in `bibo:doi`.
+* **One paper, one node.** A DOI and a PubMed ID in the same reference are the same paper. For papers
+  cited by DOI in one record and by PubMed ID in another, the committed table
+  `vocab/pubmed-doi.tsv` (PubMed ID to DOI, from NCBI) merges the two. The conversion never looks
+  anything up; `scripts/build_pubmed_doi_map.py <xml>` refreshes the table by hand and only looks up
+  PubMed IDs it does not have yet.
+* **Clean-up.** HTML entities and tags are removed, also inside a DOI (`10.1016/<i>j</i>.taap...`);
+  encoded links are decoded; DOIs broken by a line break or a space after a hyphen are joined; the
+  sentence punctuation, closing brackets, publisher page parts (`/full`, `/pdf`, `/metrics`),
+  preprint versions (`v1`) and words glued to the end (`...947701.NSCLCs`) are removed. A DOI that is
+  visibly cut off is dropped, not guessed. PubMed IDs come from `PMID:`, `PubMed:` and PubMed links;
+  the paper named after "Erratum in:" or "Comment in:" is not counted as cited.
+* **Citation text.** `dcterms:bibliographicCitation` carries the reference as written, when the
+  entry is one reference with real text around the identifier. When records word it differently,
+  the most common wording is kept.
+* **What is not covered yet.** References without a DOI or PubMed ID (reports, books, many older
+  papers) are only in the text block; matching them against Crossref or PubMed is left for later and
+  would be marked as derived (#64). The entries are not split into single references beyond the
+  ones that carry an identifier.
+
+On the 2026-12-14 export (full weekly flags, cache-only BERN2): 308,833 → 354,411 triples
+(+45,578), none removed. 7,865 publications (7,818 with a DOI, 871 with a PubMed ID, 824 with
+both, 47 with only a PubMed ID), 12,548 `dcterms:references` links from 154 AOPs, 314 KEs and 383
+KERs, 7,781 with a citation text. 456 of 604 AOPs reach at least one publication through their own
+section or their KEs and KERs. 31 candidates were dropped as cut off. A random sample of 70
+extracted identifiers checked against the source text was 70/70 correct; so were 30 drawn from
+the 221 (1.6 %) that needed clean-up. The one kind of wrong link seen is an entry that names a
+paper and its correction in one line, where both are linked. Example queries are in
+`docs/sparql-examples.md` (section 12).
 
 ## Entity Relationship Diagram
 
