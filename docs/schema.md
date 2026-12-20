@@ -25,7 +25,11 @@ Together these files provide a complete semantic web representation of AOP-Wiki 
 | `aop.events` | `https://identifiers.org/aop.events/` | Key Event identifiers (e.g., `aop.events:1`) |
 | `aop.relationships` | `https://identifiers.org/aop.relationships/` | KER identifiers (e.g., `aop.relationships:1`) |
 | `aop.stressor` | `https://identifiers.org/aop.stressor/` | Stressor identifiers |
-| `aopo` | `http://aopkb.org/aop_ontology#` | AOP Ontology terms (entity types, relationships) |
+| `aopo` | `http://aopkb.org/aop_ontology#` | AOP Ontology terms under their legacy names (entity types, relationships) |
+| `AOPO` | `http://purl.obolibrary.org/obo/AOPO_` | AOP Ontology terms under their numeric identifiers |
+
+`aopo` and `AOPO` are two namespaces that differ only in case. The data carries both, and the legacy one will
+be dropped: see [Migrating from `aopo:` to `AOPO:`](#migrating-from-aopo-to-aopo).
 
 ### Ontology Namespaces
 
@@ -606,9 +610,9 @@ AOPO was first published in, while the AOPO terms the values now use are OBO PUR
 
 | mode | the assertion layer | in the weekly build |
 |---|---|---|
-| `legacy` | the `aopo:` names only, as every release so far | **the default** |
-| `aopo` | the AOPO PURLs only; `http://aopkb.org/aop_ontology#` does not occur | off |
-| `both` | the AOPO assertion beside the legacy one, for the transition window | off, next |
+| `legacy` | the `aopo:` names only, as every release before 2026.12.10. The default of the command line | off |
+| `aopo` | the AOPO PURLs only; `http://aopkb.org/aop_ontology#` does not occur | off, after the window |
+| `both` | the AOPO assertion beside the legacy one, for the transition window | **on**, since 2026.12.10 |
 
 `--obo-iris` is the older spelling of `--vocabulary aopo`. The rewrite runs on the finished main file
 rather than in the writer, because the parser holds the `aopo:` names as dictionary keys that the
@@ -675,6 +679,206 @@ ones, 5,045 twin mirrors collapsed, 172 declaration lines for 59 AOPO terms, and
 The legacy layer is untouched to the triple: 48 predicates with 73,076 triples and 10 classes with
 18,592 `rdf:type` triples, exactly as in a `legacy` build. Such a file conforms against **both**
 `shapes/` and `shapes-obo/`.
+
+### Migrating from `aopo:` to `AOPO:`
+
+Every release from 2026.12.10 on says everything twice: once on the legacy names in
+`http://aopkb.org/aop_ontology#`, once on the AOP Ontology terms in
+`http://purl.obolibrary.org/obo/AOPO_`. A later release will drop the legacy names. **That release has not
+been chosen.** The date and the work that comes first are tracked in
+[#174](https://github.com/marvinm2/AOPWikiRDF/issues/174), and the release notes and this section will
+name the release once it is fixed. Queries on the legacy names work until then, and then return nothing.
+
+What changes is limited to the `aopo:` predicates and classes. Entity IRIs (`aop:12`, `aop.events:888`)
+and the predicates from other vocabularies (`dc:title`, `nci:C25688`, `pato:0000047`, ...) stay.
+
+To port a query, replace each `aopo:` name by its term in the [table](#old-and-new-terms) below and check
+the [values](#trap-2-some-values-are-individuals-not-strings) it compares with. Before:
+
+```sparql
+# Key events of AOP 12, on the legacy name
+PREFIX aopo: <http://aopkb.org/aop_ontology#>
+SELECT ?ke WHERE { <https://identifiers.org/aop/12> aopo:has_key_event ?ke }
+```
+
+After:
+
+```sparql
+# Key events of AOP 12, on the AOPO term
+PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
+SELECT ?ke WHERE { <https://identifiers.org/aop/12> AOPO:0100031 ?ke }  # has key event
+```
+
+Both return the same 8 key events in release 2026.12.19.
+
+#### Trap 1: `aopo:` and `AOPO:` differ only in case
+
+SPARQL prefixes are case-sensitive, so these are two namespaces that look alike:
+
+| Prefix | Namespace | Local names |
+|---|---|---|
+| `aopo:` | `http://aopkb.org/aop_ontology#` | readable: `aopo:has_key_event`, `aopo:KeyEvent` |
+| `AOPO:` | `http://purl.obolibrary.org/obo/AOPO_` | seven digits: `AOPO:0100031`, `AOPO:0000105` |
+
+Mixing them up is not an error. `aopo:0100031` is a valid IRI that occurs nowhere in the data, so the query
+returns 0 rows, and so does `AOPO:has_key_event`. Digits go with capitals, words with lower case. The
+query examples ask [one question both ways](sparql-examples.md#12-the-same-question-on-aopo-and-on-aopo).
+
+The [Bioregistry](https://bioregistry.io/aopo) record `aopo` still has the legacy namespace and a pattern
+that allows letters only, so the numeric AOPO ids are not registered there
+([bioregistry#2268](https://github.com/biopragmatics/bioregistry/issues/2268)). Bioregistry matches prefixes
+without regard to case, so a tool that takes its prefixes from there can read `AOPO:` as `aopo:`. Declare
+both prefixes in the query yourself.
+
+#### Trap 2: some values are individuals, not strings
+
+The categorical AOP-Wiki values ("High", "Adult", "WPHA/WNT Endorsed") are AOPO individuals on the AOPO
+terms. Comparing them with a string returns 0 rows. Match one by its IRI, or by the AOP-Wiki wording in
+`skos:altLabel`. The `rdfs:label` is AOPO's own name and is often different ("high evidence level" for
+"High").
+
+```sparql
+# KER assessments with high evidence. By IRI:
+PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
+SELECT (COUNT(*) AS ?n) WHERE { ?a a AOPO:0000245 ; AOPO:0100027 AOPO:0300012 }
+```
+
+```sparql
+# The same, by the AOP-Wiki wording:
+PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT (COUNT(*) AS ?n) WHERE { ?a a AOPO:0000245 ; AOPO:0100027/skos:altLabel "High" }
+```
+
+Both count 1,325 in release 2026.12.19; `AOPO:0100027 "High"` counts 0. `High` is the wording of two
+individuals, one for evidence (`AOPO:0300012`) and one for quantitative understanding (`AOPO:0300026`), so
+keep the predicate in the pattern.
+
+Where the string went depends on the field:
+
+| Field | String | AOPO individual |
+|---|---|---|
+| KER evidence, quantitative understanding, adjacency | gone, also from the `aopo:` names | `AOPO:0100027`, `AOPO:0100071`, `AOPO:0100070` on the KER assessment |
+| Biological action | `aopo:hasAction`, goes with the legacy names | `AOPO:0100064` on the biological event |
+| OECD status | stays on `nci:C25688` | `AOPO:0100058` on the AOP |
+| Level of biological organisation | stays on `nci:C25664` | `AOPO:0100065` on the KE |
+| Sex | stays on `pato:0000047` | `AOPO:0100076` on the applicability statement |
+| Life stage | stays, on `AOPO:0200048` instead of `aopo:LifeStageContext` | `AOPO:0100077` on the applicability statement |
+
+Sex and life stage individuals are one step further away, because AOPO puts them on the applicability
+statement that also carries the rating. Not every life stage has an individual (see
+[Free-text fields](#free-text-fields-mapped-once-not-duplicated)); the strings on `AOPO:0200048` are complete.
+
+```sparql
+# Key events that apply to adults
+PREFIX AOPO: <http://purl.obolibrary.org/obo/AOPO_>
+SELECT DISTINCT ?ke WHERE {
+  ?ke a AOPO:0000105 ; AOPO:0100068 ?statement .   # key event; has applicability
+  ?statement AOPO:0100077 AOPO:0300050 .           # applies to life stage: adult
+}
+```
+
+This finds 79 key events in release 2026.12.19. The legacy string, `aopo:LifeStageContext "Adult"` on a key event, finds 62, because AOP-Wiki
+also writes the stage as "Adults".
+
+One legacy predicate held two fields: `aopo:has_evidence` is the evidence level on an assessment and the
+free-text weight-of-evidence summary on an AOP. The summary is on `AOPO:0200033`, not on `AOPO:0100027`.
+
+#### Old and new terms
+
+`OrganContext` and `CellTypeContext` are listed twice, because they were used both as a class and as a
+predicate. The table is generated from `vocab/aopo-terms.tsv`.
+
+<!-- BEGIN legacy-to-AOPO table: generated by scripts/generate_aopo_mapping.py, do not edit -->
+
+58 legacy terms: 10 classes and 48 predicates.
+
+| Legacy term | Used as | AOPO term | AOPO label | Value on the AOPO term | Note |
+|---|---|---|---|---|---|
+| `aopo:AdverseOutcomePathway` | class | `AOPO:0000062` | adverse outcome pathway |  |  |
+| `aopo:ApplicabilityStatement` | class | `AOPO:0000231` | applicability statement |  |  |
+| `aopo:BiologicalEvent` | class | `AOPO:0000106` | key event component |  | same AOPO term as `aopo:KeyEventComponent` |
+| `aopo:CellTypeContext` | class | `AOPO:0000243` | cell term |  |  |
+| `aopo:KeyEvent` | class | `AOPO:0000105` | key event |  |  |
+| `aopo:KeyEventComponent` | class | `AOPO:0000106` | key event component |  |  |
+| `aopo:KeyEventRelationship` | class | `AOPO:0000107` | key event relationship |  |  |
+| `aopo:KeyEventRelationshipAssessment` | class | `AOPO:0000245` | key event relationship assessment |  |  |
+| `aopo:OrganContext` | class | `AOPO:0000244` | organ term |  |  |
+| `aopo:StressorAssociation` | class | `AOPO:0000232` | stressor association |  |  |
+| `aopo:AopContext` | predicate | `AOPO:0200035` | applicability description | literal | same AOPO term as `aopo:applicability_description` |
+| `aopo:applicability_description` | predicate | `AOPO:0200035` | applicability description | literal |  |
+| `aopo:applies_to_life_stage` | predicate | `AOPO:0100077` | applies to life stage | individual: life stage |  |
+| `aopo:applies_to_sex` | predicate | `AOPO:0100076` | applies to sex | individual: sex |  |
+| `aopo:applies_to_taxon` | predicate | `AOPO:0100075` | applies to taxon | IRI |  |
+| `aopo:assesses_key_event_relationship` | predicate | `AOPO:0100078` | assesses key event relationship | IRI |  |
+| `aopo:associates_stressor` | predicate | `AOPO:0100079` | associates stressor | IRI |  |
+| `aopo:CellTypeContext` | predicate | `AOPO:0100066` | has cell term | IRI | same AOPO term as `aopo:has_cell_term` |
+| `aopo:coach` | predicate | `AOPO:0200041` | coach | literal |  |
+| `aopo:development_strategy` | predicate | `AOPO:0200037` | development strategy | literal |  |
+| `aopo:exposure_characterization` | predicate | `AOPO:0200016` | exposure characterization | literal |  |
+| `aopo:handbook_version` | predicate | `AOPO:0200043` | handbook version | literal |  |
+| `aopo:has_action` | predicate | `AOPO:0100064` | has action | individual: biological action |  |
+| `aopo:has_adjacency` | predicate | `AOPO:0100070` | has adjacency | individual: adjacency |  |
+| `aopo:has_adverse_outcome` | predicate | `AOPO:0100007` | has adverse outcome | IRI |  |
+| `aopo:has_applicability` | predicate | `AOPO:0100068` | has applicability | IRI |  |
+| `aopo:has_biological_event` | predicate | `AOPO:0100061` | has biological event | IRI |  |
+| `aopo:has_biological_organization_level` | predicate | `AOPO:0100065` | has biological organization level | individual: biological organization level |  |
+| `aopo:has_cell_term` | predicate | `AOPO:0100066` | has cell term | IRI |  |
+| `aopo:has_chemical_entity` | predicate | `AOPO:0100021` | has chemical entity | IRI |  |
+| `aopo:has_downstream_key_event` | predicate | `AOPO:0000026` | has downstream key event | IRI |  |
+| `aopo:has_evidence` | predicate | `AOPO:0100027` | has evidence | individual: evidence level | the free text on an AOP is on `AOPO:0200033` (weight of evidence summary) |
+| `aopo:has_key_event` | predicate | `AOPO:0100031` | has key event | IRI |  |
+| `aopo:has_key_event_relationship` | predicate | `AOPO:0100032` | has key event relationship | IRI |  |
+| `aopo:has_key_event_relationship_assessment` | predicate | `AOPO:0100069` | has key event relationship assessment | IRI |  |
+| `aopo:has_molecular_initiating_event` | predicate | `AOPO:0100036` | has molecular initiating event | IRI |  |
+| `aopo:has_object` | predicate | `AOPO:0100063` | has object | IRI |  |
+| `aopo:has_oecd_status` | predicate | `AOPO:0100058` | has OECD status | individual: OECD status |  |
+| `aopo:has_organ_term` | predicate | `AOPO:0100067` | has organ term | IRI |  |
+| `aopo:has_process` | predicate | `AOPO:0100062` | has process | IRI |  |
+| `aopo:has_quantitative_understanding_level` | predicate | `AOPO:0100071` | has quantitative understanding level | individual: quantitative understanding level |  |
+| `aopo:has_stressor_association` | predicate | `AOPO:0100074` | has stressor association | IRI |  |
+| `aopo:has_upstream_key_event` | predicate | `AOPO:0000048` | has upstream key event | IRI |  |
+| `aopo:has_wiki_license` | predicate | `AOPO:0100059` | has wiki license | individual: wiki license |  |
+| `aopo:hasAction` | predicate | `AOPO:0100064` | has action | individual: biological action | same AOPO term as `aopo:has_action`; the legacy name carries the AOP-Wiki string |
+| `aopo:hasBiologicalEvent` | predicate | `AOPO:0100061` | has biological event | IRI | same AOPO term as `aopo:has_biological_event` |
+| `aopo:hasObject` | predicate | `AOPO:0100063` | has object | IRI | same AOPO term as `aopo:has_object` |
+| `aopo:hasProcess` | predicate | `AOPO:0100062` | has process | IRI | same AOPO term as `aopo:has_process` |
+| `aopo:LifeStageContext` | predicate | `AOPO:0200048` | life stage description | literal | the coded value is on `AOPO:0100077` (applies to life stage); not in `aopo.owl` yet |
+| `aopo:oecd_project` | predicate | `AOPO:0200042` | OECD project | literal |  |
+| `aopo:OrganContext` | predicate | `AOPO:0100067` | has organ term | IRI | same AOPO term as `aopo:has_organ_term` |
+| `aopo:point_of_contact` | predicate | `AOPO:0200039` | point of contact | literal |  |
+| `aopo:quantitative_considerations` | predicate | `AOPO:0200034` | quantitative considerations | literal |  |
+| `aopo:quantitative_understanding_description` | predicate | `AOPO:0200047` | quantitative understanding description | literal | not in `aopo.owl` yet |
+| `aopo:references` | predicate | `AOPO:0200008` | references | literal |  |
+| `aopo:user_term` | predicate | `AOPO:0200015` | user term | literal |  |
+| `aopo:weight_of_evidence_summary` | predicate | `AOPO:0200033` | weight of evidence summary | literal |  |
+| `aopo:weight_of_evidence_value` | predicate | `AOPO:0200025` | weight of evidence value | literal |  |
+
+<!-- END legacy-to-AOPO table -->
+
+#### The mapping as a file
+
+The same mapping is in the repository in two forms, generated together with the table
+(`scripts/generate_aopo_mapping.py`):
+
+* [`vocab/aopo-legacy.sssom.tsv`](../vocab/aopo-legacy.sssom.tsv), in
+  [SSSOM](https://mapping-commons.github.io/sssom/) format, with the role of each term in `subject_type` and
+  `object_type`;
+* [`vocab/aopo-legacy.ttl`](../vocab/aopo-legacy.ttl), the pairs as `skos:exactMatch` triples. Loaded beside
+  the data in your own triple store, it lets a query keep the old name and look up the new one. The public
+  endpoint does not hold this file.
+
+```sparql
+# Needs vocab/aopo-legacy.ttl in the store
+PREFIX aopo: <http://aopkb.org/aop_ontology#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?ke WHERE {
+  aopo:has_key_event skos:exactMatch ?hasKeyEvent .
+  <https://identifiers.org/aop/12> ?hasKeyEvent ?ke .
+}
+```
+
+The join replaces names only. Values that became individuals still need the change described under trap 2.
 
 ## Entity Relationship Diagram
 

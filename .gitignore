@@ -50,6 +50,9 @@ data/*.ttl
 !data/AOPWikiRDF-Void.ttl
 !data/ServiceDescription.ttl
 
+# Exception: the legacy-to-AOPO mapping, generated from vocab/aopo-terms.tsv (#175)
+!vocab/aopo-legacy.ttl
+
 # Exception: pinned COMPAT flag-off golden TTLs + the committed XML snapshot
 # they were built from (COMPAT-01). Tracked source artifacts, not transient
 # output -- exempted from the data/*.ttl and aop-wiki-xml* rules above. The
