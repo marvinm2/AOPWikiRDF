@@ -173,6 +173,13 @@ def test_clean_chemical_targets():
     assert chem_result["listofkegg"] == ["kegg.drug:D00001"]
 
 
+def test_excluded_pair_reported_once():
+    chem_result = _chem_result()
+    chem_result["chedict"]["c2"]["cheminf:000407"].append("chebi:46961")  # BridgeDb repeats it
+    excluded = xt.clean_chemical_targets(chem_result, {"cas:7439-92-1": {"chebi:46961": "wrong"}})
+    assert excluded == [{"cas": "cas:7439-92-1", "target": "chebi:46961", "reason": "wrong"}]
+
+
 def test_tier_chemical_links_uses_inchikey_identity():
     chem_result = _chem_result()
     xt.clean_chemical_targets(chem_result, {})

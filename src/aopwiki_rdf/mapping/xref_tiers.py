@@ -348,7 +348,9 @@ def clean_chemical_targets(chem_result, exclusions):
             for target in che[key]:
                 target = _clean_target(target)
                 if target in drop:
-                    excluded.append({"cas": cas, "target": target, "reason": drop[target]})
+                    pair = {"cas": cas, "target": target, "reason": drop[target]}
+                    if pair not in excluded:  # BridgeDb can return a target twice
+                        excluded.append(pair)
                     continue
                 if target not in kept:
                     kept.append(target)
