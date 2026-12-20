@@ -360,7 +360,6 @@ def main():
         audit = json.load(f)
 
     main_audit = audit.get("AOPWikiRDF.ttl", {})
-    enriched_audit = audit.get("AOPWikiRDF-Enriched.ttl", {})
     # Flag-on fixture audit: the only input carrying the Phase-7 BERN2
     # provenance predicates (see property_audit.py extra_files / Pitfall 5).
     gene_fixture_audit = audit.get("gene-association-provenance-fixture.ttl", {})
@@ -443,26 +442,10 @@ def main():
     if content:
         write_shape_file(os.path.join(shapes_dir, "gene-association-shape.ttl"), content)
 
-    # 7. Enriched Cross-reference Shape (untyped subjects with owl:sameAs)
-    enriched_untyped = enriched_audit.get("_untyped_subjects")
-    if enriched_untyped:
-        props = generate_property_shapes(enriched_untyped["properties"], exclude_rdf_type=False)
-        content = f"""{COMMON_PREFIXES}
-@prefix shapes: <{SHAPES_NS}> .
-
-# SHACL Shape for Enriched Cross-References
-# Generated from property population audit
-# Instances: {enriched_untyped['instances']}
-# Note: These subjects have no rdf:type; targeted by owl:sameAs predicate
-
-shapes:EnrichedXrefShape
-    a sh:NodeShape ;
-    sh:targetSubjectsOf owl:sameAs ;
-    sh:name "Enriched Cross-Reference" ;
-{props}
-    .
-"""
-        write_shape_file(os.path.join(shapes_dir, "enriched-xref-shape.ttl"), content)
+    # 7. Enriched and gene cross-reference shapes are written by hand
+    # (shapes/enriched-xref-shape.ttl, shapes/gene-xref-shape.ttl): they check
+    # that no owl:sameAs is used and that the graded SKOS links point where they
+    # should (#168), which a population audit cannot express. Not regenerated.
 
     print("\nAll shape files generated successfully.")
 

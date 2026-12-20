@@ -1,6 +1,6 @@
 # SPARQL Example Queries for AOP-Wiki RDF
 
-This document provides curated SPARQL queries for querying the AOP-Wiki RDF dataset. These queries are designed to work against the current schema using `owl:sameAs` cross-references and numeric HGNC identifiers.
+This document provides curated SPARQL queries for querying the AOP-Wiki RDF dataset. These queries are designed to work against the current schema using SKOS cross-references (`skos:exactMatch|skos:closeMatch`, see `docs/schema.md`) and numeric HGNC identifiers.
 
 ## SPARQL Endpoint
 
@@ -69,7 +69,7 @@ SELECT DISTINCT ?aop ?aopTitle ?stressor ?chemName
 WHERE {
   ?chem a cheminf:000000 ;
         dc:title ?chemName ;
-        cheminf:000446 cas:80-05-7 .
+        cheminf:000446 "80-05-7" .
   ?stressor aopo:has_chemical_entity ?chem .
   ?aop a aopo:AdverseOutcomePathway ;
        nci:C54571 ?stressor ;
@@ -108,14 +108,14 @@ LIMIT 100
 
 ## 6. Find Chemicals with Cross-References to External Databases
 
-List chemicals that have `owl:sameAs` links to external identifiers (from `AOPWikiRDF-Enriched.ttl`).
+List chemicals that have cross-references to external identifiers (from `AOPWikiRDF-Enriched.ttl`).
 
 ```sparql
 SELECT ?chemical ?chemName (GROUP_CONCAT(DISTINCT ?xref; separator=", ") AS ?crossRefs)
 WHERE {
   ?chemical a cheminf:000000 ;
             dc:title ?chemName .
-  ?chemical owl:sameAs ?xref .
+  ?chemical skos:exactMatch|skos:closeMatch ?xref .
 }
 GROUP BY ?chemical ?chemName
 ORDER BY ?chemName
@@ -169,7 +169,7 @@ SELECT ?gene ?symbol ?xrefId ?xrefSource
 WHERE {
   ?gene a edam:data_2298 ;
         rdfs:label ?symbol ;
-        owl:sameAs ?xref .
+        skos:exactMatch|skos:closeMatch ?xref .
   ?xref dc:identifier ?xrefId ;
         dc:source ?xrefSource .
 }

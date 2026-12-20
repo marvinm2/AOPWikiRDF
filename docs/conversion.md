@@ -318,13 +318,13 @@ The main RDF file is built by writing Turtle triples directly as strings (not us
 
 ### AOPWikiRDF-Genes.ttl
 
-The genes file contains KE-to-gene and KER-to-gene mapping triples (using `edam:data_1025`), followed by gene identifier triples with `owl:sameAs` cross-references to Entrez, Ensembl, and UniProt.
+The genes file contains KE-to-gene and KER-to-gene mapping triples (using `edam:data_1025`), followed by gene identifier triples with SKOS cross-references: `skos:exactMatch` to Entrez and Ensembl, `skos:closeMatch` to the gene's reviewed UniProt entries (see `docs/schema.md`, Cross-references).
 
 When BERN2 enrichment is active (see *BERN2 NER+EL Gene Enrichment* above), each KE/KER block additionally carries `:geneDetectedByRegex` and `:geneDetectedByNER` provenance predicates; `edam:data_1025` remains the union of both methods.
 
 ### AOPWikiRDF-Enriched.ttl
 
-The enriched file contains only `owl:sameAs` cross-reference triples linking chemicals and biological objects to external database identifiers. It does not duplicate entity type declarations or base properties.
+The enriched file contains only SKOS cross-reference triples (`skos:exactMatch` / `skos:closeMatch`) linking chemicals and Protein Ontology terms to external database identifiers. It does not duplicate entity type declarations or base properties.
 
 ### AOPWikiRDF-Void.ttl
 

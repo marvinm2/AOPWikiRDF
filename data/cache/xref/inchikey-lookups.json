@@ -1,0 +1,6598 @@
+{
+ "unichem": {
+  "AMHNZOICSMBGDH-UHFFFAOYSA-L": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:52498",
+    "chembl.compound:CHEMBL1411246",
+    "pubchem.compound:101815861",
+    "pubchem.compound:3032296",
+    "pubchem.compound:5284484"
+   ]
+  },
+  "ANMATWQYLIFGOK-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:31689",
+    "chembl.compound:CHEMBL2107455",
+    "drugbank:DB12233",
+    "hmdb:HMDB0253390",
+    "pubchem.compound:124246"
+   ]
+  },
+  "AOJJSUZBOXZQNB-TZSSRYMLSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28748",
+    "chembl.compound:CHEMBL53463",
+    "drugbank:DB00997",
+    "hmdb:HMDB0015132",
+    "lipidmaps:LMPK13050001",
+    "pubchem.compound:31703"
+   ]
+  },
+  "APIXJSLKIYYUKG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34795",
+    "chebi:43253",
+    "chembl.compound:CHEMBL275084",
+    "drugbank:DB07954",
+    "hmdb:HMDB0245912",
+    "pubchem.compound:3758"
+   ]
+  },
+  "ARSRBNBHOADGJU-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:254496",
+    "chembl.compound:CHEMBL329673",
+    "hmdb:HMDB0062429",
+    "pubchem.compound:6001"
+   ]
+  },
+  "ASLWPAWFJZFCKF-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:143729",
+    "chembl.compound:CHEMBL3182032",
+    "hmdb:HMDB0244565",
+    "pubchem.compound:26177"
+   ]
+  },
+  "ASWVTGNCAZCNNR-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:102265",
+    "chembl.compound:CHEMBL446",
+    "drugbank:DB01582",
+    "hmdb:HMDB0015522",
+    "pubchem.compound:5327"
+   ]
+  },
+  "AUZONCFQVSMFAP-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:4659",
+    "chembl.compound:CHEMBL964",
+    "drugbank:DB00822",
+    "hmdb:HMDB0014960",
+    "pubchem.compound:3117"
+   ]
+  },
+  "BABMCXWQNSQAOC-UHFFFAOYSA-M": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28216",
+    "pubchem.compound:409301",
+    "pubchem.compound:8253"
+   ]
+  },
+  "BBEAQIROQSPTKN-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:39106",
+    "chembl.compound:CHEMBL279564",
+    "hmdb:HMDB0042002",
+    "pubchem.compound:31423"
+   ]
+  },
+  "BBFQZRXNYIEMAW-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:2825",
+    "chembl.compound:CHEMBL93353",
+    "hmdb:HMDB0248598",
+    "pubchem.compound:2236"
+   ]
+  },
+  "BCEHBSKCWLPMDN-MGPLVRAMSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL638",
+    "drugbank:DB00582",
+    "hmdb:HMDB0014720",
+    "pubchem.compound:71616"
+   ]
+  },
+  "BCQZXOMGPXTTIC-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:5615",
+    "chembl.compound:CHEMBL931",
+    "drugbank:DB01159",
+    "hmdb:HMDB0015290",
+    "pubchem.compound:3562"
+   ]
+  },
+  "BDOSMKKIYDKNTQ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:22977",
+    "chebi:37249",
+    "drugbank:DB14085",
+    "pubchem.compound:175671743",
+    "pubchem.compound:175671753",
+    "pubchem.compound:175671764",
+    "pubchem.compound:23973"
+   ]
+  },
+  "BFYIZQONLCFLEV-DAELLWKTSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:4953",
+    "chembl.compound:CHEMBL1200374",
+    "drugbank:DB00990",
+    "hmdb:HMDB0015125",
+    "pubchem.compound:60198"
+   ]
+  },
+  "BJQHLKABXJIVAM-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:17747",
+    "chembl.compound:CHEMBL1242017",
+    "hmdb:HMDB0249243",
+    "pubchem.compound:8343"
+   ]
+  },
+  "BMTAFVWTTFSTOG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34594",
+    "chembl.compound:CHEMBL1873329",
+    "hmdb:HMDB0249477",
+    "pubchem.compound:16181"
+   ]
+  },
+  "BPEGJWRSRHCHSN-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:72564",
+    "chembl.compound:CHEMBL810",
+    "drugbank:DB00853",
+    "hmdb:HMDB0014991",
+    "pubchem.compound:5394"
+   ]
+  },
+  "BPQMGSKTAYIVFO-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:66903",
+    "chembl.compound:CHEMBL473417",
+    "drugbank:DB08828",
+    "hmdb:HMDB0259838",
+    "pubchem.compound:24776445"
+   ]
+  },
+  "BQCADISMDOOEFD-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:30512",
+    "chebi:9141",
+    "drugbank:DB12965",
+    "pubchem.compound:175671700",
+    "pubchem.compound:175671710",
+    "pubchem.compound:175671721",
+    "pubchem.compound:175671732",
+    "pubchem.compound:175671742",
+    "pubchem.compound:23954"
+   ]
+  },
+  "BQENDLAVTKRQMS-SBBGFIFASA-L": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:31351",
+    "chembl.compound:CHEMBL1697717",
+    "pubchem.compound:146673037",
+    "pubchem.compound:636402"
+   ]
+  },
+  "BSYNRYMUTXBXSQ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:15365",
+    "chembl.compound:CHEMBL25",
+    "drugbank:DB00945",
+    "hmdb:HMDB0001879",
+    "pubchem.compound:2244"
+   ]
+  },
+  "BWHLPLXXIDYSNW-RFVHGSKJSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL1400884",
+    "pubchem.compound:6604122"
+   ]
+  },
+  "BXNMTOQRYBFHNZ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:36706",
+    "chembl.compound:CHEMBL383322",
+    "drugbank:DB06530",
+    "hmdb:HMDB0257161",
+    "pubchem.compound:159603"
+   ]
+  },
+  "BYBLEWFAAKGYCD-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:82892",
+    "chembl.compound:CHEMBL91",
+    "drugbank:DB01110",
+    "hmdb:HMDB0015242",
+    "pubchem.compound:4189"
+   ]
+  },
+  "BZQKBFHEWDPQHD-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL219257",
+    "pubchem.compound:10985889"
+   ]
+  },
+  "CBENFWSGALASAD-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:25812",
+    "chembl.compound:CHEMBL2447938",
+    "drugbank:DB12510",
+    "pubchem.compound:24823"
+   ]
+  },
+  "CGIGDMFJXJATDK-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:49662",
+    "chembl.compound:CHEMBL6",
+    "drugbank:DB00328",
+    "hmdb:HMDB0014473",
+    "pubchem.compound:3715"
+   ]
+  },
+  "CHNUNORXWHYHNE-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:81786",
+    "chembl.compound:CHEMBL1080648",
+    "pubchem.compound:29732"
+   ]
+  },
+  "CIHOLLKRGTVIJN-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:64090",
+    "chembl.compound:CHEMBL348399",
+    "hmdb:HMDB0258844",
+    "pubchem.compound:6410"
+   ]
+  },
+  "CJOFXWAVKWHTFT-XSFVSMFZSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:5138",
+    "chembl.compound:CHEMBL814",
+    "drugbank:DB00176",
+    "pubchem.compound:5324346"
+   ]
+  },
+  "CKAPSXZOOQJIBF-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:5692",
+    "chembl.compound:CHEMBL228514",
+    "hmdb:HMDB0032566",
+    "pubchem.compound:8370"
+   ]
+  },
+  "CLOMYZFHNHFSIQ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:76200",
+    "chembl.compound:CHEMBL1332971",
+    "drugbank:DB09218",
+    "hmdb:HMDB0250352",
+    "pubchem.compound:28718"
+   ]
+  },
+  "CLPFFLWZZBQMAO-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:94355",
+    "chembl.compound:CHEMBL9298",
+    "drugbank:DB16832",
+    "hmdb:HMDB0252157",
+    "pubchem.compound:59693"
+   ]
+  },
+  "CMWTZPSULFXXJA-VIFPVBQESA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:7476",
+    "chembl.compound:CHEMBL154",
+    "drugbank:DB00788",
+    "hmdb:HMDB0001923",
+    "pubchem.compound:156391"
+   ]
+  },
+  "CNKHSLKYRMDDNQ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:38451",
+    "chembl.compound:CHEMBL226969",
+    "hmdb:HMDB0253040",
+    "pubchem.compound:114994"
+   ]
+  },
+  "CQOQDQWUFQDJMK-SSTWWWIQSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28955",
+    "chembl.compound:CHEMBL299613",
+    "drugbank:DB02342",
+    "hmdb:HMDB0000405",
+    "lipidmaps:LMST02010035",
+    "pubchem.compound:66414"
+   ]
+  },
+  "CSCPPACGZOOCGX-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:15347",
+    "chembl.compound:CHEMBL14253",
+    "hmdb:HMDB0001659",
+    "lipidmaps:LMFA12000057",
+    "pubchem.compound:180"
+   ]
+  },
+  "CWRYPZZKDGJXCA-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:22154",
+    "chembl.compound:CHEMBL1797271",
+    "hmdb:HMDB0247899",
+    "pubchem.compound:6734"
+   ]
+  },
+  "CZGCEKJOLUNIFY-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34399",
+    "chembl.compound:CHEMBL56970",
+    "hmdb:HMDB0246397",
+    "pubchem.compound:7474"
+   ]
+  },
+  "DBGVGMSCBYYSLD-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:27086",
+    "drugbank:DB08601",
+    "pubchem.compound:5948"
+   ]
+  },
+  "DCSUBABJRXZOMT-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:95129",
+    "chembl.compound:CHEMBL1729",
+    "pubchem.compound:2769"
+   ]
+  },
+  "DDBREPKUVSBGFI-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:8069",
+    "chembl.compound:CHEMBL40",
+    "drugbank:DB01174",
+    "hmdb:HMDB0015305",
+    "pubchem.compound:4763"
+   ]
+  },
+  "DEDOPGXGGQYYMW-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:6964",
+    "chembl.compound:CHEMBL1865916",
+    "pubchem.compound:16653"
+   ]
+  },
+  "DEIGXXQKDWULML-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:134063",
+    "chembl.compound:CHEMBL375298",
+    "pubchem.compound:18529"
+   ]
+  },
+  "DEKWZWCFHUABHE-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:80741",
+    "chembl.compound:CHEMBL1272169",
+    "hmdb:HMDB0250485",
+    "pubchem.compound:54682651"
+   ]
+  },
+  "DENRZWYUOJLTMF-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34699",
+    "chembl.compound:CHEMBL163100",
+    "hmdb:HMDB0251240",
+    "pubchem.compound:6163"
+   ]
+  },
+  "DFBKLUNHFCTMDC-PICURKEMSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34696",
+    "chembl.compound:CHEMBL1873703",
+    "drugbank:DB20781",
+    "pubchem.compound:969491"
+   ]
+  },
+  "DFCAFRGABIXSDS-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:81955",
+    "chembl.compound:CHEMBL1889969",
+    "hmdb:HMDB0250636",
+    "pubchem.compound:14337"
+   ]
+  },
+  "DFEYYRMXOJXZRJ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:9130",
+    "chembl.compound:CHEMBL1200694",
+    "drugbank:DB01236",
+    "hmdb:HMDB0015366",
+    "pubchem.compound:5206"
+   ]
+  },
+  "DKYWVDODHFEZIM-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:6128",
+    "chembl.compound:CHEMBL571",
+    "drugbank:DB01009",
+    "hmdb:HMDB0015144",
+    "pubchem.compound:3825"
+   ]
+  },
+  "DLFVBJFMPXGRIB-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:27856",
+    "chebi:49028",
+    "chembl.compound:CHEMBL16081",
+    "drugbank:DB02736",
+    "hmdb:HMDB0031645",
+    "pubchem.compound:178"
+   ]
+  },
+  "DNTSIBUQMRRYIU-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:79993",
+    "chembl.compound:CHEMBL375270",
+    "drugbank:DB07863",
+    "hmdb:HMDB0252995",
+    "pubchem.compound:644213"
+   ]
+  },
+  "DOIRQSBPFJWKBE-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34687",
+    "chembl.compound:CHEMBL272485",
+    "drugbank:DB13716",
+    "hmdb:HMDB0033244",
+    "pubchem.compound:3026"
+   ]
+  },
+  "DOUYETYNHWVLEO-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:36704",
+    "chembl.compound:CHEMBL1282",
+    "drugbank:DB00724",
+    "hmdb:HMDB0014862",
+    "pubchem.compound:57469"
+   ]
+  },
+  "DQLATGHUWYMOKM-UHFFFAOYSA-L": {
+   "fetched": "2026-12-10",
+   "value": [
+    "hmdb:HMDB0014656",
+    "pubchem.compound:173091877",
+    "pubchem.compound:24191118",
+    "pubchem.compound:2767",
+    "pubchem.compound:86820626"
+   ]
+  },
+  "DTFARBHXORYQBF-HBGVWJBISA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL267630",
+    "pubchem.compound:243725"
+   ]
+  },
+  "DUBNHZYBDBBJHD-UHFFFAOYSA-L": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:79736",
+    "chembl.compound:CHEMBL1519327",
+    "pubchem.compound:3485262",
+    "pubchem.compound:8722"
+   ]
+  },
+  "DWAFYCQODLXJNR-BNTLRKBRSA-L": {
+   "fetched": "2026-12-10",
+   "value": [
+    "hmdb:HMDB0014667",
+    "pubchem.compound:11947679",
+    "pubchem.compound:43805"
+   ]
+  },
+  "DWFZBUWUXWZWKD-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:38626",
+    "chembl.compound:CHEMBL225963",
+    "hmdb:HMDB0256960",
+    "pubchem.compound:91754"
+   ]
+  },
+  "DXBHBZVCASKNBY-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:51348",
+    "chembl.compound:CHEMBL1873684",
+    "hmdb:HMDB0248969",
+    "pubchem.compound:5954"
+   ]
+  },
+  "DYKFCLLONBREIL-KVUCHLLUSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:50694",
+    "chebi:77906",
+    "chembl.compound:CHEMBL1434",
+    "drugbank:DB01017",
+    "hmdb:HMDB0015152",
+    "lipidmaps:LMPK07000002"
+   ]
+  },
+  "FAEKWTJYAYMJKF-QHCPKHFHSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:8805",
+    "chembl.compound:CHEMBL1272",
+    "drugbank:DB00912",
+    "hmdb:HMDB0015048",
+    "pubchem.compound:65981"
+   ]
+  },
+  "FBOZXECLQNJBKD-ZDUSSCGKSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:44185",
+    "chembl.compound:CHEMBL34259",
+    "drugbank:DB00563",
+    "hmdb:HMDB0014703",
+    "pubchem.compound:126941"
+   ]
+  },
+  "FERIUCNNQQJTOY-UHFFFAOYSA-M": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:17968",
+    "pubchem.compound:104775"
+   ]
+  },
+  "FFGPTBGBLSHEPO-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:3387",
+    "chembl.compound:CHEMBL108",
+    "drugbank:DB00564",
+    "hmdb:HMDB0014704",
+    "pubchem.compound:2554"
+   ]
+  },
+  "FIHJKUPKCHIPAT-NKHDUEHSSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:94751",
+    "chembl.compound:CHEMBL353548",
+    "pubchem.compound:65664"
+   ]
+  },
+  "FJLBFSROUSIWMA-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:44241",
+    "chembl.compound:CHEMBL934",
+    "drugbank:DB01011",
+    "hmdb:HMDB0015146",
+    "pubchem.compound:4174"
+   ]
+  },
+  "FMMWHPNWAFZXNH-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:29865",
+    "chembl.compound:CHEMBL31184",
+    "hmdb:HMDB0062469",
+    "pubchem.compound:2336"
+   ]
+  },
+  "FOORCIAZMIWALX-JJIBRWJFSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL515916",
+    "pubchem.compound:6878030"
+   ]
+  },
+  "FOXFZRUHNHCZPX-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34846",
+    "chembl.compound:CHEMBL1902519",
+    "hmdb:HMDB0254685",
+    "pubchem.compound:30479"
+   ]
+  },
+  "FPIPGXGPPPQFEQ-OVSJKPMPSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:17336",
+    "chembl.compound:CHEMBL986",
+    "drugbank:DB00162",
+    "hmdb:HMDB0000305",
+    "lipidmaps:LMPR01090001",
+    "pubchem.compound:445354"
+   ]
+  },
+  "FQKUGOMFVDPBIZ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:81922",
+    "chembl.compound:CHEMBL1900522",
+    "hmdb:HMDB0039815",
+    "pubchem.compound:73675"
+   ]
+  },
+  "FRCCEHPWNOQAEU-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34785",
+    "chembl.compound:CHEMBL194400",
+    "hmdb:HMDB0253094",
+    "pubchem.compound:3589"
+   ]
+  },
+  "FSCWZHGZWWDELK-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:83732",
+    "chembl.compound:CHEMBL513221",
+    "hmdb:HMDB0259811",
+    "pubchem.compound:39676"
+   ]
+  },
+  "FTOVXSOBNPWTSH-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34565",
+    "chembl.compound:CHEMBL1337502",
+    "hmdb:HMDB0249002",
+    "pubchem.compound:9153"
+   ]
+  },
+  "FUSGACRLAFQQRL-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:23995",
+    "chembl.compound:CHEMBL167667",
+    "hmdb:HMDB0243873",
+    "pubchem.compound:12967"
+   ]
+  },
+  "FYQGBXGJFWXIPP-OJROSNHMSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:32110",
+    "chembl.compound:CHEMBL3184228",
+    "pubchem.compound:5282198"
+   ]
+  },
+  "FZRBKIRIBLNOAM-WHVZTFIZSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:39243",
+    "chembl.compound:CHEMBL38226",
+    "pubchem.compound:6434236"
+   ]
+  },
+  "GCKMFJBGXUYNAG-HLXURNFRSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:27436",
+    "chembl.compound:CHEMBL1395",
+    "drugbank:DB06710",
+    "hmdb:HMDB0015655",
+    "lipidmaps:LMST02020029",
+    "pubchem.compound:6010"
+   ]
+  },
+  "GCTFWCDSFPMHHS-UHFFFAOYSA-M": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:79734",
+    "pubchem.compound:15096",
+    "pubchem.compound:9927325"
+   ]
+  },
+  "GFZBJFWXHCSNPX-HBPAQXCTSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL2355712",
+    "pubchem.compound:60196290"
+   ]
+  },
+  "GHMLBKRAJCXXBS-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:27810",
+    "chembl.compound:CHEMBL24147",
+    "drugbank:DB11085",
+    "hmdb:HMDB0032037",
+    "pubchem.compound:5054"
+   ]
+  },
+  "GHOSNRCGJFBJIB-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:3348",
+    "chembl.compound:CHEMBL1014",
+    "drugbank:DB00796",
+    "hmdb:HMDB0249581",
+    "pubchem.compound:2540"
+   ]
+  },
+  "GOHBXWHNJHENRX-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:82342",
+    "chembl.compound:CHEMBL1797269",
+    "pubchem.compound:19427"
+   ]
+  },
+  "GRXKLBBBQUKJJZ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:9195",
+    "chembl.compound:CHEMBL15910",
+    "hmdb:HMDB0249500",
+    "pubchem.compound:7305"
+   ]
+  },
+  "GUGOEEXESWIERI-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:9453",
+    "chembl.compound:CHEMBL17157",
+    "drugbank:DB00342",
+    "hmdb:HMDB0014486",
+    "pubchem.compound:5405"
+   ]
+  },
+  "GVEPBJHOBDJJJI-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:33083",
+    "chembl.compound:CHEMBL355014",
+    "hmdb:HMDB0252354",
+    "pubchem.compound:9154"
+   ]
+  },
+  "GXPHKUHSUJUWKP-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:9753",
+    "chembl.compound:CHEMBL408",
+    "drugbank:DB00197",
+    "hmdb:HMDB0259292",
+    "pubchem.compound:5591"
+   ]
+  },
+  "GYFAGKUZYNFMBN-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34568",
+    "chembl.compound:CHEMBL1880376",
+    "hmdb:HMDB0249010",
+    "pubchem.compound:9117"
+   ]
+  },
+  "GZUITABIAKMVPG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:8772",
+    "chembl.compound:CHEMBL81",
+    "drugbank:DB00481",
+    "hmdb:HMDB0014624",
+    "pubchem.compound:5035"
+   ]
+  },
+  "HAWPXGHAZFHHAD-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28925",
+    "chembl.compound:CHEMBL427",
+    "drugbank:DB00888",
+    "hmdb:HMDB0015025",
+    "pubchem.compound:4033"
+   ]
+  },
+  "HAXBIWFMXWRORI-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34569",
+    "chembl.compound:CHEMBL1441574",
+    "hmdb:HMDB0249011",
+    "pubchem.compound:9158"
+   ]
+  },
+  "HCHKCACWOHOZIP-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:27363",
+    "chebi:30185",
+    "chembl.compound:CHEMBL1201279",
+    "drugbank:DB01593",
+    "pubchem.compound:23994"
+   ]
+  },
+  "HEDRZPFGACZZDS-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:35255",
+    "chembl.compound:CHEMBL44618",
+    "drugbank:DB11387",
+    "hmdb:HMDB0029596",
+    "pubchem.compound:6212"
+   ]
+  },
+  "HEFNNWSXXWATRW-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:5855",
+    "chembl.compound:CHEMBL521",
+    "drugbank:DB01050",
+    "hmdb:HMDB0001925",
+    "pubchem.compound:3672"
+   ]
+  },
+  "HEMJJKBWTPKOJG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:5296",
+    "chembl.compound:CHEMBL457",
+    "drugbank:DB01241",
+    "hmdb:HMDB0015371",
+    "pubchem.compound:3463"
+   ]
+  },
+  "HESCAJZNRMSMJG-KKQRBIROSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:31549",
+    "chembl.compound:CHEMBL329993",
+    "lipidmaps:LMPK04000040",
+    "pubchem.compound:448799"
+   ]
+  },
+  "HFACYLZERDEVSX-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:80495",
+    "chembl.compound:CHEMBL15901",
+    "hmdb:HMDB0041835",
+    "pubchem.compound:7111"
+   ]
+  },
+  "HGINCPLSRVDWNT-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:15368",
+    "chembl.compound:CHEMBL721",
+    "hmdb:HMDB0041822",
+    "pubchem.compound:7847"
+   ]
+  },
+  "HGUFODBRKLSHSI-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28119",
+    "chembl.compound:CHEMBL30327",
+    "hmdb:HMDB0258755",
+    "pubchem.compound:15625"
+   ]
+  },
+  "HJUFTIJOISQSKQ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:5009",
+    "chembl.compound:CHEMBL15780",
+    "hmdb:HMDB0252212",
+    "pubchem.compound:51605"
+   ]
+  },
+  "HKIOYBQGHSTUDB-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:82019",
+    "chembl.compound:CHEMBL1883819",
+    "hmdb:HMDB0031792",
+    "pubchem.compound:8607"
+   ]
+  },
+  "HKSZLNNOFSGOKW-HMWZOHBLSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "pubchem.compound:451705"
+   ]
+  },
+  "HOKKHZGPKSLGJE-GSVOUGTGSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:31882",
+    "chembl.compound:CHEMBL291278",
+    "hmdb:HMDB0002393",
+    "pubchem.compound:22880"
+   ]
+  },
+  "HPJKCIUCZWXJDR-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:6413",
+    "chembl.compound:CHEMBL1444",
+    "drugbank:DB01006",
+    "hmdb:HMDB0015141",
+    "pubchem.compound:3902"
+   ]
+  },
+  "HPNSNYBUADCFDR-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:38450",
+    "chembl.compound:CHEMBL227020",
+    "hmdb:HMDB0250201",
+    "pubchem.compound:10157484"
+   ]
+  },
+  "HRPVXLWXLXDGHG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28619",
+    "chembl.compound:CHEMBL348107",
+    "hmdb:HMDB0004296",
+    "pubchem.compound:6579"
+   ]
+  },
+  "HSUGRBWQSSZJOP-RTWAWAEBSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:101278",
+    "chembl.compound:CHEMBL23",
+    "drugbank:DB00343",
+    "hmdb:HMDB0014487",
+    "pubchem.compound:39186"
+   ]
+  },
+  "HTIQEAQVCYTUBX-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:2668",
+    "chembl.compound:CHEMBL1491",
+    "drugbank:DB00381",
+    "hmdb:HMDB0005018",
+    "pubchem.compound:2162"
+   ]
+  },
+  "HUPFGZXOMWLGNK-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:39669",
+    "chembl.compound:CHEMBL898",
+    "drugbank:DB00861",
+    "hmdb:HMDB0014999",
+    "pubchem.compound:3059"
+   ]
+  },
+  "HVYWMOMLDIMFJA-DPAQBDIFSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:16113",
+    "chembl.compound:CHEMBL112570",
+    "drugbank:DB04540",
+    "hmdb:HMDB0000067",
+    "lipidmaps:LMST01010001",
+    "pubchem.compound:5997"
+   ]
+  },
+  "HXGDTGSAIMULJN-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:33081",
+    "chembl.compound:CHEMBL2132328",
+    "hmdb:HMDB0247900",
+    "pubchem.compound:9161"
+   ]
+  },
+  "HYIMSNHJOBLJNT-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:7565",
+    "chembl.compound:CHEMBL193",
+    "drugbank:DB01115",
+    "hmdb:HMDB0015247",
+    "pubchem.compound:4485"
+   ]
+  },
+  "HYWYRSMBCFDLJT-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:44445",
+    "chembl.compound:CHEMBL56367",
+    "drugbank:DB04743",
+    "hmdb:HMDB0255611",
+    "pubchem.compound:4495"
+   ]
+  },
+  "HYYBABOKPJLUIN-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:6717",
+    "chembl.compound:CHEMBL686",
+    "drugbank:DB00784",
+    "hmdb:HMDB0014922",
+    "pubchem.compound:4044"
+   ]
+  },
+  "IAKHMKGGTNLKSZ-INIZCTEOSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:27882",
+    "chembl.compound:CHEMBL107",
+    "drugbank:DB01394",
+    "pubchem.compound:6167"
+   ]
+  },
+  "IAKOZHOLGAGEJT-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:6842",
+    "chembl.compound:CHEMBL362919",
+    "hmdb:HMDB0254545",
+    "pubchem.compound:4115"
+   ]
+  },
+  "IBSNKSODLGJUMQ-SDNWHVSQSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:83197",
+    "chembl.compound:CHEMBL522759",
+    "pubchem.compound:11285653"
+   ]
+  },
+  "IEPRKVQEAMIZSS-WAYWQWQTSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:68508",
+    "chembl.compound:CHEMBL2037000",
+    "hmdb:HMDB0038601",
+    "pubchem.compound:5271566"
+   ]
+  },
+  "IGFHQQFPSIBGKE-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34440",
+    "chembl.compound:CHEMBL153062",
+    "hmdb:HMDB0038982",
+    "lipidmaps:LMPK15010001",
+    "pubchem.compound:1752"
+   ]
+  },
+  "IIBYAHWJQTYFKB-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:47612",
+    "chembl.compound:CHEMBL264374",
+    "drugbank:DB01393",
+    "hmdb:HMDB0015465",
+    "pubchem.compound:39042"
+   ]
+  },
+  "IISBACLAFKSPIT-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:33216",
+    "chembl.compound:CHEMBL418971",
+    "drugbank:DB06973",
+    "hmdb:HMDB0032133",
+    "pubchem.compound:6623"
+   ]
+  },
+  "IKHGUXGNUITLKF-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:15343",
+    "chebi:16571",
+    "chembl.compound:CHEMBL170365",
+    "hmdb:HMDB0000990",
+    "pubchem.compound:177"
+   ]
+  },
+  "INFDPOAKFNIJBF-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34905",
+    "chembl.compound:CHEMBL74469",
+    "pubchem.compound:15939"
+   ]
+  },
+  "INVTYAOGFAGBOE-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:132082",
+    "chembl.compound:CHEMBL27759",
+    "drugbank:DB11841",
+    "hmdb:HMDB0251828",
+    "pubchem.compound:4261"
+   ]
+  },
+  "ITKAIUGKVKDENI-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:38604",
+    "pubchem.compound:6451139"
+   ]
+  },
+  "IUQAXCIUEPFPSF-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:132273",
+    "chembl.compound:CHEMBL2272077",
+    "pubchem.compound:11556911"
+   ]
+  },
+  "IYIKLHRQXLHMJQ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:2663",
+    "chembl.compound:CHEMBL633",
+    "drugbank:DB01118",
+    "hmdb:HMDB0015250",
+    "pubchem.compound:2157"
+   ]
+  },
+  "IYRMWMYZSQPJKC-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28499",
+    "chembl.compound:CHEMBL150",
+    "drugbank:DB01852",
+    "hmdb:HMDB0005801",
+    "lipidmaps:LMPK12110003",
+    "pubchem.compound:5280863"
+   ]
+  },
+  "IZJDOKYDEWTZSO-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:351346",
+    "chembl.compound:CHEMBL151649",
+    "drugbank:DB12695",
+    "hmdb:HMDB0038445",
+    "pubchem.compound:16741"
+   ]
+  },
+  "IZUPBVBPLAPZRR-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:17642",
+    "chembl.compound:CHEMBL75967",
+    "hmdb:HMDB0041974",
+    "pubchem.compound:992"
+   ]
+  },
+  "JCXJVPUVTGWSNB-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:33101",
+    "hmdb:HMDB0255649",
+    "pubchem.compound:3032552"
+   ]
+  },
+  "JFALSRSLKYAFGM-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:27214",
+    "chebi:49936",
+    "pubchem.compound:175672452",
+    "pubchem.compound:175672456",
+    "pubchem.compound:23989"
+   ]
+  },
+  "JHRWWRDRBPCWTF-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:81938",
+    "chembl.compound:CHEMBL1893263",
+    "hmdb:HMDB0031669",
+    "pubchem.compound:17038"
+   ]
+  },
+  "JIRRNZWTWJGJCT-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL501562",
+    "hmdb:HMDB0251491",
+    "pubchem.compound:2758725"
+   ]
+  },
+  "JJXLNCSLISNMIT-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "pubchem.compound:14148003",
+    "pubchem.compound:72728102"
+   ]
+  },
+  "JLYXXMFPNIAWKQ-GNIYUCBRSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:32888",
+    "chembl.compound:CHEMBL15891",
+    "drugbank:DB00431",
+    "hmdb:HMDB0014575"
+   ]
+  },
+  "JNDVEAXZWJIOKB-JYRVWZFOSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL89363",
+    "drugbank:DB08577",
+    "pubchem.compound:5289418"
+   ]
+  },
+  "JOYRKODLDBILNP-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:17967",
+    "chembl.compound:CHEMBL462547",
+    "drugbank:DB04827",
+    "hmdb:HMDB0031219",
+    "pubchem.compound:5641"
+   ]
+  },
+  "JPGQOUSTVILISH-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:4792",
+    "chembl.compound:CHEMBL1257",
+    "drugbank:DB00228",
+    "hmdb:HMDB0014373",
+    "pubchem.compound:3226"
+   ]
+  },
+  "JQNVCUBPURTQPQ-GYVHUXHASA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:27495",
+    "lipidmaps:LMST01010194",
+    "pubchem.compound:441828"
+   ]
+  },
+  "JRURYQJSLYLRLN-BJMVGYQFSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:4798",
+    "chembl.compound:CHEMBL953",
+    "drugbank:DB00494",
+    "hmdb:HMDB0012226",
+    "pubchem.compound:5281081"
+   ]
+  },
+  "JUVIOZPCNVVQFO-HBGVWJBISA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28201",
+    "chembl.compound:CHEMBL429023",
+    "drugbank:DB11457",
+    "hmdb:HMDB0034436",
+    "lipidmaps:LMPK12060007",
+    "pubchem.compound:6758"
+   ]
+  },
+  "JWBOIMRXGHLCPP-CYBMUJFWSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "pubchem.compound:6713041"
+   ]
+  },
+  "JWOGUUIOCYMBPV-GMFLJSBRSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:182436",
+    "chembl.compound:CHEMBL430060",
+    "pubchem.compound:6918328"
+   ]
+  },
+  "JXCGFZXSOMJFOA-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:81981",
+    "chembl.compound:CHEMBL1900581",
+    "pubchem.compound:27375"
+   ]
+  },
+  "JXSJBGJIGXNWCI-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:141474",
+    "chembl.compound:CHEMBL1200468",
+    "drugbank:DB00772",
+    "hmdb:HMDB0014910",
+    "pubchem.compound:4004"
+   ]
+  },
+  "JXTHNDFMNIQAHM-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:36386",
+    "chembl.compound:CHEMBL13960",
+    "drugbank:DB08809",
+    "lipidmaps:LMFA01090070",
+    "pubchem.compound:6597"
+   ]
+  },
+  "JYGLAHSAISAEAL-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:81896",
+    "chembl.compound:CHEMBL1413199",
+    "drugbank:DB13347",
+    "hmdb:HMDB0251443",
+    "pubchem.compound:6719"
+   ]
+  },
+  "JYWIYHUXVMAGLG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:751429",
+    "chembl.compound:CHEMBL2105450",
+    "drugbank:DB19641",
+    "hmdb:HMDB0256008",
+    "pubchem.compound:16779"
+   ]
+  },
+  "KAATUXNTWXVJKI-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:4042",
+    "chembl.compound:CHEMBL373204",
+    "drugbank:DB13721",
+    "hmdb:HMDB0243566",
+    "pubchem.compound:2912"
+   ]
+  },
+  "KASDHRXLYQOAKZ-ZPSXYTITSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL2358045",
+    "pubchem.compound:16051947"
+   ]
+  },
+  "KDQAABAKXDWYSZ-PNYVAJAMSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:748751",
+    "chembl.compound:CHEMBL378544",
+    "pubchem.compound:5388983"
+   ]
+  },
+  "KJADKKWYZYXHBB-XBWDGYHZSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:63631",
+    "chembl.compound:CHEMBL220492",
+    "drugbank:DB00273",
+    "hmdb:HMDB0005034",
+    "pubchem.compound:5284627"
+   ]
+  },
+  "KLSJWNVTNUYHDU-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:40036",
+    "chembl.compound:CHEMBL232801",
+    "hmdb:HMDB0245804",
+    "pubchem.compound:1639"
+   ]
+  },
+  "KNHUKKLJHYUCFP-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:3750",
+    "chembl.compound:CHEMBL565",
+    "drugbank:DB00636",
+    "hmdb:HMDB0014774",
+    "pubchem.compound:2796"
+   ]
+  },
+  "KPHWPUGNDIVLNH-UHFFFAOYSA-M": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:4509",
+    "chembl.compound:CHEMBL1034",
+    "pubchem.compound:5018304"
+   ]
+  },
+  "KPSRODZRAIWAKH-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:50867",
+    "chembl.compound:CHEMBL557555",
+    "drugbank:DB09064",
+    "hmdb:HMDB0250268",
+    "pubchem.compound:2763"
+   ]
+  },
+  "KTEXNACQROZXEV-QLIGOWBFSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL477923",
+    "pubchem.compound:5420805"
+   ]
+  },
+  "KUAZQDVKQLNFPE-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:9495",
+    "chembl.compound:CHEMBL120563",
+    "drugbank:DB13245",
+    "hmdb:HMDB0259039",
+    "pubchem.compound:5455"
+   ]
+  },
+  "KVIZNNVXXNFLMU-DUVUQDDDSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:87556",
+    "pubchem.compound:12128785"
+   ]
+  },
+  "KVQOGDQTWWCZFX-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:140908",
+    "chebi:94276",
+    "chembl.compound:CHEMBL471728",
+    "hmdb:HMDB0252638",
+    "pubchem.compound:421610"
+   ]
+  },
+  "KYRVNWMVYQXFEU-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34892",
+    "chembl.compound:CHEMBL9514",
+    "drugbank:DB08313",
+    "hmdb:HMDB0255688",
+    "pubchem.compound:4122"
+   ]
+  },
+  "KZJWDPNRJALLNS-VJSFXXLFSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:27693",
+    "chembl.compound:CHEMBL221542",
+    "drugbank:DB14038",
+    "hmdb:HMDB0000852",
+    "lipidmaps:LMST01040129"
+   ]
+  },
+  "LCCNCVORNKJIRZ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:27928",
+    "chembl.compound:CHEMBL261919",
+    "hmdb:HMDB0001355",
+    "pubchem.compound:991"
+   ]
+  },
+  "LDLMOOXUCMHBMZ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:83106",
+    "pubchem.compound:11434448"
+   ]
+  },
+  "LDVVMCZRFWMZSG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34608",
+    "chembl.compound:CHEMBL388676",
+    "hmdb:HMDB0249599",
+    "pubchem.compound:8606"
+   ]
+  },
+  "LFQSCWFLJHTTHZ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:16236",
+    "chebi:17246",
+    "chembl.compound:CHEMBL545",
+    "drugbank:DB00898",
+    "hmdb:HMDB0000108",
+    "pubchem.compound:702"
+   ]
+  },
+  "LHRCREOYAASXPZ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:35299",
+    "chembl.compound:CHEMBL1346946",
+    "hmdb:HMDB0251159",
+    "pubchem.compound:5889"
+   ]
+  },
+  "LKJPYSCBVHEWIU-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:144093",
+    "chembl.compound:CHEMBL409",
+    "drugbank:DB01128",
+    "hmdb:HMDB0015260",
+    "pubchem.compound:2375"
+   ]
+  },
+  "LMEKQMALGUDUQG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:2948",
+    "chembl.compound:CHEMBL1542",
+    "drugbank:DB00993",
+    "hmdb:HMDB0015128",
+    "pubchem.compound:2265"
+   ]
+  },
+  "LMXOHSDXUQEUSF-YECHIGJVSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:45453",
+    "chembl.compound:CHEMBL1214186",
+    "drugbank:DB01910",
+    "pubchem.compound:65482"
+   ]
+  },
+  "LNEPOXFFQSENCJ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:5613",
+    "chembl.compound:CHEMBL54",
+    "drugbank:DB00502",
+    "hmdb:HMDB0014645",
+    "pubchem.compound:3559"
+   ]
+  },
+  "LPLVUJXQOOQHMX-QWBHMCJMSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:15939",
+    "chembl.compound:CHEMBL441687",
+    "drugbank:DB13751",
+    "pubchem.compound:14982"
+   ]
+  },
+  "LPUQAYUQRXPFSQ-DFWYDOINSA-M": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:64243",
+    "chebi:752522",
+    "chembl.compound:CHEMBL2107256",
+    "pubchem.compound:23672308",
+    "pubchem.compound:23676143",
+    "pubchem.compound:70788954",
+    "pubchem.compound:73415804"
+   ]
+  },
+  "LQDARGUHUSPFNL-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:83999",
+    "chembl.compound:CHEMBL2137654",
+    "hmdb:HMDB0258876",
+    "pubchem.compound:80277"
+   ]
+  },
+  "LROZSPADHSXFJA-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "pubchem.compound:79381"
+   ]
+  },
+  "LUTPDAWYUNZUTI-BQTIBMHRSA-N": {
+   "fetched": "2026-12-10",
+   "value": []
+  },
+  "LWJROJCJINYWOX-UHFFFAOYSA-L": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:31823",
+    "drugbank:DB13765",
+    "pubchem.compound:24085",
+    "pubchem.compound:5284416"
+   ]
+  },
+  "LXMSZDCAJNLERA-ZHYRCANASA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:9241",
+    "chembl.compound:CHEMBL1393",
+    "drugbank:DB00421",
+    "hmdb:HMDB0014565",
+    "pubchem.compound:5833"
+   ]
+  },
+  "MBABOKRGFJTBAE-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:25255",
+    "chembl.compound:CHEMBL313493",
+    "hmdb:HMDB0254601",
+    "pubchem.compound:4156"
+   ]
+  },
+  "MBBCVAKAJPKAKM-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:72297",
+    "chembl.compound:CHEMBL354541",
+    "drugbank:DB08827",
+    "hmdb:HMDB0254156",
+    "pubchem.compound:9853053"
+   ]
+  },
+  "MEHHPFQKXOUFFV-OWSLCNJRSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:35018",
+    "chembl.compound:CHEMBL3182355",
+    "drugbank:DB11551",
+    "pubchem.compound:25015"
+   ]
+  },
+  "MGCCHNLNRBULBU-QGLAHWQJSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL2358115",
+    "pubchem.compound:60196270"
+   ]
+  },
+  "MHAJPDPJQMAIIY-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:16240",
+    "chembl.compound:CHEMBL71595",
+    "drugbank:DB11091",
+    "hmdb:HMDB0003125",
+    "pubchem.compound:22326046",
+    "pubchem.compound:784"
+   ]
+  },
+  "MIDKPVLYXNLFGZ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL471496",
+    "pubchem.compound:9926054"
+   ]
+  },
+  "MKXKFYHWDHIYRV-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:5132",
+    "chembl.compound:CHEMBL806",
+    "drugbank:DB00499",
+    "hmdb:HMDB0014642",
+    "pubchem.compound:3397"
+   ]
+  },
+  "MLKXDPUZXIRXEP-MFOYZWKCSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:9352",
+    "chembl.compound:CHEMBL15770",
+    "drugbank:DB00605",
+    "hmdb:HMDB0014743",
+    "pubchem.compound:1548887"
+   ]
+  },
+  "MNULEGDCPYONBU-WMBHJXFZSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL3039432"
+   ]
+  },
+  "MWBPRDONLNQCFV-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:81978",
+    "chembl.compound:CHEMBL1884767",
+    "hmdb:HMDB0259144",
+    "pubchem.compound:5543"
+   ]
+  },
+  "MWPLVEDNUUSJAV-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:35297",
+    "chebi:35298",
+    "chembl.compound:CHEMBL333179",
+    "hmdb:HMDB0248460",
+    "pubchem.compound:8418"
+   ]
+  },
+  "MWUXSHHQAYIFBG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:16480",
+    "chembl.compound:CHEMBL1200689",
+    "drugbank:DB00435",
+    "hmdb:HMDB0003378",
+    "pubchem.compound:145068"
+   ]
+  },
+  "MXWJVTOOROXGIU-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:15930",
+    "chembl.compound:CHEMBL15063",
+    "drugbank:DB07392",
+    "hmdb:HMDB0041830",
+    "pubchem.compound:2256"
+   ]
+  },
+  "MYPYJXKWCTUITO-KIIOPKALSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL3301825",
+    "pubchem.compound:16051955"
+   ]
+  },
+  "MYSWGUAQZAJSOK-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:100241",
+    "chebi:192484",
+    "chembl.compound:CHEMBL8",
+    "drugbank:DB00537",
+    "hmdb:HMDB0014677",
+    "pubchem.compound:2764",
+    "pubchem.compound:4011971"
+   ]
+  },
+  "MZOPWQKISXCCTP-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:82168",
+    "chembl.compound:CHEMBL78150",
+    "hmdb:HMDB0031799",
+    "pubchem.compound:5614"
+   ]
+  },
+  "NFBOHOGPQUYFRF-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28891",
+    "chembl.compound:CHEMBL3184198",
+    "pubchem.compound:9216"
+   ]
+  },
+  "NHDHVHZZCFYRSB-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:39260",
+    "chembl.compound:CHEMBL1883234",
+    "hmdb:HMDB0256983",
+    "pubchem.compound:91753"
+   ]
+  },
+  "NHNBFGGVMKEFGY-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:17632",
+    "chembl.compound:CHEMBL186200",
+    "drugbank:DB14049",
+    "hmdb:HMDB0002878",
+    "pubchem.compound:943"
+   ]
+  },
+  "NIHNNTQXNPWCJQ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28266",
+    "chembl.compound:CHEMBL16236",
+    "hmdb:HMDB0252355",
+    "pubchem.compound:6853"
+   ]
+  },
+  "NIJJYAXOARWZEE-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:39867",
+    "chembl.compound:CHEMBL109",
+    "drugbank:DB00313",
+    "hmdb:HMDB0001877",
+    "lipidmaps:LMFA01020291",
+    "pubchem.compound:3121"
+   ]
+  },
+  "NKANXQFJJICGDU-QPLCGJKRSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:41774",
+    "chembl.compound:CHEMBL83",
+    "drugbank:DB00675",
+    "hmdb:HMDB0014813",
+    "pubchem.compound:2733526"
+   ]
+  },
+  "NKDFYOWSKOHCCO-YPVLXUMRSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:16587",
+    "chembl.compound:CHEMBL224128",
+    "drugbank:DB16935",
+    "hmdb:HMDB0030180",
+    "lipidmaps:LMST01010209",
+    "pubchem.compound:5459840"
+   ]
+  },
+  "NLHHRLWOUZZQLW-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28217",
+    "chembl.compound:CHEMBL445612",
+    "hmdb:HMDB0247972",
+    "pubchem.compound:7855"
+   ]
+  },
+  "NLVFBUXFDBBNBW-PBSUHMDJSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28864",
+    "chembl.compound:CHEMBL1747",
+    "drugbank:DB00684",
+    "hmdb:HMDB0014822",
+    "pubchem.compound:36294"
+   ]
+  },
+  "NMUSYJAQQFHJEW-KVTDHHQDSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:2038",
+    "chembl.compound:CHEMBL1489",
+    "drugbank:DB00928",
+    "hmdb:HMDB0015063",
+    "pubchem.compound:9444"
+   ]
+  },
+  "NNFCIKHAZHQZJG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:33191",
+    "chembl.compound:CHEMBL2228308",
+    "pubchem.compound:9032"
+   ]
+  },
+  "NNJPGOLRFBJNIW-HNNXBMFYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:4393",
+    "chembl.compound:CHEMBL312862",
+    "drugbank:DB13318",
+    "pubchem.compound:220401"
+   ]
+  },
+  "NNJVILVZKWQKPM-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:6456",
+    "chembl.compound:CHEMBL79",
+    "drugbank:DB00281",
+    "hmdb:HMDB0014426",
+    "pubchem.compound:3676"
+   ]
+  },
+  "NPUKDXXFDDZOKR-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:91759",
+    "chembl.compound:CHEMBL23731",
+    "pubchem.compound:36339"
+   ]
+  },
+  "NQRKYASMKDDGHT-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:40823",
+    "chembl.compound:CHEMBL347862",
+    "drugbank:DB02079",
+    "hmdb:HMDB0248327",
+    "pubchem.compound:286"
+   ]
+  },
+  "NVKAWKQGWWIWPM-ABEVXSGRSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:16330",
+    "chembl.compound:CHEMBL27769",
+    "drugbank:DB02901",
+    "hmdb:HMDB0002961",
+    "lipidmaps:LMST02020042",
+    "pubchem.compound:10635"
+   ]
+  },
+  "NWWZPOKUUAIXIW-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:39185",
+    "chembl.compound:CHEMBL3186997",
+    "hmdb:HMDB0258969",
+    "pubchem.compound:107646"
+   ]
+  },
+  "NYPJDWWKZLNGGM-RPWUZVMVSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:39346",
+    "chembl.compound:CHEMBL1891190",
+    "pubchem.compound:10342051"
+   ]
+  },
+  "OAHRHEHKTRXORG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL3560748",
+    "pubchem.compound:14178379"
+   ]
+  },
+  "OBZHEBDUNPOCJG-WBXJDKIVSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL499915",
+    "drugbank:DB02329",
+    "pubchem.compound:636403"
+   ]
+  },
+  "OCATYIAKPYKMPG-UHFFFAOYSA-M": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:38211",
+    "chembl.compound:CHEMBL2311074",
+    "hmdb:HMDB0303536",
+    "pubchem.compound:23673461"
+   ]
+  },
+  "OFPXSFXSNFPTHF-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:7822",
+    "chembl.compound:CHEMBL1071",
+    "drugbank:DB00991",
+    "hmdb:HMDB0015126",
+    "pubchem.compound:4614"
+   ]
+  },
+  "OGIDPMRJRNCKJF-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:134455",
+    "pubchem.compound:61685"
+   ]
+  },
+  "OGJPXUAPXNRGGI-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:100246",
+    "chembl.compound:CHEMBL9",
+    "drugbank:DB01059",
+    "hmdb:HMDB0015192",
+    "pubchem.compound:4539",
+    "pubchem.compound:6919051"
+   ]
+  },
+  "OGWKCGZFUXNPDA-XQKSVPLYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28445",
+    "chembl.compound:CHEMBL90555",
+    "hmdb:HMDB0014681",
+    "pubchem.compound:5978"
+   ]
+  },
+  "OIRFJRBSRORBCM-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:5951",
+    "chembl.compound:CHEMBL867",
+    "drugbank:DB08946",
+    "hmdb:HMDB0253545",
+    "pubchem.compound:3735"
+   ]
+  },
+  "OJVAMHKKJGICOG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:85014",
+    "chembl.compound:CHEMBL1564795",
+    "hmdb:HMDB0245506",
+    "lipidmaps:LMFA12000081",
+    "pubchem.compound:8035"
+   ]
+  },
+  "OKUGPJPKMAEJOE-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:82219",
+    "chembl.compound:CHEMBL1865907",
+    "hmdb:HMDB0259792",
+    "pubchem.compound:16003"
+   ]
+  },
+  "OMFRMAHOUUJSGP-KLUXTTGUSA-N": {
+   "fetched": "2026-12-10",
+   "value": []
+  },
+  "OQIQSTLJSLGHID-WNWIJWBNSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:2504",
+    "chembl.compound:CHEMBL1697694",
+    "hmdb:HMDB0006552",
+    "pubchem.compound:186907"
+   ]
+  },
+  "ORDAZKGHSNRHTD-UXHICEINSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:4357",
+    "chembl.compound:CHEMBL393417",
+    "hmdb:HMDB0302647",
+    "lipidmaps:LMPK12060019",
+    "pubchem.compound:107935"
+   ]
+  },
+  "OTMOUPHCTWPNSL-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL444970",
+    "hmdb:HMDB0250137",
+    "pubchem.compound:21804"
+   ]
+  },
+  "OUKYUETWWIPKQR-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:47458",
+    "chembl.compound:CHEMBL217092",
+    "drugbank:DB11805",
+    "hmdb:HMDB0257490",
+    "pubchem.compound:10302451"
+   ]
+  },
+  "OWICEWMBIBPFAH-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "pubchem.compound:93311"
+   ]
+  },
+  "OWTFKEBRIAXSMO-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:29866",
+    "drugbank:DB18509",
+    "pubchem.compound:544"
+   ]
+  },
+  "OWZPCEFYPSAJFR-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:83632",
+    "chembl.compound:CHEMBL1892987",
+    "hmdb:HMDB0032559",
+    "pubchem.compound:6950"
+   ]
+  },
+  "OZVBMTJYIDMWIL-AYFBDAFISA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:3181",
+    "chembl.compound:CHEMBL493",
+    "drugbank:DB01200",
+    "hmdb:HMDB0015331",
+    "pubchem.compound:31101"
+   ]
+  },
+  "PCHJSUWPFVWCPO-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:29287",
+    "chebi:30050",
+    "drugbank:DB14154",
+    "pubchem.compound:175672175",
+    "pubchem.compound:175672184",
+    "pubchem.compound:175672193",
+    "pubchem.compound:175672203",
+    "pubchem.compound:175672210",
+    "pubchem.compound:175672217",
+    "pubchem.compound:23985"
+   ]
+  },
+  "PDMMFKSKQVNJMI-BLQWBTBKSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:9466",
+    "chembl.compound:CHEMBL1170",
+    "drugbank:DB01420",
+    "hmdb:HMDB0015489",
+    "lipidmaps:LMST02020076",
+    "pubchem.compound:5995"
+   ]
+  },
+  "PDQAZBWRQCGBEV-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34750",
+    "chembl.compound:CHEMBL11860",
+    "hmdb:HMDB0245172",
+    "pubchem.compound:2723650"
+   ]
+  },
+  "PIWKPBJCKXDKJR-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:6015",
+    "chembl.compound:CHEMBL1256",
+    "drugbank:DB00753",
+    "hmdb:HMDB0014891",
+    "pubchem.compound:3763"
+   ]
+  },
+  "PJVWKTKQMONHTI-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:87732",
+    "chembl.compound:CHEMBL1464",
+    "drugbank:DB00682",
+    "hmdb:HMDB0001935",
+    "pubchem.compound:54678486"
+   ]
+  },
+  "PJYYBCXMCWDUAZ-JJJZTNILSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28135",
+    "chembl.compound:CHEMBL549789",
+    "lipidmaps:LMST01010195",
+    "pubchem.compound:115127"
+   ]
+  },
+  "PLUBXMRUUVWRLT-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:23994",
+    "chembl.compound:CHEMBL338686",
+    "hmdb:HMDB0252053",
+    "pubchem.compound:6113"
+   ]
+  },
+  "PMRYVIKBURPHAH-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:50673",
+    "chembl.compound:CHEMBL1515",
+    "drugbank:DB00763",
+    "hmdb:HMDB0014901",
+    "pubchem.compound:1349907"
+   ]
+  },
+  "PPBRXRYQALVLMV-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:27452",
+    "chembl.compound:CHEMBL285235",
+    "hmdb:HMDB0034240",
+    "pubchem.compound:7501"
+   ]
+  },
+  "PPDBOQMNKNNODG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL2356309",
+    "hmdb:HMDB0259283",
+    "pubchem.compound:86233"
+   ]
+  },
+  "PPQNQXQZIWHJRB-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34342",
+    "chembl.compound:CHEMBL40583",
+    "hmdb:HMDB0245929",
+    "pubchem.compound:1674"
+   ]
+  },
+  "PSIFNNKUMBGKDQ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:6541",
+    "chembl.compound:CHEMBL191",
+    "drugbank:DB00678",
+    "hmdb:HMDB0014816",
+    "pubchem.compound:3961"
+   ]
+  },
+  "PTLRDCMBXHILCL-UHFFFAOYSA-M": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:29678",
+    "chembl.compound:CHEMBL1909078",
+    "drugbank:DB18508",
+    "pubchem.compound:443495"
+   ]
+  },
+  "PUXBGTOOZJQSKH-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:364453",
+    "chembl.compound:CHEMBL1316",
+    "drugbank:DB00821",
+    "hmdb:HMDB0014959",
+    "pubchem.compound:2581"
+   ]
+  },
+  "PVHUJELLJLJGLN-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:7582",
+    "chembl.compound:CHEMBL475534",
+    "drugbank:DB01054",
+    "hmdb:HMDB0015187",
+    "pubchem.compound:4507"
+   ]
+  },
+  "PWHULOQIROXLJO-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:18291",
+    "chebi:35154",
+    "pubchem.compound:23930"
+   ]
+  },
+  "PXHVJJICTQNCMI-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28112",
+    "pubchem.compound:173343413",
+    "pubchem.compound:175671266",
+    "pubchem.compound:935"
+   ]
+  },
+  "PXMNMQRDXWABCY-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:83779",
+    "chembl.compound:CHEMBL487186",
+    "hmdb:HMDB0258762",
+    "pubchem.compound:86102"
+   ]
+  },
+  "PYTMYKVIJXPNBD-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:3753",
+    "chembl.compound:CHEMBL3185958",
+    "pubchem.compound:60974",
+    "pubchem.compound:74388156"
+   ]
+  },
+  "QBKSWRVVCFFDOT-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28584",
+    "chembl.compound:CHEMBL51483",
+    "drugbank:DB13044",
+    "drugbank:DB17379",
+    "hmdb:HMDB0040723",
+    "lipidmaps:LMPR0103330002",
+    "pubchem.compound:3503"
+   ]
+  },
+  "QBYJBZPUGVGKQQ-SJJAEHHWSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:2564",
+    "pubchem.compound:12310947"
+   ]
+  },
+  "QCAWEPFNJXQPAN-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:38449",
+    "chembl.compound:CHEMBL55772",
+    "hmdb:HMDB0254547",
+    "pubchem.compound:105010"
+   ]
+  },
+  "QEVHRUUCFGRFIF-MDEJGZGSSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28487",
+    "chembl.compound:CHEMBL772",
+    "drugbank:DB00206",
+    "hmdb:HMDB0014351",
+    "pubchem.compound:5770"
+   ]
+  },
+  "QFOHBWFCKVYLES-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:88542",
+    "chembl.compound:CHEMBL459008",
+    "drugbank:DB14084",
+    "hmdb:HMDB0032575",
+    "pubchem.compound:7184"
+   ]
+  },
+  "QHQJZIXSVLFOHD-LYRZEVDOSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "pubchem.compound:16052009"
+   ]
+  },
+  "QIGBRXMKCJKVMJ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:17594",
+    "chembl.compound:CHEMBL537",
+    "drugbank:DB09526",
+    "hmdb:HMDB0002434",
+    "pubchem.compound:785"
+   ]
+  },
+  "QJJXYPPXXYFBGM-LFZNUXCKSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:61049",
+    "chebi:747917",
+    "chembl.compound:CHEMBL269732",
+    "drugbank:DB00864",
+    "lipidmaps:LMPK04000003",
+    "pubchem.compound:445643"
+   ]
+  },
+  "QKICWELGRMTQCR-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL58510",
+    "pubchem.compound:43833344",
+    "pubchem.compound:64927"
+   ]
+  },
+  "QQODLKZGRKWIFG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:4034",
+    "chembl.compound:CHEMBL2104608",
+    "drugbank:DB13828",
+    "hmdb:HMDB0249116",
+    "pubchem.compound:104926"
+   ]
+  },
+  "QRXWMOHMRWLFEY-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:6030",
+    "chembl.compound:CHEMBL64",
+    "drugbank:DB00951",
+    "hmdb:HMDB0015086",
+    "pubchem.compound:3767"
+   ]
+  },
+  "QSHDDOUJBYECFT-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:16170",
+    "chebi:25195",
+    "pubchem.compound:175672194",
+    "pubchem.compound:175672204",
+    "pubchem.compound:175672211",
+    "pubchem.compound:175672218",
+    "pubchem.compound:175672224",
+    "pubchem.compound:175672232",
+    "pubchem.compound:175672239",
+    "pubchem.compound:175672246",
+    "pubchem.compound:23931"
+   ]
+  },
+  "QSJXEFYPDANLFS-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:16583",
+    "chembl.compound:CHEMBL365809",
+    "hmdb:HMDB0003407",
+    "lipidmaps:LMFA12000012",
+    "pubchem.compound:650"
+   ]
+  },
+  "QXHHHPZILQDDPS-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:77898",
+    "chembl.compound:CHEMBL1200438",
+    "drugbank:DB01007",
+    "hmdb:HMDB0015142",
+    "pubchem.compound:5482"
+   ]
+  },
+  "QXJKBPAVAHBARF-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL513678",
+    "hmdb:HMDB0256790",
+    "pubchem.compound:36242"
+   ]
+  },
+  "QXRSDHAAWVKZLJ-PVYNADRNSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:31550",
+    "chebi:748408",
+    "chembl.compound:CHEMBL94657",
+    "drugbank:DB03010",
+    "lipidmaps:LMPK04000041",
+    "pubchem.compound:448013"
+   ]
+  },
+  "QYPNKSZPJQQLRK-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:38452",
+    "chembl.compound:CHEMBL226968",
+    "hmdb:HMDB0258764",
+    "pubchem.compound:91773"
+   ]
+  },
+  "RAHZWNYVWXNFOC-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:18422",
+    "chembl.compound:CHEMBL1235997",
+    "drugbank:DB16426",
+    "hmdb:HMDB0034834",
+    "pubchem.compound:1119"
+   ]
+  },
+  "RCINICONZNJXQF-MZXODVADSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL428647",
+    "drugbank:DB01229",
+    "hmdb:HMDB0015360",
+    "pubchem.compound:36314"
+   ]
+  },
+  "RDYMFSUJUZBWLH-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:4791",
+    "chembl.compound:CHEMBL194399",
+    "hmdb:HMDB0248210",
+    "pubchem.compound:3224"
+   ]
+  },
+  "REEQLXCGVXDJSQ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:9682",
+    "chembl.compound:CHEMBL1865925",
+    "hmdb:HMDB0259186",
+    "pubchem.compound:41428"
+   ]
+  },
+  "RFHAOTPXVQNOHP-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:46081",
+    "chembl.compound:CHEMBL106",
+    "drugbank:DB00196",
+    "hmdb:HMDB0014342",
+    "pubchem.compound:3365"
+   ]
+  },
+  "RFKMCNOHBTXSMU-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:6843",
+    "chembl.compound:CHEMBL1341",
+    "drugbank:DB01028",
+    "hmdb:HMDB0015162",
+    "pubchem.compound:4116"
+   ]
+  },
+  "RGLYKWWBQGJZGM-ISLYRVAYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:41922",
+    "chembl.compound:CHEMBL411",
+    "drugbank:DB00255",
+    "hmdb:HMDB0302859",
+    "pubchem.compound:448537"
+   ]
+  },
+  "RHMXXJGYXNZAPX-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:42223",
+    "chembl.compound:CHEMBL289277",
+    "drugbank:DB07715",
+    "hmdb:HMDB0035214",
+    "lipidmaps:LMPK13040008",
+    "pubchem.compound:3220"
+   ]
+  },
+  "RIOXQFHNBCKOKP-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:3015",
+    "chembl.compound:CHEMBL327919",
+    "hmdb:HMDB0031767",
+    "pubchem.compound:28780"
+   ]
+  },
+  "RLBIQVVOMOPOHC-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:38746",
+    "chembl.compound:CHEMBL346516",
+    "hmdb:HMDB0256125",
+    "pubchem.compound:4130"
+   ]
+  },
+  "RLLPVAHGXHCWKJ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34911",
+    "chembl.compound:CHEMBL1525",
+    "drugbank:DB04930",
+    "hmdb:HMDB0015604",
+    "pubchem.compound:40326"
+   ]
+  },
+  "RMIODHQZRUFFFF-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:132098",
+    "chembl.compound:CHEMBL1697714",
+    "hmdb:HMDB0041929",
+    "pubchem.compound:12251"
+   ]
+  },
+  "RMMXLENWKUUMAY-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:9434",
+    "chembl.compound:CHEMBL1017",
+    "drugbank:DB00966",
+    "hmdb:HMDB0015101",
+    "pubchem.compound:65999"
+   ]
+  },
+  "RMOGWMIKYWRTKW-DUXBJXIBSA-N": {
+   "fetched": "2026-12-10",
+   "value": []
+  },
+  "RQNWIZPPADIBDY-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:27563",
+    "pubchem.compound:5359596"
+   ]
+  },
+  "RTKIYFITIVXBLE-QEQCGCAPSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:46024",
+    "chembl.compound:CHEMBL99",
+    "drugbank:DB04297",
+    "lipidmaps:LMPK01000055",
+    "pubchem.compound:444732"
+   ]
+  },
+  "RWSXRVCMGQZWBV-WDSKDSINSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:16856",
+    "chebi:60836",
+    "chembl.compound:CHEMBL1543",
+    "drugbank:DB00143",
+    "hmdb:HMDB0000125",
+    "pubchem.compound:124886",
+    "pubchem.compound:171390563",
+    "pubchem.compound:25246407"
+   ]
+  },
+  "RYMZZMVNJRMUDD-HGQWONQESA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:9150",
+    "chembl.compound:CHEMBL1064",
+    "drugbank:DB00641",
+    "hmdb:HMDB0005007",
+    "pubchem.compound:54454"
+   ]
+  },
+  "RZEKVGVHFLEQIL-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:41423",
+    "chembl.compound:CHEMBL118",
+    "drugbank:DB00482",
+    "hmdb:HMDB0005014",
+    "pubchem.compound:2662"
+   ]
+  },
+  "RZKYEQDPDZUERB-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:82261",
+    "chembl.compound:CHEMBL1369243",
+    "hmdb:HMDB0256560",
+    "pubchem.compound:6732"
+   ]
+  },
+  "RZTAMFZIAATZDJ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:585948",
+    "chembl.compound:CHEMBL1480",
+    "drugbank:DB01023",
+    "hmdb:HMDB0015158",
+    "pubchem.compound:3333"
+   ]
+  },
+  "RZVAJINKPMORJF-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:46195",
+    "chembl.compound:CHEMBL112",
+    "drugbank:DB00316",
+    "hmdb:HMDB0001859",
+    "pubchem.compound:1983"
+   ]
+  },
+  "SBDNJUWAMKYJOX-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:6710",
+    "chembl.compound:CHEMBL509",
+    "drugbank:DB00939",
+    "hmdb:HMDB0015074",
+    "pubchem.compound:4037"
+   ]
+  },
+  "SBNPWPIBESPSIF-MHWMIDJBSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:59224",
+    "chembl.compound:CHEMBL1200490",
+    "drugbank:DB00050",
+    "hmdb:HMDB0014261",
+    "pubchem.compound:25074887"
+   ]
+  },
+  "SBPBAQFWLVIOKP-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34631",
+    "chembl.compound:CHEMBL463210",
+    "hmdb:HMDB0041856",
+    "pubchem.compound:2730"
+   ]
+  },
+  "SGEJQUSYQTVSIU-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:81939",
+    "chembl.compound:CHEMBL2251585",
+    "hmdb:HMDB0256192",
+    "pubchem.compound:14215"
+   ]
+  },
+  "SGOIRFVFHAKUTI-ZCFIWIBFSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:63625",
+    "chembl.compound:CHEMBL483",
+    "drugbank:DB14126",
+    "hmdb:HMDB0014445",
+    "pubchem.compound:464205"
+   ]
+  },
+  "SGTNSNPWRIOYBX-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:77733",
+    "chembl.compound:CHEMBL6966",
+    "drugbank:DB00661",
+    "hmdb:HMDB0001850",
+    "pubchem.compound:2520"
+   ]
+  },
+  "SHGAZHPCJJPHSC-YCNIQYBTSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:15367",
+    "chembl.compound:CHEMBL38",
+    "drugbank:DB00755",
+    "hmdb:HMDB0001852",
+    "lipidmaps:LMPR01090019",
+    "pubchem.compound:444795"
+   ]
+  },
+  "SNFYYXUGUBUECJ-HXUWFJFHSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:102030",
+    "chembl.compound:CHEMBL224305",
+    "pubchem.compound:44421596"
+   ]
+  },
+  "SNICXCGAKADSCV-JTQLQIEISA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:17688",
+    "chembl.compound:CHEMBL3",
+    "drugbank:DB00184",
+    "hmdb:HMDB0001934",
+    "pubchem.compound:89594"
+   ]
+  },
+  "STJLVHWMYQXCPB-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:8489",
+    "chembl.compound:CHEMBL560579",
+    "hmdb:HMDB0256825",
+    "pubchem.compound:43234"
+   ]
+  },
+  "SUPKOOSCJHTBAH-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:2469",
+    "chembl.compound:CHEMBL484",
+    "drugbank:DB13868",
+    "pubchem.compound:60172"
+   ]
+  },
+  "SUVMJBTUFCVSAD-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:47807",
+    "chembl.compound:CHEMBL48802",
+    "hmdb:HMDB0005792",
+    "pubchem.compound:5350"
+   ]
+  },
+  "SWWHCQCMVCPLEQ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL1320187",
+    "pubchem.compound:13551"
+   ]
+  },
+  "SXQBHARYMNFBPS-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:82335",
+    "chembl.compound:CHEMBL3561582",
+    "hmdb:HMDB0253452",
+    "pubchem.compound:9131"
+   ]
+  },
+  "SZRPDCCEHVWOJX-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:32509",
+    "chembl.compound:CHEMBL295416",
+    "drugbank:DB20300",
+    "hmdb:HMDB0256601",
+    "pubchem.compound:5694"
+   ]
+  },
+  "TVLSRXXIMLFWEO-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:8434",
+    "chembl.compound:CHEMBL522782",
+    "hmdb:HMDB0062513",
+    "pubchem.compound:73665"
+   ]
+  },
+  "TWFZGCMQGLPBSX-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:3392",
+    "chembl.compound:CHEMBL70971",
+    "drugbank:DB13009",
+    "hmdb:HMDB0031769",
+    "pubchem.compound:25429"
+   ]
+  },
+  "TXUZVZSFRXZGTL-QPLCGJKRSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:44616",
+    "chembl.compound:CHEMBL489",
+    "drugbank:DB04468",
+    "hmdb:HMDB0060530",
+    "pubchem.compound:449459"
+   ]
+  },
+  "TXUZVZSFRXZGTL-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:92076",
+    "chembl.compound:CHEMBL2137046",
+    "hmdb:HMDB0248042",
+    "pubchem.compound:63062"
+   ]
+  },
+  "TZBJGXHYKVUXJN-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28088",
+    "chembl.compound:CHEMBL44",
+    "drugbank:DB01645",
+    "hmdb:HMDB0003217",
+    "lipidmaps:LMPK12050218",
+    "pubchem.compound:5280961"
+   ]
+  },
+  "TZFWDZFKRBELIQ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:3655",
+    "chembl.compound:CHEMBL1371",
+    "drugbank:DB00356",
+    "hmdb:HMDB0014500",
+    "pubchem.compound:2733"
+   ]
+  },
+  "TZMFJUDUGYTVRY-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:52774",
+    "chembl.compound:CHEMBL192809",
+    "hmdb:HMDB0031598",
+    "pubchem.compound:11747"
+   ]
+  },
+  "UBDNTYUBJLXUNN-IFLJXUKPSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:31953",
+    "chembl.compound:CHEMBL1607480"
+   ]
+  },
+  "UBQNRHZMVUUOMG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:10127",
+    "chembl.compound:CHEMBL750",
+    "drugbank:DB00909",
+    "hmdb:HMDB0015045",
+    "pubchem.compound:11967800",
+    "pubchem.compound:5734"
+   ]
+  },
+  "UCHDWCPVSPXUMX-TZIWLTJVSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:50730",
+    "chembl.compound:CHEMBL787",
+    "drugbank:DB00471",
+    "hmdb:HMDB0014614",
+    "pubchem.compound:5281040"
+   ]
+  },
+  "UCNVFOCBFJOQAL-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:16598",
+    "chembl.compound:CHEMBL363207",
+    "hmdb:HMDB0304759",
+    "pubchem.compound:3035"
+   ]
+  },
+  "UDHXJZHVNHGCEC-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:81796",
+    "chembl.compound:CHEMBL1874081",
+    "hmdb:HMDB0250120",
+    "pubchem.compound:19402"
+   ]
+  },
+  "UFBJCMHMOXMLKC-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:42017",
+    "chembl.compound:CHEMBL273386",
+    "drugbank:DB04528",
+    "hmdb:HMDB0245462",
+    "pubchem.compound:1493"
+   ]
+  },
+  "UFWIBTONFRDIAS-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:16482",
+    "chembl.compound:CHEMBL16293",
+    "hmdb:HMDB0029751",
+    "pubchem.compound:931"
+   ]
+  },
+  "UGFHIPBXIWJXNA-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:135316",
+    "chembl.compound:CHEMBL389433",
+    "drugbank:DB13066",
+    "hmdb:HMDB0254076",
+    "pubchem.compound:60652"
+   ]
+  },
+  "UIAGMCDKSXEBJQ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:7575",
+    "chembl.compound:CHEMBL1428",
+    "drugbank:DB00393",
+    "hmdb:HMDB0014537",
+    "pubchem.compound:4497"
+   ]
+  },
+  "ULSLJYXHZDTLQK-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:80742",
+    "chembl.compound:CHEMBL3184636",
+    "hmdb:HMDB0250496",
+    "pubchem.compound:54678504"
+   ]
+  },
+  "UMFJAHHVKNCGLG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:35807",
+    "chembl.compound:CHEMBL117311",
+    "hmdb:HMDB0031419",
+    "pubchem.compound:6124"
+   ]
+  },
+  "UQJQVUOTMVCFHX-UHFFFAOYSA-L": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:81934",
+    "chembl.compound:CHEMBL1318057",
+    "pubchem.compound:3032297",
+    "pubchem.compound:53393243",
+    "pubchem.compound:78759297"
+   ]
+  },
+  "UQVKZNNCIHJZLS-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:76290",
+    "chembl.compound:CHEMBL1213271",
+    "drugbank:DB08398",
+    "hmdb:HMDB0041008",
+    "pubchem.compound:1530"
+   ]
+  },
+  "UREBDLICKHMUKA-CXSFZGCWSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:41879",
+    "chembl.compound:CHEMBL384467",
+    "drugbank:DB01234",
+    "hmdb:HMDB0015364",
+    "lipidmaps:LMST02030339",
+    "pubchem.compound:5743"
+   ]
+  },
+  "UVBUBMSSQKOIBE-ZWKVXHQASA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL91690",
+    "pubchem.compound:62314"
+   ]
+  },
+  "UVKZSORBKUEBAZ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:3994",
+    "chembl.compound:CHEMBL648",
+    "drugbank:DB01176",
+    "hmdb:HMDB0015307",
+    "pubchem.compound:6726"
+   ]
+  },
+  "UWFYSQMTEOIJJG-FDTZYFLXSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:50743",
+    "chembl.compound:CHEMBL139835",
+    "drugbank:DB04839",
+    "pubchem.compound:9880"
+   ]
+  },
+  "UZUFPBIDKMEQEQ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:38397",
+    "chembl.compound:CHEMBL426404",
+    "pubchem.compound:67821"
+   ]
+  },
+  "VAYGXNSJCAHWJZ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:59050",
+    "chembl.compound:CHEMBL162150",
+    "pubchem.compound:6497"
+   ]
+  },
+  "VCMJCVGFSROFHV-PFEQFJNWSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL3185360",
+    "pubchem.compound:5486830"
+   ]
+  },
+  "VEORPZCZECFIRK-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:33217",
+    "chembl.compound:CHEMBL184450",
+    "pubchem.compound:6618"
+   ]
+  },
+  "VFLDPWHFBUODDF-FCXRPNKRSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:3962",
+    "chembl.compound:CHEMBL140",
+    "drugbank:DB11672",
+    "hmdb:HMDB0002269",
+    "pubchem.compound:969516"
+   ]
+  },
+  "VGKDLMBJGBXTGI-SJCJKPOMSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:9123",
+    "chembl.compound:CHEMBL809",
+    "drugbank:DB01104",
+    "hmdb:HMDB0005010",
+    "pubchem.compound:68617"
+   ]
+  },
+  "VGZSUPCWNCWDAN-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28052",
+    "chembl.compound:CHEMBL1589",
+    "drugbank:DB00414",
+    "hmdb:HMDB0014558",
+    "pubchem.compound:1989"
+   ]
+  },
+  "VHVPQPYKVGDNFY-ZPGVKDDISA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:6076",
+    "drugbank:DB01167",
+    "hmdb:HMDB0015298",
+    "pubchem.compound:55283"
+   ]
+  },
+  "VJJPUSNTGOMMGY-NBJJDLTASA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:95057",
+    "chembl.compound:CHEMBL320876",
+    "pubchem.compound:5284558"
+   ]
+  },
+  "VKQFCGNPDRICFG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:76917",
+    "chembl.compound:CHEMBL1726",
+    "drugbank:DB00401",
+    "hmdb:HMDB0014545",
+    "pubchem.compound:4499"
+   ]
+  },
+  "VLTRZXGMWDSKGL-UHFFFAOYSA-M": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:49706",
+    "drugbank:DB03138",
+    "pubchem.compound:123351"
+   ]
+  },
+  "VNFPBHJOKIVQEB-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:3764",
+    "chembl.compound:CHEMBL104",
+    "drugbank:DB00257",
+    "hmdb:HMDB0001922",
+    "pubchem.compound:2812"
+   ]
+  },
+  "VOWAEIGWURALJQ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34693",
+    "chembl.compound:CHEMBL3185893",
+    "hmdb:HMDB0251213",
+    "pubchem.compound:6777"
+   ]
+  },
+  "VOXZDWNPVJITMN-ZBRFXRBCSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:16469",
+    "chembl.compound:CHEMBL135",
+    "drugbank:DB00783",
+    "hmdb:HMDB0000151",
+    "lipidmaps:LMST02010001",
+    "pubchem.compound:5757"
+   ]
+  },
+  "VPOMSPZBQMDLTM-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:88214",
+    "chembl.compound:CHEMBL314566",
+    "hmdb:HMDB0246051",
+    "pubchem.compound:11571"
+   ]
+  },
+  "VPVLEBIVXZSOMQ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:91384",
+    "chembl.compound:CHEMBL405759",
+    "hmdb:HMDB0259330",
+    "pubchem.compound:9549289"
+   ]
+  },
+  "VQOJFGFKIVFMDH-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL514344",
+    "pubchem.compound:1367095"
+   ]
+  },
+  "VRBKIVRKKCLPHA-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:7494",
+    "chembl.compound:CHEMBL623",
+    "drugbank:DB01149",
+    "hmdb:HMDB0015280",
+    "pubchem.compound:4449"
+   ]
+  },
+  "VWFCHDSQECPREK-LURJTMIESA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:3696",
+    "chembl.compound:CHEMBL152",
+    "drugbank:DB00369",
+    "hmdb:HMDB0014513",
+    "pubchem.compound:60613"
+   ]
+  },
+  "VWUXBMIQPBEWFH-WCCTWKNTSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:31638",
+    "chembl.compound:CHEMBL1358",
+    "drugbank:DB00947",
+    "pubchem.compound:104741"
+   ]
+  },
+  "VYMDGNCVAMGZFE-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:48574",
+    "chembl.compound:CHEMBL101",
+    "drugbank:DB00812",
+    "hmdb:HMDB0014950",
+    "pubchem.compound:4781"
+   ]
+  },
+  "VYZAMTAEIAYCRO-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28073",
+    "drugbank:DB11136",
+    "pubchem.compound:23976"
+   ]
+  },
+  "VZFRNCSOCOPNDB-AOKDLOFSSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34727",
+    "chembl.compound:CHEMBL1232313",
+    "drugbank:DB02852",
+    "pubchem.compound:5282253"
+   ]
+  },
+  "VZGDMQKNWNREIO-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:27385",
+    "chembl.compound:CHEMBL44814",
+    "hmdb:HMDB0031330",
+    "pubchem.compound:5943"
+   ]
+  },
+  "VZUNGTLZRAYYDE-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:21759",
+    "chembl.compound:CHEMBL440287",
+    "hmdb:HMDB0243924",
+    "pubchem.compound:135436526",
+    "pubchem.compound:5359260",
+    "pubchem.compound:6261",
+    "pubchem.compound:9562060"
+   ]
+  },
+  "WABPQHHGFIMREM-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:25016",
+    "chebi:27889",
+    "pubchem.compound:173009362",
+    "pubchem.compound:173009371",
+    "pubchem.compound:173023222",
+    "pubchem.compound:173111896",
+    "pubchem.compound:175672241",
+    "pubchem.compound:175672265",
+    "pubchem.compound:175672271",
+    "pubchem.compound:175672276",
+    "pubchem.compound:175672283",
+    "pubchem.compound:5352425"
+   ]
+  },
+  "WAEXFXRVDQXREF-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:45716",
+    "chembl.compound:CHEMBL98",
+    "drugbank:DB02546",
+    "hmdb:HMDB0015568",
+    "pubchem.compound:5311"
+   ]
+  },
+  "WBNQDOYYEUMPFS-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34873",
+    "chembl.compound:CHEMBL164290",
+    "pubchem.compound:5921"
+   ]
+  },
+  "WDECIBYCCFPHNR-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:51687",
+    "chembl.compound:CHEMBL85685",
+    "hmdb:HMDB0250216",
+    "pubchem.compound:9171"
+   ]
+  },
+  "WHDGWKAJBYRJJL-UHFFFAOYSA-K": {
+   "fetched": "2026-12-10",
+   "value": [
+    "pubchem.compound:12891182",
+    "pubchem.compound:26710",
+    "pubchem.compound:86289068"
+   ]
+  },
+  "WHQCHUCQKNIQEC-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:3023",
+    "chembl.compound:CHEMBL388590",
+    "drugbank:DB12319",
+    "hmdb:HMDB0041834",
+    "pubchem.compound:2333"
+   ]
+  },
+  "WJCNZQLZVWNLKY-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:45979",
+    "chembl.compound:CHEMBL625",
+    "drugbank:DB00730",
+    "hmdb:HMDB0014868",
+    "pubchem.compound:5430"
+   ]
+  },
+  "WMBWREPUVVBILR-WIYYLYMNSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:4806",
+    "chembl.compound:CHEMBL297453",
+    "drugbank:DB12116",
+    "hmdb:HMDB0003153",
+    "lipidmaps:LMPK12030005",
+    "pubchem.compound:65064"
+   ]
+  },
+  "WOZSCQDILHKSGG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:31175",
+    "chembl.compound:CHEMBL922",
+    "drugbank:DB00718",
+    "hmdb:HMDB0014856",
+    "pubchem.compound:60871"
+   ]
+  },
+  "WSFSSNUMVMOOMR-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:16842",
+    "chembl.compound:CHEMBL1255",
+    "drugbank:DB03843",
+    "hmdb:HMDB0001426",
+    "pubchem.compound:712"
+   ]
+  },
+  "WTPMRQZHJLJSBO-XQALERBDSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34133",
+    "lipidmaps:LMST02020120",
+    "pubchem.compound:5282365"
+   ]
+  },
+  "WVQBLGZPHOPPFO-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:83645",
+    "chembl.compound:CHEMBL1884974",
+    "hmdb:HMDB0254678",
+    "pubchem.compound:4169"
+   ]
+  },
+  "WWJFFVUVFNBJTN-UIBIZFFUSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "pubchem.compound:92845182"
+   ]
+  },
+  "WXNRYSGJLQFHBR-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL3185091",
+    "hmdb:HMDB0244537",
+    "pubchem.compound:8571"
+   ]
+  },
+  "WYEMLYFITZORAB-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:81822",
+    "chembl.compound:CHEMBL1076544",
+    "drugbank:DB12792",
+    "hmdb:HMDB0249353",
+    "pubchem.compound:213013"
+   ]
+  },
+  "WYMSBXTXOHUIGT-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:27827",
+    "chembl.compound:CHEMBL23838",
+    "drugbank:DB13495",
+    "hmdb:HMDB0013035",
+    "pubchem.compound:9395"
+   ]
+  },
+  "XAGFODPZIPBFFR-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28984",
+    "chebi:33629",
+    "hmdb:HMDB0001247",
+    "pubchem.compound:5359268"
+   ]
+  },
+  "XAUDJQYHKZQPEU-KVQBGUIXSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:50131",
+    "chebi:749378",
+    "chembl.compound:CHEMBL1201129",
+    "drugbank:DB01262",
+    "hmdb:HMDB0015391",
+    "pubchem.compound:451668"
+   ]
+  },
+  "XEFQLINVKFYRCS-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:164200",
+    "chembl.compound:CHEMBL849",
+    "drugbank:DB08604",
+    "hmdb:HMDB0061385",
+    "pubchem.compound:5564"
+   ]
+  },
+  "XEKOWRVHYACXOJ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:27750",
+    "chembl.compound:CHEMBL14152",
+    "hmdb:HMDB0031217",
+    "pubchem.compound:8857"
+   ]
+  },
+  "XITQUSLLOSKDTB-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:7590",
+    "chembl.compound:CHEMBL561004",
+    "hmdb:HMDB0041951",
+    "pubchem.compound:15787"
+   ]
+  },
+  "XJGBDJOMWKAZJS-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:77649",
+    "chembl.compound:CHEMBL1909070",
+    "hmdb:HMDB0255421",
+    "pubchem.compound:19592"
+   ]
+  },
+  "XKJMBINCVNINCA-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:6482",
+    "chembl.compound:CHEMBL448213",
+    "hmdb:HMDB0254109",
+    "pubchem.compound:9502"
+   ]
+  },
+  "XMAYWYJOQHXEEK-OZXSUGGESA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:48336",
+    "chembl.compound:CHEMBL75",
+    "pubchem.compound:456201"
+   ]
+  },
+  "XMGQYMWWDOXHJM-JTQLQIEISA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:15382",
+    "chebi:748872",
+    "chembl.compound:CHEMBL449062",
+    "drugbank:DB08921",
+    "hmdb:HMDB0003375",
+    "lipidmaps:LMPR0102090013",
+    "pubchem.compound:440917"
+   ]
+  },
+  "XMTQQYYKAHVGBJ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:116509",
+    "chembl.compound:CHEMBL278489",
+    "hmdb:HMDB0251497",
+    "pubchem.compound:3120"
+   ]
+  },
+  "XQJQCBDIXRIYRP-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:83174",
+    "pubchem.compound:11688533"
+   ]
+  },
+  "XTXRWKRVRITETP-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:46916",
+    "chembl.compound:CHEMBL1470323",
+    "hmdb:HMDB0031209",
+    "pubchem.compound:7904"
+   ]
+  },
+  "XUKUURHRXDUEBC-KAYWLYCHSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:39548",
+    "chembl.compound:CHEMBL1487",
+    "drugbank:DB01076",
+    "hmdb:HMDB0005006",
+    "pubchem.compound:60823"
+   ]
+  },
+  "XXROGKLTLUQVRX-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:16605",
+    "chembl.compound:CHEMBL234926",
+    "hmdb:HMDB0031652",
+    "pubchem.compound:7858"
+   ]
+  },
+  "XZMCDFZZKTWFGF-VMIGTVKRSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "pubchem.compound:71309593"
+   ]
+  },
+  "XZWYZXLIPXDOLR-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:6801",
+    "chembl.compound:CHEMBL1431",
+    "drugbank:DB00331",
+    "hmdb:HMDB0001921",
+    "pubchem.compound:152743144",
+    "pubchem.compound:155906370",
+    "pubchem.compound:4091"
+   ]
+  },
+  "XZZNDPSIHUTMOC-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:35033",
+    "chembl.compound:CHEMBL454511",
+    "hmdb:HMDB0259262",
+    "pubchem.compound:8289"
+   ]
+  },
+  "YAYRGNWWLMLWJE-UHFFFAOYSA-L": {
+   "fetched": "2026-12-10",
+   "value": [
+    "pubchem.compound:122130863",
+    "pubchem.compound:73554252"
+   ]
+  },
+  "YCOYDOIWSSHVCK-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:90620",
+    "chembl.compound:CHEMBL101253",
+    "drugbank:DB04879",
+    "pubchem.compound:151194"
+   ]
+  },
+  "YFSUTJLHUFNCNZ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:39421",
+    "chembl.compound:CHEMBL1876554",
+    "pubchem.compound:74483"
+   ]
+  },
+  "YFZNSPMAOIVQRP-YAHZMLKDSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "pubchem.compound:121232782"
+   ]
+  },
+  "YIJZJEYQBAAWRJ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:166573",
+    "chembl.compound:CHEMBL1886222",
+    "pubchem.compound:91776"
+   ]
+  },
+  "YJGVMLPVUAXIQN-XVVDYKMHSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:50305",
+    "chembl.compound:CHEMBL61",
+    "drugbank:DB01179",
+    "hmdb:HMDB0015310",
+    "pubchem.compound:10607"
+   ]
+  },
+  "YJQCOFNZVFGCAF-JWVDASGKSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "pubchem.compound:20055059"
+   ]
+  },
+  "YKSNLCVSTHTHJA-UHFFFAOYSA-L": {
+   "fetched": "2026-12-10",
+   "value": [
+    "hmdb:HMDB0303500",
+    "pubchem.compound:102460656",
+    "pubchem.compound:3032581",
+    "pubchem.compound:5075889"
+   ]
+  },
+  "YKYONYBAUNKHLG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:40116",
+    "chembl.compound:CHEMBL44857",
+    "drugbank:DB01670",
+    "hmdb:HMDB0034237",
+    "pubchem.compound:7997"
+   ]
+  },
+  "YKYOUMDCQGMQQO-UHFFFAOYSA-L": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:35456",
+    "pubchem.compound:24633",
+    "pubchem.compound:24947"
+   ]
+  },
+  "YLQBMQCUIZJEEH-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:35559",
+    "chembl.compound:CHEMBL278980",
+    "hmdb:HMDB0013785",
+    "pubchem.compound:8029"
+   ]
+  },
+  "YMTINGFKWWXKFG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:5001",
+    "chembl.compound:CHEMBL672",
+    "drugbank:DB01039",
+    "hmdb:HMDB0015173",
+    "pubchem.compound:3339"
+   ]
+  },
+  "YNPNZTXNASCQKK-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28851",
+    "chembl.compound:CHEMBL46730",
+    "hmdb:HMDB0256390",
+    "pubchem.compound:995"
+   ]
+  },
+  "YQNQNVDNTFHQSW-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:94807",
+    "chembl.compound:CHEMBL1401",
+    "drugbank:DB00507",
+    "hmdb:HMDB0014649",
+    "pubchem.compound:41684"
+   ]
+  },
+  "YUKQRDCYNOVPGJ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:32497",
+    "chembl.compound:CHEMBL38737",
+    "hmdb:HMDB0258996",
+    "pubchem.compound:2723949"
+   ]
+  },
+  "YVGGHNCTFXOJCH-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:16130",
+    "chembl.compound:CHEMBL416898",
+    "drugbank:DB13424",
+    "hmdb:HMDB0032127",
+    "pubchem.compound:3036"
+   ]
+  },
+  "YWSCPYYRJXKUDB-KAKFPZCNSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:39400",
+    "pubchem.compound:48132"
+   ]
+  },
+  "YXIWHUQXZSMYRE-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34292",
+    "chembl.compound:CHEMBL111654",
+    "drugbank:DB11496",
+    "hmdb:HMDB0030524",
+    "pubchem.compound:697993"
+   ]
+  },
+  "YYJNOYZRYGDPNH-MFKUBSTISA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:5011",
+    "chembl.compound:CHEMBL365100",
+    "drugbank:DB16164",
+    "pubchem.compound:9576412"
+   ]
+  },
+  "ZDOOQPFIGYHZFV-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL3187204",
+    "pubchem.compound:4578030"
+   ]
+  },
+  "ZEMGGZBWXRYJHK-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:348530",
+    "chembl.compound:CHEMBL345768",
+    "hmdb:HMDB0245323",
+    "pubchem.compound:1269845"
+   ]
+  },
+  "ZGONASGBWOJHDD-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL3940666",
+    "hmdb:HMDB0255134",
+    "pubchem.compound:135510215",
+    "pubchem.compound:20238",
+    "pubchem.compound:5359974",
+    "pubchem.compound:5473908"
+   ]
+  },
+  "ZMYFCFLJBGAQRS-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:83758",
+    "chembl.compound:CHEMBL3184033",
+    "hmdb:HMDB0242676",
+    "pubchem.compound:3317081"
+   ]
+  },
+  "ZMZDMBWJUHKJPS-UHFFFAOYSA-M": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:18022",
+    "hmdb:HMDB0001453",
+    "pubchem.compound:9322"
+   ]
+  },
+  "ZNOLGFHPUIJIMJ-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:34757",
+    "chembl.compound:CHEMBL347698",
+    "hmdb:HMDB0041893",
+    "pubchem.compound:31200"
+   ]
+  },
+  "ZOCSXAVNDGMNBV-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:83394",
+    "chembl.compound:CHEMBL101326",
+    "hmdb:HMDB0252265",
+    "pubchem.compound:3352"
+   ]
+  },
+  "ZPEIMTDSQAKGNT-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:3647",
+    "chembl.compound:CHEMBL71",
+    "drugbank:DB00477",
+    "hmdb:HMDB0014620",
+    "pubchem.compound:2726"
+   ]
+  },
+  "ZQSIJRDFPHDXIC-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:28197",
+    "chembl.compound:CHEMBL8145",
+    "drugbank:DB13182",
+    "hmdb:HMDB0003312",
+    "lipidmaps:LMPK12050038",
+    "pubchem.compound:5281708"
+   ]
+  },
+  "ZQWBOKJVVYNKTL-AUEPDCJTSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chembl.compound:CHEMBL458603",
+    "pubchem.compound:9600409"
+   ]
+  },
+  "ZRVUJXDFFKFLMG-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:6741",
+    "chembl.compound:CHEMBL599",
+    "drugbank:DB00814",
+    "hmdb:HMDB0014952",
+    "pubchem.compound:54677470"
+   ]
+  },
+  "ZUXNZUWOTSUBMN-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:31672",
+    "chembl.compound:CHEMBL542541",
+    "pubchem.compound:135939247",
+    "pubchem.compound:57516019",
+    "pubchem.compound:9351"
+   ]
+  },
+  "ZXQYGBMAQZUVMI-VGISDWQOSA-N": {
+   "fetched": "2026-12-10",
+   "value": []
+  },
+  "ZZYSLNWGKKDOML-UHFFFAOYSA-N": {
+   "fetched": "2026-12-10",
+   "value": [
+    "chebi:9422",
+    "chembl.compound:CHEMBL1897070",
+    "hmdb:HMDB0258765",
+    "pubchem.compound:86354"
+   ]
+  }
+ },
+ "wikidata": {
+  "Q10354588": {
+   "fetched": "2026-12-10",
+   "value": [
+    "PDMMFKSKQVNJMI-BLQWBTBKSA-N"
+   ]
+  },
+  "Q1040678": {
+   "fetched": "2026-12-10",
+   "value": [
+    "NWWZPOKUUAIXIW-UHFFFAOYSA-N"
+   ]
+  },
+  "Q104253112": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OGWKCGZFUXNPDA-CFWMRBGOSA-N"
+   ]
+  },
+  "Q105287333": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VJKUPQSHOVKBCO-AHMKVGDJSA-N"
+   ]
+  },
+  "Q106041318": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OMFRMAHOUUJSGP-IRHGGOMRSA-N"
+   ]
+  },
+  "Q1076381": {
+   "fetched": "2026-12-10",
+   "value": []
+  },
+  "Q1090": {
+   "fetched": "2026-12-10",
+   "value": [
+    "BQCADISMDOOEFD-UHFFFAOYSA-N"
+   ]
+  },
+  "Q1091": {
+   "fetched": "2026-12-10",
+   "value": [
+    "BDOSMKKIYDKNTQ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q1098": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JFALSRSLKYAFGM-UHFFFAOYSA-N"
+   ]
+  },
+  "Q110402628": {
+   "fetched": "2026-12-10",
+   "value": []
+  },
+  "Q1147426": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DFCAFRGABIXSDS-UHFFFAOYSA-N"
+   ]
+  },
+  "Q116907": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RWSXRVCMGQZWBV-WDSKDSINSA-N"
+   ]
+  },
+  "Q1181878": {
+   "fetched": "2026-12-10",
+   "value": [
+    "XAUDJQYHKZQPEU-KVQBGUIXSA-N"
+   ]
+  },
+  "Q1210373": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VOWAEIGWURALJQ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q1215575": {
+   "fetched": "2026-12-10",
+   "value": [
+    "CMWTZPSULFXXJA-VIFPVBQESA-N"
+   ]
+  },
+  "Q121802": {
+   "fetched": "2026-12-10",
+   "value": [
+    "KZJWDPNRJALLNS-VJSFXXLFSA-N"
+   ]
+  },
+  "Q12263499": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VZUNGTLZRAYYDE-UHFFFAOYSA-N"
+   ]
+  },
+  "Q12430631": {
+   "fetched": "2026-12-10",
+   "value": [
+    "KPHWPUGNDIVLNH-UHFFFAOYSA-M"
+   ]
+  },
+  "Q1268941": {
+   "fetched": "2026-12-10",
+   "value": [
+    "MBBCVAKAJPKAKM-UHFFFAOYSA-N"
+   ]
+  },
+  "Q1281020": {
+   "fetched": "2026-12-10",
+   "value": [
+    "INVTYAOGFAGBOE-UHFFFAOYSA-N"
+   ]
+  },
+  "Q13575264": {
+   "fetched": "2026-12-10",
+   "value": [
+    "ANMATWQYLIFGOK-UHFFFAOYSA-N"
+   ]
+  },
+  "Q1362242": {
+   "fetched": "2026-12-10",
+   "value": [
+    "YYJNOYZRYGDPNH-MFKUBSTISA-N"
+   ]
+  },
+  "Q1401484": {
+   "fetched": "2026-12-10",
+   "value": [
+    "TVLSRXXIMLFWEO-UHFFFAOYSA-N"
+   ]
+  },
+  "Q1430329": {
+   "fetched": "2026-12-10",
+   "value": [
+    "UQJQVUOTMVCFHX-UHFFFAOYSA-L"
+   ]
+  },
+  "Q143200": {
+   "fetched": "2026-12-10",
+   "value": [
+    "LWJROJCJINYWOX-UHFFFAOYSA-L"
+   ]
+  },
+  "Q143429": {
+   "fetched": "2026-12-10",
+   "value": []
+  },
+  "Q146368": {
+   "fetched": "2026-12-10",
+   "value": []
+  },
+  "Q153": {
+   "fetched": "2026-12-10",
+   "value": [
+    "LFQSCWFLJHTTHZ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q155954": {
+   "fetched": "2026-12-10",
+   "value": [
+    "SGOIRFVFHAKUTI-ZCFIWIBFSA-N"
+   ]
+  },
+  "Q15632812": {
+   "fetched": "2026-12-10",
+   "value": [
+    "QCAWEPFNJXQPAN-UHFFFAOYSA-N"
+   ]
+  },
+  "Q15632879": {
+   "fetched": "2026-12-10",
+   "value": [
+    "IBSNKSODLGJUMQ-SDNWHVSQSA-N"
+   ]
+  },
+  "Q15633974": {
+   "fetched": "2026-12-10",
+   "value": [
+    "UGFHIPBXIWJXNA-UHFFFAOYSA-N"
+   ]
+  },
+  "Q161210": {
+   "fetched": "2026-12-10",
+   "value": [
+    "WSFSSNUMVMOOMR-UHFFFAOYSA-N"
+   ]
+  },
+  "Q161456": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HORIEOQXBKUKGQ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q163648": {
+   "fetched": "2026-12-10",
+   "value": [
+    "YVGGHNCTFXOJCH-UHFFFAOYSA-N"
+   ]
+  },
+  "Q1646591": {
+   "fetched": "2026-12-10",
+   "value": [
+    "IEPRKVQEAMIZSS-WAYWQWQTSA-N"
+   ]
+  },
+  "Q1672108": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OIRFJRBSRORBCM-UHFFFAOYSA-N"
+   ]
+  },
+  "Q16724472": {
+   "fetched": "2026-12-10",
+   "value": [
+    "BMTAFVWTTFSTOG-UHFFFAOYSA-N"
+   ]
+  },
+  "Q16829635": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JWOGUUIOCYMBPV-GMFLJSBRSA-N"
+   ]
+  },
+  "Q1691365": {
+   "fetched": "2026-12-10",
+   "value": [
+    "CHNUNORXWHYHNE-UHFFFAOYSA-N"
+   ]
+  },
+  "Q171877": {
+   "fetched": "2026-12-10",
+   "value": [
+    "MHAJPDPJQMAIIY-UHFFFAOYSA-N"
+   ]
+  },
+  "Q172275": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HEDRZPFGACZZDS-UHFFFAOYSA-N"
+   ]
+  },
+  "Q1749609": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OFPXSFXSNFPTHF-UHFFFAOYSA-N"
+   ]
+  },
+  "Q1758380": {
+   "fetched": "2026-12-10",
+   "value": [
+    "NLVFBUXFDBBNBW-PBSUHMDJSA-N"
+   ]
+  },
+  "Q17592209": {
+   "fetched": "2026-12-10",
+   "value": [
+    "XQJQCBDIXRIYRP-UHFFFAOYSA-N"
+   ]
+  },
+  "Q179678": {
+   "fetched": "2026-12-10",
+   "value": [
+    "LPUQAYUQRXPFSQ-DFWYDOINSA-M"
+   ]
+  },
+  "Q179724": {
+   "fetched": "2026-12-10",
+   "value": [
+    "UFWIBTONFRDIAS-UHFFFAOYSA-N"
+   ]
+  },
+  "Q18216": {
+   "fetched": "2026-12-10",
+   "value": [
+    "BSYNRYMUTXBXSQ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q182168": {
+   "fetched": "2026-12-10",
+   "value": [
+    "NHNBFGGVMKEFGY-UHFFFAOYSA-N"
+   ]
+  },
+  "Q1838431": {
+   "fetched": "2026-12-10",
+   "value": [
+    "SXQBHARYMNFBPS-UHFFFAOYSA-N"
+   ]
+  },
+  "Q186969": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HEFNNWSXXWATRW-UHFFFAOYSA-N"
+   ]
+  },
+  "Q187487": {
+   "fetched": "2026-12-10",
+   "value": [
+    "ARSRBNBHOADGJU-UHFFFAOYSA-N"
+   ]
+  },
+  "Q18936": {
+   "fetched": "2026-12-10",
+   "value": [
+    "AOJJSUZBOXZQNB-TZSSRYMLSA-N"
+   ]
+  },
+  "Q18939": {
+   "fetched": "2026-12-10",
+   "value": [
+    "LMEKQMALGUDUQG-UHFFFAOYSA-N"
+   ]
+  },
+  "Q192470": {
+   "fetched": "2026-12-10",
+   "value": [
+    "NNFCIKHAZHQZJG-UHFFFAOYSA-N"
+   ]
+  },
+  "Q1943471": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DEDOPGXGGQYYMW-UHFFFAOYSA-N"
+   ]
+  },
+  "Q19484": {
+   "fetched": "2026-12-10",
+   "value": [
+    "XZWYZXLIPXDOLR-UHFFFAOYSA-N"
+   ]
+  },
+  "Q194974": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HPJKCIUCZWXJDR-UHFFFAOYSA-N"
+   ]
+  },
+  "Q1988832": {
+   "fetched": "2026-12-10",
+   "value": [
+    "LKJPYSCBVHEWIU-UHFFFAOYSA-N"
+   ]
+  },
+  "Q19903182": {
+   "fetched": "2026-12-10",
+   "value": [
+    "TZMFJUDUGYTVRY-UHFFFAOYSA-N"
+   ]
+  },
+  "Q20054532": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RMIODHQZRUFFFF-UHFFFAOYSA-N"
+   ]
+  },
+  "Q2040219": {
+   "fetched": "2026-12-10",
+   "value": [
+    "LDLMOOXUCMHBMZ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q204384": {
+   "fetched": "2026-12-10",
+   "value": [
+    "AMHNZOICSMBGDH-UHFFFAOYSA-L"
+   ]
+  },
+  "Q205562": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DUBNHZYBDBBJHD-UHFFFAOYSA-L"
+   ]
+  },
+  "Q2070286": {
+   "fetched": "2026-12-10",
+   "value": [
+    "BPQMGSKTAYIVFO-UHFFFAOYSA-N"
+   ]
+  },
+  "Q207843": {
+   "fetched": "2026-12-10",
+   "value": [
+    "MWUXSHHQAYIFBG-UHFFFAOYSA-N"
+   ]
+  },
+  "Q207895": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JCXJVPUVTGWSNB-UHFFFAOYSA-N"
+   ]
+  },
+  "Q20892027": {
+   "fetched": "2026-12-10",
+   "value": [
+    "ZEMGGZBWXRYJHK-UHFFFAOYSA-N"
+   ]
+  },
+  "Q209226": {
+   "fetched": "2026-12-10",
+   "value": [
+    "UFBJCMHMOXMLKC-UHFFFAOYSA-N"
+   ]
+  },
+  "Q209264": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OJVAMHKKJGICOG-UHFFFAOYSA-N"
+   ]
+  },
+  "Q20994": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HYWYRSMBCFDLJT-UHFFFAOYSA-N"
+   ]
+  },
+  "Q21010649": {
+   "fetched": "2026-12-10",
+   "value": [
+    "BABMCXWQNSQAOC-UHFFFAOYSA-M"
+   ]
+  },
+  "Q21098957": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OUKYUETWWIPKQR-UHFFFAOYSA-N"
+   ]
+  },
+  "Q21099362": {
+   "fetched": "2026-12-10",
+   "value": [
+    "BBFQZRXNYIEMAW-UHFFFAOYSA-N"
+   ]
+  },
+  "Q2119916": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DWFZBUWUXWZWKD-UHFFFAOYSA-N"
+   ]
+  },
+  "Q216935": {
+   "fetched": "2026-12-10",
+   "value": [
+    "NNJVILVZKWQKPM-UHFFFAOYSA-N"
+   ]
+  },
+  "Q2194382": {
+   "fetched": "2026-12-10",
+   "value": [
+    "LDVVMCZRFWMZSG-UHFFFAOYSA-N"
+   ]
+  },
+  "Q2195995": {
+   "fetched": "2026-12-10",
+   "value": [
+    "FAEKWTJYAYMJKF-QHCPKHFHSA-N"
+   ]
+  },
+  "Q219957": {
+   "fetched": "2026-12-10",
+   "value": [
+    "UBQNRHZMVUUOMG-UHFFFAOYSA-N"
+   ]
+  },
+  "Q221174": {
+   "fetched": "2026-12-10",
+   "value": [
+    "KJADKKWYZYXHBB-XBWDGYHZSA-N"
+   ]
+  },
+  "Q22138388": {
+   "fetched": "2026-12-10",
+   "value": [
+    "WBNQDOYYEUMPFS-UHFFFAOYSA-N"
+   ]
+  },
+  "Q223093": {
+   "fetched": "2026-12-10",
+   "value": [
+    "APIXJSLKIYYUKG-UHFFFAOYSA-N"
+   ]
+  },
+  "Q223099": {
+   "fetched": "2026-12-10",
+   "value": [
+    "PPQNQXQZIWHJRB-UHFFFAOYSA-N"
+   ]
+  },
+  "Q225045": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VZGDMQKNWNREIO-UHFFFAOYSA-N"
+   ]
+  },
+  "Q22683540": {
+   "fetched": "2026-12-10",
+   "value": []
+  },
+  "Q2275328": {
+   "fetched": "2026-12-10",
+   "value": [
+    "GYFAGKUZYNFMBN-UHFFFAOYSA-N"
+   ]
+  },
+  "Q2276931": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RZKYEQDPDZUERB-UHFFFAOYSA-N"
+   ]
+  },
+  "Q22807314": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HPNSNYBUADCFDR-UHFFFAOYSA-N"
+   ]
+  },
+  "Q22808842": {
+   "fetched": "2026-12-10",
+   "value": [
+    "ITKAIUGKVKDENI-UHFFFAOYSA-N"
+   ]
+  },
+  "Q22808964": {
+   "fetched": "2026-12-10",
+   "value": [
+    "YIJZJEYQBAAWRJ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q2303660": {
+   "fetched": "2026-12-10",
+   "value": [
+    "REEQLXCGVXDJSQ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q2355160": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VPOMSPZBQMDLTM-UHFFFAOYSA-N"
+   ]
+  },
+  "Q2366874": {
+   "fetched": "2026-12-10",
+   "value": [
+    "PPDBOQMNKNNODG-NTEUORMPSA-N"
+   ]
+  },
+  "Q2372037": {
+   "fetched": "2026-12-10",
+   "value": [
+    "IUQAXCIUEPFPSF-UHFFFAOYSA-N"
+   ]
+  },
+  "Q2380192": {
+   "fetched": "2026-12-10",
+   "value": [
+    "FTOVXSOBNPWTSH-UHFFFAOYSA-N"
+   ]
+  },
+  "Q240642": {
+   "fetched": "2026-12-10",
+   "value": [
+    "NIJJYAXOARWZEE-UHFFFAOYSA-N"
+   ]
+  },
+  "Q2406717": {
+   "fetched": "2026-12-10",
+   "value": []
+  },
+  "Q2425263": {
+   "fetched": "2026-12-10",
+   "value": [
+    "SGEJQUSYQTVSIU-UHFFFAOYSA-N"
+   ]
+  },
+  "Q243992": {
+   "fetched": "2026-12-10",
+   "value": [
+    "YLQBMQCUIZJEEH-UHFFFAOYSA-N"
+   ]
+  },
+  "Q2442512": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DXBHBZVCASKNBY-UHFFFAOYSA-N"
+   ]
+  },
+  "Q2452578": {
+   "fetched": "2026-12-10",
+   "value": [
+    "GCTFWCDSFPMHHS-UHFFFAOYSA-M"
+   ]
+  },
+  "Q2454085": {
+   "fetched": "2026-12-10",
+   "value": [
+    "ASLWPAWFJZFCKF-UHFFFAOYSA-N"
+   ]
+  },
+  "Q2506092": {
+   "fetched": "2026-12-10",
+   "value": [
+    "KYRVNWMVYQXFEU-UHFFFAOYSA-N"
+   ]
+  },
+  "Q251347": {
+   "fetched": "2026-12-10",
+   "value": [
+    "LNEPOXFFQSENCJ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q256602": {
+   "fetched": "2026-12-10",
+   "value": [
+    "MYSWGUAQZAJSOK-UHFFFAOYSA-N"
+   ]
+  },
+  "Q2602750": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HUPFGZXOMWLGNK-UHFFFAOYSA-N"
+   ]
+  },
+  "Q260326": {
+   "fetched": "2026-12-10",
+   "value": [
+    "QXHHHPZILQDDPS-UHFFFAOYSA-N"
+   ]
+  },
+  "Q2641430": {
+   "fetched": "2026-12-10",
+   "value": []
+  },
+  "Q2662393": {
+   "fetched": "2026-12-10",
+   "value": [
+    "KTEXNACQROZXEV-QLIGOWBFSA-N"
+   ]
+  },
+  "Q26840746": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OTMOUPHCTWPNSL-UHFFFAOYSA-N"
+   ]
+  },
+  "Q26841209": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OWTFKEBRIAXSMO-UHFFFAOYSA-N"
+   ]
+  },
+  "Q26841324": {
+   "fetched": "2026-12-10",
+   "value": [
+    "INFDPOAKFNIJBF-UHFFFAOYSA-N"
+   ]
+  },
+  "Q2697579": {
+   "fetched": "2026-12-10",
+   "value": [
+    "PXMNMQRDXWABCY-UHFFFAOYSA-N"
+   ]
+  },
+  "Q2701912": {
+   "fetched": "2026-12-10",
+   "value": [
+    "KNHUKKLJHYUCFP-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27075664": {
+   "fetched": "2026-12-10",
+   "value": [
+    "GHOSNRCGJFBJIB-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27077650": {
+   "fetched": "2026-12-10",
+   "value": []
+  },
+  "Q27077962": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DNTSIBUQMRRYIU-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27089039": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VPVLEBIVXZSOMQ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27093021": {
+   "fetched": "2026-12-10",
+   "value": [
+    "LMXOHSDXUQEUSF-YECHIGJVSA-N"
+   ]
+  },
+  "Q27093987": {
+   "fetched": "2026-12-10",
+   "value": [
+    "QXRSDHAAWVKZLJ-PVYNADRNSA-N"
+   ]
+  },
+  "Q27097781": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JNDVEAXZWJIOKB-JYRVWZFOSA-N"
+   ]
+  },
+  "Q27103165": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JQNVCUBPURTQPQ-GYVHUXHASA-N"
+   ]
+  },
+  "Q27103520": {
+   "fetched": "2026-12-10",
+   "value": [
+    "PJYYBCXMCWDUAZ-JJJZTNILSA-N"
+   ]
+  },
+  "Q27104197": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HESCAJZNRMSMJG-KKQRBIROSA-N"
+   ]
+  },
+  "Q27107089": {
+   "fetched": "2026-12-10",
+   "value": [
+    "BWHLPLXXIDYSNW-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27108044": {
+   "fetched": "2026-12-10",
+   "value": [
+    "WQVJHHACXVLGBL-GOVYWFKWSA-N"
+   ]
+  },
+  "Q27114606": {
+   "fetched": "2026-12-10",
+   "value": [
+    "ZUXNZUWOTSUBMN-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27114732": {
+   "fetched": "2026-12-10",
+   "value": [
+    "UBDNTYUBJLXUNN-IFLJXUKPSA-N"
+   ]
+  },
+  "Q27114784": {
+   "fetched": "2026-12-10",
+   "value": [
+    "FYQGBXGJFWXIPP-OJROSNHMSA-N"
+   ]
+  },
+  "Q27117858": {
+   "fetched": "2026-12-10",
+   "value": [
+    "CNKHSLKYRMDDNQ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27119786": {
+   "fetched": "2026-12-10",
+   "value": [
+    "FZRBKIRIBLNOAM-WHVZTFIZSA-N"
+   ]
+  },
+  "Q27121163": {
+   "fetched": "2026-12-10",
+   "value": [
+    "XMAYWYJOQHXEEK-OZXSUGGESA-N"
+   ]
+  },
+  "Q27132630": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JNDVEAXZWJIOKB-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27132754": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VCMJCVGFSROFHV-WZGZYPNHSA-N"
+   ]
+  },
+  "Q27145782": {
+   "fetched": "2026-12-10",
+   "value": [
+    "MGCCHNLNRBULBU-WZTVWXICSA-N"
+   ]
+  },
+  "Q27155778": {
+   "fetched": "2026-12-10",
+   "value": [
+    "MZOPWQKISXCCTP-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27155887": {
+   "fetched": "2026-12-10",
+   "value": [
+    "GOHBXWHNJHENRX-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27157181": {
+   "fetched": "2026-12-10",
+   "value": [
+    "ZMYFCFLJBGAQRS-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27157183": {
+   "fetched": "2026-12-10",
+   "value": [
+    "ZMYFCFLJBGAQRS-IAGOWNOFSA-N"
+   ]
+  },
+  "Q27157376": {
+   "fetched": "2026-12-10",
+   "value": [
+    "LQDARGUHUSPFNL-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27163871": {
+   "fetched": "2026-12-10",
+   "value": [
+    "TXUZVZSFRXZGTL-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27164669": {
+   "fetched": "2026-12-10",
+   "value": [
+    "ZQWBOKJVVYNKTL-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27165162": {
+   "fetched": "2026-12-10",
+   "value": [
+    "FOORCIAZMIWALX-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27166081": {
+   "fetched": "2026-12-10",
+   "value": [
+    "KVQOGDQTWWCZFX-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27166829": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VJJPUSNTGOMMGY-NBJJDLTASA-N"
+   ]
+  },
+  "Q27178698": {
+   "fetched": "2026-12-10",
+   "value": [
+    "SNFYYXUGUBUECJ-HXUWFJFHSA-N"
+   ]
+  },
+  "Q271980": {
+   "fetched": "2026-12-10",
+   "value": [
+    "IISBACLAFKSPIT-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27216040": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JWOGUUIOCYMBPV-LQJYRIKDSA-N"
+   ]
+  },
+  "Q27259090": {
+   "fetched": "2026-12-10",
+   "value": [
+    "ZDOOQPFIGYHZFV-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27259220": {
+   "fetched": "2026-12-10",
+   "value": [
+    "KDQAABAKXDWYSZ-SDCRJXSCSA-N"
+   ]
+  },
+  "Q27259586": {
+   "fetched": "2026-12-10",
+   "value": [
+    "QHQJZIXSVLFOHD-LYRZEVDOSA-N"
+   ]
+  },
+  "Q27261081": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DTFARBHXORYQBF-HBGVWJBISA-N"
+   ]
+  },
+  "Q27263850": {
+   "fetched": "2026-12-10",
+   "value": [
+    "LROZSPADHSXFJA-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27264629": {
+   "fetched": "2026-12-10",
+   "value": [
+    "QKICWELGRMTQCR-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27274040": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JWBOIMRXGHLCPP-CYBMUJFWSA-N"
+   ]
+  },
+  "Q27277518": {
+   "fetched": "2026-12-10",
+   "value": [
+    "BQENDLAVTKRQMS-SBBGFIFASA-L"
+   ]
+  },
+  "Q27283213": {
+   "fetched": "2026-12-10",
+   "value": [
+    "LBWFXVZLPYTWQI-IPOVEDGCSA-N"
+   ]
+  },
+  "Q27286728": {
+   "fetched": "2026-12-10",
+   "value": [
+    "WXNRYSGJLQFHBR-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27289509": {
+   "fetched": "2026-12-10",
+   "value": [
+    "SWWHCQCMVCPLEQ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27291181": {
+   "fetched": "2026-12-10",
+   "value": [
+    "YFZNSPMAOIVQRP-YVKGXWRCSA-N"
+   ]
+  },
+  "Q27430422": {
+   "fetched": "2026-12-10",
+   "value": []
+  },
+  "Q27882203": {
+   "fetched": "2026-12-10",
+   "value": [
+    "WABPQHHGFIMREM-UHFFFAOYSA-N"
+   ]
+  },
+  "Q27888324": {
+   "fetched": "2026-12-10",
+   "value": [
+    "XMGQYMWWDOXHJM-JTQLQIEISA-N"
+   ]
+  },
+  "Q27891760": {
+   "fetched": "2026-12-10",
+   "value": [
+    "MIDKPVLYXNLFGZ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q28086552": {
+   "fetched": "2026-12-10",
+   "value": [
+    "SNICXCGAKADSCV-JTQLQIEISA-N"
+   ]
+  },
+  "Q282003": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JLYXXMFPNIAWKQ-GNIYUCBRSA-N"
+   ]
+  },
+  "Q2823284": {
+   "fetched": "2026-12-10",
+   "value": [
+    "SBDNJUWAMKYJOX-UHFFFAOYSA-N"
+   ]
+  },
+  "Q284321": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HYYBABOKPJLUIN-UHFFFAOYSA-N"
+   ]
+  },
+  "Q285594": {
+   "fetched": "2026-12-10",
+   "value": [
+    "ZZYSLNWGKKDOML-UHFFFAOYSA-N"
+   ]
+  },
+  "Q286326": {
+   "fetched": "2026-12-10",
+   "value": [
+    "CIHOLLKRGTVIJN-UHFFFAOYSA-N"
+   ]
+  },
+  "Q287629": {
+   "fetched": "2026-12-10",
+   "value": [
+    "FUSGACRLAFQQRL-UHFFFAOYSA-N"
+   ]
+  },
+  "Q28851735": {
+   "fetched": "2026-12-10",
+   "value": [
+    "WOZSCQDILHKSGG-UHFFFAOYSA-N"
+   ]
+  },
+  "Q28917": {
+   "fetched": "2026-12-10",
+   "value": [
+    "PPBRXRYQALVLMV-UHFFFAOYSA-N"
+   ]
+  },
+  "Q29417": {
+   "fetched": "2026-12-10",
+   "value": [
+    "SHGAZHPCJJPHSC-YCNIQYBTSA-N"
+   ]
+  },
+  "Q2943789": {
+   "fetched": "2026-12-10",
+   "value": [
+    "YQNQNVDNTFHQSW-UHFFFAOYSA-N"
+   ]
+  },
+  "Q2985790": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OGIDPMRJRNCKJF-UHFFFAOYSA-N"
+   ]
+  },
+  "Q30348162": {
+   "fetched": "2026-12-10",
+   "value": []
+  },
+  "Q306051": {
+   "fetched": "2026-12-10",
+   "value": [
+    "FMMWHPNWAFZXNH-UHFFFAOYSA-N"
+   ]
+  },
+  "Q3077242": {
+   "fetched": "2026-12-10",
+   "value": [
+    "MBABOKRGFJTBAE-UHFFFAOYSA-N"
+   ]
+  },
+  "Q312266": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VFLDPWHFBUODDF-FCXRPNKRSA-N"
+   ]
+  },
+  "Q326224": {
+   "fetched": "2026-12-10",
+   "value": [
+    "IAKHMKGGTNLKSZ-INIZCTEOSA-N"
+   ]
+  },
+  "Q3270569": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RMOGWMIKYWRTKW-UONOGXRCSA-N"
+   ]
+  },
+  "Q32921": {
+   "fetched": "2026-12-10",
+   "value": [
+    "BCQZXOMGPXTTIC-UHFFFAOYSA-N"
+   ]
+  },
+  "Q3294630": {
+   "fetched": "2026-12-10",
+   "value": [
+    "TZFWDZFKRBELIQ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q3302873": {
+   "fetched": "2026-12-10",
+   "value": [
+    "QFOHBWFCKVYLES-UHFFFAOYSA-N"
+   ]
+  },
+  "Q3342150": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VKQFCGNPDRICFG-UHFFFAOYSA-N"
+   ]
+  },
+  "Q3410491": {
+   "fetched": "2026-12-10",
+   "value": [
+    "BZQKBFHEWDPQHD-UHFFFAOYSA-N"
+   ]
+  },
+  "Q342790": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HGINCPLSRVDWNT-UHFFFAOYSA-N"
+   ]
+  },
+  "Q342939": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HRPVXLWXLXDGHG-UHFFFAOYSA-N"
+   ]
+  },
+  "Q342968": {
+   "fetched": "2026-12-10",
+   "value": [
+    "NLHHRLWOUZZQLW-UHFFFAOYSA-N"
+   ]
+  },
+  "Q3496452": {
+   "fetched": "2026-12-10",
+   "value": [
+    "KPSRODZRAIWAKH-UHFFFAOYSA-N"
+   ]
+  },
+  "Q353551": {
+   "fetched": "2026-12-10",
+   "value": [
+    "SUPKOOSCJHTBAH-UHFFFAOYSA-N"
+   ]
+  },
+  "Q3542091": {
+   "fetched": "2026-12-10",
+   "value": []
+  },
+  "Q3555984": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OKUGPJPKMAEJOE-UHFFFAOYSA-N"
+   ]
+  },
+  "Q36933": {
+   "fetched": "2026-12-10",
+   "value": [
+    "CBENFWSGALASAD-UHFFFAOYSA-N"
+   ]
+  },
+  "Q377339": {
+   "fetched": "2026-12-10",
+   "value": [
+    "XTXRWKRVRITETP-UHFFFAOYSA-N"
+   ]
+  },
+  "Q377342": {
+   "fetched": "2026-12-10",
+   "value": [
+    "KNAHARQHSZJURB-UHFFFAOYSA-N"
+   ]
+  },
+  "Q384295": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HEMJJKBWTPKOJG-UHFFFAOYSA-N"
+   ]
+  },
+  "Q39111": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HYIMSNHJOBLJNT-UHFFFAOYSA-N"
+   ]
+  },
+  "Q393336": {
+   "fetched": "2026-12-10",
+   "value": [
+    "IYRMWMYZSQPJKC-UHFFFAOYSA-N"
+   ]
+  },
+  "Q393339": {
+   "fetched": "2026-12-10",
+   "value": [
+    "WMBWREPUVVBILR-WIYYLYMNSA-N"
+   ]
+  },
+  "Q3976823": {
+   "fetched": "2026-12-10",
+   "value": [
+    "ASWVTGNCAZCNNR-UHFFFAOYSA-N"
+   ]
+  },
+  "Q407153": {
+   "fetched": "2026-12-10",
+   "value": [
+    "XEKOWRVHYACXOJ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q407189": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VLTRZXGMWDSKGL-UHFFFAOYSA-M"
+   ]
+  },
+  "Q407241": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DDBREPKUVSBGFI-UHFFFAOYSA-N"
+   ]
+  },
+  "Q407431": {
+   "fetched": "2026-12-10",
+   "value": [
+    "PJVWKTKQMONHTI-UHFFFAOYSA-N"
+   ]
+  },
+  "Q407617": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VGKDLMBJGBXTGI-SJCJKPOMSA-N"
+   ]
+  },
+  "Q407841": {
+   "fetched": "2026-12-10",
+   "value": [
+    "QEVHRUUCFGRFIF-MDEJGZGSSA-N"
+   ]
+  },
+  "Q407972": {
+   "fetched": "2026-12-10",
+   "value": [
+    "ZPEIMTDSQAKGNT-UHFFFAOYSA-N"
+   ]
+  },
+  "Q408044": {
+   "fetched": "2026-12-10",
+   "value": [
+    "GRXKLBBBQUKJJZ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q408646": {
+   "fetched": "2026-12-10",
+   "value": [
+    "XEFQLINVKFYRCS-UHFFFAOYSA-N"
+   ]
+  },
+  "Q408652": {
+   "fetched": "2026-12-10",
+   "value": [
+    "MXWJVTOOROXGIU-UHFFFAOYSA-N"
+   ]
+  },
+  "Q408732": {
+   "fetched": "2026-12-10",
+   "value": [
+    "ZQSIJRDFPHDXIC-UHFFFAOYSA-N"
+   ]
+  },
+  "Q408767": {
+   "fetched": "2026-12-10",
+   "value": [
+    "PDQAZBWRQCGBEV-UHFFFAOYSA-N"
+   ]
+  },
+  "Q408801": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RZEKVGVHFLEQIL-UHFFFAOYSA-N"
+   ]
+  },
+  "Q408865": {
+   "fetched": "2026-12-10",
+   "value": [
+    "GHMLBKRAJCXXBS-UHFFFAOYSA-N"
+   ]
+  },
+  "Q408916": {
+   "fetched": "2026-12-10",
+   "value": [
+    "QSJXEFYPDANLFS-UHFFFAOYSA-N"
+   ]
+  },
+  "Q408977": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OGWKCGZFUXNPDA-XQKSVPLYSA-N"
+   ]
+  },
+  "Q409054": {
+   "fetched": "2026-12-10",
+   "value": [
+    "QBYJBZPUGVGKQQ-SJJAEHHWSA-N"
+   ]
+  },
+  "Q409132": {
+   "fetched": "2026-12-10",
+   "value": [
+    "CHNQZRKUZPNOOH-UHFFFAOYSA-J"
+   ]
+  },
+  "Q409156": {
+   "fetched": "2026-12-10",
+   "value": [
+    "YKSNLCVSTHTHJA-UHFFFAOYSA-L"
+   ]
+  },
+  "Q409192": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DKYWVDODHFEZIM-UHFFFAOYSA-N"
+   ]
+  },
+  "Q409231": {
+   "fetched": "2026-12-10",
+   "value": [
+    "CGIGDMFJXJATDK-UHFFFAOYSA-N"
+   ]
+  },
+  "Q409236": {
+   "fetched": "2026-12-10",
+   "value": [
+    "CJOFXWAVKWHTFT-XSFVSMFZSA-N"
+   ]
+  },
+  "Q409241": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OCATYIAKPYKMPG-UHFFFAOYSA-M"
+   ]
+  },
+  "Q409367": {
+   "fetched": "2026-12-10",
+   "value": [
+    "UMFJAHHVKNCGLG-UHFFFAOYSA-N"
+   ]
+  },
+  "Q409592": {
+   "fetched": "2026-12-10",
+   "value": [
+    "UCNVFOCBFJOQAL-UHFFFAOYSA-N"
+   ]
+  },
+  "Q409598": {
+   "fetched": "2026-12-10",
+   "value": [
+    "WVQBLGZPHOPPFO-UHFFFAOYSA-N"
+   ]
+  },
+  "Q409665": {
+   "fetched": "2026-12-10",
+   "value": [
+    "AUZONCFQVSMFAP-UHFFFAOYSA-N"
+   ]
+  },
+  "Q409682": {
+   "fetched": "2026-12-10",
+   "value": [
+    "CKAPSXZOOQJIBF-UHFFFAOYSA-N"
+   ]
+  },
+  "Q410061": {
+   "fetched": "2026-12-10",
+   "value": [
+    "IYIKLHRQXLHMJQ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q410066": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HFACYLZERDEVSX-UHFFFAOYSA-N"
+   ]
+  },
+  "Q410074": {
+   "fetched": "2026-12-10",
+   "value": [
+    "PSIFNNKUMBGKDQ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q410291": {
+   "fetched": "2026-12-10",
+   "value": [
+    "SGTNSNPWRIOYBX-UHFFFAOYSA-N"
+   ]
+  },
+  "Q410412": {
+   "fetched": "2026-12-10",
+   "value": [
+    "FFGPTBGBLSHEPO-UHFFFAOYSA-N"
+   ]
+  },
+  "Q410435": {
+   "fetched": "2026-12-10",
+   "value": [
+    "WHQCHUCQKNIQEC-UHFFFAOYSA-N"
+   ]
+  },
+  "Q410534": {
+   "fetched": "2026-12-10",
+   "value": [
+    "BYBLEWFAAKGYCD-UHFFFAOYSA-N"
+   ]
+  },
+  "Q411054": {
+   "fetched": "2026-12-10",
+   "value": [
+    "NVKAWKQGWWIWPM-ABEVXSGRSA-N"
+   ]
+  },
+  "Q411229": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VHVPQPYKVGDNFY-ZPGVKDDISA-N"
+   ]
+  },
+  "Q411273": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JXCGFZXSOMJFOA-UHFFFAOYSA-N"
+   ]
+  },
+  "Q411326": {
+   "fetched": "2026-12-10",
+   "value": [
+    "FEVYAAHIKWPJNV-TYDMEHBZSA-N"
+   ]
+  },
+  "Q411347": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HTIQEAQVCYTUBX-UHFFFAOYSA-N"
+   ]
+  },
+  "Q411478": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RFHAOTPXVQNOHP-UHFFFAOYSA-N"
+   ]
+  },
+  "Q411594": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RFKMCNOHBTXSMU-UHFFFAOYSA-N"
+   ]
+  },
+  "Q411635": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RLLPVAHGXHCWKJ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q411648": {
+   "fetched": "2026-12-10",
+   "value": [
+    "QJJXYPPXXYFBGM-LFZNUXCKSA-N"
+   ]
+  },
+  "Q411840": {
+   "fetched": "2026-12-10",
+   "value": [
+    "YKYOUMDCQGMQQO-UHFFFAOYSA-L"
+   ]
+  },
+  "Q411882": {
+   "fetched": "2026-12-10",
+   "value": [
+    "QBKSWRVVCFFDOT-UHFFFAOYSA-N"
+   ]
+  },
+  "Q411958": {
+   "fetched": "2026-12-10",
+   "value": [
+    "IAKOZHOLGAGEJT-UHFFFAOYSA-N"
+   ]
+  },
+  "Q412024": {
+   "fetched": "2026-12-10",
+   "value": [
+    "KAATUXNTWXVJKI-UHFFFAOYSA-N"
+   ]
+  },
+  "Q412178": {
+   "fetched": "2026-12-10",
+   "value": [
+    "NKANXQFJJICGDU-QPLCGJKRSA-N"
+   ]
+  },
+  "Q412236": {
+   "fetched": "2026-12-10",
+   "value": [
+    "BCEHBSKCWLPMDN-MGPLVRAMSA-N"
+   ]
+  },
+  "Q412388": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JUVIOZPCNVVQFO-HBGVWJBISA-N"
+   ]
+  },
+  "Q412415": {
+   "fetched": "2026-12-10",
+   "value": [
+    "LXZZYRPGZAFOLE-UHFFFAOYSA-L"
+   ]
+  },
+  "Q412556": {
+   "fetched": "2026-12-10",
+   "value": [
+    "LCCNCVORNKJIRZ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q412845": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JXTHNDFMNIQAHM-UHFFFAOYSA-N"
+   ]
+  },
+  "Q412907": {
+   "fetched": "2026-12-10",
+   "value": [
+    "FSCWZHGZWWDELK-UHFFFAOYSA-N"
+   ]
+  },
+  "Q413089": {
+   "fetched": "2026-12-10",
+   "value": [
+    "NHDHVHZZCFYRSB-UHFFFAOYSA-N"
+   ]
+  },
+  "Q413421": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VAYGXNSJCAHWJZ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q413488": {
+   "fetched": "2026-12-10",
+   "value": [
+    "UDHXJZHVNHGCEC-UHFFFAOYSA-N"
+   ]
+  },
+  "Q413546": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VNFPBHJOKIVQEB-UHFFFAOYSA-N"
+   ]
+  },
+  "Q413581": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OZVBMTJYIDMWIL-AYFBDAFISA-N"
+   ]
+  },
+  "Q413918": {
+   "fetched": "2026-12-10",
+   "value": [
+    "PIWKPBJCKXDKJR-UHFFFAOYSA-N"
+   ]
+  },
+  "Q414023": {
+   "fetched": "2026-12-10",
+   "value": [
+    "XITQUSLLOSKDTB-UHFFFAOYSA-N"
+   ]
+  },
+  "Q414028": {
+   "fetched": "2026-12-10",
+   "value": [
+    "ZRVUJXDFFKFLMG-UHFFFAOYSA-N"
+   ]
+  },
+  "Q4140494": {
+   "fetched": "2026-12-10",
+   "value": [
+    "LHRCREOYAASXPZ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q414357": {
+   "fetched": "2026-12-10",
+   "value": [
+    "STJLVHWMYQXCPB-UHFFFAOYSA-N"
+   ]
+  },
+  "Q414553": {
+   "fetched": "2026-12-10",
+   "value": [
+    "XXROGKLTLUQVRX-UHFFFAOYSA-N"
+   ]
+  },
+  "Q414915": {
+   "fetched": "2026-12-10",
+   "value": [
+    "SBPBAQFWLVIOKP-UHFFFAOYSA-N"
+   ]
+  },
+  "Q415103": {
+   "fetched": "2026-12-10",
+   "value": [
+    "CWRYPZZKDGJXCA-UHFFFAOYSA-N"
+   ]
+  },
+  "Q415111": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OWZPCEFYPSAJFR-UHFFFAOYSA-N"
+   ]
+  },
+  "Q415128": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HXGDTGSAIMULJN-UHFFFAOYSA-N"
+   ]
+  },
+  "Q415150": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OMFRMAHOUUJSGP-UHFFFAOYSA-N"
+   ]
+  },
+  "Q415336": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DYKFCLLONBREIL-KVUCHLLUSA-N"
+   ]
+  },
+  "Q415465": {
+   "fetched": "2026-12-10",
+   "value": [
+    "WDECIBYCCFPHNR-UHFFFAOYSA-N"
+   ]
+  },
+  "Q415472": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HJUFTIJOISQSKQ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q415571": {
+   "fetched": "2026-12-10",
+   "value": []
+  },
+  "Q415588": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OLESAACUTLOWQZ-UHFFFAOYSA-L"
+   ]
+  },
+  "Q415612": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DOIRQSBPFJWKBE-UHFFFAOYSA-N"
+   ]
+  },
+  "Q415723": {
+   "fetched": "2026-12-10",
+   "value": [
+    "BBEAQIROQSPTKN-UHFFFAOYSA-N"
+   ]
+  },
+  "Q415750": {
+   "fetched": "2026-12-10",
+   "value": [
+    "YKYONYBAUNKHLG-UHFFFAOYSA-N"
+   ]
+  },
+  "Q415772": {
+   "fetched": "2026-12-10",
+   "value": [
+    "ULSLJYXHZDTLQK-UHFFFAOYSA-N"
+   ]
+  },
+  "Q415933": {
+   "fetched": "2026-12-10",
+   "value": [
+    "ZOCSXAVNDGMNBV-UHFFFAOYSA-N"
+   ]
+  },
+  "Q415957": {
+   "fetched": "2026-12-10",
+   "value": [
+    "TZBJGXHYKVUXJN-UHFFFAOYSA-N"
+   ]
+  },
+  "Q416108": {
+   "fetched": "2026-12-10",
+   "value": [
+    "WYMSBXTXOHUIGT-UHFFFAOYSA-N"
+   ]
+  },
+  "Q416120": {
+   "fetched": "2026-12-10",
+   "value": [
+    "QXJKBPAVAHBARF-UHFFFAOYSA-N"
+   ]
+  },
+  "Q416253": {
+   "fetched": "2026-12-10",
+   "value": [
+    "YUKQRDCYNOVPGJ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q416444": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JRURYQJSLYLRLN-BJMVGYQFSA-N"
+   ]
+  },
+  "Q416451": {
+   "fetched": "2026-12-10",
+   "value": [
+    "NMUSYJAQQFHJEW-KVTDHHQDSA-N"
+   ]
+  },
+  "Q416572": {
+   "fetched": "2026-12-10",
+   "value": [
+    "KUAZQDVKQLNFPE-UHFFFAOYSA-N"
+   ]
+  },
+  "Q416584": {
+   "fetched": "2026-12-10",
+   "value": [
+    "PVHUJELLJLJGLN-UHFFFAOYSA-N"
+   ]
+  },
+  "Q416602": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VJKUPQSHOVKBCO-ZTYBEOBUSA-N"
+   ]
+  },
+  "Q416632": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VRBKIVRKKCLPHA-UHFFFAOYSA-N"
+   ]
+  },
+  "Q416643": {
+   "fetched": "2026-12-10",
+   "value": [
+    "PLUBXMRUUVWRLT-UHFFFAOYSA-N"
+   ]
+  },
+  "Q416740": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JPGQOUSTVILISH-UHFFFAOYSA-N"
+   ]
+  },
+  "Q417489": {
+   "fetched": "2026-12-10",
+   "value": [
+    "KASDHRXLYQOAKZ-XDSKOBMDSA-N"
+   ]
+  },
+  "Q417614": {
+   "fetched": "2026-12-10",
+   "value": [
+    "ZNOLGFHPUIJIMJ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q417767": {
+   "fetched": "2026-12-10",
+   "value": [
+    "UCHDWCPVSPXUMX-TZIWLTJVSA-N"
+   ]
+  },
+  "Q417891": {
+   "fetched": "2026-12-10",
+   "value": [
+    "FRCCEHPWNOQAEU-UHFFFAOYSA-N"
+   ]
+  },
+  "Q417897": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OGJPXUAPXNRGGI-UHFFFAOYSA-N"
+   ]
+  },
+  "Q417909": {
+   "fetched": "2026-12-10",
+   "value": [
+    "GUGOEEXESWIERI-UHFFFAOYSA-N"
+   ]
+  },
+  "Q417934": {
+   "fetched": "2026-12-10",
+   "value": [
+    "NIHNNTQXNPWCJQ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q418011": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HAWPXGHAZFHHAD-UHFFFAOYSA-N"
+   ]
+  },
+  "Q418445": {
+   "fetched": "2026-12-10",
+   "value": [
+    "NPUKDXXFDDZOKR-LLVKDONJSA-N"
+   ]
+  },
+  "Q418492": {
+   "fetched": "2026-12-10",
+   "value": [
+    "BJQHLKABXJIVAM-UHFFFAOYSA-N"
+   ]
+  },
+  "Q418573": {
+   "fetched": "2026-12-10",
+   "value": [
+    "XZZNDPSIHUTMOC-UHFFFAOYSA-N"
+   ]
+  },
+  "Q418607": {
+   "fetched": "2026-12-10",
+   "value": [
+    "TWFZGCMQGLPBSX-UHFFFAOYSA-N"
+   ]
+  },
+  "Q418669": {
+   "fetched": "2026-12-10",
+   "value": [
+    "MKXKFYHWDHIYRV-UHFFFAOYSA-N"
+   ]
+  },
+  "Q418705": {
+   "fetched": "2026-12-10",
+   "value": [
+    "LPLVUJXQOOQHMX-QWBHMCJMSA-N"
+   ]
+  },
+  "Q418817": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VJJPUSNTGOMMGY-MRVIYFEKSA-N"
+   ]
+  },
+  "Q418819": {
+   "fetched": "2026-12-10",
+   "value": [
+    "BFYIZQONLCFLEV-DAELLWKTSA-N"
+   ]
+  },
+  "Q418946": {
+   "fetched": "2026-12-10",
+   "value": [
+    "YKQOSKADJPQZHB-BRLOSWAASA-N"
+   ]
+  },
+  "Q419164": {
+   "fetched": "2026-12-10",
+   "value": [
+    "QIGBRXMKCJKVMJ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q419386": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JYGLAHSAISAEAL-UHFFFAOYSA-N"
+   ]
+  },
+  "Q419394": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DFEYYRMXOJXZRJ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q419586": {
+   "fetched": "2026-12-10",
+   "value": [
+    "PTLRDCMBXHILCL-UHFFFAOYSA-M"
+   ]
+  },
+  "Q419663": {
+   "fetched": "2026-12-10",
+   "value": [
+    "PMRYVIKBURPHAH-UHFFFAOYSA-N"
+   ]
+  },
+  "Q419724": {
+   "fetched": "2026-12-10",
+   "value": [
+    "YMTINGFKWWXKFG-UHFFFAOYSA-N"
+   ]
+  },
+  "Q420172": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RIOXQFHNBCKOKP-UHFFFAOYSA-N"
+   ]
+  },
+  "Q420301": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DEIGXXQKDWULML-UHFFFAOYSA-N"
+   ]
+  },
+  "Q420644": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RZTAMFZIAATZDJ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q420762": {
+   "fetched": "2026-12-10",
+   "value": [
+    "UVBUBMSSQKOIBE-ZWKVXHQASA-N"
+   ]
+  },
+  "Q421193": {
+   "fetched": "2026-12-10",
+   "value": [
+    "YJGVMLPVUAXIQN-XVVDYKMHSA-N"
+   ]
+  },
+  "Q421338": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DENRZWYUOJLTMF-UHFFFAOYSA-N"
+   ]
+  },
+  "Q421342": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VYMDGNCVAMGZFE-UHFFFAOYSA-N"
+   ]
+  },
+  "Q421429": {
+   "fetched": "2026-12-10",
+   "value": [
+    "UIAGMCDKSXEBJQ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q421450": {
+   "fetched": "2026-12-10",
+   "value": [
+    "FOXFZRUHNHCZPX-UHFFFAOYSA-N"
+   ]
+  },
+  "Q421476": {
+   "fetched": "2026-12-10",
+   "value": [
+    "XKJMBINCVNINCA-UHFFFAOYSA-N"
+   ]
+  },
+  "Q421693": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RLBIQVVOMOPOHC-UHFFFAOYSA-N"
+   ]
+  },
+  "Q421721": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DLFVBJFMPXGRIB-UHFFFAOYSA-N"
+   ]
+  },
+  "Q421768": {
+   "fetched": "2026-12-10",
+   "value": [
+    "GCKMFJBGXUYNAG-HLXURNFRSA-N"
+   ]
+  },
+  "Q422037": {
+   "fetched": "2026-12-10",
+   "value": [
+    "YNPNZTXNASCQKK-UHFFFAOYSA-N"
+   ]
+  },
+  "Q422152": {
+   "fetched": "2026-12-10",
+   "value": [
+    "MWPLVEDNUUSJAV-UHFFFAOYSA-N"
+   ]
+  },
+  "Q422188": {
+   "fetched": "2026-12-10",
+   "value": [
+    "LXMSZDCAJNLERA-ZHYRCANASA-N"
+   ]
+  },
+  "Q422229": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HSUGRBWQSSZJOP-RTWAWAEBSA-N"
+   ]
+  },
+  "Q422232": {
+   "fetched": "2026-12-10",
+   "value": [
+    "FBOZXECLQNJBKD-ZDUSSCGKSA-N"
+   ]
+  },
+  "Q422252": {
+   "fetched": "2026-12-10",
+   "value": [
+    "UREBDLICKHMUKA-CXSFZGCWSA-N"
+   ]
+  },
+  "Q422327": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DWAFYCQODLXJNR-BNTLRKBRSA-L",
+    "ZROHGHOFXNOHSO-BNTLRKBRSA-L"
+   ]
+  },
+  "Q422416": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VOXZDWNPVJITMN-ZBRFXRBCSA-N"
+   ]
+  },
+  "Q422482": {
+   "fetched": "2026-12-10",
+   "value": [
+    "CEAZRRDELHUEMR-UHFFFAOYSA-N"
+   ]
+  },
+  "Q422884": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JOYRKODLDBILNP-UHFFFAOYSA-N"
+   ]
+  },
+  "Q423005": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JXSJBGJIGXNWCI-UHFFFAOYSA-N"
+   ]
+  },
+  "Q423169": {
+   "fetched": "2026-12-10",
+   "value": [
+    "QRXWMOHMRWLFEY-UHFFFAOYSA-N"
+   ]
+  },
+  "Q423314": {
+   "fetched": "2026-12-10",
+   "value": [
+    "KLSJWNVTNUYHDU-UHFFFAOYSA-N"
+   ]
+  },
+  "Q423338": {
+   "fetched": "2026-12-10",
+   "value": [
+    "NKDFYOWSKOHCCO-YPVLXUMRSA-N"
+   ]
+  },
+  "Q423417": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DOUYETYNHWVLEO-UHFFFAOYSA-N"
+   ]
+  },
+  "Q423445": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VWFCHDSQECPREK-LURJTMIESA-N"
+   ]
+  },
+  "Q423462": {
+   "fetched": "2026-12-10",
+   "value": [
+    "GVEPBJHOBDJJJI-UHFFFAOYSA-N"
+   ]
+  },
+  "Q423762": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RCINICONZNJXQF-MZXODVADSA-N"
+   ]
+  },
+  "Q423922": {
+   "fetched": "2026-12-10",
+   "value": [
+    "IZUPBVBPLAPZRR-UHFFFAOYSA-N"
+   ]
+  },
+  "Q423989": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RGLYKWWBQGJZGM-ISLYRVAYSA-N"
+   ]
+  },
+  "Q423992": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DFBKLUNHFCTMDC-PICURKEMSA-N"
+   ]
+  },
+  "Q424027": {
+   "fetched": "2026-12-10",
+   "value": [
+    "MYPYJXKWCTUITO-LYRMYLQWSA-N"
+   ]
+  },
+  "Q424208": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RDYMFSUJUZBWLH-UHFFFAOYSA-N"
+   ]
+  },
+  "Q424386": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VZFRNCSOCOPNDB-AJKFJWDBSA-N",
+    "VZFRNCSOCOPNDB-AOKDLOFSSA-N"
+   ]
+  },
+  "Q424489": {
+   "fetched": "2026-12-10",
+   "value": [
+    "SUVMJBTUFCVSAD-UHFFFAOYSA-N"
+   ]
+  },
+  "Q424851": {
+   "fetched": "2026-12-10",
+   "value": [
+    "NYPJDWWKZLNGGM-RPWUZVMVSA-N"
+   ]
+  },
+  "Q424874": {
+   "fetched": "2026-12-10",
+   "value": [
+    "KVIZNNVXXNFLMU-UHFFFAOYSA-N"
+   ]
+  },
+  "Q424976": {
+   "fetched": "2026-12-10",
+   "value": [
+    "FPIPGXGPPPQFEQ-OVSJKPMPSA-N"
+   ]
+  },
+  "Q424986": {
+   "fetched": "2026-12-10",
+   "value": [
+    "WJCNZQLZVWNLKY-UHFFFAOYSA-N"
+   ]
+  },
+  "Q425088": {
+   "fetched": "2026-12-10",
+   "value": [
+    "BPEGJWRSRHCHSN-UHFFFAOYSA-N"
+   ]
+  },
+  "Q425223": {
+   "fetched": "2026-12-10",
+   "value": [
+    "GZUITABIAKMVPG-UHFFFAOYSA-N"
+   ]
+  },
+  "Q425241": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DBGVGMSCBYYSLD-UHFFFAOYSA-N"
+   ]
+  },
+  "Q425246": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VEORPZCZECFIRK-UHFFFAOYSA-N"
+   ]
+  },
+  "Q425295": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DCSUBABJRXZOMT-IRLDBZIGSA-N"
+   ]
+  },
+  "Q425380": {
+   "fetched": "2026-12-10",
+   "value": [
+    "NFBOHOGPQUYFRF-UHFFFAOYSA-N"
+   ]
+  },
+  "Q425389": {
+   "fetched": "2026-12-10",
+   "value": [
+    "XMTQQYYKAHVGBJ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q425894": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RTKIYFITIVXBLE-QEQCGCAPSA-N"
+   ]
+  },
+  "Q426054": {
+   "fetched": "2026-12-10",
+   "value": [
+    "BXNMTOQRYBFHNZ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q426185": {
+   "fetched": "2026-12-10",
+   "value": [
+    "UWFYSQMTEOIJJG-FDTZYFLXSA-N"
+   ]
+  },
+  "Q426485": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HKIOYBQGHSTUDB-UHFFFAOYSA-N"
+   ]
+  },
+  "Q426535": {
+   "fetched": "2026-12-10",
+   "value": [
+    "WHDGWKAJBYRJJL-UHFFFAOYSA-K"
+   ]
+  },
+  "Q4348178": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RHMXXJGYXNZAPX-UHFFFAOYSA-N"
+   ]
+  },
+  "Q43656": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HVYWMOMLDIMFJA-DPAQBDIFSA-N"
+   ]
+  },
+  "Q4545806": {
+   "fetched": "2026-12-10",
+   "value": [
+    "IGFHQQFPSIBGKE-UHFFFAOYSA-N"
+   ]
+  },
+  "Q4547229": {
+   "fetched": "2026-12-10",
+   "value": [
+    "WTPMRQZHJLJSBO-XQALERBDSA-N"
+   ]
+  },
+  "Q4596855": {
+   "fetched": "2026-12-10",
+   "value": [
+    "UQVKZNNCIHJZLS-UHFFFAOYSA-N"
+   ]
+  },
+  "Q4596897": {
+   "fetched": "2026-12-10",
+   "value": [
+    "CQOQDQWUFQDJMK-SSTWWWIQSA-N"
+   ]
+  },
+  "Q4637187": {
+   "fetched": "2026-12-10",
+   "value": [
+    "CZGCEKJOLUNIFY-UHFFFAOYSA-N"
+   ]
+  },
+  "Q4673274": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VGZSUPCWNCWDAN-UHFFFAOYSA-N"
+   ]
+  },
+  "Q4689254": {
+   "fetched": "2026-12-10",
+   "value": [
+    "TXUZVZSFRXZGTL-QPLCGJKRSA-N"
+   ]
+  },
+  "Q4689278": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OQIQSTLJSLGHID-WNWIJWBNSA-N"
+   ]
+  },
+  "Q4746466": {
+   "fetched": "2026-12-10",
+   "value": [
+    "NQRKYASMKDDGHT-UHFFFAOYSA-N"
+   ]
+  },
+  "Q49546": {
+   "fetched": "2026-12-10",
+   "value": [
+    "CSCPPACGZOOCGX-UHFFFAOYSA-N"
+   ]
+  },
+  "Q499791": {
+   "fetched": "2026-12-10",
+   "value": [
+    "FQKUGOMFVDPBIZ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q5065704": {
+   "fetched": "2026-12-10",
+   "value": [
+    "SBNPWPIBESPSIF-MHWMIDJBSA-N"
+   ]
+  },
+  "Q5135028": {
+   "fetched": "2026-12-10",
+   "value": [
+    "CLOMYZFHNHFSIQ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q5176191": {
+   "fetched": "2026-12-10",
+   "value": [
+    "DEKWZWCFHUABHE-UHFFFAOYSA-N"
+   ]
+  },
+  "Q5251862": {
+   "fetched": "2026-12-10",
+   "value": [
+    "ORDAZKGHSNRHTD-UXHICEINSA-N"
+   ]
+  },
+  "Q5282": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RAHZWNYVWXNFOC-UHFFFAOYSA-N"
+   ]
+  },
+  "Q52822": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HGUFODBRKLSHSI-UHFFFAOYSA-N"
+   ]
+  },
+  "Q5283662": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JIRRNZWTWJGJCT-UHFFFAOYSA-N"
+   ]
+  },
+  "Q5429279": {
+   "fetched": "2026-12-10",
+   "value": [
+    "CLPFFLWZZBQMAO-UHFFFAOYSA-N"
+   ]
+  },
+  "Q550039": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HAXBIWFMXWRORI-UHFFFAOYSA-N"
+   ]
+  },
+  "Q5508491": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VWUXBMIQPBEWFH-WCCTWKNTSA-N"
+   ]
+  },
+  "Q55582441": {
+   "fetched": "2026-12-10",
+   "value": [
+    "FERIUCNNQQJTOY-UHFFFAOYSA-M"
+   ]
+  },
+  "Q57055": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RZVAJINKPMORJF-UHFFFAOYSA-N"
+   ]
+  },
+  "Q577387": {
+   "fetched": "2026-12-10",
+   "value": [
+    "IIBYAHWJQTYFKB-UHFFFAOYSA-N"
+   ]
+  },
+  "Q5957181": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HKSZLNNOFSGOKW-FYTWVXJKSA-N"
+   ]
+  },
+  "Q60839": {
+   "fetched": "2026-12-10",
+   "value": [
+    "ZMZDMBWJUHKJPS-UHFFFAOYSA-M"
+   ]
+  },
+  "Q61446657": {
+   "fetched": "2026-12-10",
+   "value": []
+  },
+  "Q61457": {
+   "fetched": "2026-12-10",
+   "value": [
+    "IKHGUXGNUITLKF-UHFFFAOYSA-N"
+   ]
+  },
+  "Q61641151": {
+   "fetched": "2026-12-10",
+   "value": [
+    "QQODLKZGRKWIFG-UHFFFAOYSA-N"
+   ]
+  },
+  "Q61718221": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OHDJGZUFFIQWCM-UHFFFAOYSA-N"
+   ]
+  },
+  "Q61718271": {
+   "fetched": "2026-12-10",
+   "value": [
+    "WWJFFVUVFNBJTN-VHDFTHOZSA-N"
+   ]
+  },
+  "Q61718302": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OWICEWMBIBPFAH-UHFFFAOYSA-N"
+   ]
+  },
+  "Q61718332": {
+   "fetched": "2026-12-10",
+   "value": []
+  },
+  "Q63088167": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JHRWWRDRBPCWTF-UHFFFAOYSA-N"
+   ]
+  },
+  "Q632856": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HOKKHZGPKSLGJE-GSVOUGTGSA-N"
+   ]
+  },
+  "Q63395324": {
+   "fetched": "2026-12-10",
+   "value": [
+    "UVBUBMSSQKOIBE-DSLOAKGESA-N"
+   ]
+  },
+  "Q663": {
+   "fetched": "2026-12-10",
+   "value": [
+    "XAGFODPZIPBFFR-UHFFFAOYSA-N"
+   ]
+  },
+  "Q668093": {
+   "fetched": "2026-12-10",
+   "value": [
+    "XUKUURHRXDUEBC-KAYWLYCHSA-N"
+   ]
+  },
+  "Q670131": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RYMZZMVNJRMUDD-HGQWONQESA-N"
+   ]
+  },
+  "Q6958167": {
+   "fetched": "2026-12-10",
+   "value": [
+    "XJGBDJOMWKAZJS-UHFFFAOYSA-N"
+   ]
+  },
+  "Q707939": {
+   "fetched": "2026-12-10",
+   "value": [
+    "FIHJKUPKCHIPAT-AHIGJZGOSA-N"
+   ]
+  },
+  "Q708": {
+   "fetched": "2026-12-10",
+   "value": [
+    "WABPQHHGFIMREM-UHFFFAOYSA-N"
+   ]
+  },
+  "Q7115903": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JYWIYHUXVMAGLG-UHFFFAOYSA-N"
+   ]
+  },
+  "Q7168161": {
+   "fetched": "2026-12-10",
+   "value": [
+    "UZUFPBIDKMEQEQ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q7181339": {
+   "fetched": "2026-12-10",
+   "value": [
+    "IZJDOKYDEWTZSO-UHFFFAOYSA-N"
+   ]
+  },
+  "Q7198008": {
+   "fetched": "2026-12-10",
+   "value": [
+    "SZRPDCCEHVWOJX-UHFFFAOYSA-N"
+   ]
+  },
+  "Q72442505": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OAHRHEHKTRXORG-UHFFFAOYSA-N"
+   ]
+  },
+  "Q72445276": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VQOJFGFKIVFMDH-UHFFFAOYSA-N"
+   ]
+  },
+  "Q72461111": {
+   "fetched": "2026-12-10",
+   "value": [
+    "PYTMYKVIJXPNBD-UHFFFAOYSA-N"
+   ]
+  },
+  "Q72470831": {
+   "fetched": "2026-12-10",
+   "value": []
+  },
+  "Q725": {
+   "fetched": "2026-12-10",
+   "value": [
+    "VYZAMTAEIAYCRO-UHFFFAOYSA-N"
+   ]
+  },
+  "Q731": {
+   "fetched": "2026-12-10",
+   "value": [
+    "PWHULOQIROXLJO-UHFFFAOYSA-N"
+   ]
+  },
+  "Q733186": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RMMXLENWKUUMAY-UHFFFAOYSA-N"
+   ]
+  },
+  "Q744": {
+   "fetched": "2026-12-10",
+   "value": [
+    "PXHVJJICTQNCMI-UHFFFAOYSA-N"
+   ]
+  },
+  "Q752861": {
+   "fetched": "2026-12-10",
+   "value": [
+    "OBZHEBDUNPOCJG-WBXJDKIVSA-N"
+   ]
+  },
+  "Q758": {
+   "fetched": "2026-12-10",
+   "value": [
+    "HCHKCACWOHOZIP-UHFFFAOYSA-N"
+   ]
+  },
+  "Q76010404": {
+   "fetched": "2026-12-10",
+   "value": [
+    "NUXSIDPKKIEIMI-LURJTMIESA-N"
+   ]
+  },
+  "Q76393797": {
+   "fetched": "2026-12-10",
+   "value": [
+    "KTEXNACQROZXEV-PVLRGYAZSA-N"
+   ]
+  },
+  "Q764245": {
+   "fetched": "2026-12-10",
+   "value": []
+  },
+  "Q7692088": {
+   "fetched": "2026-12-10",
+   "value": [
+    "QYPNKSZPJQQLRK-UHFFFAOYSA-N"
+   ]
+  },
+  "Q7844989": {
+   "fetched": "2026-12-10",
+   "value": [
+    "GXPHKUHSUJUWKP-UHFFFAOYSA-N"
+   ]
+  },
+  "Q7917084": {
+   "fetched": "2026-12-10",
+   "value": [
+    "YCOYDOIWSSHVCK-UHFFFAOYSA-N"
+   ]
+  },
+  "Q821641": {
+   "fetched": "2026-12-10",
+   "value": [
+    "FJLBFSROUSIWMA-UHFFFAOYSA-N"
+   ]
+  },
+  "Q82438207": {
+   "fetched": "2026-12-10",
+   "value": [
+    "JJXLNCSLISNMIT-UHFFFAOYSA-N"
+   ]
+  },
+  "Q82694199": {
+   "fetched": "2026-12-10",
+   "value": [
+    "XZMCDFZZKTWFGF-VMIGTVKRSA-N"
+   ]
+  },
+  "Q867308": {
+   "fetched": "2026-12-10",
+   "value": [
+    "UVKZSORBKUEBAZ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q871": {
+   "fetched": "2026-12-10",
+   "value": [
+    "RQNWIZPPADIBDY-UHFFFAOYSA-N"
+   ]
+  },
+  "Q894358": {
+   "fetched": "2026-12-10",
+   "value": [
+    "WYEMLYFITZORAB-UHFFFAOYSA-N"
+   ]
+  },
+  "Q897": {
+   "fetched": "2026-12-10",
+   "value": [
+    "PCHJSUWPFVWCPO-UHFFFAOYSA-N"
+   ]
+  },
+  "Q902094": {
+   "fetched": "2026-12-10",
+   "value": [
+    "YFSUTJLHUFNCNZ-UHFFFAOYSA-N"
+   ]
+  },
+  "Q903666": {
+   "fetched": "2026-12-10",
+   "value": [
+    "NNJPGOLRFBJNIW-HNNXBMFYSA-N"
+   ]
+  },
+  "Q904160": {
+   "fetched": "2026-12-10",
+   "value": [
+    "YXIWHUQXZSMYRE-UHFFFAOYSA-N"
+   ]
+  },
+  "Q904371": {
+   "fetched": "2026-12-10",
+   "value": [
+    "MWBPRDONLNQCFV-UHFFFAOYSA-N"
+   ]
+  },
+  "Q904833": {
+   "fetched": "2026-12-10",
+   "value": [
+    "MEHHPFQKXOUFFV-OWSLCNJRSA-N"
+   ]
+  },
+  "Q905755": {
+   "fetched": "2026-12-10",
+   "value": [
+    "PUXBGTOOZJQSKH-UHFFFAOYSA-N"
+   ]
+  },
+  "Q905901": {
+   "fetched": "2026-12-10",
+   "value": [
+    "WAEXFXRVDQXREF-UHFFFAOYSA-N"
+   ]
+  },
+  "Q925": {
+   "fetched": "2026-12-10",
+   "value": [
+    "QSHDDOUJBYECFT-UHFFFAOYSA-N"
+   ]
+  },
+  "Q963093": {
+   "fetched": "2026-12-10",
+   "value": [
+    "MLKXDPUZXIRXEP-MFOYZWKCSA-N"
+   ]
+  },
+  "Q99430983": {
+   "fetched": "2026-12-10",
+   "value": [
+    "KVIZNNVXXNFLMU-AATRIKPKSA-N"
+   ]
+  }
+ }
+}
