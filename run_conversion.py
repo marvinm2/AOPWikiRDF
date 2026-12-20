@@ -124,6 +124,15 @@ def build_config(argv=None):
         help="The older spelling of --vocabulary aopo.",
     )
     parser.add_argument(
+        "--void-hcls",
+        action="store_true",
+        help=(
+            "Add to AOPWikiRDF-Void.ttl the HCLS summary/version/distribution "
+            "levels, DCAT distributions and data service, and a PROV-O run "
+            "activity (#122, #123). Off by default; the data files are unchanged."
+        ),
+    )
+    parser.add_argument(
         "--skip-gene-mapping",
         action="store_true",
         help=(
@@ -163,6 +172,7 @@ def build_config(argv=None):
         ker_assessments=args.ker_assessments,
         aopo_terms=args.aopo_terms,
         vocabulary=vocabulary,
+        void_hcls=args.void_hcls,
         skip_gene_mapping=args.skip_gene_mapping,
         xml_file=Path(args.xml_file) if args.xml_file else None,
     )

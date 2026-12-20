@@ -39,6 +39,7 @@ from aopwiki_rdf.mapping.iri_labels import (
     report_label_coverage_from_results,
 )
 from aopwiki_rdf.mapping.protein_ontology import download_and_parse_promapping
+from aopwiki_rdf.rdf.void_hcls import release_description
 from aopwiki_rdf.rdf.void_stats import data_file_void_stats
 from aopwiki_rdf.rdf.writer import write_aop_rdf, write_enriched_rdf, write_genes_rdf, write_void_rdf
 from aopwiki_rdf.provenance import release_metadata
@@ -171,6 +172,7 @@ def _stage_parse(config, context):
             raise SystemExit(1)
 
         xml_path = filepath + aopwikixmlfilename
+        context["xml_retrieved_from"] = config.aopwiki_xml_url
 
     # Parse XML to get root for mapping stages
     tree = parse(xml_path)
@@ -601,6 +603,7 @@ def _stage_write_void_rdf(config, context):
 
     # Release identity (issue #101): derived, so pav:version cannot go stale.
     metadata.update(release_metadata(aopwikixmlfilename))
+    metadata["release_description"] = release_description(config, context, metadata, lines)  # #122, #123
 
     write_void_rdf(filepath + "AOPWikiRDF-Void.ttl", metadata)
 
@@ -650,7 +653,7 @@ def main(config: PipelineConfig | None = None) -> None:
     )
 
     pipeline_start = time.time()
-    context: dict = {}
+    context: dict = {"run_started_at": datetime.datetime.now(datetime.timezone.utc)}
 
     stages = STAGES
     if getattr(config, "skip_gene_mapping", False):
