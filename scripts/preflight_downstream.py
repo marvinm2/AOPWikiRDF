@@ -23,6 +23,13 @@ nothing is ever written into them.
 
 No external SPARQL client library is used (none exists in this repo); SPARQL is
 executed with the already-present ``requests`` dependency.
+
+Consumer gate (#177)
+--------------------
+With ``--clones``/``--clone`` the corpus is every current consumer instead: the seven
+repositories in ``consumer_corpora.CONSUMERS``, each read at a recorded commit that is
+checked against its remote. The report then has one section per consumer, with its
+failing queries as a to-do list. See docs/consumer-gate.md for a full run.
 """
 
 import argparse
@@ -30,7 +37,9 @@ import concurrent.futures
 import json
 import re
 import sys
+import tempfile
 import time
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import requests
@@ -90,7 +99,7 @@ def _substitute_mustache(query, defaults):
 
 
 _PREFIX_DECL_RE = re.compile(r"^@prefix\s+([^:\s]*):\s*<([^>]+)>\s*\.", re.MULTILINE)
-_QUERY_PREFIX_RE = re.compile(r"^\s*PREFIX\s+([^:\s]*):", re.IGNORECASE | re.MULTILINE)
+_QUERY_PREFIX_RE = re.compile(r"\bPREFIX\s+([^:\s]*):", re.IGNORECASE)
 
 
 def load_prefix_block(ttl_dir):
@@ -123,12 +132,13 @@ def apply_prefixes(query, prefix_lines):
     Mirrors how SNORQL/the dashboard render a query with the standard namespace
     block in front. A query that declares its own ``PREFIX foo:`` keeps it; only
     the missing prefixes are added, so no duplicate declaration is emitted.
+    Prefix names are case-sensitive: ``aopo:`` and ``AOPO:`` are two namespaces here.
     """
     if not prefix_lines:
         return query
-    declared = {m.lower() for m in _QUERY_PREFIX_RE.findall(query)}
+    declared = set(_QUERY_PREFIX_RE.findall(query))
     to_add = [ln for ln in prefix_lines
-              if ln.split()[1].rstrip(":").lower() not in declared]
+              if ln.split()[1].rstrip(":") not in declared]
     if not to_add:
         return query
     return "\n".join(to_add) + "\n" + query
@@ -336,6 +346,258 @@ def run_corpus(records, endpoint, workers=DEFAULT_WORKERS, timeout=DEFAULT_TIMEO
     return results
 
 
+# --------------------------------------------------------------------------- #
+# Consumer gate (#177)
+# --------------------------------------------------------------------------- #
+
+# Verdicts that mean the candidate breaks the query.
+BREAKING = ("DROPS TO 0", "NEW ERROR")
+
+
+@dataclass
+class QueryResult:
+    """One query on one endpoint, reduced to what the gate compares."""
+
+    rows: int = 0                  # rows that carry a value, see summarise_bindings()
+    values: dict = field(default_factory=dict)   # column -> number of rows with a value
+    numbers: dict = field(default_factory=dict)  # column -> value, for a one-row result
+    error: str = ""
+
+
+def _has_value(term):
+    """False for an unbound or empty cell and for a numeric zero."""
+    value = (term or {}).get("value", "")
+    if value == "":
+        return False
+    if (term.get("datatype") or "").startswith("http://www.w3.org/2001/XMLSchema#"):
+        try:
+            return float(value) != 0
+        except ValueError:
+            pass
+    return True
+
+
+def summarise_bindings(bindings):
+    """Reduce SPARQL JSON bindings to a ``QueryResult``.
+
+    An aggregate without GROUP BY always returns one row, so ``COUNT`` over nothing is
+    "1 row" holding 0. Such a row (every cell unbound, empty or zero) counts as no row;
+    otherwise a count query could never drop to 0.
+    """
+    values = {}
+    for row in bindings:
+        for column, term in row.items():
+            values[column] = values.get(column, 0) + _has_value(term)
+    rows = len(bindings)
+    numbers = {}
+    if rows == 1:
+        if not any(values.values()):
+            rows = 0
+        for column, term in bindings[0].items():
+            if "XMLSchema#" in (term.get("datatype") or ""):
+                try:
+                    numbers[column] = float(term["value"])
+                except ValueError:
+                    pass
+    return QueryResult(rows, values, numbers)
+
+
+def query_endpoint(endpoint, query, timeout=DEFAULT_TIMEOUT, attempts=2):
+    """Run ``query`` (SELECT or ASK) and return a ``QueryResult``; errors are retried once."""
+    result = QueryResult(error="not run")
+    for _ in range(attempts):
+        try:
+            resp = requests.post(endpoint, data={"query": query}, timeout=timeout,
+                                 headers={"Accept": "application/sparql-results+json"})
+            if resp.status_code != 200:
+                first_line = (resp.text.strip().splitlines() or [""])[0]
+                result = QueryResult(error=f"HTTP {resp.status_code}: {first_line[:160]}")
+                continue
+            if resp.headers.get("X-SQL-State") == "S1TAT":  # partial result, sent with a 200
+                result = QueryResult(error="partial result: endpoint time limit")
+                continue
+            data = resp.json()
+            if "boolean" in data:
+                return QueryResult(rows=int(bool(data["boolean"])))
+            return summarise_bindings(data["results"]["bindings"])
+        except (requests.exceptions.RequestException, ValueError, KeyError) as exc:
+            result = QueryResult(error=type(exc).__name__)
+    return result
+
+
+def compare_results(pre, post):
+    """``(verdict, detail)`` for one query, baseline against candidate.
+
+    DROPS TO 0 and NEW ERROR break the query. LESS means it still answers but with fewer
+    rows, a column that lost all its values, or a smaller count: look at it, because a
+    UNION or OPTIONAL branch can go silent without the query failing. NOT EXERCISED and
+    ERROR ON BOTH say nothing about the candidate.
+    """
+    if pre.error:
+        return ("ERROR ON BOTH" if post.error else "BASELINE ERROR"), pre.error
+    if post.error:
+        return "NEW ERROR", post.error
+    if pre.rows == 0:
+        return "NOT EXERCISED", "no rows on the baseline"
+    if post.rows == 0:
+        return "DROPS TO 0", ""
+    detail = []
+    if post.rows < pre.rows:
+        detail.append("fewer rows")
+    lost = [c for c, n in pre.values.items() if n and not post.values.get(c)]
+    if lost:
+        detail.append("empty now: " + ", ".join(f"?{c}" for c in sorted(lost)))
+    lower = [f"?{c} {pre.numbers[c]:g} to {post.numbers[c]:g}" for c in sorted(pre.numbers)
+             if c not in lost and c in post.numbers and post.numbers[c] < pre.numbers[c]]
+    if lower:
+        detail.append("lower: " + ", ".join(lower))
+    return ("LESS", "; ".join(detail)) if detail else ("OK", "")
+
+
+_LEGACY_TERM = re.compile(r"(?:\baopo:|http://aopkb\.org/aop_ontology#)([A-Za-z_]\w*)")
+
+
+def legacy_terms(query):
+    """Local names of the ``aopo:`` terms a query uses."""
+    return sorted(set(_LEGACY_TERM.findall(query)))
+
+
+def _cell(text):
+    return str(text).replace("|", "\\|").replace("\n", " ")
+
+
+def write_gate_report(sections, path, meta):
+    """Write the Markdown report: a summary table, then one section per consumer.
+
+    ``sections``: ``{name, clone (CloneState or None), problem, notes, results}`` with
+    results ``{name, verdict, detail, pre, post, terms}``.
+    """
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("# Consumer gate report\n\n")
+        f.write(f"Generated {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())}. ")
+        f.write(f"Baseline: {meta['baseline']}. Candidate: {meta['candidate']}.\n\n")
+        f.write("A consumer passes when its clone is current, all its queries could be read, "
+                "and no query drops to 0 rows or starts failing on the candidate. A one-row "
+                "result holding only zeros or empty cells counts as 0 rows.\n\n")
+        f.write("| Consumer | Commit | Clone | Queries | Drop to 0 | New error | Less | "
+                "Not exercised | Baseline error | Verdict |\n")
+        f.write("|---|---|---|---:|---:|---:|---:|---:|---:|---|\n")
+        for s in sections:
+            count = _verdict_counts(s)
+            clone = s["clone"]
+            f.write(f"| {s['name']} | {clone.commit[:8] + ' (' + clone.date + ')' if clone else '-'} "
+                    f"| {clone.status if clone else 'missing'} | {len(s['results'])} "
+                    f"| {count('DROPS TO 0')} | {count('NEW ERROR')} | {count('LESS')} "
+                    f"| {count('NOT EXERCISED')} | {count('BASELINE ERROR', 'ERROR ON BOTH')} "
+                    f"| {section_verdict(s)} |\n")
+        for s in sections:
+            f.write(f"\n## {s['name']}\n\n")
+            clone = s["clone"]
+            if clone:
+                f.write(f"{clone.repo} `{clone.ref}` at `{clone.commit}` ({clone.date}), "
+                        f"{clone.status}{': ' + clone.detail if clone.detail else ''}.\n\n")
+            if s["problem"]:
+                f.write(f"Not checked: {s['problem']}\n\n")
+            for title, verdicts in (
+                    ("Broken on the candidate", BREAKING),
+                    ("Still answers, with less", ("LESS",)),
+                    ("Says nothing about the candidate",
+                     ("NOT EXERCISED", "BASELINE ERROR", "ERROR ON BOTH"))):
+                rows = [r for r in s["results"] if r["verdict"] in verdicts]
+                if not rows:
+                    continue
+                f.write(f"### {title} ({len(rows)})\n\n")
+                f.write("| Query | Verdict | Baseline | Candidate | Detail | aopo: terms |\n")
+                f.write("|---|---|---:|---:|---|---|\n")
+                for r in sorted(rows, key=lambda r: (r["verdict"], r["name"])):
+                    f.write(f"| {_cell(r['name'])} | {r['verdict']} | {r['pre']} | {r['post']} "
+                            f"| {_cell(r['detail'])} | {', '.join(r['terms'])} |\n")
+                f.write("\n")
+            if s["notes"]:
+                f.write(f"### Notes ({len(s['notes'])})\n\n")
+                f.writelines(f"- {note}\n" for note in s["notes"])
+
+
+def _verdict_counts(section):
+    return lambda *verdicts: sum(r["verdict"] in verdicts for r in section["results"])
+
+
+def section_verdict(section):
+    """PASS, FAIL (a query breaks) or NOT VERIFIED (missing, unreadable or stale clone)."""
+    if _verdict_counts(section)(*BREAKING):
+        return "FAIL"
+    clone = section["clone"]
+    if section["problem"] or not section["results"] or not (clone and clone.verified):
+        return "NOT VERIFIED"
+    return "PASS"
+
+
+def run_consumer_gate(args):
+    """Run every configured consumer's queries on both endpoints. Returns the exit code."""
+    import consumer_corpora as cc
+
+    clones = cc.parse_clones(args.clones, args.clone)
+    refs = cc.parse_pairs(args.ref)
+    cc.check_names(refs)
+    names = args.consumers.split(",") if args.consumers else list(cc.CONSUMERS)
+    cc.check_names(names)
+    prefix_lines = load_prefix_block(args.flags_off_dir)
+    sections = []
+    with tempfile.TemporaryDirectory(prefix="consumer-gate-") as tmp:
+        for name in names:
+            consumer = cc.CONSUMERS[name]
+            section = {"name": name, "clone": None, "problem": "", "notes": [], "results": []}
+            sections.append(section)
+            endpoints = (args.flags_off_endpoint, args.flags_on_endpoint)
+            workdir = Path(tmp) / name
+            try:
+                if name not in clones:
+                    raise cc.CorpusError("no clone configured")
+                clone = cc.resolve_clone(clones[name], consumer.repo, args.clone_check, refs.get(name))
+                section["clone"] = clone
+                if consumer.versioned:
+                    endpoints = (args.baseline_versioned_endpoint, args.candidate_versioned_endpoint)
+                    if not all(endpoints) or not args.version:
+                        raise cc.CorpusError("needs --baseline-versioned-endpoint, "
+                                             "--candidate-versioned-endpoint and --version")
+                tree = cc.export_tree(clones[name], clone.commit, workdir / "tree", consumer.subpaths)
+                context = cc.LoadContext(args.version, endpoints[0], workdir)
+                records, section["notes"] = consumer.load(tree, context)
+            except (cc.CorpusError, OSError, ValueError) as exc:
+                section["problem"] = str(exc)
+                print(f"{name}: not checked, {exc}")
+                continue
+            for rec in records:
+                rec["query"] = apply_prefixes(rec["query"], prefix_lines)
+
+            def run_all(endpoint, queries=tuple(r["query"] for r in records)):
+                with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+                    return list(pool.map(lambda q: query_endpoint(endpoint, q, args.timeout), queries))
+
+            pre, post = run_all(endpoints[0]), run_all(endpoints[1])
+            for rec, a, b in zip(records, pre, post):
+                verdict, detail = compare_results(a, b)
+                section["results"].append({
+                    "name": rec["name"], "verdict": verdict, "detail": detail,
+                    "pre": "error" if a.error else a.rows, "post": "error" if b.error else b.rows,
+                    "terms": legacy_terms(rec["query"]), "query": rec["query"]})
+            count = _verdict_counts(section)
+            print(f"{name} @ {clone.commit[:8]} ({clone.status}): {len(records)} queries, "
+                  f"{count('DROPS TO 0')} drop to 0, {count('NEW ERROR')} new errors, "
+                  f"{count('LESS')} less, {count('NOT EXERCISED')} not exercised")
+
+    write_gate_report(sections, args.report_path,
+                      {"baseline": args.baseline_label, "candidate": args.candidate_label})
+    if args.json_path:
+        Path(args.json_path).write_text(json.dumps(
+            [{**s, "clone": vars(s["clone"]) if s["clone"] else None,
+              "verdict": section_verdict(s)} for s in sections], indent=1), encoding="utf-8")
+    verdicts = [section_verdict(s) for s in sections]
+    print(f"Report written to {args.report_path}: " + ", ".join(
+        f"{verdicts.count(v)} {v}" for v in ("PASS", "FAIL", "NOT VERIFIED")))
+    return 0 if all(v == "PASS" for v in verdicts) else 1
+
+
 def main(argv=None):
     """CLI entry point. Returns 0 only when every query passes the D-05 bar.
 
@@ -367,9 +629,9 @@ def main(argv=None):
     parser.add_argument("--graph-uri", default="http://aopwiki.org/",
                         help="Graph IRI substituted for the dashboard's "
                              "__GRAPH_URI__ placeholder (default: http://aopwiki.org/).")
-    parser.add_argument("--flags-off-endpoint", default=DEFAULT_ENDPOINT,
+    parser.add_argument("--flags-off-endpoint", "--baseline-endpoint", default=DEFAULT_ENDPOINT,
                         help="SPARQL endpoint for the baseline (flags-off) load.")
-    parser.add_argument("--flags-on-endpoint", default=DEFAULT_ENDPOINT,
+    parser.add_argument("--flags-on-endpoint", "--candidate-endpoint", default=DEFAULT_ENDPOINT,
                         help="SPARQL endpoint for the flags-on load.")
     parser.add_argument("--report-path", default=DEFAULT_REPORT_PATH,
                         help=f"Markdown evidence report path "
@@ -379,7 +641,36 @@ def main(argv=None):
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT,
                         help=f"Per-query HTTP timeout in seconds "
                              f"(default: {DEFAULT_TIMEOUT}).")
+    gate = parser.add_argument_group(
+        "consumer gate (#177)", "Giving --clones or --clone runs every current consumer "
+        "instead of the two corpora above. See docs/consumer-gate.md.")
+    gate.add_argument("--clones", metavar="FILE",
+                      help="JSON file mapping consumer name to the path of its clone.")
+    gate.add_argument("--clone", action="append", default=[], metavar="NAME=PATH",
+                      help="One clone path; repeatable, wins over --clones.")
+    gate.add_argument("--ref", action="append", default=[], metavar="NAME=REF",
+                      help="Read a consumer at this ref instead of its remote default "
+                           "branch, e.g. the branch that ports it.")
+    gate.add_argument("--consumers", default="", metavar="A,B",
+                      help="Only these consumers (default: all).")
+    gate.add_argument("--clone-check", choices=("fetch", "check", "offline"), default="fetch",
+                      help="fetch (default): update origin/<branch> when the remote moved. "
+                           "check: compare only, a clone that is behind is 'stale'. offline: "
+                           "do not ask the remote; clones are 'unverified'. Stale and "
+                           "unverified clones cannot pass.")
+    gate.add_argument("--version", default="", metavar="YYYY-MM-DD",
+                      help="Date of the versioned graph the dashboard's queries read.")
+    gate.add_argument("--baseline-versioned-endpoint", default="",
+                      help="Endpoint with the baseline in http://aopwiki.org/graph/<version>.")
+    gate.add_argument("--candidate-versioned-endpoint", default="",
+                      help="Endpoint with the candidate in http://aopwiki.org/graph/<version>.")
+    gate.add_argument("--baseline-label", default="baseline", help="How the report names it.")
+    gate.add_argument("--candidate-label", default="candidate", help="How the report names it.")
+    gate.add_argument("--json-path", default="", help="Also write the results, with the "
+                                                       "query texts, as JSON.")
     args = parser.parse_args(argv)
+    if args.clones or args.clone:
+        return run_consumer_gate(args)
 
     # Load both corpora (read-only).
     records = load_rq_corpus(args.snorql_root)
