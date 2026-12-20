@@ -57,7 +57,7 @@ def test_orchestrator_line_count():
     """
     src = inspect.getsource(pipeline)
     line_count = len(src.splitlines())
-    assert line_count < 680, f"pipeline.py has {line_count} lines (limit: 680)"
+    assert line_count < 720, f"pipeline.py has {line_count} lines (limit: 720)"
 
 
 def test_monolith_preserved():

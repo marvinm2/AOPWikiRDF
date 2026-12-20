@@ -79,13 +79,16 @@ jobs:
           # terms from vocab/aopo-terms.tsv; --vocabulary both (#118) writes each
           # assertion on its AOPO PURL beside the aopo: name, for the transition
           # window, so consumers can be ported one at a time and nothing is
-          # dropped. Keep test-python-conversion.yml in step.
+          # dropped; --xref-tiers (#168) writes the cross-references as
+          # skos:exactMatch/closeMatch instead of owl:sameAs, with the legacy
+          # skos:exactMatch on one-to-one pairs until the transition ends
+          # (--no-legacy-exactmatch). Keep test-python-conversion.yml in step.
           CACHE_ONLY=""
           if [ "${{ github.event.inputs.bern2_cache_only }}" = "true" ]; then
             CACHE_ONLY="--bern2-cache-only"
             echo "::notice::BERN2 answered from the cache only; uncached texts fall back to regex"
           fi
-          python run_conversion.py --output-dir data/ --log-level INFO --enable-bern2 --enable-iri-labels --typed-dates --normalise-taxa --ker-assessments --aopo-terms --vocabulary both $CACHE_ONLY
+          python run_conversion.py --output-dir data/ --log-level INFO --enable-bern2 --enable-iri-labels --typed-dates --normalise-taxa --ker-assessments --aopo-terms --vocabulary both --xref-tiers $CACHE_ONLY
           
           echo "End time: $(date -u)"
           echo "Generated files:"

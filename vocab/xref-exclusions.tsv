@@ -1,0 +1,10 @@
+# Chemical cross-references BridgeDb returns that are known to be wrong (#168).
+# With --xref-tiers these pairs are dropped and listed in xref-tiers-report.json.
+# Remove a row once BridgeDb no longer returns the pair. Checked 2026-12-09.
+cas	target	reason
+cas:7439-92-1	chebi:46961	Lead mapped to phytosphingosine
+cas:7439-92-1	pubchem.compound:122121	Lead mapped to phytosphingosine
+cas:7439-92-1	kegg.compound:C12144	Lead mapped to phytosphingosine
+cas:15663-27-1	chebi:110422	Cisplatin mapped to a different structure
+cas:142340-99-6	chebi:183515	Adefovir dipivoxil mapped to a different structure
+cas:50679-08-8	chebi:119569	Terfenadine mapped to a different structure
