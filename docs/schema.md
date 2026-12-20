@@ -474,6 +474,14 @@ Every term comes from `vocab/aopo-terms.tsv`, generated from `aopo.owl` in
 and resolved through `src/aopwiki_rdf/rdf/aopo.py`. The emitted form is one column of that file,
 so switching to OBO PURLs later is a change there rather than in the writer.
 
+The registry is built by `scripts/build_aopo_registry.py` from `aopo.owl` at a pinned aopo commit,
+which its header records with the ontology's version IRI. Labels, definitions and value classes are
+refreshed from the ontology; the other columns are curated in the script by AOPO identifier. The
+build fails when a term this converter emits is missing from the ontology or deprecated there. The
+`AOPO registry refresh` workflow (Mondays) regenerates it from aopo's `main` and opens a pull request
+when the rows or the ontology version change. `--aopo-void-provenance` (off by default, needs
+`--aopo-terms`) adds the ontology version to the VoID as `pav:importedFrom` of the dataset.
+
 **Three rules.**
 
 1. *Readable names, with equivalence.* The IRI stays `aopo:has_oecd_status`, and the file declares

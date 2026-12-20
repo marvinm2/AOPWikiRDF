@@ -625,6 +625,9 @@ def _stage_write_void_rdf(config, context):
     metadata["release_description"] = release_description(config, context, metadata, lines)  # #122, #123
 
     write_void_rdf(filepath + "AOPWikiRDF-Void.ttl", metadata)
+    if getattr(config, "aopo_void_provenance", False) and config.aopo_terms:
+        from aopwiki_rdf.rdf.aopo_provenance import append_aopo_provenance
+        append_aopo_provenance(filepath + "AOPWikiRDF-Void.ttl")
 
     if context.get("xref_report") is not None:  # --xref-tiers (#168)
         xref_tiers.write_report(context["xref_report"], filepath + "xref-tiers-report.json")
