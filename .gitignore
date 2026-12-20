@@ -114,3 +114,6 @@ Thumbs.db
 
 # Exception: SHACL shapes for --obo-iris builds, generated from shapes/ (scripts/generate_obo_shapes.py)
 !shapes-obo/*.ttl
+
+# Local paths of the consumer clones for the consumer gate (docs/consumer-gate.md)
+consumer-clones.json
