@@ -104,6 +104,12 @@ class PipelineConfig:
     # three calls. Default False keeps the output unchanged (COMPAT-01).
     ker_assessments: bool = False
 
+    # Classes on the InChIKey and CompTox nodes (#133). When True, the nodes that
+    # chemicals link to with cheminf:000059 and cheminf:000568 are typed with those
+    # CHEMINF identifier classes, as the other chemical xref nodes are. Only adds
+    # triples. Default False keeps the output unchanged (COMPAT-01).
+    type_xref_nodes: bool = False
+
     # AOPO terms (#152 follow-on). When True the writer additionally emits the
     # AOP Ontology terms listed in vocab/aopo-terms.tsv: an owl:equivalentClass /
     # owl:equivalentProperty link from every aopo: term already in use to its OBO

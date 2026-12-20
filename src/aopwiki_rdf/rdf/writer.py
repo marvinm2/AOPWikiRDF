@@ -21,6 +21,8 @@ from aopwiki_rdf.rdf.namespaces import (
 from aopwiki_rdf.rdf import aopo
 from aopwiki_rdf.rdf.void_hcls import VOID_HCLS_PREFIXES, write_release_description
 from aopwiki_rdf.rdf.void_stats import partition_id
+from aopwiki_rdf.rdf.xref_types import (
+    COMPTOX_CLASS, INCHIKEY_CLASS, XREF_CLASS_COMMENTS, xref_type_clause)
 from aopwiki_rdf.utils import clean_html_tags
 
 logger = logging.getLogger(__name__)
@@ -741,6 +743,8 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
     # Per-AOP KER assessments (#152). Off -> no node, no link, byte-identical.
     ker_assessments = bool(config and getattr(config, 'ker_assessments', False))
     ker_assessment_blocks = []
+    # Classes on the InChIKey and CompTox nodes (#133). Off -> no type clause.
+    type_xref_nodes = bool(config and getattr(config, 'type_xref_nodes', False))
     # AOP Ontology terms (#TBD, behind ``aopo_terms``). The registry is loaded
     # once and passed to the write helpers; it is None when the flag is off, and
     # every AOPO call site then writes nothing, so output stays byte-identical.
@@ -1208,12 +1212,12 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
             n += 1
         logger.debug(f"Counter: {n}")
         for inchikey in listofinchikey:
-            g.write(inchikey + '\tdc:source\t"InChIKey"' + _iri_label_clause(emit_labels, inchikey, chem_label_by_iri) + '.\n\n')
+            g.write(inchikey + xref_type_clause(type_xref_nodes and inchikey != 'inchikey:None', INCHIKEY_CLASS) + '\tdc:source\t"InChIKey"' + _iri_label_clause(emit_labels, inchikey, chem_label_by_iri) + '.\n\n')
             n += 1
         logger.debug(f"Counter: {n}")
 
         for comptox in listofcomptox:
-            g.write(comptox + '\tdc:source\t"CompTox"' + _iri_label_clause(emit_labels, comptox, chem_label_by_iri) + '.\n\n')
+            g.write(comptox + xref_type_clause(type_xref_nodes, COMPTOX_CLASS) + '\tdc:source\t"CompTox"' + _iri_label_clause(emit_labels, comptox, chem_label_by_iri) + '.\n\n')
             n += 1
         logger.debug(f"Counter: {n}")
 
@@ -1323,6 +1327,9 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
                 if iri not in _TYPELABELS_NOT_CLASSES and isinstance(desc, str) and desc != '-'
                 and iri not in commented
             ]
+            if type_xref_nodes:
+                class_terms += [INCHIKEY_CLASS, COMPTOX_CLASS]
+                extra_comments += XREF_CLASS_COMMENTS
             g.write(_external_predicate_label_block(
                 emit_labels, set(prefixes['prefix'].astype(str)),
                 already_labelled=already_labelled, class_terms=class_terms,

@@ -250,6 +250,12 @@ CAS number itself stays as the `cheminf:000446` literal.
 | `dcterms:alternative` | Literal | 0..n | Alternative names/synonyms |
 | `dcterms:isPartOf` | URI | 0..n | Parent stressors |
 
+With `--type-xref-nodes` (off by default) the InChIKey and CompTox nodes are typed with the same
+CHEMINF IRIs, `cheminf:000059` (InChIKey) and `cheminf:000568` (DSSTOX substance identifier), as the
+other chemical identifier nodes are. On the 2026-12-14 export this adds 878 triples (424 InChIKey and
+450 CompTox nodes, plus the two classes' declarations and comments) and removes none. The
+placeholder node `inchikey:None`, written for chemicals without an InChIKey, stays untyped.
+
 Chemicals may also appear with mapped database identifier types:
 
 | RDF Type | Description | Properties |
@@ -692,7 +698,10 @@ Every `aopo:` IRI becomes the AOPO OBO PURL it stands for. It breaks every query
   KEC carries the action individual, whose `skos:altLabel` is the wording), the 219 AOP summaries on
   `has_evidence` (kept on `weight_of_evidence_summary`), 7 `"NOCAS"` chemicals and 2 `"N/A"` objects.
   Two OBO CURIEs written as strings (`"UBERON:0001255"`, `"UBERON:0001283"`) become IRIs. One value is
-  lost: `"TAIR:AT5G64350"` as a biological object. The run reports all of these.
+  lost: `"TAIR:AT5G64350"` as a biological object. The run reports all of these, and writes
+  `aopo-only-report.json` beside the file: each dropped literal with no other form on its subject
+  (subject, property, value), counts of those kept elsewhere, the CURIEs written as IRIs, and the AOPO
+  terms the file uses that `aopo.owl` does not define yet, with their triple counts.
 * An `aopo:` IRI that neither column covers stops the run.
 
 On the 2026-12-08 export (weekly flags plus `--aopo-terms --vocabulary aopo`, no gene labels):
