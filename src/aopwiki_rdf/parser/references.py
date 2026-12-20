@@ -196,13 +196,15 @@ def extract_identifiers(text, links=()):
 
     from_text = collect([text])
     from_links = collect([unquote(link) for link in links])
+    # Some links end in an "h" left over from a pasted "https"; the text has the DOI.
+    # A link cut short of a DOI in the text is the same paper, not a second one.
+    from_links = [d for d in from_links
+                  if not (d.endswith('h') and d[:-1] in from_text)
+                  and not any(doi != d and doi.startswith(d) for doi in from_text)]
     dois = []
     for doi in from_text:
-        shorter = [d for d in from_links if d != doi and doi.startswith(d)]
-        # (Some links end in an "h" left over from a pasted "https".)
-        longer = [d for d in from_links if d != doi and d.startswith(doi) and d != doi + 'h']
-        shorter += [d for d in from_links if d == doi + 'h']
-        dois.append((longer or shorter or [doi])[0])
+        longer = [d for d in from_links if d != doi and d.startswith(doi)]
+        dois.append((longer or [doi])[0])
     dois = list(dict.fromkeys(dois + from_links))
     pmids = list(dict.fromkeys(
         pmid for source in [text, *map(unquote, links)] for pmid in _find_pmids(source) if pmid))

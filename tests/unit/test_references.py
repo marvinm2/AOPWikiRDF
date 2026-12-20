@@ -82,6 +82,18 @@ def test_link_with_longer_doi_wins_over_cut_text():
     assert dois == ['10.1000/abc1.def2']
 
 
+def test_cut_link_does_not_win_over_whole_text_doi():
+    dois, _, _ = extract_identifiers('doi: 10.1000/abc1.def2', ['https://doi.org/10.1000/abc1'])
+    assert dois == ['10.1000/abc1.def2']
+
+
+def test_link_ending_in_stray_h_gives_way_to_text():
+    # 13 links on the 2026-12-14 export, e.g. ".../journal.pone.0200000h"
+    text = 'PLOS ONE, Vol. 13/7, https://doi.org/10.1371/journal.pone.0200000.'
+    dois, _, _ = extract_identifiers(text, ['https://doi.org/10.1371/journal.pone.0200000h'])
+    assert dois == ['10.1371/journal.pone.0200000']
+
+
 # --- PubMed IDs --------------------------------------------------------------
 
 @pytest.mark.parametrize('text, pmid', [

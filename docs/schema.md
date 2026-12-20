@@ -719,14 +719,17 @@ aop.events:177            dcterms:references  <https://doi.org/10.1002/cpz1.75> 
   would be marked as derived (#64). The entries are not split into single references beyond the
   ones that carry an identifier.
 
-On the 2026-12-14 export (full weekly flags, cache-only BERN2): 308,833 → 354,411 triples
-(+45,578), none removed. 7,865 publications (7,818 with a DOI, 871 with a PubMed ID, 824 with
+On the 2026-12-14 export (full weekly flags, cache-only BERN2): 308,833 → 354,367 triples
+(+45,534), none removed. 7,854 publications (7,807 with a DOI, 871 with a PubMed ID, 824 with
 both, 47 with only a PubMed ID), 12,548 `dcterms:references` links from 154 AOPs, 314 KEs and 383
-KERs, 7,781 with a citation text. 456 of 604 AOPs reach at least one publication through their own
+KERs, 7,770 with a citation text. 456 of 604 AOPs reach at least one publication through their own
 section or their KEs and KERs. 31 candidates were dropped as cut off. A random sample of 70
 extracted identifiers checked against the source text was 70/70 correct; so were 30 drawn from
 the 221 (1.6 %) that needed clean-up. The one kind of wrong link seen is an entry that names a
-paper and its correction in one line, where both are linked. Example queries are in
+paper and its correction in one line, where both are linked. A DOI that is already wrong in
+AOP-Wiki is copied as it is: about ten on this export end early or carry a stray suffix and still
+look complete (`10.18632/oncotarget.153` for `.1537`, `10.3390/cancers1414331`), and some of
+those are another paper's DOI. Example queries are in
 `docs/sparql-examples.md` (section 12).
 
 ## Entity Relationship Diagram
