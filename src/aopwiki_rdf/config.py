@@ -175,6 +175,13 @@ class PipelineConfig:
         default_factory=lambda: Path("data/cache/xref/inchikey-lookups.json"))
     # Answer the InChIKey lookups from the cache only (no network).
     xref_cache_only: bool = False
+    # Protein Ontology links from HGNC only (#114). When True, only the PR -> HGNC
+    # rows of promapping.txt are kept; the PR -> NCBIGene and PR -> UniProtKB rows
+    # (any species; mostly is_a, plus the exact row from a species-specific term
+    # to its own accession) are dropped. Human UniProt comes through the gene -> reviewed
+    # UniProt step under xref_tiers. Default False keeps the output unchanged
+    # (COMPAT-01).
+    pro_hgnc_only: bool = False
 
     # Local-iteration knob, NOT for production. HGNC gene mapping is ~99% of the
     # pipeline wall clock (1871s of a 1894s full run) and the main RDF file does

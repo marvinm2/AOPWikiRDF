@@ -188,6 +188,15 @@ def build_config(argv=None):
         ),
     )
     parser.add_argument(
+        "--pro-hgnc-only",
+        action="store_true",
+        help=(
+            "Keep only the PR -> HGNC rows of promapping.txt and drop the PR -> "
+            "NCBIGene and PR -> UniProtKB rows, which come from every species "
+            "(#114). OFF by default."
+        ),
+    )
+    parser.add_argument(
         "--skip-gene-mapping",
         action="store_true",
         help=(
@@ -236,6 +245,7 @@ def build_config(argv=None):
         xref_tiers=args.xref_tiers,
         emit_legacy_predicates=not args.no_legacy_exactmatch,
         xref_cache_only=args.xref_cache_only,
+        pro_hgnc_only=args.pro_hgnc_only,
         skip_gene_mapping=args.skip_gene_mapping,
         xml_file=Path(args.xml_file) if args.xml_file else None,
     )

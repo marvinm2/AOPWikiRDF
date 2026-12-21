@@ -394,7 +394,7 @@ link is one of two SKOS predicates, so one property path finds them all:
 |------|-----------|------|
 | HGNC gene -> NCBI Gene, Ensembl | `skos:exactMatch` | BridgeDb, as returned |
 | HGNC gene -> UniProt | `skos:closeMatch` | BridgeDb accessions kept only if they are human Swiss-Prot entries whose UniProt HGNC cross-reference is this gene; a gene left without one gets UniProt's own reviewed entries for its HGNC id |
-| PR term -> HGNC, NCBI Gene, UniProt | `skos:exactMatch` / `skos:closeMatch` | column 3 of `promapping.txt`: `exact` / `is_a`; rows for modified forms (`UniProtKB:P37173, Leu-308, ...`) are left out |
+| PR term -> HGNC, NCBI Gene, UniProt | `skos:exactMatch` / `skos:closeMatch` | column 3 of `promapping.txt`: `exact` / `is_a`; rows for modified forms (`UniProtKB:P37173, Leu-308, ...`) are left out; with `--pro-hgnc-only` (#114, off by default) only the HGNC rows are kept |
 | CAS chemical -> ChEBI, PubChem, ChEMBL, DrugBank, HMDB, KEGG, LIPID MAPS, Wikidata | `skos:exactMatch` | the target has the same InChIKey as the AOP-Wiki chemical, ignoring the standard/non-standard flag (UniChem; Wikidata P235) |
 | CAS chemical -> any other BridgeDb target (incl. ChemSpider) | `skos:closeMatch` | |
 | identifiers.org UniProt -> purl.uniprot.org | `rdfs:seeAlso` | (main file) |

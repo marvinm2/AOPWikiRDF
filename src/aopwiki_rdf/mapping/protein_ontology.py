@@ -56,6 +56,7 @@ def download_and_parse_promapping(
     fallback_paths: list | None = None,
     timeout: float = DEFAULT_DOWNLOAD_TIMEOUT,
     skip_modified_forms: bool = False,
+    hgnc_only: bool = False,
 ) -> dict:
     """Download promapping.txt and parse protein-to-identifier mappings.
 
@@ -65,6 +66,13 @@ def download_and_parse_promapping(
     modified form (``UniProtKB:P07711, 18-333``) are skipped instead of being cut
     to the bare accession, so a PR term for a processed form is not linked to
     the whole protein.
+
+    With ``hgnc_only`` (``--pro-hgnc-only``, #114) only the ``HGNC:`` rows are
+    kept: the ``NCBIGene:`` and ``UniProtKB:`` rows in promapping.txt come from
+    every species, and the human UniProt entries already come through the
+    gene -> reviewed UniProt step of ``--xref-tiers``. The ``exact`` UniProtKB
+    rows (a species-specific term such as ``PR:Q12809`` to its own accession)
+    go as well.
 
     Parameters
     ----------
@@ -89,6 +97,8 @@ def download_and_parse_promapping(
         hard-fail.
     timeout:
         Seconds a single read may wait before the attempt counts as failed.
+    hgnc_only:
+        Keep only the PR -> HGNC rows; drop PR -> NCBIGene and PR -> UniProtKB.
 
     Returns
     -------
@@ -183,6 +193,7 @@ def download_and_parse_promapping(
     uniprotlist: list[str] = []
     ncbigenelist: list[str] = []
     skipped_modified = 0
+    skipped_non_hgnc = 0
 
     try:
         with open(filepath, "r", encoding="utf-8") as fh:
@@ -197,6 +208,10 @@ def download_and_parse_promapping(
                 kind = parts[2].strip() if len(parts) > 2 else ""
                 if skip_modified_forms and "," in col:
                     skipped_modified += 1
+                    continue
+                if hgnc_only and "HGNC:" not in col:
+                    if "NCBIGene:" in col or "UniProtKB:" in col:
+                        skipped_non_hgnc += 1
                     continue
                 if key not in prodict:
                     prodict[key] = []
@@ -232,6 +247,9 @@ def download_and_parse_promapping(
     )
     if skipped_modified:
         logger.info("Skipped %d promapping rows for modified protein forms", skipped_modified)
+    if skipped_non_hgnc:
+        logger.info("Skipped %d PR -> NCBIGene/UniProtKB promapping rows (HGNC only)",
+                    skipped_non_hgnc)
 
     return {
         "prodict": prodict,

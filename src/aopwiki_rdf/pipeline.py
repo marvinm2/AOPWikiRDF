@@ -265,6 +265,7 @@ def _stage_protein_ontology(config, context):
         prolist=prolist,
         timeout=max(config.request_timeout, 60),
         skip_modified_forms=config.xref_tiers,
+        hgnc_only=getattr(config, "pro_hgnc_only", False),
     )
     context["pro_result"] = pro_result
     if config.xref_tiers:
