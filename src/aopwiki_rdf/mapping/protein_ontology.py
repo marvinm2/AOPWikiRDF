@@ -69,9 +69,10 @@ def download_and_parse_promapping(
 
     With ``hgnc_only`` (``--pro-hgnc-only``, #114) only the ``HGNC:`` rows are
     kept: the ``NCBIGene:`` and ``UniProtKB:`` rows in promapping.txt come from
-    every species (column 3 is ``is_a`` for all of them, so it does not tell the
-    human ones apart), and the human UniProt entries already come through the
-    gene -> reviewed UniProt step of ``--xref-tiers``.
+    every species, and the human UniProt entries already come through the
+    gene -> reviewed UniProt step of ``--xref-tiers``. The ``exact`` UniProtKB
+    rows (a species-specific term such as ``PR:Q12809`` to its own accession)
+    go as well.
 
     Parameters
     ----------
