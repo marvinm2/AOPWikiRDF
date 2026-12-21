@@ -71,8 +71,9 @@ def download_and_parse_promapping(
     kept: the ``NCBIGene:`` and ``UniProtKB:`` rows in promapping.txt come from
     every species, and the human UniProt entries already come through the
     gene -> reviewed UniProt step of ``--xref-tiers``. The ``exact`` UniProtKB
-    rows (a species-specific term such as ``PR:Q12809`` to its own accession)
-    go as well.
+    rows stay: they map a species-specific term to its own accession
+    (``PR:Q12809`` -> ``UniProtKB:Q12809``), and for those terms there is no
+    HGNC row.
 
     Parameters
     ----------
@@ -98,7 +99,8 @@ def download_and_parse_promapping(
     timeout:
         Seconds a single read may wait before the attempt counts as failed.
     hgnc_only:
-        Keep only the PR -> HGNC rows; drop PR -> NCBIGene and PR -> UniProtKB.
+        Keep only the PR -> HGNC rows and the ``exact`` PR -> UniProtKB rows;
+        drop PR -> NCBIGene and the ``is_a`` PR -> UniProtKB rows.
 
     Returns
     -------
@@ -209,7 +211,8 @@ def download_and_parse_promapping(
                 if skip_modified_forms and "," in col:
                     skipped_modified += 1
                     continue
-                if hgnc_only and "HGNC:" not in col:
+                if (hgnc_only and "HGNC:" not in col
+                        and not ("UniProtKB:" in col and kind == "exact")):
                     if "NCBIGene:" in col or "UniProtKB:" in col:
                         skipped_non_hgnc += 1
                     continue
@@ -248,7 +251,7 @@ def download_and_parse_promapping(
     if skipped_modified:
         logger.info("Skipped %d promapping rows for modified protein forms", skipped_modified)
     if skipped_non_hgnc:
-        logger.info("Skipped %d PR -> NCBIGene/UniProtKB promapping rows (HGNC only)",
+        logger.info("Skipped %d is_a PR -> NCBIGene/UniProtKB promapping rows (--pro-hgnc-only)",
                     skipped_non_hgnc)
 
     return {

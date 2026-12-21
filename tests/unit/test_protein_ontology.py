@@ -119,17 +119,19 @@ def test_successful_download_is_parsed(tmp_path):
 
 # ---- --pro-hgnc-only (#114) ----
 
-# One human PR term with all three kinds of row (the NCBIGene and UniProtKB rows
-# here are a mouse gene and protein, as promapping.txt lists them for the
-# organism-neutral class), and one PR term with no HGNC row at all.
+# One organism-neutral PR term with all three kinds of row (the NCBIGene and
+# UniProtKB rows here are a mouse gene and protein, as promapping.txt lists them),
+# one PR term with only an is_a UniProtKB row, and one species-specific term
+# (hERG, human) whose only exact row is its own accession.
 MIXED_PROMAPPING = (
     "PR:000013056\tHGNC:9232\tis_a\n"
     "PR:000013056\tNCBIGene:19013\tis_a\n"
     "PR:000013056\tUniProtKB:P23204\tis_a\n"
-    "PR:000013056\tUniProtKB:Q07869\texact\n"
     "PR:000099999\tUniProtKB:P99999\tis_a\n"
+    "PR:Q12809\tUniProtKB:Q12809\texact\n"
+    "PR:Q12809\tUniProtKB:Q12809-4\tis_a\n"
 )
-MIXED_PROLIST = ["pr:000013056", "pr:000099999"]
+MIXED_PROLIST = ["pr:000013056", "pr:000099999", "pr:Q12809"]
 
 
 def _parse_local(tmp_path, **kwargs):
@@ -152,20 +154,25 @@ def _parse_local(tmp_path, **kwargs):
 def test_default_keeps_every_kind_of_row(tmp_path):
     result = _parse_local(tmp_path)
     assert result["prodict"]["pr:000013056"] == [
-        "hgnc:9232", "ncbigene:19013", "uniprot:P23204", "uniprot:Q07869"]
+        "hgnc:9232", "ncbigene:19013", "uniprot:P23204"]
     assert result["prodict"]["pr:000099999"] == ["uniprot:P99999"]
+    assert result["prodict"]["pr:Q12809"] == ["uniprot:Q12809", "uniprot:Q12809-4"]
     assert result["pro_ncbigenelist"] == ["ncbigene:19013"]
-    assert result["pro_uniprotlist"] == ["uniprot:P23204", "uniprot:Q07869", "uniprot:P99999"]
+    assert result["pro_uniprotlist"] == [
+        "uniprot:P23204", "uniprot:P99999", "uniprot:Q12809", "uniprot:Q12809-4"]
 
 
-def test_hgnc_only_drops_ncbigene_and_uniprot_rows(tmp_path):
+def test_hgnc_only_drops_ncbigene_and_is_a_uniprot_rows(tmp_path):
     result = _parse_local(tmp_path, hgnc_only=True)
-    assert result["prodict"] == {"pr:000013056": ["hgnc:9232"]}
+    assert result["prodict"] == {"pr:000013056": ["hgnc:9232"], "pr:Q12809": ["uniprot:Q12809"]}
     assert result["pro_hgnclist"] == ["hgnc:9232"]
     assert result["pro_ncbigenelist"] == []
-    assert result["pro_uniprotlist"] == []
-    # Even an "exact" UniProtKB row goes: the flag keys on the target, not the type.
-    assert result["pro_match_type"] == {"pr:000013056": {"hgnc:9232": "is_a"}}
+    # The exact row of a species-specific term to its own accession stays.
+    assert result["pro_uniprotlist"] == ["uniprot:Q12809"]
+    assert result["pro_match_type"] == {
+        "pr:000013056": {"hgnc:9232": "is_a"},
+        "pr:Q12809": {"uniprot:Q12809": "exact"},
+    }
 
 
 def test_hgnc_only_flag_reaches_the_config():

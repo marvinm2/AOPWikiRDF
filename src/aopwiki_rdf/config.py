@@ -185,9 +185,10 @@ class PipelineConfig:
     # Answer the InChIKey lookups from the cache only (no network).
     xref_cache_only: bool = False
     # Protein Ontology links from HGNC only (#114). When True, only the PR -> HGNC
-    # rows of promapping.txt are kept; the PR -> NCBIGene and PR -> UniProtKB rows
-    # (any species; mostly is_a, plus the exact row from a species-specific term
-    # to its own accession) are dropped. Human UniProt comes through the gene -> reviewed
+    # rows of promapping.txt are kept, plus the exact PR -> UniProtKB rows (a
+    # species-specific term to its own accession, e.g. PR:Q12809 -> Q12809); the
+    # PR -> NCBIGene and is_a PR -> UniProtKB rows (any species) are dropped.
+    # Human UniProt comes through the gene -> reviewed
     # UniProt step under xref_tiers. Default False keeps the output unchanged
     # (COMPAT-01).
     pro_hgnc_only: bool = False
