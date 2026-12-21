@@ -431,6 +431,25 @@ def _date_literal(value, typed, fallbacks=None):
     return '"' + value + '"'
 
 
+IDENTIFIER_FORMS = ("iri", "both", "curie")
+
+
+def _identifier_object(curie, form="iri"):
+    """The object(s) of ``dc:identifier`` on an AOP, KE or KER (#132).
+
+    ``iri`` (default) writes the subject's own IRI as before; ``curie`` writes
+    the literal CURIE (``"aop.events:10"``), as genes and proteins already have;
+    ``both`` writes the two, for the transition window in which queries that
+    join on the IRI form keep working.
+    """
+    if form == "iri":
+        return curie
+    literal = '"' + curie + '"'
+    if form == "curie":
+        return literal
+    return curie + ', ' + literal
+
+
 def bioevent_iri(ke_identifier, idx):
     """Absolute IRI of the idx-th biological event of a key event (#153).
 
@@ -755,6 +774,8 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
     gene_label_by_iri = entities.get('gene_label_by_iri', {})
     # Graded cross-references (#168). Off -> unchanged output.
     xref_tiers = bool(config and getattr(config, 'xref_tiers', False))
+    # dc:identifier on AOPs, KEs and KERs as IRI, literal CURIE, or both (#132).
+    identifier_form = (getattr(config, 'dc_identifier', 'iri') if config else 'iri') or 'iri'
 
     logger.info(f"Writing main RDF file: {filepath}")
 
@@ -783,7 +804,7 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
             g.write(
                 aopdict[aop]['dc:identifier'] +
                 '\n\ta\taopo:AdverseOutcomePathway ;' +
-                '\n\tdc:identifier\t' + aopdict[aop]['dc:identifier'] +
+                '\n\tdc:identifier\t' + _identifier_object(aopdict[aop]['dc:identifier'], identifier_form) +
                 ' ;\n\trdfs:label\t' + aopdict[aop]['rdfs:label'] +
                 ' ;\n\trdfs:seeAlso\t' + aopdict[aop]['foaf:page'] +
                 ' ;\n\tfoaf:page\t' + aopdict[aop]['foaf:page'] +
@@ -884,7 +905,7 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
             g.write(
                 kedict[ke]['dc:identifier'] +
                 '\n\ta\taopo:KeyEvent ;' +
-                '\n\tdc:identifier\t' + kedict[ke]['dc:identifier'] +
+                '\n\tdc:identifier\t' + _identifier_object(kedict[ke]['dc:identifier'], identifier_form) +
                 ' ;\n\trdfs:label\t' + kedict[ke]['rdfs:label'] +
                 ' ;\n\tfoaf:page\t' + kedict[ke]['foaf:page'] +
                 ' ;\n\trdfs:seeAlso\t' + kedict[ke]['foaf:page'] +
@@ -1000,7 +1021,7 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
             g.write(
                 kerdict[ker]['dc:identifier'] +
                 '\n\ta\taopo:KeyEventRelationship ;' +
-                '\n\tdc:identifier\t' + kerdict[ker]['dc:identifier'] +
+                '\n\tdc:identifier\t' + _identifier_object(kerdict[ker]['dc:identifier'], identifier_form) +
                 ' ;\n\trdfs:label\t' + kerdict[ker]['rdfs:label'] +
                 ' ;\n\tfoaf:page\t' + kerdict[ker]['foaf:page'] +
                 ' ;\n\trdfs:seeAlso\t' + kerdict[ker]['foaf:page'] +

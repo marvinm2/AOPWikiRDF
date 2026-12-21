@@ -92,7 +92,7 @@ be dropped: see [Migrating from `aopo:` to `AOPO:`](#migrating-from-aopo-to-aopo
 
 | Property | Type | Cardinality | Description |
 |----------|------|-------------|-------------|
-| `dc:identifier` | URI | 1 | AOP identifier URI |
+| `dc:identifier` | URI | 1 | AOP identifier URI (the subject itself). With `--dc-identifier curie` a literal CURIE (`"aop:1"`) instead, with `both` the two (#132) |
 | `rdfs:label` | Literal | 1 | AOP label (e.g., "AOP 1") |
 | `dc:title` | Literal | 1 | AOP title |
 | `foaf:page` | URI | 1 | AOP-Wiki page URL (`https://aopwiki.org/aops/{id}`) |
@@ -129,7 +129,7 @@ be dropped: see [Migrating from `aopo:` to `AOPO:`](#migrating-from-aopo-to-aopo
 
 | Property | Type | Cardinality | Description |
 |----------|------|-------------|-------------|
-| `dc:identifier` | URI | 1 | KE identifier URI |
+| `dc:identifier` | URI | 1 | KE identifier URI (the subject itself). With `--dc-identifier curie` a literal CURIE (`"aop.events:10"`) instead, with `both` the two (#132) |
 | `rdfs:label` | Literal | 1 | KE label |
 | `dc:title` | Literal | 1 | KE title |
 | `foaf:page` | URI | 1 | AOP-Wiki page URL (`https://aopwiki.org/events/{id}`) |
@@ -158,7 +158,7 @@ be dropped: see [Migrating from `aopo:` to `AOPO:`](#migrating-from-aopo-to-aopo
 
 | Property | Type | Cardinality | Description |
 |----------|------|-------------|-------------|
-| `dc:identifier` | URI | 1 | KER identifier URI |
+| `dc:identifier` | URI | 1 | KER identifier URI (the subject itself). With `--dc-identifier curie` a literal CURIE (`"aop.relationships:10"`) instead, with `both` the two (#132) |
 | `rdfs:label` | Literal | 1 | KER label |
 | `foaf:page` | URI | 1 | AOP-Wiki page URL (`https://aopwiki.org/relationships/{id}`) |
 | `rdfs:seeAlso` | URI | 1 | Same as foaf:page |
