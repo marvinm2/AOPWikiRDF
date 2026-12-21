@@ -191,9 +191,10 @@ def build_config(argv=None):
         "--pro-hgnc-only",
         action="store_true",
         help=(
-            "Keep only the PR -> HGNC rows of promapping.txt and drop the PR -> "
-            "NCBIGene and PR -> UniProtKB rows, which come from every species "
-            "(#114). OFF by default."
+            "Keep only the PR -> HGNC rows of promapping.txt, plus the exact PR -> "
+            "UniProtKB rows (a species-specific term to its own accession); drop "
+            "PR -> NCBIGene and the is_a PR -> UniProtKB rows, which come from every "
+            "species (#114). OFF by default."
         ),
     )
     parser.add_argument(
