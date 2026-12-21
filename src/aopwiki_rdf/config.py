@@ -145,6 +145,15 @@ class PipelineConfig:
     # Default "legacy" keeps the output unchanged (COMPAT-01).
     vocabulary: str = "legacy"
 
+    # Form of dc:identifier on AOPs, KEs and KERs (#132):
+    #   "iri"   -- today's output: the subject's own IRI, which adds no
+    #              information and reads as a KE -> KE link to schema miners.
+    #   "curie" -- a literal CURIE ("aop.events:10"), as genes and proteins have.
+    #   "both"  -- the two, for the transition window: queries that join on the
+    #              IRI form (four SNORQL examples) keep working.
+    # Default "iri" keeps the output unchanged (COMPAT-01).
+    dc_identifier: str = "iri"
+
     # Back-compatible alias for vocabulary == "aopo" (the original --obo-iris
     # flag). Set either one; __post_init__ keeps the two in step.
     obo_iris: bool = False
@@ -213,6 +222,9 @@ class PipelineConfig:
         if self.vocabulary not in VOCABULARIES:
             raise ValueError(
                 f"vocabulary must be one of {sorted(VOCABULARIES)}, not {self.vocabulary!r}")
+        if self.dc_identifier not in ("iri", "both", "curie"):
+            raise ValueError(
+                f"dc_identifier must be iri, both or curie, not {self.dc_identifier!r}")
         if self.obo_iris and self.vocabulary == "legacy":
             self.vocabulary = "aopo"
         self.obo_iris = self.vocabulary == "aopo"

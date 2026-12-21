@@ -197,6 +197,16 @@ def build_config(argv=None):
         ),
     )
     parser.add_argument(
+        "--dc-identifier",
+        choices=("iri", "both", "curie"),
+        default="iri",
+        help=(
+            "Form of dc:identifier on AOPs, KEs and KERs (#132). iri (default): "
+            "the subject's own IRI, as today. curie: a literal CURIE such as "
+            "\"aop.events:10\". both: the two, for the transition window."
+        ),
+    )
+    parser.add_argument(
         "--skip-gene-mapping",
         action="store_true",
         help=(
@@ -246,6 +256,7 @@ def build_config(argv=None):
         emit_legacy_predicates=not args.no_legacy_exactmatch,
         xref_cache_only=args.xref_cache_only,
         pro_hgnc_only=args.pro_hgnc_only,
+        dc_identifier=args.dc_identifier,
         skip_gene_mapping=args.skip_gene_mapping,
         xml_file=Path(args.xml_file) if args.xml_file else None,
     )
