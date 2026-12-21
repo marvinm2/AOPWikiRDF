@@ -117,6 +117,63 @@ def test_successful_download_is_parsed(tmp_path):
     assert (out_dir / "promapping.txt").is_file()
 
 
+# ---- --pro-hgnc-only (#114) ----
+
+# One human PR term with all three kinds of row (the NCBIGene and UniProtKB rows
+# here are a mouse gene and protein, as promapping.txt lists them for the
+# organism-neutral class), and one PR term with no HGNC row at all.
+MIXED_PROMAPPING = (
+    "PR:000013056\tHGNC:9232\tis_a\n"
+    "PR:000013056\tNCBIGene:19013\tis_a\n"
+    "PR:000013056\tUniProtKB:P23204\tis_a\n"
+    "PR:000013056\tUniProtKB:Q07869\texact\n"
+    "PR:000099999\tUniProtKB:P99999\tis_a\n"
+)
+MIXED_PROLIST = ["pr:000013056", "pr:000099999"]
+
+
+def _parse_local(tmp_path, **kwargs):
+    out_dir = tmp_path / "data"
+    out_dir.mkdir()
+    _write(out_dir / "promapping.txt", MIXED_PROMAPPING)
+    with mock.patch(
+        "aopwiki_rdf.mapping.protein_ontology.fetch_to_file",
+        side_effect=OSError("offline"),
+    ), mock.patch("aopwiki_rdf.mapping.protein_ontology.time.sleep"):
+        return download_and_parse_promapping(
+            promapping_url="https://example.invalid/promapping.txt",
+            data_dir=out_dir,
+            prolist=MIXED_PROLIST,
+            max_retries=1,
+            **kwargs,
+        )
+
+
+def test_default_keeps_every_kind_of_row(tmp_path):
+    result = _parse_local(tmp_path)
+    assert result["prodict"]["pr:000013056"] == [
+        "hgnc:9232", "ncbigene:19013", "uniprot:P23204", "uniprot:Q07869"]
+    assert result["prodict"]["pr:000099999"] == ["uniprot:P99999"]
+    assert result["pro_ncbigenelist"] == ["ncbigene:19013"]
+    assert result["pro_uniprotlist"] == ["uniprot:P23204", "uniprot:Q07869", "uniprot:P99999"]
+
+
+def test_hgnc_only_drops_ncbigene_and_uniprot_rows(tmp_path):
+    result = _parse_local(tmp_path, hgnc_only=True)
+    assert result["prodict"] == {"pr:000013056": ["hgnc:9232"]}
+    assert result["pro_hgnclist"] == ["hgnc:9232"]
+    assert result["pro_ncbigenelist"] == []
+    assert result["pro_uniprotlist"] == []
+    # Even an "exact" UniProtKB row goes: the flag keys on the target, not the type.
+    assert result["pro_match_type"] == {"pr:000013056": {"hgnc:9232": "is_a"}}
+
+
+def test_hgnc_only_flag_reaches_the_config():
+    from run_conversion import build_config
+    assert build_config([]).pro_hgnc_only is False
+    assert build_config(["--pro-hgnc-only"]).pro_hgnc_only is True
+
+
 # ---- real sockets: a server that hangs, and one that cuts the transfer ----
 
 import socket  # noqa: E402
