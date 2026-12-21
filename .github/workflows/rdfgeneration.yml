@@ -85,13 +85,15 @@ jobs:
           # (--no-legacy-exactmatch); --type-xref-nodes (#133) types the InChIKey and
           # CompTox nodes; --reference-nodes (#115) writes one node per cited
           # publication; --void-hcls (#122, #123) adds the HCLS levels, DCAT and a
-          # PROV-O run activity to the VoID. Keep test-python-conversion.yml in step.
+          # PROV-O run activity to the VoID; --aopo-void-provenance (#178) records in the
+          # VoID the AOPO release vocab/aopo-terms.tsv was built from. Keep
+          # test-python-conversion.yml in step.
           CACHE_ONLY=""
           if [ "${{ github.event.inputs.bern2_cache_only }}" = "true" ]; then
             CACHE_ONLY="--bern2-cache-only"
             echo "::notice::BERN2 answered from the cache only; uncached texts fall back to regex"
           fi
-          python run_conversion.py --output-dir data/ --log-level INFO --enable-bern2 --enable-iri-labels --typed-dates --normalise-taxa --ker-assessments --aopo-terms --vocabulary both --xref-tiers --type-xref-nodes --reference-nodes --void-hcls $CACHE_ONLY
+          python run_conversion.py --output-dir data/ --log-level INFO --enable-bern2 --enable-iri-labels --typed-dates --normalise-taxa --ker-assessments --aopo-terms --vocabulary both --xref-tiers --type-xref-nodes --reference-nodes --void-hcls --aopo-void-provenance $CACHE_ONLY
           
           echo "End time: $(date -u)"
           echo "Generated files:"
