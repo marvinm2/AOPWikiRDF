@@ -209,7 +209,8 @@ def download_and_parse_promapping(
                     skipped_modified += 1
                     continue
                 if hgnc_only and "HGNC:" not in col:
-                    skipped_non_hgnc += 1
+                    if "NCBIGene:" in col or "UniProtKB:" in col:
+                        skipped_non_hgnc += 1
                     continue
                 if key not in prodict:
                     prodict[key] = []
