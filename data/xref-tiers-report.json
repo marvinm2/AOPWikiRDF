@@ -40,16 +40,16 @@
   "lookups": {
    "inchikeys": 424,
    "unichem_failed": 0,
-   "unichem_fetched": 2,
+   "unichem_fetched": 0,
    "wikidata_failed_batches": 0,
    "wikidata_items": 454
   }
  },
  "genes": {
   "links": {
-   "legacy": 2647,
-   "skos:closeMatch": 2666,
-   "skos:exactMatch": 5532
+   "legacy": 2654,
+   "skos:closeMatch": 2673,
+   "skos:exactMatch": 5546
   },
   "uniprot_filter": {
    "filled": [
@@ -87,7 +87,7 @@
     "hgnc:16021",
     "hgnc:11703"
    ],
-   "genes": 2759,
+   "genes": 2766,
    "genes_without_uniprot": [
     "hgnc:5489",
     "hgnc:12529",
@@ -190,14 +190,14 @@
     "hgnc:50090",
     "hgnc:49382"
    ],
-   "uniprot_after": 2666,
-   "uniprot_before": 13680
+   "uniprot_after": 2673,
+   "uniprot_before": 13712
   }
  },
  "protein_ontology": {
   "links": {
-   "legacy": 155,
-   "skos:closeMatch": 654,
+   "legacy": 131,
+   "skos:closeMatch": 131,
    "skos:exactMatch": 17
   }
  }

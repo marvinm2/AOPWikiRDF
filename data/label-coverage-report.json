@@ -17,7 +17,7 @@
       "unlabeled": 0
     },
     "Ensembl": {
-      "labeled": 2755,
+      "labeled": 2762,
       "unlabeled": 0
     },
     "HMDB": {
@@ -33,7 +33,7 @@
       "unlabeled": 0
     },
     "NCBIGene": {
-      "labeled": 2775,
+      "labeled": 2782,
       "unlabeled": 0
     },
     "Other": {
@@ -45,7 +45,7 @@
       "unlabeled": 0
     },
     "UniProt": {
-      "labeled": 2663,
+      "labeled": 2670,
       "unlabeled": 0
     },
     "Wikidata": {

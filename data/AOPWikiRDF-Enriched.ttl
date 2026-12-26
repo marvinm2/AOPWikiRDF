@@ -1,4 +1,4 @@
-# Generated: 2026-12-20
+# Generated: 2026-12-26
 # Load alongside AOPWikiRDF.ttl for full cross-reference capability
 # AOPWikiRDF-Enriched.ttl
 # Cross-reference enrichment triples for AOP-Wiki RDF
@@ -2216,112 +2216,112 @@ cas:5746-04-3
 
 pr:000031316
 	skos:exactMatch	hgnc:7455 ;
-	skos:closeMatch	hgnc:7455, uniprot:P03886, uniprot:P03888, uniprot:P03889, uniprot:P18936, uniprot:P92558 .
+	skos:closeMatch	hgnc:7455 .
 
 
 pr:000013056
-	skos:exactMatch	hgnc:9232, ncbigene:403654 ;
-	skos:closeMatch	hgnc:9232, ncbigene:403654, uniprot:P23204, uniprot:P37230, uniprot:Q07869, uniprot:Q95N78 .
+	skos:exactMatch	hgnc:9232 ;
+	skos:closeMatch	hgnc:9232 .
 
 
 pr:000011048
 	skos:exactMatch	hgnc:7673 ;
-	skos:closeMatch	hgnc:7673, uniprot:Q9WU42, uniprot:Q9Y618 .
+	skos:closeMatch	hgnc:7673 .
 
 
 pr:000011047
 	skos:exactMatch	hgnc:7672 ;
-	skos:closeMatch	hgnc:7672, uniprot:O75376, uniprot:P34333, uniprot:Q60974 .
+	skos:closeMatch	hgnc:7672 .
 
 
 pr:000006100
 	skos:exactMatch	hgnc:2594 ;
-	skos:closeMatch	hgnc:2594, uniprot:P11511, uniprot:P22443, uniprot:P28649 .
+	skos:closeMatch	hgnc:2594 .
 
 
 pr:000011397
 	skos:exactMatch	hgnc:7968 ;
-	skos:closeMatch	hgnc:7968, uniprot:O54915, uniprot:O75469, uniprot:Q9R1A7 .
+	skos:closeMatch	hgnc:7968 .
 
 
 pr:000007766
 	skos:exactMatch	hgnc:4075 ;
-	skos:closeMatch	hgnc:4075, ncbigene:374214, ncbigene:780973, uniprot:P08219, uniprot:P14867, uniprot:P19150, uniprot:P62812, uniprot:P62813 .
+	skos:closeMatch	hgnc:4075 .
 
 
 pr:000007770
 	skos:exactMatch	hgnc:4079 ;
-	skos:closeMatch	hgnc:4079, uniprot:P19969, uniprot:P31644, uniprot:Q8BHJ7 .
+	skos:closeMatch	hgnc:4079 .
 
 
 pr:000007771
-	skos:exactMatch	hgnc:4080, ncbigene:395931 ;
-	skos:closeMatch	hgnc:4080, ncbigene:395931, uniprot:P16305, uniprot:P30191, uniprot:Q16445, uniprot:Q90845 .
+	skos:exactMatch	hgnc:4080 ;
+	skos:closeMatch	hgnc:4080 .
 
 
 pr:000004716
-	skos:exactMatch	hgnc:1033, ncbigene:396186 ;
-	skos:closeMatch	hgnc:1033, ncbigene:396186, uniprot:P21237, uniprot:P23363, uniprot:P23560, uniprot:P25429 .
+	skos:exactMatch	hgnc:1033 ;
+	skos:closeMatch	hgnc:1033 .
 
 
 pr:000011406
 	skos:exactMatch	hgnc:7978 ;
-	skos:closeMatch	hgnc:7978, uniprot:P04150, uniprot:P06536, uniprot:P06537 .
+	skos:closeMatch	hgnc:7978 .
 
 
 pr:000003626
 	skos:exactMatch	hgnc:108 ;
-	skos:closeMatch	hgnc:108, uniprot:P04058, uniprot:P21836, uniprot:P22303, uniprot:P36196, uniprot:P37136, uniprot:Q54WD8 .
+	skos:closeMatch	hgnc:108 .
 
 
 pr:000015715
-	skos:exactMatch	hgnc:11359, ncbigene:395421 ;
-	skos:closeMatch	hgnc:11359, ncbigene:395421, uniprot:P49675, uniprot:P51557, uniprot:P97826, uniprot:Q9DG09 .
+	skos:exactMatch	hgnc:11359 ;
+	skos:closeMatch	hgnc:11359 .
 
 
 pr:000016757
 	skos:exactMatch	hgnc:1158 ;
-	skos:closeMatch	hgnc:1158, uniprot:O82245, uniprot:P50637 .
+	skos:closeMatch	hgnc:1158 .
 
 
 pr:000004191
 	skos:exactMatch	hgnc:644 ;
-	skos:closeMatch	hgnc:644, uniprot:P10275, uniprot:P15207, uniprot:P19091 .
+	skos:closeMatch	hgnc:644 .
 
 
 pr:000003858
 	skos:exactMatch	hgnc:348 ;
-	skos:closeMatch	hgnc:348, uniprot:P30561, uniprot:P35869, uniprot:P41738 .
+	skos:closeMatch	hgnc:348 .
 
 
 pr:000004303
 	skos:exactMatch	hgnc:700 ;
-	skos:closeMatch	hgnc:700, uniprot:P27540, uniprot:P41739, uniprot:P53762 .
+	skos:closeMatch	hgnc:700 .
 
 
 pr:000013428
 	skos:exactMatch	hgnc:9605 ;
-	skos:closeMatch	hgnc:9605, ncbigene:282023, ncbigene:396451, ncbigene:443460, uniprot:O62698, uniprot:P27607, uniprot:P35354, uniprot:P35355, uniprot:P79208, uniprot:Q05769 .
+	skos:closeMatch	hgnc:9605 .
 
 
 pr:000003549
 	skos:exactMatch	hgnc:42 ;
-	skos:closeMatch	hgnc:42, uniprot:O70127, uniprot:O95342, uniprot:Q9QY30 .
+	skos:closeMatch	hgnc:42 .
 
 
 pr:000011396
 	skos:exactMatch	hgnc:7967 ;
-	skos:closeMatch	hgnc:7967, uniprot:Q60641, uniprot:Q62735, uniprot:Q96RI1 .
+	skos:closeMatch	hgnc:7967 .
 
 
 pr:000013427
 	skos:exactMatch	hgnc:9604 ;
-	skos:closeMatch	hgnc:9604, ncbigene:100009407, ncbigene:282022, ncbigene:443551, uniprot:O62664, uniprot:O97554, uniprot:P05979, uniprot:P22437, uniprot:P23219, uniprot:Q63921 .
+	skos:closeMatch	hgnc:9604 .
 
 
 pr:000007204
 	skos:exactMatch	hgnc:3467 ;
-	skos:closeMatch	hgnc:3467, ncbigene:396099, ncbigene:407238, uniprot:P03372, uniprot:P06211, uniprot:P06212, uniprot:P19785, uniprot:P49884 .
+	skos:closeMatch	hgnc:3467 .
 
 
 pr:P69905
@@ -2329,206 +2329,201 @@ pr:P69905
 
 
 pr:000007749
-	skos:exactMatch	hgnc:4057, ncbigene:29595855 ;
-	skos:closeMatch	hgnc:4057, ncbigene:29595855, uniprot:A9MC63, uniprot:A9WZ73, uniprot:C0RLT0, uniprot:C7LIQ1, uniprot:O00091, uniprot:P05370, uniprot:P0AC53, uniprot:P11412, uniprot:P11413, uniprot:Q00612, uniprot:Q2YL30, uniprot:Q557D2, uniprot:Q578Q7, uniprot:Q8YCL5 .
+	skos:exactMatch	hgnc:4057 ;
+	skos:closeMatch	hgnc:4057 .
 
 
 pr:000011326
 	skos:exactMatch	hgnc:7872 ;
-	skos:closeMatch	hgnc:7872, uniprot:P29475, uniprot:P29476, uniprot:Q27571, uniprot:Q9Z0J4 .
+	skos:closeMatch	hgnc:7872 .
 
 
 pr:000001168
-	skos:exactMatch	hgnc:5295, ncbigene:450240 ;
-	skos:closeMatch	hgnc:5295, ncbigene:450240, uniprot:P08909, uniprot:P28335, uniprot:P34968, uniprot:Q60F97 .
+	skos:exactMatch	hgnc:5295 ;
+	skos:closeMatch	hgnc:5295 .
 
 
 pr:000011394
 	skos:exactMatch	hgnc:7965 ;
-	skos:closeMatch	hgnc:7965, uniprot:P55055, uniprot:Q60644, uniprot:Q62755 .
+	skos:closeMatch	hgnc:7965 .
 
 
 pr:000011395
 	skos:exactMatch	hgnc:7966 ;
-	skos:closeMatch	hgnc:7966, uniprot:Q13133, uniprot:Q62685, uniprot:Q9Z0Y9 .
+	skos:closeMatch	hgnc:7966 .
 
 
 pr:000001905
 	skos:exactMatch	hgnc:1663 ;
-	skos:closeMatch	hgnc:1663, uniprot:E1JI63, uniprot:P16671, uniprot:Q08857 .
+	skos:closeMatch	hgnc:1663 .
 
 
 pr:000010460
 	skos:exactMatch	hgnc:12744 ;
-	skos:closeMatch	hgnc:12744, uniprot:Q8VIP2, uniprot:Q99MZ3, uniprot:Q9NP71 .
+	skos:closeMatch	hgnc:12744 .
 
 
 pr:000015611
 	skos:exactMatch	hgnc:11289 ;
-	skos:closeMatch	hgnc:11289, uniprot:P36956, uniprot:P56720, uniprot:Q9WTN3 .
+	skos:closeMatch	hgnc:11289 .
 
 
 pr:000007348
 	skos:exactMatch	hgnc:3594 ;
-	skos:closeMatch	hgnc:3594, uniprot:P12276, uniprot:P12785, uniprot:P19096, uniprot:P49327 .
+	skos:closeMatch	hgnc:3594 .
 
 
 pr:000014497
-	skos:exactMatch	hgnc:10571, uniprot:O00767 ;
-	skos:closeMatch	hgnc:10571, uniprot:O00767 .
+	skos:exactMatch	hgnc:10571 ;
+	skos:closeMatch	hgnc:10571 .
 
 
 pr:000013058
 	skos:exactMatch	hgnc:9236 ;
-	skos:closeMatch	hgnc:9236, uniprot:O88275, uniprot:P37231, uniprot:P37238 .
+	skos:closeMatch	hgnc:9236 .
 
 
 pr:000013057
-	skos:exactMatch	hgnc:9235, ncbigene:481756 ;
-	skos:closeMatch	hgnc:9235, ncbigene:481756, uniprot:P35396, uniprot:Q03181, uniprot:Q0ZAQ8 .
+	skos:exactMatch	hgnc:9235 ;
+	skos:closeMatch	hgnc:9235 .
 
 
 pr:000008774
 	skos:exactMatch	hgnc:4800 ;
-	skos:closeMatch	hgnc:4800, uniprot:O08756, uniprot:O70351, uniprot:Q07530, uniprot:Q99714 .
+	skos:closeMatch	hgnc:4800 .
 
 
 pr:000016584
 	skos:exactMatch	hgnc:12015 ;
-	skos:closeMatch	hgnc:12015, uniprot:P07202, uniprot:P14650, uniprot:P35419 .
+	skos:closeMatch	hgnc:12015 .
 
 
 pr:000002112
 	skos:exactMatch	hgnc:6307 ;
-	skos:closeMatch	hgnc:6307, uniprot:F1NW21, uniprot:O08775, uniprot:P35918, uniprot:P35968 .
+	skos:closeMatch	hgnc:6307 .
 
 
 pr:000007563
-	skos:exactMatch	hgnc:3763, ncbigene:374100 ;
-	skos:closeMatch	hgnc:3763, ncbigene:374100, uniprot:P17948, uniprot:P35969, uniprot:P53767, uniprot:Q8QHL3 .
+	skos:exactMatch	hgnc:3763 ;
+	skos:closeMatch	hgnc:3763 .
 
 
 pr:000003035
 	skos:exactMatch	hgnc:11998 ;
-	skos:closeMatch	hgnc:11998, uniprot:P02340, uniprot:P04637, uniprot:P10360, uniprot:P10361 .
+	skos:closeMatch	hgnc:11998 .
 
 
 pr:000015171
 	skos:exactMatch	hgnc:11040 ;
-	skos:closeMatch	hgnc:11040, uniprot:P33413, uniprot:Q63008, uniprot:Q92911, uniprot:Q99PN0 .
+	skos:closeMatch	hgnc:11040 .
 
 
 pr:000012416
-	skos:exactMatch	hgnc:8724, ncbigene:396458 ;
-	skos:closeMatch	hgnc:8724, ncbigene:396458, uniprot:P05153, uniprot:P07379, uniprot:P35558, uniprot:Q9Z2V4 .
+	skos:exactMatch	hgnc:8724 ;
+	skos:closeMatch	hgnc:8724 .
 
 
 pr:000009744
 	skos:exactMatch	hgnc:6547 ;
-	skos:closeMatch	hgnc:6547, uniprot:P01130, uniprot:P35951, uniprot:P35952 .
+	skos:closeMatch	hgnc:6547 .
 
 
 pr:000006101
 	skos:exactMatch	hgnc:2595 ;
-	skos:closeMatch	hgnc:2595, uniprot:P00184, uniprot:P00185, uniprot:P04798 .
+	skos:closeMatch	hgnc:2595 .
 
 
 pr:000011398
 	skos:exactMatch	hgnc:7969 ;
-	skos:closeMatch	hgnc:7969, uniprot:O35627, uniprot:Q14994, uniprot:Q9QUS1 .
+	skos:closeMatch	hgnc:7969 .
 
 
 pr:000003596
 	skos:exactMatch	hgnc:84 ;
-	skos:closeMatch	hgnc:84, uniprot:P11497, uniprot:Q13085, uniprot:Q38970, uniprot:Q5SWU9 .
+	skos:closeMatch	hgnc:84 .
 
 
 pr:000008654
 	skos:exactMatch	hgnc:5024 ;
-	skos:closeMatch	hgnc:5024, uniprot:P22449, uniprot:P41235, uniprot:P49698 .
+	skos:closeMatch	hgnc:5024 .
 
 
 pr:000007603
 	skos:exactMatch	hgnc:5022 ;
-	skos:closeMatch	hgnc:5022, uniprot:P32182, uniprot:P35583, uniprot:Q9Y261 .
+	skos:closeMatch	hgnc:5022 .
 
 
 pr:000005835
 	skos:exactMatch	hgnc:2328 ;
-	skos:closeMatch	hgnc:2328, uniprot:P32198, uniprot:P50416, uniprot:P97742 .
+	skos:closeMatch	hgnc:2328 .
 
 
 pr:000008638
 	skos:exactMatch	hgnc:5008 ;
-	skos:closeMatch	hgnc:5008, uniprot:P22791, uniprot:P54868, uniprot:P54869 .
+	skos:closeMatch	hgnc:5008 .
 
 
 pr:000011170
 	skos:exactMatch	hgnc:7782 ;
-	skos:closeMatch	hgnc:7782, uniprot:O54968, uniprot:Q16236, uniprot:Q60795 .
+	skos:closeMatch	hgnc:7782 .
 
 
 pr:000011391
 	skos:exactMatch	hgnc:7961 ;
-	skos:closeMatch	hgnc:7961, uniprot:P97947, uniprot:Q15466, uniprot:Q62227 .
+	skos:closeMatch	hgnc:7961 .
 
 
 pr:000008778
 	skos:exactMatch	hgnc:23238 ;
-	skos:closeMatch	hgnc:23238, uniprot:A0A8I6GJ95, uniprot:E9Q3D4, uniprot:Q6DEH9, uniprot:Q9BPX1 .
+	skos:closeMatch	hgnc:23238 .
 
 
 pr:000003392
 	skos:exactMatch	hgnc:7467 ;
-	skos:closeMatch	hgnc:7467, uniprot:D4A1W8, uniprot:O08601, uniprot:P55157 .
+	skos:closeMatch	hgnc:7467 .
 
 
 pr:000004145
 	skos:exactMatch	hgnc:603 ;
-	skos:closeMatch	hgnc:603, uniprot:E9Q414, uniprot:P04114, uniprot:Q7TMA5 .
+	skos:closeMatch	hgnc:603 .
 
 
 pr:000003912
 	skos:exactMatch	hgnc:392 ;
-	skos:closeMatch	hgnc:392, uniprot:P31751, uniprot:P47197, uniprot:Q60823 .
+	skos:closeMatch	hgnc:392 .
 
 
 pr:000011405
-	skos:exactMatch	hgnc:7976, ncbigene:386585 ;
-	skos:closeMatch	hgnc:7976, ncbigene:386585, uniprot:O09018, uniprot:P24468, uniprot:P43135, uniprot:Q90733 .
+	skos:exactMatch	hgnc:7976 ;
+	skos:closeMatch	hgnc:7976 .
 
 
 pr:000006294
-	skos:exactMatch	hgnc:2689, ncbigene:280758 ;
-	skos:closeMatch	hgnc:2689, ncbigene:280758, uniprot:P09172, uniprot:P15101, uniprot:Q05754, uniprot:Q64237 .
+	skos:exactMatch	hgnc:2689 ;
+	skos:closeMatch	hgnc:2689 .
 
 
 pr:P01101
 	skos:exactMatch	uniprot:P01101 .
 
 
-pr:000004978
-	skos:closeMatch	uniprot:O16305, uniprot:P02599, uniprot:P05933, uniprot:P06787, uniprot:P62152, uniprot:P62157, uniprot:Q6PI52 .
-
-
 pr:000002095
 	skos:exactMatch	hgnc:10585 ;
-	skos:closeMatch	hgnc:10585, uniprot:A2APX8, uniprot:P04774, uniprot:P35498 .
+	skos:closeMatch	hgnc:10585 .
 
 
 pr:Q12809
-	skos:exactMatch	uniprot:Q12809 ;
-	skos:closeMatch	uniprot:Q12809-4, uniprot:Q12809-6, uniprot:Q12809-7 .
+	skos:exactMatch	uniprot:Q12809 .
 
 
 pr:000015189
-	skos:exactMatch	hgnc:11050, ncbigene:574140 ;
-	skos:closeMatch	hgnc:11050, ncbigene:574140, uniprot:P31645, uniprot:P31652, uniprot:P51905, uniprot:Q60857, uniprot:Q9MYX0 .
+	skos:exactMatch	hgnc:11050 ;
+	skos:closeMatch	hgnc:11050 .
 
 
 pr:000001423
 	skos:exactMatch	hgnc:5183 ;
-	skos:closeMatch	hgnc:5183, uniprot:P25021, uniprot:P25102, uniprot:P97292 .
+	skos:closeMatch	hgnc:5183 .
 
 
 pr:Q9VNE1
@@ -2537,21 +2532,11 @@ pr:Q9VNE1
 
 pr:000001978
 	skos:exactMatch	hgnc:6255 ;
-	skos:closeMatch	hgnc:6255, uniprot:O88335, uniprot:P35560, uniprot:P48048, uniprot:Q93849 .
+	skos:closeMatch	hgnc:6255 .
 
 
 pr:P02761
 	skos:exactMatch	uniprot:P02761 .
-
-
-pr:000028799
-	skos:exactMatch	uniprot:A6NNZ2 ;
-	skos:closeMatch	uniprot:A6NNZ2 .
-
-
-pr:000023575
-	skos:exactMatch	uniprot:P07003 ;
-	skos:closeMatch	uniprot:P07003 .
 
 
 pr:Q63065
@@ -2563,37 +2548,32 @@ pr:P32755
 
 
 pr:000008555
-	skos:exactMatch	hgnc:4910, ncbigene:374177 ;
-	skos:closeMatch	hgnc:4910, ncbigene:374177, uniprot:O35800, uniprot:Q16665, uniprot:Q61221, uniprot:Q9YIB9 .
-
-
-pr:000038849
-	skos:closeMatch	uniprot:P11511-1, uniprot:P28649-1 .
+	skos:exactMatch	hgnc:4910 ;
+	skos:closeMatch	hgnc:4910 .
 
 
 pr:000008636
 	skos:exactMatch	hgnc:5006 ;
-	skos:closeMatch	hgnc:5006, uniprot:P04035, uniprot:P51639, uniprot:Q01237, uniprot:Q10283, uniprot:Q19207 .
+	skos:closeMatch	hgnc:5006 .
 
 
 pr:000001186
-	skos:exactMatch	hgnc:281, ncbigene:282135 ;
-	skos:closeMatch	hgnc:281, ncbigene:282135, uniprot:P08913, uniprot:P22909, uniprot:Q01338, uniprot:Q28838, uniprot:Q9VE32 .
+	skos:exactMatch	hgnc:281 ;
+	skos:closeMatch	hgnc:281 .
 
 
 pr:Q53H76
-	skos:exactMatch	uniprot:Q53H76 ;
-	skos:closeMatch	uniprot:Q53H76-2, uniprot:Q53H76-3, uniprot:Q53H76-4 .
+	skos:exactMatch	uniprot:Q53H76 .
 
 
 pr:000017134
 	skos:exactMatch	hgnc:12591 ;
-	skos:closeMatch	hgnc:12591, uniprot:P06132, uniprot:P29680, uniprot:P32347, uniprot:P32362, uniprot:P70697, uniprot:Q2FXA3 .
+	skos:closeMatch	hgnc:12591 .
 
 
 pr:000006102
 	skos:exactMatch	hgnc:2596 ;
-	skos:closeMatch	hgnc:2596, uniprot:P00186, uniprot:P04799, uniprot:P05177 .
+	skos:closeMatch	hgnc:2596 .
 
 
 pr:P79761
@@ -2602,102 +2582,101 @@ pr:P79761
 
 pr:000014993
 	skos:exactMatch	hgnc:10970 ;
-	skos:closeMatch	hgnc:10970, uniprot:O35956, uniprot:Q4U2R8, uniprot:Q8VC69 .
+	skos:closeMatch	hgnc:10970 .
 
 
 pr:000006933
 	skos:exactMatch	hgnc:3236 ;
-	skos:closeMatch	hgnc:3236, uniprot:P00533, uniprot:Q01279 .
+	skos:closeMatch	hgnc:3236 .
 
 
 pr:000031343
-	skos:exactMatch	hgnc:7515, uniprot:P98088 ;
-	skos:closeMatch	hgnc:7515, uniprot:P98088 .
+	skos:exactMatch	hgnc:7515 ;
+	skos:closeMatch	hgnc:7515 .
 
 
 pr:000011328
 	skos:exactMatch	hgnc:7876 ;
-	skos:closeMatch	hgnc:7876, uniprot:P29474, uniprot:P70313, uniprot:Q62600 .
+	skos:closeMatch	hgnc:7876 .
 
 
 pr:000007893
-	skos:exactMatch	hgnc:4193, ncbigene:396146 ;
-	skos:closeMatch	hgnc:4193, ncbigene:396146, uniprot:O13774, uniprot:P22288, uniprot:P30793, uniprot:P50141, uniprot:P51601, uniprot:Q05915 .
+	skos:exactMatch	hgnc:4193 ;
+	skos:closeMatch	hgnc:4193 .
 
 
 pr:000017284
 	skos:exactMatch	hgnc:12680 ;
-	skos:closeMatch	hgnc:12680, uniprot:P15692, uniprot:P16612, uniprot:P67964, uniprot:Q00731 .
+	skos:closeMatch	hgnc:12680 .
 
 
 pr:000016801
-	skos:exactMatch	hgnc:12405, ncbigene:396277 ;
-	skos:closeMatch	hgnc:12405, ncbigene:396277, uniprot:P02766, uniprot:P02767, uniprot:P07309, uniprot:P27731 .
+	skos:exactMatch	hgnc:12405 ;
+	skos:closeMatch	hgnc:12405 .
 
 
 pr:000011161
 	skos:exactMatch	hgnc:29872 ;
-	skos:closeMatch	hgnc:29872, uniprot:Q8NET5, uniprot:Q8R4V1 .
+	skos:closeMatch	hgnc:29872 .
 
 
 pr:000001379
 	skos:exactMatch	hgnc:6001 ;
-	skos:closeMatch	hgnc:6001, uniprot:P04351, uniprot:P17108, uniprot:P60568 .
+	skos:closeMatch	hgnc:6001 .
 
 
 pr:000001391
 	skos:exactMatch	hgnc:6014 ;
-	skos:closeMatch	hgnc:6014, uniprot:D1M7A7, uniprot:P05112, uniprot:P07750, uniprot:P20096 .
+	skos:closeMatch	hgnc:6014 .
 
 
 pr:000007535
 	skos:exactMatch	hgnc:23397 ;
-	skos:closeMatch	hgnc:23397, uniprot:Q5T1M5, uniprot:Q6P9Q6 .
+	skos:closeMatch	hgnc:23397 .
 
 
 pr:000006481
 	skos:exactMatch	hgnc:2884 ;
-	skos:closeMatch	hgnc:2884, uniprot:P70551, uniprot:Q92813, uniprot:Q9Z1Y9 .
+	skos:closeMatch	hgnc:2884 .
 
 
 pr:000006480
 	skos:exactMatch	hgnc:2883 ;
-	skos:closeMatch	hgnc:2883, uniprot:O42411, uniprot:P24389, uniprot:P49895, uniprot:Q61153 .
+	skos:closeMatch	hgnc:2883 .
 
 
 pr:Q3U4N7
-	skos:exactMatch	uniprot:Q3U4N7 ;
-	skos:closeMatch	uniprot:Q3U4N7-1, uniprot:Q3U4N7-2 .
+	skos:exactMatch	uniprot:Q3U4N7 .
 
 
 pr:000001193
 	skos:exactMatch	hgnc:286 ;
-	skos:closeMatch	hgnc:286, ncbigene:100722663, ncbigene:281605, ncbigene:397357, ncbigene:403910, uniprot:P07550, uniprot:P10608, uniprot:P18762, uniprot:P54833, uniprot:Q28044, uniprot:Q28997, uniprot:Q8K4Z4 .
+	skos:closeMatch	hgnc:286 .
 
 
 pr:000005110
-	skos:exactMatch	hgnc:1569, ncbigene:414884 ;
-	skos:closeMatch	hgnc:1569, ncbigene:414884, uniprot:P01355, uniprot:P06307, uniprot:P09240, uniprot:Q9PU41 .
+	skos:exactMatch	hgnc:1569 ;
+	skos:closeMatch	hgnc:1569 .
 
 
 pr:000014896
 	skos:exactMatch	hgnc:10887 ;
-	skos:closeMatch	hgnc:10887, uniprot:Q15475, uniprot:Q62231 .
+	skos:closeMatch	hgnc:10887 .
 
 
 pr:000013246
-	skos:exactMatch	hgnc:9445, ncbigene:396453 ;
-	skos:closeMatch	hgnc:9445, ncbigene:396453, uniprot:P01236, uniprot:P01237, uniprot:P06879, uniprot:P14676 .
+	skos:exactMatch	hgnc:9445 ;
+	skos:closeMatch	hgnc:9445 .
 
 
 pr:000001155
 	skos:exactMatch	hgnc:11850 ;
-	skos:closeMatch	hgnc:11850, uniprot:C4PCF3, uniprot:O00206, uniprot:Q9QUK6, uniprot:Q9QX05 .
+	skos:closeMatch	hgnc:11850 .
 
 
 pr:000007299
-	skos:exactMatch	hgnc:3535, ncbigene:280685 ;
-	skos:closeMatch	hgnc:3535, ncbigene:280685, uniprot:P00734, uniprot:P00735, uniprot:P18292, uniprot:P19221 .
+	skos:exactMatch	hgnc:3535 ;
+	skos:closeMatch	hgnc:3535 .
 
 
 pr:P70375
@@ -2714,7 +2693,7 @@ pr:O88947
 
 pr:000030444
 	skos:exactMatch	hgnc:1043 ;
-	skos:closeMatch	hgnc:1043, uniprot:P02818, uniprot:P04640 .
+	skos:closeMatch	hgnc:1043 .
 
 
 pr:P19788
@@ -2722,228 +2701,238 @@ pr:P19788
 
 
 pr:Q6PHW0
-	skos:exactMatch	uniprot:Q6PHW0 ;
-	skos:closeMatch	uniprot:Q6PHW0-1, uniprot:Q6PHW0-3, uniprot:Q6PHW0-4, uniprot:Q6PHW0-5, uniprot:Q6PHW0-6, uniprot:Q6PHW0-7 .
+	skos:exactMatch	uniprot:Q6PHW0 .
 
 
 pr:000006482
 	skos:exactMatch	hgnc:2885 ;
-	skos:closeMatch	hgnc:2885, uniprot:O42412, uniprot:P49897, uniprot:P55073, uniprot:Q91ZI8 .
+	skos:closeMatch	hgnc:2885 .
 
 
 pr:000015039
 	skos:exactMatch	hgnc:8818 ;
-	skos:closeMatch	hgnc:8818, uniprot:O43511, uniprot:Q9R154, uniprot:Q9R155 .
+	skos:closeMatch	hgnc:8818 .
 
 
 pr:000006727
 	skos:exactMatch	hgnc:3062 ;
-	skos:closeMatch	hgnc:3062, uniprot:A2AQ92, uniprot:Q8CIY2, uniprot:Q9NRD9 .
+	skos:closeMatch	hgnc:3062 .
 
 
 pr:000001065
 	skos:exactMatch	hgnc:12716 ;
-	skos:closeMatch	hgnc:12716, ncbigene:100135466, ncbigene:445457, uniprot:O35433, uniprot:Q697L1, uniprot:Q6R5A3, uniprot:Q704Y3, uniprot:Q8NER1 .
+	skos:closeMatch	hgnc:12716 .
 
 
 pr:000016261
-	skos:exactMatch	hgnc:11740, ncbigene:280705 ;
-	skos:closeMatch	hgnc:11740, ncbigene:280705, uniprot:P02787, uniprot:P12346, uniprot:Q29443, uniprot:Q921I1 .
-
-
-pr:000003106
-	skos:closeMatch	uniprot:Q9DGE1, uniprot:Q9DGE2 .
+	skos:exactMatch	hgnc:11740 ;
+	skos:closeMatch	hgnc:11740 .
 
 
 pr:000008293
 	skos:exactMatch	hgnc:4624 ;
-	skos:closeMatch	hgnc:4624, uniprot:P35669, uniprot:P46413, uniprot:P46416, uniprot:P48637, uniprot:P51855, uniprot:Q08220 .
+	skos:closeMatch	hgnc:4624 .
 
 
 pr:000008478
-	skos:exactMatch	hgnc:4852, ncbigene:373961 ;
-	skos:closeMatch	hgnc:4852, ncbigene:373961, uniprot:O09106, uniprot:P56517, uniprot:Q13547, uniprot:Q4QQW4 .
-
-
-pr:000029191
-	skos:closeMatch	uniprot:Q9FJK6, uniprot:Q9FJK7 .
+	skos:exactMatch	hgnc:4852 ;
+	skos:closeMatch	hgnc:4852 .
 
 
 pr:000017294
 	skos:exactMatch	hgnc:12687 ;
-	skos:closeMatch	hgnc:12687, uniprot:P40337, uniprot:P40338, uniprot:Q64259 .
+	skos:closeMatch	hgnc:12687 .
 
 
 pr:000001363
 	skos:exactMatch	hgnc:5993 ;
-	skos:closeMatch	hgnc:5993, uniprot:P13504, uniprot:P14778, uniprot:Q02955 .
+	skos:closeMatch	hgnc:5993 .
 
 
 pr:000003920
-	skos:exactMatch	hgnc:402, ncbigene:395264 ;
-	skos:closeMatch	hgnc:402, ncbigene:395264, uniprot:P00352, uniprot:P24549, uniprot:P27463, uniprot:P51647 .
+	skos:exactMatch	hgnc:402 ;
+	skos:closeMatch	hgnc:402 .
 
 
 pr:000030936
 	skos:exactMatch	hgnc:17652 ;
-	skos:closeMatch	hgnc:17652, uniprot:Q9H237, uniprot:Q9JJJ7 .
+	skos:closeMatch	hgnc:17652 .
 
 
 pr:000009198
 	skos:exactMatch	hgnc:6193 ;
-	skos:closeMatch	hgnc:6193, uniprot:P52333, uniprot:Q62137, uniprot:Q63272 .
+	skos:closeMatch	hgnc:6193 .
 
 
 pr:000003622
 	skos:exactMatch	hgnc:13557 ;
-	skos:closeMatch	hgnc:13557, uniprot:Q18581, uniprot:Q5EGZ1, uniprot:Q8R0I0, uniprot:Q9BYF1 .
+	skos:closeMatch	hgnc:13557 .
 
 
 pr:000016456
 	skos:exactMatch	hgnc:11876 ;
-	skos:closeMatch	hgnc:11876, uniprot:O15393, uniprot:Q9JIQ8 .
+	skos:closeMatch	hgnc:11876 .
 
 
 pr:P07711
-	skos:exactMatch	uniprot:P07711 ;
-	skos:closeMatch	uniprot:P07711-1, uniprot:P07711-3 .
-
-
-pr:000024938
-	skos:closeMatch	uniprot:A0A087WWS6, uniprot:P0DY56 .
+	skos:exactMatch	uniprot:P07711 .
 
 
 pr:000001393
-	skos:exactMatch	hgnc:6018, ncbigene:395337 ;
-	skos:closeMatch	hgnc:6018, ncbigene:395337, uniprot:P05231, uniprot:P08505, uniprot:P20607, uniprot:Q90YI0 .
+	skos:exactMatch	hgnc:6018 ;
+	skos:closeMatch	hgnc:6018 .
 
 
 pr:000001136
 	skos:exactMatch	hgnc:5992 ;
-	skos:closeMatch	hgnc:5992, uniprot:P01584, uniprot:P10749, uniprot:Q63264 .
+	skos:closeMatch	hgnc:5992 .
 
 
 pr:000000134
 	skos:exactMatch	hgnc:11892 ;
-	skos:closeMatch	hgnc:11892, uniprot:P01375, uniprot:P06804, uniprot:P16599 .
+	skos:closeMatch	hgnc:11892 .
 
 
 pr:000005897
 	skos:exactMatch	hgnc:2367 ;
-	skos:closeMatch	hgnc:2367, uniprot:P02741, uniprot:P14847, uniprot:P48199 .
+	skos:closeMatch	hgnc:2367 .
 
 
 pr:Q6EWH2
-	skos:exactMatch	uniprot:Q6EWH2 ;
-	skos:closeMatch	uniprot:Q6EWH2-1, uniprot:Q6EWH2-2 .
+	skos:exactMatch	uniprot:Q6EWH2 .
 
 
 pr:000007628
 	skos:exactMatch	hgnc:3816 ;
-	skos:closeMatch	hgnc:3816, uniprot:Q61660, uniprot:Q63247, uniprot:Q92949 .
+	skos:closeMatch	hgnc:3816 .
 
 
 pr:000015718
 	skos:exactMatch	hgnc:17579 ;
-	skos:closeMatch	hgnc:17579, uniprot:Q14849, uniprot:Q61542 .
+	skos:closeMatch	hgnc:17579 .
 
 
 pr:000015719
 	skos:exactMatch	hgnc:18058 ;
-	skos:closeMatch	hgnc:18058, uniprot:Q96DR4, uniprot:Q99JV5 .
+	skos:closeMatch	hgnc:18058 .
 
 
 pr:000015720
 	skos:exactMatch	hgnc:18065 ;
-	skos:closeMatch	hgnc:18065, uniprot:Q9EPQ7, uniprot:Q9NSY2 .
+	skos:closeMatch	hgnc:18065 .
 
 
 pr:000015721
 	skos:exactMatch	hgnc:18066 ;
-	skos:closeMatch	hgnc:18066, uniprot:P59095, uniprot:P59096 .
+	skos:closeMatch	hgnc:18066 .
 
 
 pr:000015288
 	skos:exactMatch	hgnc:11119 ;
-	skos:closeMatch	hgnc:11119, uniprot:P56726, uniprot:P91682, uniprot:P97698, uniprot:Q99835 .
+	skos:closeMatch	hgnc:11119 .
 
 
 pr:000008026
 	skos:exactMatch	hgnc:4317 ;
-	skos:closeMatch	hgnc:4317, uniprot:P08151, uniprot:P47806 .
+	skos:closeMatch	hgnc:4317 .
 
 
 pr:000008027
 	skos:exactMatch	hgnc:4318 ;
-	skos:closeMatch	hgnc:4318, uniprot:P10070, uniprot:Q0VGT2 .
+	skos:closeMatch	hgnc:4318 .
 
 
 pr:000014841
-	skos:exactMatch	hgnc:10848, ncbigene:395615 ;
-	skos:closeMatch	hgnc:10848, ncbigene:395615, uniprot:Q15465, uniprot:Q62226, uniprot:Q63673, uniprot:Q91035 .
+	skos:exactMatch	hgnc:10848 ;
+	skos:closeMatch	hgnc:10848 .
 
 
 pr:000006296
 	skos:exactMatch	hgnc:2695 ;
-	skos:closeMatch	hgnc:2695, uniprot:P18302, uniprot:Q07266, uniprot:Q16643, uniprot:Q9P7E8, uniprot:Q9QXS6 .
+	skos:closeMatch	hgnc:2695 .
 
 
 pr:000002193
 	skos:exactMatch	hgnc:959 ;
-	skos:closeMatch	hgnc:959, uniprot:Q07812, uniprot:Q07813, uniprot:Q63690 .
+	skos:closeMatch	hgnc:959 .
 
 
 pr:000032783
 	skos:exactMatch	hgnc:11377 ;
-	skos:closeMatch	hgnc:11377, uniprot:P49888, uniprot:P49891, uniprot:P52844 .
+	skos:closeMatch	hgnc:11377 .
 
 
 pr:000012946
 	skos:exactMatch	hgnc:16268 ;
-	skos:closeMatch	hgnc:16268, uniprot:Q3TRM4, uniprot:Q8IY17 .
+	skos:closeMatch	hgnc:16268 .
 
 
 pr:000009056
 	skos:exactMatch	hgnc:6083 ;
-	skos:closeMatch	hgnc:6083, uniprot:O15503, uniprot:Q5ZMT9, uniprot:Q8BGI3, uniprot:Q9Y7R5 .
+	skos:closeMatch	hgnc:6083 .
 
 
 pr:000015612
 	skos:exactMatch	hgnc:11290 ;
-	skos:closeMatch	hgnc:11290, uniprot:Q12772, uniprot:Q3T1I5, uniprot:Q3U1N2 .
+	skos:closeMatch	hgnc:11290 .
 
 
 pr:000012440
 	skos:exactMatch	hgnc:20001 ;
-	skos:closeMatch	hgnc:20001, uniprot:P59996, uniprot:Q80W65, uniprot:Q8NBP7 .
+	skos:closeMatch	hgnc:20001 .
 
 
 pr:000001161
 	skos:exactMatch	hgnc:5286 ;
-	skos:closeMatch	hgnc:5286, uniprot:P08908, uniprot:P19327, uniprot:Q64264 .
+	skos:closeMatch	hgnc:5286 .
 
 
 pr:000001183
 	skos:exactMatch	hgnc:277 ;
-	skos:closeMatch	hgnc:277, ncbigene:100009237, ncbigene:100135474, ncbigene:282134, uniprot:O02824, uniprot:P18130, uniprot:P35348, uniprot:P43140, uniprot:P97718, uniprot:Q18775, uniprot:Q9WU25 .
+	skos:closeMatch	hgnc:277 .
 
 
 pr:000014950
 	skos:exactMatch	hgnc:10923 ;
-	skos:closeMatch	hgnc:10923, uniprot:E1C3S1, uniprot:O70324, uniprot:P36021, uniprot:Q8K1P8 .
+	skos:closeMatch	hgnc:10923 .
 
 
 pr:000001449
-	skos:exactMatch	hgnc:3689, ncbigene:396259 ;
-	skos:closeMatch	hgnc:3689, ncbigene:396259, uniprot:P18461, uniprot:P21802, uniprot:P21803 .
+	skos:exactMatch	hgnc:3689 ;
+	skos:closeMatch	hgnc:3689 .
 
 
 pr:000007480
 	skos:exactMatch	hgnc:3666 ;
-	skos:closeMatch	hgnc:3666, uniprot:O15520, uniprot:O35565, uniprot:P70492 .
+	skos:closeMatch	hgnc:3666 .
 
 
 pr:000007489
 	skos:exactMatch	hgnc:3676 ;
-	skos:closeMatch	hgnc:3676, uniprot:P09038, uniprot:P13109, uniprot:P15655, uniprot:P48800 .
+	skos:closeMatch	hgnc:3676 .
+
+
+pr:000003779
+	skos:exactMatch	hgnc:24041 ;
+	skos:closeMatch	hgnc:24041 .
+
+
+pr:000007491
+	skos:exactMatch	hgnc:3678 ;
+	skos:closeMatch	hgnc:3678 .
+
+
+pr:000010202
+	skos:exactMatch	hgnc:6904 ;
+	skos:closeMatch	hgnc:6904 .
+
+
+pr:000008770
+	skos:exactMatch	hgnc:5208 ;
+	skos:closeMatch	hgnc:5208 .
+
+
+pr:000001875
+	skos:exactMatch	hgnc:6554 ;
+	skos:closeMatch	hgnc:6554 .
 

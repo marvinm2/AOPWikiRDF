@@ -8,186 +8,186 @@
       "other": 0
     },
     "key_event": {
-      "ncbi": 811,
-      "normalised": 529,
+      "ncbi": 822,
+      "normalised": 537,
       "ncbi_resolvable": 0,
       "wiki_user": 230,
       "other": 0
     },
     "ker": {
-      "ncbi": 806,
-      "normalised": 599,
+      "ncbi": 821,
+      "normalised": 609,
       "ncbi_resolvable": 0,
       "wiki_user": 227,
       "other": 0
     }
   },
   "total": {
-    "ncbi": 2055,
-    "normalised": 1403,
+    "ncbi": 2081,
+    "normalised": 1421,
     "ncbi_resolvable": 0,
     "wiki_user": 586,
     "other": 0
   },
   "wiki_user_terms": [
     {
-      "taxonomy_id": "41fef0b4-2429-4b4e-b403-2adfc150d0ec",
+      "taxonomy_id": "db5554dd-be72-45e7-8429-43e333b5111c",
       "source_id": "WikiUser_17",
       "name": "mammals",
       "uses": 182
     },
     {
-      "taxonomy_id": "7a5888f6-3548-4e7d-8f34-25237b82713d",
+      "taxonomy_id": "c9b4552d-76a5-48ef-8e08-edf6ffad20de",
       "source_id": "WikiUser_28",
       "name": "Vertebrates",
       "uses": 99
     },
     {
-      "taxonomy_id": "845e85ef-09a3-446a-9b2e-6aed601a67c8",
+      "taxonomy_id": "3cccfd5e-7c0f-4048-b2e3-b5d0082e6a6c",
       "source_id": "WikiUser_6",
       "name": "fish",
       "uses": 85
     },
     {
-      "taxonomy_id": "d1c475c1-9d52-4d6e-8ec0-9b7d7604e9d4",
+      "taxonomy_id": "4efb62c2-7b5a-4b96-8506-425ab3ff76bf",
       "source_id": "WikiUser_15",
       "name": "Sprague-Dawley",
       "uses": 35
     },
     {
-      "taxonomy_id": "b159fbf3-ce5d-4da8-9399-e964eb9cb00c",
+      "taxonomy_id": "b517ba69-f346-4865-a753-cb37f167ac4f",
       "source_id": "WikiUser_25",
       "name": "human and other cells in culture",
       "uses": 34
     },
     {
-      "taxonomy_id": "15ca40d2-cb24-4bf3-b69c-e6616e94c93b",
+      "taxonomy_id": "505978bb-9389-41ff-be97-44f702e0eca8",
       "source_id": "WikiUser_26",
       "name": "rodents",
       "uses": 33
     },
     {
-      "taxonomy_id": "b2f98a7e-880a-444b-a995-0c4021f05489",
+      "taxonomy_id": "7cbd7ca0-0ab7-449c-a56e-6059b98345ef",
       "source_id": "WikiUser_4",
       "name": "Human, rat, mouse",
       "uses": 16
     },
     {
-      "taxonomy_id": "6bc8e4c7-6184-4297-85be-f145b54876ae",
-      "source_id": "WikiUser_29",
-      "name": "Invertebrates",
-      "uses": 14
-    },
-    {
-      "taxonomy_id": "a29a9b2f-15ba-4382-a818-b423337d89c0",
+      "taxonomy_id": "33a49001-c815-4da8-8861-31dad25d9a77",
       "source_id": "WikiUser_1",
       "name": "human, mouse, rat",
       "uses": 14
     },
     {
-      "taxonomy_id": "29b41f9f-1ae6-4224-b3ab-840a1a83276a",
+      "taxonomy_id": "96ec059c-479c-4003-b19d-feacf04754f2",
+      "source_id": "WikiUser_29",
+      "name": "Invertebrates",
+      "uses": 14
+    },
+    {
+      "taxonomy_id": "889b5550-1ce6-479d-b876-acf39bc5ec00",
       "source_id": "WikiUser_2",
       "name": "Honey bee",
       "uses": 13
     },
     {
-      "taxonomy_id": "55113d6a-1236-476c-8cee-0b8b911c213e",
-      "source_id": "WikiUser_14",
-      "name": "Monkey",
-      "uses": 11
-    },
-    {
-      "taxonomy_id": "c77eec95-e6d4-46b3-a6eb-d34891746821",
+      "taxonomy_id": "03235a3d-6d38-4536-a327-53a90377c50c",
       "source_id": "WikiUser_24",
       "name": "Pig",
       "uses": 11
     },
     {
-      "taxonomy_id": "b5691d78-e914-449d-bca4-834141841f3f",
+      "taxonomy_id": "c4fbc349-4b97-4fa1-adb8-f77bac6a8eec",
+      "source_id": "WikiUser_14",
+      "name": "Monkey",
+      "uses": 11
+    },
+    {
+      "taxonomy_id": "d67a9e66-bf55-4f57-b047-5d67b0833d80",
       "source_id": "WikiUser_19",
       "name": "rodentia",
       "uses": 8
     },
     {
-      "taxonomy_id": "39237331-15b9-439d-9eb0-66ef710572e9",
+      "taxonomy_id": "82af62b2-69da-4512-b452-8310d75cff26",
       "source_id": "WikiUser_5",
       "name": "insects",
       "uses": 6
     },
     {
-      "taxonomy_id": "69003bbe-cb60-4c7e-bde4-d46c13c0ba2f",
+      "taxonomy_id": "ab932a53-4923-4122-af49-d462d94ec53f",
       "source_id": "WikiUser_9",
       "name": "Hamster",
       "uses": 6
     },
     {
-      "taxonomy_id": "709d6f0f-c0b4-4ec2-bdba-6bb43956a05b",
+      "taxonomy_id": "d5c6fe58-c476-46a3-bf57-185443b4a48b",
       "source_id": "WikiUser_22",
       "name": "all species",
       "uses": 6
     },
     {
-      "taxonomy_id": "0a98b214-410e-431a-bdb7-b202a531c38e",
+      "taxonomy_id": "d8968792-ae39-4468-b36f-bec9e52b09eb",
       "source_id": "WikiUser_8",
       "name": "Melibe leonine",
       "uses": 2
     },
     {
-      "taxonomy_id": "1386d509-44e4-4f38-b47c-1c03157e6b17",
+      "taxonomy_id": "e1a28623-8458-4d7e-9634-c0c72aaabb99",
       "source_id": "WikiUser_20",
       "name": "Double-crested cormorant",
       "uses": 2
     },
     {
-      "taxonomy_id": "137dafad-5684-4a6b-86dc-5d227045e528",
-      "source_id": "WikiUser_13",
-      "name": "orius isidiosus",
-      "uses": 1
-    },
-    {
-      "taxonomy_id": "4b6993e5-de6b-45c6-b21a-8eda181ac6bf",
-      "source_id": "WikiUser_10",
-      "name": "chaetanaphothrips orchidii",
-      "uses": 1
-    },
-    {
-      "taxonomy_id": "5650860a-168c-4205-8e4a-79e27913bc9e",
-      "source_id": "WikiUser_16",
-      "name": "Common Starling",
-      "uses": 1
-    },
-    {
-      "taxonomy_id": "62a659ba-c9cb-408a-883e-e3d698400e24",
-      "source_id": "WikiUser_21",
-      "name": "Eastern bluebird",
-      "uses": 1
-    },
-    {
-      "taxonomy_id": "72b78040-3349-477d-aa88-516e9cf8dc31",
-      "source_id": "WikiUser_11",
-      "name": "hymenoptera",
-      "uses": 1
-    },
-    {
-      "taxonomy_id": "c035daa5-40e6-4c24-bd93-919d90ed081f",
-      "source_id": "WikiUser_23",
-      "name": "chickens, ducks, turkeys",
-      "uses": 1
-    },
-    {
-      "taxonomy_id": "c047b275-1de6-4a1e-ba15-6689422d3bd7",
+      "taxonomy_id": "1369cadb-24d7-4c6f-aff2-4f0ecb6c6b0e",
       "source_id": "WikiUser_12",
       "name": "lepidoptera",
       "uses": 1
     },
     {
-      "taxonomy_id": "cac54b9c-eca4-45cf-be69-4fbecf88dac3",
+      "taxonomy_id": "3965e7fc-a08b-4369-8eea-57cdceabb4a9",
       "source_id": "WikiUser_7",
       "name": "tritonea diomedea",
       "uses": 1
     },
     {
-      "taxonomy_id": "d30a7ab3-913b-420a-8760-ca2b7b0d0ffc",
+      "taxonomy_id": "4dd156a6-205d-4b03-8067-71db30e58269",
+      "source_id": "WikiUser_16",
+      "name": "Common Starling",
+      "uses": 1
+    },
+    {
+      "taxonomy_id": "53777eee-9a58-49f4-bb31-1df3e2b659f7",
+      "source_id": "WikiUser_21",
+      "name": "Eastern bluebird",
+      "uses": 1
+    },
+    {
+      "taxonomy_id": "8549a67d-e823-4bd9-aaf1-fbd6709f84f2",
+      "source_id": "WikiUser_13",
+      "name": "orius isidiosus",
+      "uses": 1
+    },
+    {
+      "taxonomy_id": "ad77273e-bff3-446f-9df4-af4e52fa7331",
+      "source_id": "WikiUser_10",
+      "name": "chaetanaphothrips orchidii",
+      "uses": 1
+    },
+    {
+      "taxonomy_id": "ae136d8f-c5d7-48b8-a84c-2f3a59467e48",
+      "source_id": "WikiUser_23",
+      "name": "chickens, ducks, turkeys",
+      "uses": 1
+    },
+    {
+      "taxonomy_id": "d4f3b935-bdcd-4ba4-ad5a-a4881e191899",
+      "source_id": "WikiUser_11",
+      "name": "hymenoptera",
+      "uses": 1
+    },
+    {
+      "taxonomy_id": "e280974a-c154-4fb3-8e6f-38c1df62239e",
       "source_id": "WikiUser_3",
       "name": "hydra",
       "uses": 1
@@ -206,10 +206,10 @@
       {
         "stage": "Adult",
         "human_age_band": false,
-        "total": 183,
+        "total": 200,
         "aop": 38,
-        "key_event": 62,
-        "ker": 83
+        "key_event": 71,
+        "ker": 91
       },
       {
         "stage": "Adult, reproductively mature",
@@ -222,10 +222,10 @@
       {
         "stage": "Juvenile",
         "human_age_band": false,
-        "total": 150,
+        "total": 154,
         "aop": 32,
-        "key_event": 44,
-        "ker": 74
+        "key_event": 46,
+        "ker": 76
       },
       {
         "stage": "Embryo",
@@ -246,10 +246,10 @@
       {
         "stage": "Not Otherwise Specified",
         "human_age_band": false,
-        "total": 64,
+        "total": 68,
         "aop": 20,
         "key_event": 21,
-        "ker": 23
+        "ker": 27
       },
       {
         "stage": "Adults",

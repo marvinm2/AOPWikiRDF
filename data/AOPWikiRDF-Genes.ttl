@@ -606,9 +606,8 @@ aop.events:291	edam:data_1025	hgnc:348,hgnc:7967,hgnc:9232,hgnc:7968,hgnc:10477,
 	:geneDetectedByRegex	hgnc:348,hgnc:7967,hgnc:9232,hgnc:7968 ;
 	:geneDetectedByNER	hgnc:10477,hgnc:12827,hgnc:3467,hgnc:348,hgnc:4570,hgnc:7966,hgnc:7967,hgnc:7968,hgnc:7969,hgnc:7978,hgnc:9232,hgnc:9864 .
 
-aop.events:233	edam:data_1025	hgnc:9232,hgnc:9236 ;
-	:geneDetectedByRegex	hgnc:9232 ;
-	:geneDetectedByNER	hgnc:9232,hgnc:9236 .
+aop.events:231	edam:data_1025	hgnc:3678 ;
+	:geneDetectedByRegex	hgnc:3678 .
 
 aop.events:179	edam:data_1025	hgnc:9232 ;
 	:geneDetectedByNER	hgnc:9232 .
@@ -1773,6 +1772,18 @@ aop.events:2402	edam:data_1025	hgnc:11359,hgnc:2590,hgnc:2593,hgnc:2594,hgnc:112
 
 aop.events:2470	edam:data_1025	hgnc:13633 ;
 	:geneDetectedByRegex	hgnc:13633 .
+
+aop.events:2475	edam:data_1025	hgnc:3678 ;
+	:geneDetectedByRegex	hgnc:3678 .
+
+aop.events:2473	edam:data_1025	hgnc:6905 ;
+	:geneDetectedByRegex	hgnc:6905 .
+
+aop.events:2472	edam:data_1025	hgnc:8845 ;
+	:geneDetectedByRegex	hgnc:8845 .
+
+aop.events:2471	edam:data_1025	hgnc:6554,hgnc:6192,hgnc:11364 ;
+	:geneDetectedByRegex	hgnc:6554,hgnc:6192,hgnc:11364 .
 
 aop.events:2451	edam:data_1025	hgnc:11571 ;
 	:geneDetectedByRegex	hgnc:11571 ;
@@ -4336,6 +4347,39 @@ aop.relationships:3717	edam:data_1025	hgnc:11359,hgnc:2590,hgnc:2593,hgnc:2594,h
 aop.relationships:3718	edam:data_1025	hgnc:1103,hgnc:11323,hgnc:3467,hgnc:9081 ;
 	:geneDetectedByNER	hgnc:1103,hgnc:11323,hgnc:3467,hgnc:9081 .
 
+aop.relationships:3891	edam:data_1025	hgnc:13633,hgnc:24041,hgnc:11257 ;
+	:geneDetectedByRegex	hgnc:13633,hgnc:24041,hgnc:11257 .
+
+aop.relationships:3892	edam:data_1025	hgnc:7218,hgnc:3678,hgnc:6769,hgnc:11364,hgnc:2578,hgnc:2197 ;
+	:geneDetectedByRegex	hgnc:7218,hgnc:3678,hgnc:6769,hgnc:11364,hgnc:2578,hgnc:2197 .
+
+aop.relationships:3893	edam:data_1025	hgnc:4012 ;
+	:geneDetectedByRegex	hgnc:4012 .
+
+aop.relationships:3894	edam:data_1025	hgnc:3678,hgnc:6647,hgnc:30049,hgnc:6667,hgnc:9232 ;
+	:geneDetectedByRegex	hgnc:3678,hgnc:6647,hgnc:30049,hgnc:6667,hgnc:9232 .
+
+aop.relationships:3895	edam:data_1025	hgnc:3678 ;
+	:geneDetectedByRegex	hgnc:3678 .
+
+aop.relationships:3896	edam:data_1025	hgnc:4012,hgnc:9232,hgnc:6904,hgnc:10910 ;
+	:geneDetectedByRegex	hgnc:4012,hgnc:9232,hgnc:6904,hgnc:10910 .
+
+aop.relationships:3897	edam:data_1025	hgnc:6904,hgnc:4012,hgnc:3818,hgnc:2197,hgnc:10910 ;
+	:geneDetectedByRegex	hgnc:6904,hgnc:4012,hgnc:3818,hgnc:2197,hgnc:10910 .
+
+aop.relationships:3898	edam:data_1025	hgnc:7978,hgnc:5208,hgnc:4012 ;
+	:geneDetectedByRegex	hgnc:7978,hgnc:5208,hgnc:4012 .
+
+aop.relationships:3899	edam:data_1025	hgnc:8845,hgnc:4012,hgnc:7978 ;
+	:geneDetectedByRegex	hgnc:8845,hgnc:4012,hgnc:7978 .
+
+aop.relationships:3900	edam:data_1025	hgnc:4012,hgnc:8845,hgnc:7978,hgnc:2631,hgnc:4704 ;
+	:geneDetectedByRegex	hgnc:4012,hgnc:8845,hgnc:7978,hgnc:2631,hgnc:4704 .
+
+aop.relationships:3901	edam:data_1025	hgnc:4012,hgnc:6553,hgnc:6554,hgnc:11364,hgnc:11820,hgnc:8975,hgnc:2197,hgnc:6192,hgnc:10521 ;
+	:geneDetectedByRegex	hgnc:4012,hgnc:6553,hgnc:6554,hgnc:11364,hgnc:11820,hgnc:8975,hgnc:2197,hgnc:6192,hgnc:10521 .
+
 aop.relationships:3746	edam:data_1025	hgnc:6553,hgnc:1103,hgnc:9081 ;
 	:geneDetectedByRegex	hgnc:6553 ;
 	:geneDetectedByNER	hgnc:1103,hgnc:6553,hgnc:9081 .
@@ -5605,6 +5649,14 @@ hgnc:7967	a	edam:data_2298, edam:data_1025 ;
 	dc:source	"HGNC" ;
 	skos:exactMatch	ncbigene:9971, ensembl:ENSG00000012504, uniprot:Q96RI1 ;
 	skos:closeMatch	uniprot:Q96RI1.
+
+hgnc:3678	a	edam:data_2298, edam:data_1025 ;
+	rdfs:label	"FGF21" ;
+	edam:data_2298	"3678" ;
+	dc:identifier	"hgnc:3678" ;
+	dc:source	"HGNC" ;
+	skos:exactMatch	ncbigene:26291, ensembl:ENSG00000105550, uniprot:Q9NSA1 ;
+	skos:closeMatch	uniprot:Q9NSA1.
 
 hgnc:4893	a	edam:data_2298, edam:data_1025 ;
 	rdfs:label	"HGF" ;
@@ -9393,6 +9445,30 @@ hgnc:13633	a	edam:data_2298, edam:data_1025 ;
 	skos:exactMatch	ncbigene:9370, ensembl:ENSG00000181092, uniprot:Q15848 ;
 	skos:closeMatch	uniprot:Q15848.
 
+hgnc:6905	a	edam:data_2298, edam:data_1025 ;
+	rdfs:label	"MAT2B" ;
+	edam:data_2298	"6905" ;
+	dc:identifier	"hgnc:6905" ;
+	dc:source	"HGNC" ;
+	skos:exactMatch	ncbigene:27430, ensembl:ENSG00000038274, uniprot:Q9NZL9 ;
+	skos:closeMatch	uniprot:Q9NZL9.
+
+hgnc:8845	a	edam:data_2298, edam:data_1025 ;
+	rdfs:label	"PER1" ;
+	edam:data_2298	"8845" ;
+	dc:identifier	"hgnc:8845" ;
+	dc:source	"HGNC" ;
+	skos:exactMatch	ncbigene:5187, ensembl:ENSG00000179094, uniprot:O15534 ;
+	skos:closeMatch	uniprot:O15534.
+
+hgnc:6554	a	edam:data_2298, edam:data_1025 ;
+	rdfs:label	"LEPR" ;
+	edam:data_2298	"6554" ;
+	dc:identifier	"hgnc:6554" ;
+	dc:source	"HGNC" ;
+	skos:exactMatch	ncbigene:3953, ensembl:ENSG00000116678, uniprot:P48357 ;
+	skos:closeMatch	uniprot:P48357.
+
 hgnc:11571	a	edam:data_2298, edam:data_1025 ;
 	rdfs:label	"TARDBP" ;
 	edam:data_2298	"11571" ;
@@ -12690,14 +12766,6 @@ hgnc:1693	a	edam:data_2298, edam:data_1025 ;
 	skos:exactMatch	ncbigene:968, ensembl:ENSG00000129226, uniprot:P34810 ;
 	skos:closeMatch	uniprot:P34810.
 
-hgnc:3678	a	edam:data_2298, edam:data_1025 ;
-	rdfs:label	"FGF21" ;
-	edam:data_2298	"3678" ;
-	dc:identifier	"hgnc:3678" ;
-	dc:source	"HGNC" ;
-	skos:exactMatch	ncbigene:26291, ensembl:ENSG00000105550, uniprot:Q9NSA1 ;
-	skos:closeMatch	uniprot:Q9NSA1.
-
 hgnc:4605	a	edam:data_2298, edam:data_1025 ;
 	rdfs:label	"GRP" ;
 	edam:data_2298	"4605" ;
@@ -13062,6 +13130,54 @@ hgnc:6413	a	edam:data_2298, edam:data_1025 ;
 	dc:source	"HGNC" ;
 	skos:exactMatch	ncbigene:3858, ensembl:ENSG00000186395, uniprot:P13645 ;
 	skos:closeMatch	uniprot:P13645.
+
+hgnc:24041	a	edam:data_2298, edam:data_1025 ;
+	rdfs:label	"ADIPOR2" ;
+	edam:data_2298	"24041" ;
+	dc:identifier	"hgnc:24041" ;
+	dc:source	"HGNC" ;
+	skos:exactMatch	ncbigene:79602, ensembl:ENSG00000006831, uniprot:Q86V24 ;
+	skos:closeMatch	uniprot:Q86V24.
+
+hgnc:6769	a	edam:data_2298, edam:data_1025 ;
+	rdfs:label	"SMAD3" ;
+	edam:data_2298	"6769" ;
+	dc:identifier	"hgnc:6769" ;
+	dc:source	"HGNC" ;
+	skos:exactMatch	ncbigene:4088, ensembl:ENSG00000166949, uniprot:P84022 ;
+	skos:closeMatch	uniprot:P84022.
+
+hgnc:6667	a	edam:data_2298, edam:data_1025 ;
+	rdfs:label	"LPA" ;
+	edam:data_2298	"6667" ;
+	dc:identifier	"hgnc:6667" ;
+	dc:source	"HGNC" ;
+	skos:exactMatch	ncbigene:4018, ensembl:ENSG00000198670, uniprot:P08519 ;
+	skos:closeMatch	uniprot:P08519.
+
+hgnc:6904	a	edam:data_2298, edam:data_1025 ;
+	rdfs:label	"MAT2A" ;
+	edam:data_2298	"6904" ;
+	dc:identifier	"hgnc:6904" ;
+	dc:source	"HGNC" ;
+	skos:exactMatch	ncbigene:4144, ensembl:ENSG00000168906, uniprot:P31153 ;
+	skos:closeMatch	uniprot:P31153.
+
+hgnc:10910	a	edam:data_2298, edam:data_1025 ;
+	rdfs:label	"SLC12A1" ;
+	edam:data_2298	"10910" ;
+	dc:identifier	"hgnc:10910" ;
+	dc:source	"HGNC" ;
+	skos:exactMatch	ncbigene:6557, ensembl:ENSG00000074803, uniprot:Q13621 ;
+	skos:closeMatch	uniprot:Q13621.
+
+hgnc:4704	a	edam:data_2298, edam:data_1025 ;
+	rdfs:label	"GYPC" ;
+	edam:data_2298	"4704" ;
+	dc:identifier	"hgnc:4704" ;
+	dc:source	"HGNC" ;
+	skos:exactMatch	ncbigene:2995, ensembl:ENSG00000136732, uniprot:P04921 ;
+	skos:closeMatch	uniprot:P04921.
 
 hgnc:12586	a	edam:data_2298, edam:data_1025 ;
 	rdfs:label	"UQCRC2" ;
@@ -22130,14 +22246,6 @@ hgnc:6067	a	edam:data_2298, edam:data_1025 ;
 	skos:exactMatch	ncbigene:3625, ensembl:ENSG00000163083, uniprot:P09529 ;
 	skos:closeMatch	uniprot:P09529.
 
-hgnc:6769	a	edam:data_2298, edam:data_1025 ;
-	rdfs:label	"SMAD3" ;
-	edam:data_2298	"6769" ;
-	dc:identifier	"hgnc:6769" ;
-	dc:source	"HGNC" ;
-	skos:exactMatch	ncbigene:4088, ensembl:ENSG00000166949, uniprot:P84022 ;
-	skos:closeMatch	uniprot:P84022.
-
 hgnc:40207	a	edam:data_2298, edam:data_1025 ;
 	rdfs:label	"EGFR-AS1" ;
 	edam:data_2298	"40207" ;
@@ -23597,14 +23705,6 @@ hgnc:3471	a	edam:data_2298, edam:data_1025 ;
 	dc:source	"HGNC" ;
 	skos:exactMatch	ncbigene:2101, ensembl:ENSG00000173153, uniprot:P11474 ;
 	skos:closeMatch	uniprot:P11474.
-
-hgnc:4704	a	edam:data_2298, edam:data_1025 ;
-	rdfs:label	"GYPC" ;
-	edam:data_2298	"4704" ;
-	dc:identifier	"hgnc:4704" ;
-	dc:source	"HGNC" ;
-	skos:exactMatch	ncbigene:2995, ensembl:ENSG00000136732, uniprot:P04921 ;
-	skos:closeMatch	uniprot:P04921.
 
 hgnc:1685	a	edam:data_2298, edam:data_1025 ;
 	rdfs:label	"CD5" ;
@@ -27259,6 +27359,12 @@ ncbigene:9971	a	edam:data_1027, edam:data_1025 ;
 	dc:source	"Entrez Gene" ;
 	rdfs:label	"NR1H4".
 
+ncbigene:26291	a	edam:data_1027, edam:data_1025 ;
+	edam:data_1027	"26291";
+	dc:identifier	"ncbigene:26291";
+	dc:source	"Entrez Gene" ;
+	rdfs:label	"FGF21".
+
 ncbigene:3082	a	edam:data_1027, edam:data_1025 ;
 	edam:data_1027	"3082";
 	dc:identifier	"ncbigene:3082";
@@ -30139,6 +30245,24 @@ ncbigene:9370	a	edam:data_1027, edam:data_1025 ;
 	dc:source	"Entrez Gene" ;
 	rdfs:label	"ADIPOQ".
 
+ncbigene:27430	a	edam:data_1027, edam:data_1025 ;
+	edam:data_1027	"27430";
+	dc:identifier	"ncbigene:27430";
+	dc:source	"Entrez Gene" ;
+	rdfs:label	"MAT2B".
+
+ncbigene:5187	a	edam:data_1027, edam:data_1025 ;
+	edam:data_1027	"5187";
+	dc:identifier	"ncbigene:5187";
+	dc:source	"Entrez Gene" ;
+	rdfs:label	"PER1".
+
+ncbigene:3953	a	edam:data_1027, edam:data_1025 ;
+	edam:data_1027	"3953";
+	dc:identifier	"ncbigene:3953";
+	dc:source	"Entrez Gene" ;
+	rdfs:label	"LEPR".
+
 ncbigene:23435	a	edam:data_1027, edam:data_1025 ;
 	edam:data_1027	"23435";
 	dc:identifier	"ncbigene:23435";
@@ -32593,12 +32717,6 @@ ncbigene:968	a	edam:data_1027, edam:data_1025 ;
 	dc:source	"Entrez Gene" ;
 	rdfs:label	"CD68".
 
-ncbigene:26291	a	edam:data_1027, edam:data_1025 ;
-	edam:data_1027	"26291";
-	dc:identifier	"ncbigene:26291";
-	dc:source	"Entrez Gene" ;
-	rdfs:label	"FGF21".
-
 ncbigene:2922	a	edam:data_1027, edam:data_1025 ;
 	edam:data_1027	"2922";
 	dc:identifier	"ncbigene:2922";
@@ -32868,6 +32986,42 @@ ncbigene:3858	a	edam:data_1027, edam:data_1025 ;
 	dc:identifier	"ncbigene:3858";
 	dc:source	"Entrez Gene" ;
 	rdfs:label	"KRT10".
+
+ncbigene:79602	a	edam:data_1027, edam:data_1025 ;
+	edam:data_1027	"79602";
+	dc:identifier	"ncbigene:79602";
+	dc:source	"Entrez Gene" ;
+	rdfs:label	"ADIPOR2".
+
+ncbigene:4088	a	edam:data_1027, edam:data_1025 ;
+	edam:data_1027	"4088";
+	dc:identifier	"ncbigene:4088";
+	dc:source	"Entrez Gene" ;
+	rdfs:label	"SMAD3".
+
+ncbigene:4018	a	edam:data_1027, edam:data_1025 ;
+	edam:data_1027	"4018";
+	dc:identifier	"ncbigene:4018";
+	dc:source	"Entrez Gene" ;
+	rdfs:label	"LPA".
+
+ncbigene:4144	a	edam:data_1027, edam:data_1025 ;
+	edam:data_1027	"4144";
+	dc:identifier	"ncbigene:4144";
+	dc:source	"Entrez Gene" ;
+	rdfs:label	"MAT2A".
+
+ncbigene:6557	a	edam:data_1027, edam:data_1025 ;
+	edam:data_1027	"6557";
+	dc:identifier	"ncbigene:6557";
+	dc:source	"Entrez Gene" ;
+	rdfs:label	"SLC12A1".
+
+ncbigene:2995	a	edam:data_1027, edam:data_1025 ;
+	edam:data_1027	"2995";
+	dc:identifier	"ncbigene:2995";
+	dc:source	"Entrez Gene" ;
+	rdfs:label	"GYPC".
 
 ncbigene:7385	a	edam:data_1027, edam:data_1025 ;
 	edam:data_1027	"7385";
@@ -39793,12 +39947,6 @@ ncbigene:3625	a	edam:data_1027, edam:data_1025 ;
 	dc:source	"Entrez Gene" ;
 	rdfs:label	"INHBB".
 
-ncbigene:4088	a	edam:data_1027, edam:data_1025 ;
-	edam:data_1027	"4088";
-	dc:identifier	"ncbigene:4088";
-	dc:source	"Entrez Gene" ;
-	rdfs:label	"SMAD3".
-
 ncbigene:100507500	a	edam:data_1027, edam:data_1025 ;
 	edam:data_1027	"100507500";
 	dc:identifier	"ncbigene:100507500";
@@ -40926,12 +41074,6 @@ ncbigene:2101	a	edam:data_1027, edam:data_1025 ;
 	dc:identifier	"ncbigene:2101";
 	dc:source	"Entrez Gene" ;
 	rdfs:label	"ESRRA".
-
-ncbigene:2995	a	edam:data_1027, edam:data_1025 ;
-	edam:data_1027	"2995";
-	dc:identifier	"ncbigene:2995";
-	dc:source	"Entrez Gene" ;
-	rdfs:label	"GYPC".
 
 ncbigene:921	a	edam:data_1027, edam:data_1025 ;
 	edam:data_1027	"921";
@@ -43915,6 +44057,12 @@ ensembl:ENSG00000012504	a	edam:data_1033, edam:data_1025 ;
 	dc:source	"Ensembl" ;
 	rdfs:label	"NR1H4".
 
+ensembl:ENSG00000105550	a	edam:data_1033, edam:data_1025 ;
+	edam:data_1033	"ENSG00000105550";
+	dc:identifier	"ensembl:ENSG00000105550";
+	dc:source	"Ensembl" ;
+	rdfs:label	"FGF21".
+
 ensembl:ENSG00000019991	a	edam:data_1033, edam:data_1025 ;
 	edam:data_1033	"ENSG00000019991";
 	dc:identifier	"ensembl:ENSG00000019991";
@@ -46753,6 +46901,24 @@ ensembl:ENSG00000181092	a	edam:data_1033, edam:data_1025 ;
 	dc:source	"Ensembl" ;
 	rdfs:label	"ADIPOQ".
 
+ensembl:ENSG00000038274	a	edam:data_1033, edam:data_1025 ;
+	edam:data_1033	"ENSG00000038274";
+	dc:identifier	"ensembl:ENSG00000038274";
+	dc:source	"Ensembl" ;
+	rdfs:label	"MAT2B".
+
+ensembl:ENSG00000179094	a	edam:data_1033, edam:data_1025 ;
+	edam:data_1033	"ENSG00000179094";
+	dc:identifier	"ensembl:ENSG00000179094";
+	dc:source	"Ensembl" ;
+	rdfs:label	"PER1".
+
+ensembl:ENSG00000116678	a	edam:data_1033, edam:data_1025 ;
+	edam:data_1033	"ENSG00000116678";
+	dc:identifier	"ensembl:ENSG00000116678";
+	dc:source	"Ensembl" ;
+	rdfs:label	"LEPR".
+
 ensembl:ENSG00000120948	a	edam:data_1033, edam:data_1025 ;
 	edam:data_1033	"ENSG00000120948";
 	dc:identifier	"ensembl:ENSG00000120948";
@@ -49219,12 +49385,6 @@ ensembl:ENSG00000129226	a	edam:data_1033, edam:data_1025 ;
 	dc:source	"Ensembl" ;
 	rdfs:label	"CD68".
 
-ensembl:ENSG00000105550	a	edam:data_1033, edam:data_1025 ;
-	edam:data_1033	"ENSG00000105550";
-	dc:identifier	"ensembl:ENSG00000105550";
-	dc:source	"Ensembl" ;
-	rdfs:label	"FGF21".
-
 ensembl:ENSG00000134443	a	edam:data_1033, edam:data_1025 ;
 	edam:data_1033	"ENSG00000134443";
 	dc:identifier	"ensembl:ENSG00000134443";
@@ -49500,6 +49660,42 @@ ensembl:ENSG00000186395	a	edam:data_1033, edam:data_1025 ;
 	dc:identifier	"ensembl:ENSG00000186395";
 	dc:source	"Ensembl" ;
 	rdfs:label	"KRT10".
+
+ensembl:ENSG00000006831	a	edam:data_1033, edam:data_1025 ;
+	edam:data_1033	"ENSG00000006831";
+	dc:identifier	"ensembl:ENSG00000006831";
+	dc:source	"Ensembl" ;
+	rdfs:label	"ADIPOR2".
+
+ensembl:ENSG00000166949	a	edam:data_1033, edam:data_1025 ;
+	edam:data_1033	"ENSG00000166949";
+	dc:identifier	"ensembl:ENSG00000166949";
+	dc:source	"Ensembl" ;
+	rdfs:label	"SMAD3".
+
+ensembl:ENSG00000198670	a	edam:data_1033, edam:data_1025 ;
+	edam:data_1033	"ENSG00000198670";
+	dc:identifier	"ensembl:ENSG00000198670";
+	dc:source	"Ensembl" ;
+	rdfs:label	"LPA".
+
+ensembl:ENSG00000168906	a	edam:data_1033, edam:data_1025 ;
+	edam:data_1033	"ENSG00000168906";
+	dc:identifier	"ensembl:ENSG00000168906";
+	dc:source	"Ensembl" ;
+	rdfs:label	"MAT2A".
+
+ensembl:ENSG00000074803	a	edam:data_1033, edam:data_1025 ;
+	edam:data_1033	"ENSG00000074803";
+	dc:identifier	"ensembl:ENSG00000074803";
+	dc:source	"Ensembl" ;
+	rdfs:label	"SLC12A1".
+
+ensembl:ENSG00000136732	a	edam:data_1033, edam:data_1025 ;
+	edam:data_1033	"ENSG00000136732";
+	dc:identifier	"ensembl:ENSG00000136732";
+	dc:source	"Ensembl" ;
+	rdfs:label	"GYPC".
 
 ensembl:ENSG00000140740	a	edam:data_1033, edam:data_1025 ;
 	edam:data_1033	"ENSG00000140740";
@@ -56359,12 +56555,6 @@ ensembl:ENSG00000163083	a	edam:data_1033, edam:data_1025 ;
 	dc:source	"Ensembl" ;
 	rdfs:label	"INHBB".
 
-ensembl:ENSG00000166949	a	edam:data_1033, edam:data_1025 ;
-	edam:data_1033	"ENSG00000166949";
-	dc:identifier	"ensembl:ENSG00000166949";
-	dc:source	"Ensembl" ;
-	rdfs:label	"SMAD3".
-
 ensembl:ENSG00000224057	a	edam:data_1033, edam:data_1025 ;
 	edam:data_1033	"ENSG00000224057";
 	dc:identifier	"ensembl:ENSG00000224057";
@@ -57468,12 +57658,6 @@ ensembl:ENSG00000173153	a	edam:data_1033, edam:data_1025 ;
 	dc:identifier	"ensembl:ENSG00000173153";
 	dc:source	"Ensembl" ;
 	rdfs:label	"ESRRA".
-
-ensembl:ENSG00000136732	a	edam:data_1033, edam:data_1025 ;
-	edam:data_1033	"ENSG00000136732";
-	dc:identifier	"ensembl:ENSG00000136732";
-	dc:source	"Ensembl" ;
-	rdfs:label	"GYPC".
 
 ensembl:ENSG00000110448	a	edam:data_1033, edam:data_1025 ;
 	edam:data_1033	"ENSG00000110448";
@@ -60439,6 +60623,12 @@ uniprot:Q96RI1	a	edam:data_2291, edam:data_1025 ;
 	dc:source	"UniProt" ;
 	rdfs:label	"NR1H4".
 
+uniprot:Q9NSA1	a	edam:data_2291, edam:data_1025 ;
+	edam:data_2291	"Q9NSA1";
+	dc:identifier	"uniprot:Q9NSA1";
+	dc:source	"UniProt" ;
+	rdfs:label	"FGF21".
+
 uniprot:P14210	a	edam:data_2291, edam:data_1025 ;
 	edam:data_2291	"P14210";
 	dc:identifier	"uniprot:P14210";
@@ -63253,6 +63443,24 @@ uniprot:Q15848	a	edam:data_2291, edam:data_1025 ;
 	dc:source	"UniProt" ;
 	rdfs:label	"ADIPOQ".
 
+uniprot:Q9NZL9	a	edam:data_2291, edam:data_1025 ;
+	edam:data_2291	"Q9NZL9";
+	dc:identifier	"uniprot:Q9NZL9";
+	dc:source	"UniProt" ;
+	rdfs:label	"MAT2B".
+
+uniprot:O15534	a	edam:data_2291, edam:data_1025 ;
+	edam:data_2291	"O15534";
+	dc:identifier	"uniprot:O15534";
+	dc:source	"UniProt" ;
+	rdfs:label	"PER1".
+
+uniprot:P48357	a	edam:data_2291, edam:data_1025 ;
+	edam:data_2291	"P48357";
+	dc:identifier	"uniprot:P48357";
+	dc:source	"UniProt" ;
+	rdfs:label	"LEPR".
+
 uniprot:Q13148	a	edam:data_2291, edam:data_1025 ;
 	edam:data_2291	"Q13148";
 	dc:identifier	"uniprot:Q13148";
@@ -65707,12 +65915,6 @@ uniprot:P34810	a	edam:data_2291, edam:data_1025 ;
 	dc:source	"UniProt" ;
 	rdfs:label	"CD68".
 
-uniprot:Q9NSA1	a	edam:data_2291, edam:data_1025 ;
-	edam:data_2291	"Q9NSA1";
-	dc:identifier	"uniprot:Q9NSA1";
-	dc:source	"UniProt" ;
-	rdfs:label	"FGF21".
-
 uniprot:P07492	a	edam:data_2291, edam:data_1025 ;
 	edam:data_2291	"P07492";
 	dc:identifier	"uniprot:P07492";
@@ -65970,6 +66172,42 @@ uniprot:P13645	a	edam:data_2291, edam:data_1025 ;
 	dc:identifier	"uniprot:P13645";
 	dc:source	"UniProt" ;
 	rdfs:label	"KRT10".
+
+uniprot:Q86V24	a	edam:data_2291, edam:data_1025 ;
+	edam:data_2291	"Q86V24";
+	dc:identifier	"uniprot:Q86V24";
+	dc:source	"UniProt" ;
+	rdfs:label	"ADIPOR2".
+
+uniprot:P84022	a	edam:data_2291, edam:data_1025 ;
+	edam:data_2291	"P84022";
+	dc:identifier	"uniprot:P84022";
+	dc:source	"UniProt" ;
+	rdfs:label	"SMAD3".
+
+uniprot:P08519	a	edam:data_2291, edam:data_1025 ;
+	edam:data_2291	"P08519";
+	dc:identifier	"uniprot:P08519";
+	dc:source	"UniProt" ;
+	rdfs:label	"LPA".
+
+uniprot:P31153	a	edam:data_2291, edam:data_1025 ;
+	edam:data_2291	"P31153";
+	dc:identifier	"uniprot:P31153";
+	dc:source	"UniProt" ;
+	rdfs:label	"MAT2A".
+
+uniprot:Q13621	a	edam:data_2291, edam:data_1025 ;
+	edam:data_2291	"Q13621";
+	dc:identifier	"uniprot:Q13621";
+	dc:source	"UniProt" ;
+	rdfs:label	"SLC12A1".
+
+uniprot:P04921	a	edam:data_2291, edam:data_1025 ;
+	edam:data_2291	"P04921";
+	dc:identifier	"uniprot:P04921";
+	dc:source	"UniProt" ;
+	rdfs:label	"GYPC".
 
 uniprot:P22695	a	edam:data_2291, edam:data_1025 ;
 	edam:data_2291	"P22695";
@@ -72547,12 +72785,6 @@ uniprot:P09529	a	edam:data_2291, edam:data_1025 ;
 	dc:source	"UniProt" ;
 	rdfs:label	"INHBB".
 
-uniprot:P84022	a	edam:data_2291, edam:data_1025 ;
-	edam:data_2291	"P84022";
-	dc:identifier	"uniprot:P84022";
-	dc:source	"UniProt" ;
-	rdfs:label	"SMAD3".
-
 uniprot:Q9H8J5	a	edam:data_2291, edam:data_1025 ;
 	edam:data_2291	"Q9H8J5";
 	dc:identifier	"uniprot:Q9H8J5";
@@ -73584,12 +73816,6 @@ uniprot:P11474	a	edam:data_2291, edam:data_1025 ;
 	dc:identifier	"uniprot:P11474";
 	dc:source	"UniProt" ;
 	rdfs:label	"ESRRA".
-
-uniprot:P04921	a	edam:data_2291, edam:data_1025 ;
-	edam:data_2291	"P04921";
-	dc:identifier	"uniprot:P04921";
-	dc:source	"UniProt" ;
-	rdfs:label	"GYPC".
 
 uniprot:P06127	a	edam:data_2291, edam:data_1025 ;
 	edam:data_2291	"P06127";
