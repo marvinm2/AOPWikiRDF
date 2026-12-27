@@ -482,7 +482,7 @@ def parse_aopwiki_xml(xml_path: str, config: PipelineConfig = None) -> ParsedEnt
 
         source = f'"{biopro.find(aopxml + "source").text}"'
         name = f'"{biopro.find(aopxml + "name").text}"'
-        source_id = biopro.find(aopxml + 'source-id').text
+        source_id = biopro.find(aopxml + 'source-id').text.strip()
 
         bioprodict[biopro_id]['dc:source'] = source
         bioprodict[biopro_id]['dc:title'] = name
@@ -519,6 +519,7 @@ def parse_aopwiki_xml(xml_path: str, config: PipelineConfig = None) -> ParsedEnt
         '"MP"': ('mp:', 3),
         '"FMA"': ('fma:', 4),
         '"PCO"': ('pco:', 4),
+        '"MGI"': ('mgi:', 4),
     }
 
     for bioobj in root.findall(aopxml + 'biological-object'):
@@ -527,7 +528,7 @@ def parse_aopwiki_xml(xml_path: str, config: PipelineConfig = None) -> ParsedEnt
 
         source = f'"{bioobj.find(aopxml + "source").text}"'
         name = f'"{bioobj.find(aopxml + "name").text}"'
-        source_id = bioobj.find(aopxml + 'source-id').text
+        source_id = bioobj.find(aopxml + 'source-id').text.strip()
 
         bioobjdict[bioobj_id]['dc:source'] = source
         bioobjdict[bioobj_id]['dc:title'] = name

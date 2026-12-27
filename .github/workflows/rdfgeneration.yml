@@ -167,6 +167,27 @@ jobs:
           
           python validate_ttl.py
 
+      # Step 6b: Strict validation before the commit. rdflib accepts Turtle that
+      # Raptor and Virtuoso reject (a literal as subject, for example), and the
+      # Sunday reload checks with rapper. Same check as Turtle_File_Quality_Control.yml.
+      - name: Validate TTL Files with rapper (strict)
+        run: |
+          sudo apt-get update && sudo apt-get install -y raptor2-utils
+          all_valid=true
+          for file in data/AOPWikiRDF.ttl data/AOPWikiRDF-Enriched.ttl data/AOPWikiRDF-Genes.ttl data/AOPWikiRDF-Void.ttl; do
+            if output=$(rapper -i turtle -c "$file" 2>&1) && ! grep -q "Error" <<< "$output"; then
+              echo "OK: $file ($(grep -oP 'returned \K\d+' <<< "$output") triples)"
+            else
+              echo "::error::Invalid Turtle in $file"
+              grep "Error" <<< "$output" || echo "$output"
+              all_valid=false
+            fi
+          done
+          if [ "$all_valid" = false ]; then
+            echo "not valid" > data/qc-status.txt
+            exit 1
+          fi
+
       # Step 7: Remove AOP-Wiki XML Files
       - id: cleanup
         name: Remove AOP-Wiki XML Files
