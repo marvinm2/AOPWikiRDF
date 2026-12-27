@@ -44,6 +44,7 @@ ensembl,https://identifiers.org/ensembl/
 edam,http://edamontology.org/
 hgnc,https://identifiers.org/hgnc/
 ncbigene,https://identifiers.org/ncbigene/
+mgi,https://identifiers.org/mgi/MGI:
 uniprot,https://identifiers.org/uniprot/
 rbo,http://purl.obolibrary.org/obo/RBO_
 ido,http://purl.obolibrary.org/obo/IDO_

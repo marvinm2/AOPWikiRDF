@@ -1156,6 +1156,13 @@ def write_aop_rdf(filepath, entities, prefix_csv_path, config=None):
         # --- Biological Object triples ---
         for obj in bioobjdict:
             if obj is not None and "N/A" not in bioobjdict[obj]['dc:identifier'] and 'TAIR' not in bioobjdict[obj]['dc:identifier']:
+                if bioobjdict[obj]['dc:identifier'].startswith('"'):
+                    # A source without a prefix leaves a string, and a literal
+                    # subject is not Turtle (rdflib accepts it, rapper does not).
+                    logger.warning(
+                        "Biological object %s has no IRI (source %s); no node written",
+                        bioobjdict[obj]['dc:identifier'], bioobjdict[obj]['dc:source'])
+                    continue
                 g.write(bioobjdict[obj]['dc:identifier'] + '\ta\tpato:0001241 ;\n\tdc:identifier\t' + bioobjdict[obj]['dc:identifier'] + ' ;\n\tdc:title\t' + bioobjdict[obj]['dc:title'] + ' ;\n\tdc:source\t' + bioobjdict[obj]['dc:source'] + _component_label_clause(emit_labels, bioobjdict[obj]['dc:title']))
                 g.write('. \n\n')
         logger.info("Section completed")
