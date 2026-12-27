@@ -28,6 +28,7 @@
 @prefix kegg.drug: <https://identifiers.org/kegg.drug/> .
 @prefix lipidmaps: <https://identifiers.org/lipidmaps/> .
 @prefix mesh: <http://purl.org/commons/record/mesh/> .
+@prefix mgi: <https://identifiers.org/mgi/MGI:> .
 @prefix mmo: <http://purl.obolibrary.org/obo/MMO_> .
 @prefix mp: <http://purl.obolibrary.org/obo/MP_> .
 @prefix nbo: <http://purl.obolibrary.org/obo/NBO_> .
@@ -141845,11 +141846,13 @@ aop.events:2403 a aopo:KeyEvent,
         aopo:KeyEventComponent,
         AOPO:0000106 ;
     aopo:hasAction "decreased" ;
-    aopo:hasObject "MGI:1098283 " ;
+    aopo:hasObject mgi:1098283 ;
     aopo:hasProcess go:0010467 ;
     aopo:has_action AOPO:0300038 ;
+    aopo:has_object mgi:1098283 ;
     aopo:has_process go:0010467 ;
     AOPO:0100062 go:0010467 ;
+    AOPO:0100063 mgi:1098283 ;
     AOPO:0100064 AOPO:0300038 .
 
 <https://identifiers.org/aop.events/2475#bioevent_0> a aopo:BiologicalEvent,
@@ -167066,12 +167069,6 @@ cas:99011-02-6 a cheminf:000000 ;
     cheminf:000059 inchikey:DOUYETYNHWVLEO-UHFFFAOYSA-N ;
     cheminf:000446 "99011-02-6" ;
     cheminf:000568 comptox:DTXSID7041047 .
-
-"MGI:1098283 " a pato:0001241 ;
-    rdfs:label "PER1 Gene" ;
-    dc:identifier "MGI:1098283 " ;
-    dc:source "MGI" ;
-    dc:title "PER1 Gene" .
 
 ncbitaxon:1002698 a ncbitaxon:131567 ;
     rdfs:label "Mammalia sp. AVB-2011" ;
@@ -337026,6 +337023,12 @@ cas:96-45-7 a cheminf:000000 ;
     cheminf:000446 "96-45-7" ;
     cheminf:000568 comptox:DTXSID5020601 .
 
+mgi:1098283 a pato:0001241 ;
+    rdfs:label "PER1 Gene" ;
+    dc:identifier mgi:1098283 ;
+    dc:source "MGI" ;
+    dc:title "PER1 Gene" .
+
 AOPO:0000238 a owl:Class ;
     rdfs:label "biological organization level" ;
     ns1:IAO_0000115 "A categorical value specification that specifies the level of biological organisation at which a key event is measured (molecular, cellular, tissue, organ, individual, population)." .
@@ -365945,7 +365948,7 @@ Assay endpoint IDs (AEIDs) for this event: none identified.
 """ ;
     pato:0000001 "decreased" ;
     pato:0000047 "Unspecific" ;
-    pato:0001241 "MGI:1098283 " ;
+    pato:0001241 mgi:1098283 ;
     dc:description """PER1 is a clock-regulated gene. A lower transcript measurement at one clock time establishes a time-specific difference. If reduced rhythm amplitude or persistent downregulation is claimed, document phase verification or a phase-resolved series capable of distinguishing this from a shifted rhythm. Specify time, circadian phase, assay and sampling compartment. Record transcriptional and protein changes separately.
 """ ;
     dc:identifier aop.events:2474,
@@ -765269,6 +765272,9 @@ AOPO:0300012 a AOPO:0000235 ;
 [] sh:declare [ sh:namespace "http://purl.org/dc/elements/1.1/"^^xsd:anyURI ;
             sh:prefix "dc" ] .
 
+[] sh:declare [ sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
+            sh:prefix "xsd" ] .
+
 [] sh:declare [ sh:namespace "https://identifiers.org/aop/"^^xsd:anyURI ;
             sh:prefix "aop" ] .
 
@@ -765401,6 +765407,9 @@ AOPO:0300012 a AOPO:0000235 ;
 [] sh:declare [ sh:namespace "http://xmlns.com/foaf/0.1/"^^xsd:anyURI ;
             sh:prefix "foaf" ] .
 
+[] sh:declare [ sh:namespace "https://identifiers.org/mgi/MGI:"^^xsd:anyURI ;
+            sh:prefix "mgi" ] .
+
 [] sh:declare [ sh:namespace "https://identifiers.org/uniprot/"^^xsd:anyURI ;
             sh:prefix "uniprot" ] .
 
@@ -765412,9 +765421,6 @@ AOPO:0300012 a AOPO:0000235 ;
 
 [] sh:declare [ sh:namespace "http://www.w3.org/ns/shacl#"^^xsd:anyURI ;
             sh:prefix "sh" ] .
-
-[] sh:declare [ sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ;
-            sh:prefix "xsd" ] .
 
 
 

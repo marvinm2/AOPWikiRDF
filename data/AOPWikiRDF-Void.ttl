@@ -28,16 +28,16 @@
 	dcat:accrualPeriodicity	freq:weekly ;
 	void:subset	:AOPWikiRDF.ttl, :AOPWikiRDF-Enriched.ttl, :AOPWikiRDF-Genes.ttl ;
 	void:exampleResource	aop:1, aop.events:1, aop.relationships:1, cas:83-79-4, aop.stressor:1 ;
-	pav:createdOn	"2026-12-26"^^xsd:date ;
-	pav:version	"2026.12.26" ;
+	pav:createdOn	"2026-12-27"^^xsd:date ;
+	pav:version	"2026.12.27" ;
 	foaf:homepage	<https://aopwiki.org> ;
 	pav:createdBy	<https://zenodo.org/badge/latestdoi/146466058> ;
-	pav:createdWith	<https://github.com/marvinm2/AOPWikiRDF/commit/b325d08cd4aca077c89799638b76b6ddcaf2a178> ;
+	pav:createdWith	<https://github.com/marvinm2/AOPWikiRDF/commit/1889f5e807875f4d7d75c5057d8c71f2065c9866> ;
 	void:entities	43325 ;
 	void:classes	55 ;
 	void:properties	166 ;
-	void:distinctSubjects	43482 ;
-	void:distinctObjects	152145 ;
+	void:distinctSubjects	43484 ;
+	void:distinctObjects	152148 ;
 	void:vocabulary	<http://aopkb.org/aop_ontology#> ;
 	void:vocabulary	<http://edamontology.org/> ;
 	void:vocabulary	<http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#> ;
@@ -282,10 +282,10 @@
 
 :AOPWikiRDF.ttl	a	void:Dataset ;
 	dc:description	"AOP-Wiki source-derived triples" ;
-	void:triples	356435 ;
+	void:triples	356440 ;
 	dcterms:license	<https://creativecommons.org/licenses/by-sa/4.0/> ;
-	pav:createdOn	"2026-12-26"^^xsd:date ;
-	pav:createdWith	"aop-wiki-xml-2026-12-26", :Promapping ;
+	pav:createdOn	"2026-12-27"^^xsd:date ;
+	pav:createdWith	"aop-wiki-xml-2026-12-27", :Promapping ;
 	foaf:homepage	<https://aopwiki.org> ;
 	dcat:accrualPeriodicity	freq:weekly .
 
@@ -294,26 +294,26 @@
 	void:triples	4642 ;
 	dcterms:license	<https://creativecommons.org/licenses/by-sa/4.0/> ;
 	pav:importedFrom	<https://webservice.bridgedb.org/Human/> ;
-	pav:createdOn	"2026-12-26"^^xsd:date .
+	pav:createdOn	"2026-12-27"^^xsd:date .
 
 :AOPWikiRDF-Genes.ttl	a	void:Dataset ;
 	dc:description	"Gene mapping enrichment triples" ;
 	void:triples	100161 ;
 	dcterms:license	<https://creativecommons.org/licenses/by-sa/4.0/> ;
-	pav:createdOn	"2026-12-26"^^xsd:date ;
-	pav:createdWith	"aop-wiki-xml-2026-12-26", :HGNCgenes ;
+	pav:createdOn	"2026-12-27"^^xsd:date ;
+	pav:createdWith	"aop-wiki-xml-2026-12-27", :HGNCgenes ;
 	foaf:homepage	<https://aopwiki.org> ;
 	dcat:accrualPeriodicity	freq:weekly .
 
 :HGNCgenes.txt	a	void:Dataset, void:Linkset ;
 	dc:description	"HGNC approved symbols and names for genes" ;
 	dcat:downloadURL	<https://www.genenames.org/download/custom/> ;
-	pav:importedOn	"2026-12-26T14:45:10"^^xsd:dateTime .
+	pav:importedOn	"2026-12-27T15:27:25"^^xsd:dateTime .
 
 <https://proconsortium.org/download/current/promapping.txt>	a	void:Dataset, void:Linkset ;
 	dc:description	"PRotein ontology mappings to protein database identifiers" ;
 	dcat:downloadURL	<https://proconsortium.org/download/current/promapping.txt> ;
-	pav:importedOn	"2026-12-26T14:45:07"^^xsd:dateTime .
+	pav:importedOn	"2026-12-27T15:25:56"^^xsd:dateTime .
 
 :AOPWikiRDF	a	dctypes:Dataset ;
 	dcterms:title	"AOP-Wiki RDF"@en ;
@@ -322,19 +322,19 @@
 	dcterms:identifier	"https://doi.org/10.5281/zenodo.13353286"^^xsd:anyURI ;
 	dcterms:references	<https://doi.org/10.1089/aivt.2021.0010> ;
 	dcterms:accrualPeriodicity	freq:weekly ;
-	dcterms:modified	"2026-12-26T14:47:10Z"^^xsd:dateTime ;
+	dcterms:modified	"2026-12-27T15:29:59Z"^^xsd:dateTime ;
 	dcat:keyword	"adverse outcome pathway", "AOP-Wiki", "RDF", "semantic web", "SPARQL", "toxicology", "FAIR" ;
 	dcat:contactPoint	<https://github.com/marvinm2/AOPWikiRDF/issues> ;
 	foaf:page	<https://github.com/marvinm2/AOPWikiRDF> ;
-	pav:hasCurrentVersion	:AOPWikiRDF-2026.12.26 .
+	pav:hasCurrentVersion	:AOPWikiRDF-2026.12.27 .
 
-:AOPWikiRDF-2026.12.26	a	dctypes:Dataset, dcat:Dataset ;
-	dcterms:title	"AOP-Wiki RDF, release 2026.12.26"@en ;
-	dcterms:description	"Adverse Outcome Pathways, Key Events, Key Event Relationships, stressors and chemicals from the AOP-Wiki, converted to RDF from its XML export and extended with gene mappings and chemical and protein cross-references. This release was made from aop-wiki-xml-2026-12-26."@en ;
+:AOPWikiRDF-2026.12.27	a	dctypes:Dataset, dcat:Dataset ;
+	dcterms:title	"AOP-Wiki RDF, release 2026.12.27"@en ;
+	dcterms:description	"Adverse Outcome Pathways, Key Events, Key Event Relationships, stressors and chemicals from the AOP-Wiki, converted to RDF from its XML export and extended with gene mappings and chemical and protein cross-references. This release was made from aop-wiki-xml-2026-12-27."@en ;
 	dcterms:isVersionOf	:AOPWikiRDF ;
-	pav:version	"2026.12.26" ;
-	dcterms:created	"2026-12-26T14:47:10Z"^^xsd:dateTime ;
-	dcterms:issued	"2026-12-26"^^xsd:date ;
+	pav:version	"2026.12.27" ;
+	dcterms:created	"2026-12-27T15:29:59Z"^^xsd:dateTime ;
+	dcterms:issued	"2026-12-27"^^xsd:date ;
 	dcterms:creator	<https://orcid.org/0000-0003-2230-0840>, <https://orcid.org/0000-0001-7542-0286>, <https://orcid.org/0000-0002-5301-3142> ;
 	dcterms:publisher	<https://ror.org/02jz4aj89> ;
 	dcterms:license	<https://creativecommons.org/licenses/by-sa/4.0/> ;
@@ -342,63 +342,63 @@
 	dcat:landingPage	<https://github.com/marvinm2/AOPWikiRDF> ;
 	dcat:contactPoint	<https://github.com/marvinm2/AOPWikiRDF/issues> ;
 	dcat:distribution	:AOPWikiRDF.ttl, :AOPWikiRDF-Enriched.ttl, :AOPWikiRDF-Genes.ttl ;
-	pav:createdWith	<https://github.com/marvinm2/AOPWikiRDF/commit/b325d08cd4aca077c89799638b76b6ddcaf2a178> ;
-	prov:wasGeneratedBy	:AOPWikiRDF-2026.12.26-run ;
-	prov:wasDerivedFrom	<https://aopwiki.rdf.bigcat-bioinformatics.org/aop-wiki-xml-2026-12-26>, :HGNCgenes.txt, <https://proconsortium.org/download/current/promapping.txt>, <https://webservice.bridgedb.org/Human/> .
+	pav:createdWith	<https://github.com/marvinm2/AOPWikiRDF/commit/1889f5e807875f4d7d75c5057d8c71f2065c9866> ;
+	prov:wasGeneratedBy	:AOPWikiRDF-2026.12.27-run ;
+	prov:wasDerivedFrom	<https://aopwiki.rdf.bigcat-bioinformatics.org/aop-wiki-xml-2026-12-27>, :HGNCgenes.txt, <https://proconsortium.org/download/current/promapping.txt>, <https://webservice.bridgedb.org/Human/> .
 
 :AOPWikiRDF.ttl	a	dcat:Distribution, dctypes:Dataset ;
 	dcterms:title	"AOP-Wiki RDF, main file"@en ;
 	dcterms:description	"AOPs, Key Events, Key Event Relationships, stressors and chemicals, in Turtle."@en ;
-	dcterms:created	"2026-12-26T14:47:10Z"^^xsd:dateTime ;
-	dcterms:issued	"2026-12-26"^^xsd:date ;
+	dcterms:created	"2026-12-27T15:29:59Z"^^xsd:dateTime ;
+	dcterms:issued	"2026-12-27"^^xsd:date ;
 	dcterms:creator	<https://orcid.org/0000-0003-2230-0840>, <https://orcid.org/0000-0001-7542-0286>, <https://orcid.org/0000-0002-5301-3142> ;
 	dcterms:publisher	<https://ror.org/02jz4aj89> ;
 	dcterms:language	<http://lexvo.org/id/iso639-3/eng> ;
 	dcterms:format	<http://www.w3.org/ns/formats/Turtle> ;
-	dcterms:source	<https://aopwiki.rdf.bigcat-bioinformatics.org/aop-wiki-xml-2026-12-26> ;
-	pav:version	"2026.12.26" ;
+	dcterms:source	<https://aopwiki.rdf.bigcat-bioinformatics.org/aop-wiki-xml-2026-12-27> ;
+	pav:version	"2026.12.27" ;
 	dcat:mediaType	<https://www.iana.org/assignments/media-types/text/turtle> ;
 	dcat:downloadURL	<https://raw.githubusercontent.com/marvinm2/AOPWikiRDF/master/data/AOPWikiRDF.ttl> ;
 	void:dataDump	<https://raw.githubusercontent.com/marvinm2/AOPWikiRDF/master/data/AOPWikiRDF.ttl> ;
-	dcat:byteSize	"56209977"^^xsd:nonNegativeInteger ;
+	dcat:byteSize	"56210191"^^xsd:nonNegativeInteger ;
 	dcat:accessService	<https://aopwiki.rdf.bigcat-bioinformatics.org/sparql> ;
-	prov:wasGeneratedBy	:AOPWikiRDF-2026.12.26-run .
+	prov:wasGeneratedBy	:AOPWikiRDF-2026.12.27-run .
 
 :AOPWikiRDF-Enriched.ttl	a	dcat:Distribution, dctypes:Dataset ;
 	dcterms:title	"AOP-Wiki RDF, cross-references"@en ;
 	dcterms:description	"Chemical and protein cross-references to external databases, in Turtle."@en ;
-	dcterms:created	"2026-12-26T14:47:10Z"^^xsd:dateTime ;
-	dcterms:issued	"2026-12-26"^^xsd:date ;
+	dcterms:created	"2026-12-27T15:29:59Z"^^xsd:dateTime ;
+	dcterms:issued	"2026-12-27"^^xsd:date ;
 	dcterms:creator	<https://orcid.org/0000-0003-2230-0840>, <https://orcid.org/0000-0001-7542-0286>, <https://orcid.org/0000-0002-5301-3142> ;
 	dcterms:publisher	<https://ror.org/02jz4aj89> ;
 	dcterms:language	<http://lexvo.org/id/iso639-3/eng> ;
 	dcterms:format	<http://www.w3.org/ns/formats/Turtle> ;
-	dcterms:source	<https://aopwiki.rdf.bigcat-bioinformatics.org/aop-wiki-xml-2026-12-26> ;
-	pav:version	"2026.12.26" ;
+	dcterms:source	<https://aopwiki.rdf.bigcat-bioinformatics.org/aop-wiki-xml-2026-12-27> ;
+	pav:version	"2026.12.27" ;
 	dcat:mediaType	<https://www.iana.org/assignments/media-types/text/turtle> ;
 	dcat:downloadURL	<https://raw.githubusercontent.com/marvinm2/AOPWikiRDF/master/data/AOPWikiRDF-Enriched.ttl> ;
 	void:dataDump	<https://raw.githubusercontent.com/marvinm2/AOPWikiRDF/master/data/AOPWikiRDF-Enriched.ttl> ;
 	dcat:byteSize	"121454"^^xsd:nonNegativeInteger ;
 	dcat:accessService	<https://aopwiki.rdf.bigcat-bioinformatics.org/sparql> ;
-	prov:wasGeneratedBy	:AOPWikiRDF-2026.12.26-run .
+	prov:wasGeneratedBy	:AOPWikiRDF-2026.12.27-run .
 
 :AOPWikiRDF-Genes.ttl	a	dcat:Distribution, dctypes:Dataset ;
 	dcterms:title	"AOP-Wiki RDF, gene mappings"@en ;
 	dcterms:description	"Genes mentioned in Key Events and Key Event Relationships, with their identifiers in external databases, in Turtle."@en ;
-	dcterms:created	"2026-12-26T14:47:10Z"^^xsd:dateTime ;
-	dcterms:issued	"2026-12-26"^^xsd:date ;
+	dcterms:created	"2026-12-27T15:29:59Z"^^xsd:dateTime ;
+	dcterms:issued	"2026-12-27"^^xsd:date ;
 	dcterms:creator	<https://orcid.org/0000-0003-2230-0840>, <https://orcid.org/0000-0001-7542-0286>, <https://orcid.org/0000-0002-5301-3142> ;
 	dcterms:publisher	<https://ror.org/02jz4aj89> ;
 	dcterms:language	<http://lexvo.org/id/iso639-3/eng> ;
 	dcterms:format	<http://www.w3.org/ns/formats/Turtle> ;
-	dcterms:source	<https://aopwiki.rdf.bigcat-bioinformatics.org/aop-wiki-xml-2026-12-26> ;
-	pav:version	"2026.12.26" ;
+	dcterms:source	<https://aopwiki.rdf.bigcat-bioinformatics.org/aop-wiki-xml-2026-12-27> ;
+	pav:version	"2026.12.27" ;
 	dcat:mediaType	<https://www.iana.org/assignments/media-types/text/turtle> ;
 	dcat:downloadURL	<https://raw.githubusercontent.com/marvinm2/AOPWikiRDF/master/data/AOPWikiRDF-Genes.ttl> ;
 	void:dataDump	<https://raw.githubusercontent.com/marvinm2/AOPWikiRDF/master/data/AOPWikiRDF-Genes.ttl> ;
 	dcat:byteSize	"2362922"^^xsd:nonNegativeInteger ;
 	dcat:accessService	<https://aopwiki.rdf.bigcat-bioinformatics.org/sparql> ;
-	prov:wasGeneratedBy	:AOPWikiRDF-2026.12.26-run .
+	prov:wasGeneratedBy	:AOPWikiRDF-2026.12.27-run .
 
 <https://aopwiki.rdf.bigcat-bioinformatics.org/sparql>	a	dcat:DataService ;
 	dcterms:title	"AOP-Wiki SPARQL Endpoint"@en ;
@@ -420,22 +420,22 @@
 	vcard:fn	"AOPWikiRDF issue tracker" ;
 	vcard:hasURL	<https://github.com/marvinm2/AOPWikiRDF/issues> .
 
-:AOPWikiRDF-2026.12.26-run	a	prov:Activity ;
-	dcterms:title	"Conversion run for AOP-Wiki RDF release 2026.12.26"@en ;
-	prov:startedAtTime	"2026-12-26T14:44:59Z"^^xsd:dateTime ;
-	prov:endedAtTime	"2026-12-26T14:47:10Z"^^xsd:dateTime ;
-	prov:used	<https://aopwiki.rdf.bigcat-bioinformatics.org/aop-wiki-xml-2026-12-26>, :HGNCgenes.txt, <https://proconsortium.org/download/current/promapping.txt>, <https://webservice.bridgedb.org/Human/> ;
-	prov:wasAssociatedWith	<https://github.com/marvinm2/AOPWikiRDF/commit/b325d08cd4aca077c89799638b76b6ddcaf2a178> ;
+:AOPWikiRDF-2026.12.27-run	a	prov:Activity ;
+	dcterms:title	"Conversion run for AOP-Wiki RDF release 2026.12.27"@en ;
+	prov:startedAtTime	"2026-12-27T15:26:40Z"^^xsd:dateTime ;
+	prov:endedAtTime	"2026-12-27T15:29:59Z"^^xsd:dateTime ;
+	prov:used	<https://aopwiki.rdf.bigcat-bioinformatics.org/aop-wiki-xml-2026-12-27>, :HGNCgenes.txt, <https://proconsortium.org/download/current/promapping.txt>, <https://webservice.bridgedb.org/Human/> ;
+	prov:wasAssociatedWith	<https://github.com/marvinm2/AOPWikiRDF/commit/1889f5e807875f4d7d75c5057d8c71f2065c9866> ;
 	prov:wasInformedBy	:BERN2NERMapping, :RegexGeneMapping ;
-	rdfs:seeAlso	<https://github.com/marvinm2/AOPWikiRDF/actions/runs/51963049196> .
+	rdfs:seeAlso	<https://github.com/marvinm2/AOPWikiRDF/actions/runs/52129907746> .
 
-<https://github.com/marvinm2/AOPWikiRDF/commit/b325d08cd4aca077c89799638b76b6ddcaf2a178>	a	prov:SoftwareAgent ;
+<https://github.com/marvinm2/AOPWikiRDF/commit/1889f5e807875f4d7d75c5057d8c71f2065c9866>	a	prov:SoftwareAgent ;
 	dcterms:title	"AOP-Wiki XML to RDF conversion"@en ;
 	dcterms:isPartOf	<https://github.com/marvinm2/AOPWikiRDF> .
 
-<https://aopwiki.rdf.bigcat-bioinformatics.org/aop-wiki-xml-2026-12-26>	a	prov:Entity ;
-	dcterms:title	"AOP-Wiki XML export aop-wiki-xml-2026-12-26"@en ;
-	pav:version	"2026.12.26" ;
+<https://aopwiki.rdf.bigcat-bioinformatics.org/aop-wiki-xml-2026-12-27>	a	prov:Entity ;
+	dcterms:title	"AOP-Wiki XML export aop-wiki-xml-2026-12-27"@en ;
+	pav:version	"2026.12.27" ;
 	pav:retrievedFrom	<https://aopwiki.org/downloads/aop-wiki-xml.gz> .
 
 :HGNCgenes.txt	a	prov:Entity ;
@@ -1169,10 +1169,10 @@
 	void:triples	15 .
 
 :void-ocp-bf8e7fffa79d08c4	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	817 .
+	void:triples	818 .
 
 :void-dtp-993f1133eeec49cd	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	4 .
+	void:triples	3 .
 
 :void-pp-0dca78d2670fc016	void:property	<http://aopkb.org/aop_ontology#hasProcess> ;
 	void:triples	972 ;
@@ -1193,7 +1193,7 @@
 	void:triples	1138 .
 
 :void-pp-abe33db04436137b	void:property	<http://aopkb.org/aop_ontology#has_object> ;
-	void:triples	817 ;
+	void:triples	818 ;
 	void:classPartition	:void-ocp-7b13c4caa45c821a ;
 	void:classPartition	:void-ocp-232723c9ef234f71 ;
 	void:classPartition	:void-ocp-39adb6475e548999 ;
@@ -1217,7 +1217,7 @@
 	void:triples	15 .
 
 :void-ocp-8b3a3565d6392090	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	817 .
+	void:triples	818 .
 
 :void-pp-81575a17c37fb47a	void:property	<http://aopkb.org/aop_ontology#has_process> ;
 	void:triples	972 ;
@@ -1242,7 +1242,7 @@
 	void:triples	7 .
 
 :void-pp-b63197861ac690e3	void:property	<http://purl.obolibrary.org/obo/AOPO_0100063> ;
-	void:triples	817 ;
+	void:triples	818 ;
 	void:classPartition	:void-ocp-7a314b363b52eb15 ;
 	void:classPartition	:void-ocp-620e8ced6feebd88 ;
 	void:classPartition	:void-ocp-e06569cf6383d007 ;
@@ -1266,7 +1266,7 @@
 	void:triples	15 .
 
 :void-ocp-cd0b39548247cb3e	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	817 .
+	void:triples	818 .
 
 :void-pp-4fe2e396355af2ce	void:property	<http://purl.obolibrary.org/obo/AOPO_0100064> ;
 	void:triples	1138 ;
@@ -1734,10 +1734,10 @@
 	void:triples	14 .
 
 :void-ocp-ab13ced370572988	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	772 .
+	void:triples	773 .
 
 :void-dtp-7231e0605eb5ce9c	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	4 .
+	void:triples	3 .
 
 :void-pp-2e5c1b8e2adcbcd7	void:property	<http://purl.org/dc/elements/1.1/description> ;
 	void:triples	655 ;
@@ -1902,10 +1902,10 @@
 	void:triples	15 .
 
 :void-ocp-adb09930911e309e	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	817 .
+	void:triples	818 .
 
 :void-dtp-d38ee08eb6701991	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	4 .
+	void:triples	3 .
 
 :void-pp-4258b82da7eadf82	void:property	<http://aopkb.org/aop_ontology#hasProcess> ;
 	void:triples	972 ;
@@ -1926,7 +1926,7 @@
 	void:triples	1138 .
 
 :void-pp-d99c84e83c47cbfc	void:property	<http://aopkb.org/aop_ontology#has_object> ;
-	void:triples	817 ;
+	void:triples	818 ;
 	void:classPartition	:void-ocp-af65b4e61074ea0f ;
 	void:classPartition	:void-ocp-3d4e6e26b1e2fd71 ;
 	void:classPartition	:void-ocp-b7f6cff7f90a07c4 ;
@@ -1950,7 +1950,7 @@
 	void:triples	15 .
 
 :void-ocp-25e9482fad3dee4d	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	817 .
+	void:triples	818 .
 
 :void-pp-99422098660b8360	void:property	<http://aopkb.org/aop_ontology#has_process> ;
 	void:triples	972 ;
@@ -1975,7 +1975,7 @@
 	void:triples	7 .
 
 :void-pp-77c2a13229df2a3f	void:property	<http://purl.obolibrary.org/obo/AOPO_0100063> ;
-	void:triples	817 ;
+	void:triples	818 ;
 	void:classPartition	:void-ocp-c74e9c3a22a14ce0 ;
 	void:classPartition	:void-ocp-e9e9a9759bb35f45 ;
 	void:classPartition	:void-ocp-f4ff01af24902e7e ;
@@ -1999,7 +1999,7 @@
 	void:triples	15 .
 
 :void-ocp-aae6b60f3a53a2df	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	817 .
+	void:triples	818 .
 
 :void-pp-bbac2f8d279d2cc8	void:property	<http://purl.obolibrary.org/obo/AOPO_0100064> ;
 	void:triples	1138 ;
@@ -4024,10 +4024,10 @@
 	void:triples	14 .
 
 :void-ocp-3b97d5318c7e6ab0	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	772 .
+	void:triples	773 .
 
 :void-dtp-481b8d7f38ddd218	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	4 .
+	void:triples	3 .
 
 :void-pp-75b705cf0b9a41e2	void:property	<http://purl.org/dc/elements/1.1/description> ;
 	void:triples	655 ;
@@ -4192,10 +4192,10 @@
 	void:triples	15 .
 
 :void-ocp-b97b9c97611e10dd	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	817 .
+	void:triples	818 .
 
 :void-dtp-dd331cbbae35d944	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	4 .
+	void:triples	3 .
 
 :void-pp-039529a3cae5ce67	void:property	<http://aopkb.org/aop_ontology#hasProcess> ;
 	void:triples	972 ;
@@ -4216,7 +4216,7 @@
 	void:triples	1138 .
 
 :void-pp-c93d22da176fa2be	void:property	<http://aopkb.org/aop_ontology#has_object> ;
-	void:triples	817 ;
+	void:triples	818 ;
 	void:classPartition	:void-ocp-4f6ca9a8fae1d90e ;
 	void:classPartition	:void-ocp-f68c62e70ff5f7e9 ;
 	void:classPartition	:void-ocp-fc2f8ea1f12f5844 ;
@@ -4240,7 +4240,7 @@
 	void:triples	15 .
 
 :void-ocp-39d6ed25938c8d5e	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	817 .
+	void:triples	818 .
 
 :void-pp-6eefe00c7a334611	void:property	<http://aopkb.org/aop_ontology#has_process> ;
 	void:triples	972 ;
@@ -4265,7 +4265,7 @@
 	void:triples	7 .
 
 :void-pp-badf1c6e25640139	void:property	<http://purl.obolibrary.org/obo/AOPO_0100063> ;
-	void:triples	817 ;
+	void:triples	818 ;
 	void:classPartition	:void-ocp-03c92aa3de73352e ;
 	void:classPartition	:void-ocp-e37acb15dbb58d47 ;
 	void:classPartition	:void-ocp-e99bb4aac44c2e0a ;
@@ -4289,7 +4289,7 @@
 	void:triples	15 .
 
 :void-ocp-66bf745c9bb2bfd4	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	817 .
+	void:triples	818 .
 
 :void-pp-5b6bdbca59580c53	void:property	<http://purl.obolibrary.org/obo/AOPO_0100064> ;
 	void:triples	1138 ;
@@ -5398,8 +5398,7 @@
 	void:classPartition	:void-ocp-df2a405031448cdd ;
 	void:classPartition	:void-ocp-0b52237859aa87cf ;
 	void:classPartition	:void-ocp-5da67194001da153 ;
-	void:classPartition	:void-ocp-a3877a8d2ad984ea ;
-	void-ext:datatypePartition	:void-dtp-186eaf40f28fc5e3 .
+	void:classPartition	:void-ocp-a3877a8d2ad984ea .
 
 :void-ocp-5df1651ed90b662d	void:class	<http://aopkb.org/aop_ontology#CellTypeContext> ;
 	void:triples	32 .
@@ -5417,10 +5416,7 @@
 	void:triples	5 .
 
 :void-ocp-a3877a8d2ad984ea	void:class	<http://purl.obolibrary.org/obo/PATO_0001241> ;
-	void:triples	505 .
-
-:void-dtp-186eaf40f28fc5e3	void-ext:datatype	<http://www.w3.org/2001/XMLSchema#string> ;
-	void:triples	1 .
+	void:triples	506 .
 
 :void-pp-cb4bfd03ef9b54c4	void:property	<http://purl.org/dc/elements/1.1/source> ;
 	void:triples	506 ;
@@ -6471,9 +6467,9 @@
 	void:distinctObjects	287 .
 
 :void-p-ee7b67885b90cc18	void:property	<http://aopkb.org/aop_ontology#has_object> ;
-	void:triples	817 ;
-	void:distinctSubjects	817 ;
-	void:distinctObjects	505 .
+	void:triples	818 ;
+	void:distinctSubjects	818 ;
+	void:distinctObjects	506 .
 
 :void-p-5a4edc361ebaae65	void:property	<http://aopkb.org/aop_ontology#has_oecd_status> ;
 	void:triples	152 ;
@@ -6721,9 +6717,9 @@
 	void:distinctObjects	570 .
 
 :void-p-1d72dd50e1eb654a	void:property	<http://purl.obolibrary.org/obo/AOPO_0100063> ;
-	void:triples	817 ;
-	void:distinctSubjects	817 ;
-	void:distinctObjects	505 .
+	void:triples	818 ;
+	void:distinctSubjects	818 ;
+	void:distinctObjects	506 .
 
 :void-p-b4d797b5c8232249	void:property	<http://purl.obolibrary.org/obo/AOPO_0100064> ;
 	void:triples	1138 ;
@@ -7101,19 +7097,19 @@
 	void:distinctObjects	2 .
 
 :void-p-0900701eeaea6ac6	void:property	<http://www.w3.org/ns/shacl#declare> ;
-	void:triples	51 ;
-	void:distinctSubjects	51 ;
-	void:distinctObjects	51 .
+	void:triples	52 ;
+	void:distinctSubjects	52 ;
+	void:distinctObjects	52 .
 
 :void-p-eea3b234aa53bb1d	void:property	<http://www.w3.org/ns/shacl#namespace> ;
-	void:triples	51 ;
-	void:distinctSubjects	51 ;
-	void:distinctObjects	51 .
+	void:triples	52 ;
+	void:distinctSubjects	52 ;
+	void:distinctObjects	52 .
 
 :void-p-83e8cb0d59d5d82f	void:property	<http://www.w3.org/ns/shacl#prefix> ;
-	void:triples	51 ;
-	void:distinctSubjects	51 ;
-	void:distinctObjects	51 .
+	void:triples	52 ;
+	void:distinctSubjects	52 ;
+	void:distinctObjects	52 .
 
 :void-p-8221021eeaec16ff	void:property	<http://xmlns.com/foaf/0.1/page> ;
 	void:triples	5377 ;
@@ -7991,6 +7987,36 @@
 	void:objectsTarget	<https://registry.identifiers.org/registry/lipidmaps> ;
 	void:linkPredicate	<http://www.w3.org/2004/02/skos/core#exactMatch> ;
 	void:triples	35 .
+
+:void-ls-4c0dd649b31ea478	a	void:Linkset ;
+	void:subjectsTarget	:AOPWikiRDF ;
+	void:objectsTarget	<https://registry.identifiers.org/registry/mgi> ;
+	void:linkPredicate	<http://aopkb.org/aop_ontology#hasObject> ;
+	void:triples	1 .
+
+:void-ls-93e1ebbcaaf21019	a	void:Linkset ;
+	void:subjectsTarget	:AOPWikiRDF ;
+	void:objectsTarget	<https://registry.identifiers.org/registry/mgi> ;
+	void:linkPredicate	<http://aopkb.org/aop_ontology#has_object> ;
+	void:triples	1 .
+
+:void-ls-b2bc33b7964c1380	a	void:Linkset ;
+	void:subjectsTarget	:AOPWikiRDF ;
+	void:objectsTarget	<https://registry.identifiers.org/registry/mgi> ;
+	void:linkPredicate	<http://purl.obolibrary.org/obo/AOPO_0100063> ;
+	void:triples	1 .
+
+:void-ls-c9fb86a96705cd37	a	void:Linkset ;
+	void:subjectsTarget	:AOPWikiRDF ;
+	void:objectsTarget	<https://registry.identifiers.org/registry/mgi> ;
+	void:linkPredicate	<http://purl.obolibrary.org/obo/PATO_0001241> ;
+	void:triples	1 .
+
+:void-ls-42dfee1f7bf49902	a	void:Linkset ;
+	void:subjectsTarget	:AOPWikiRDF ;
+	void:objectsTarget	<https://registry.identifiers.org/registry/mgi> ;
+	void:linkPredicate	<http://purl.org/dc/elements/1.1/identifier> ;
+	void:triples	1 .
 
 :void-ls-795e0f916b8527a6	a	void:Linkset ;
 	void:subjectsTarget	:AOPWikiRDF ;
