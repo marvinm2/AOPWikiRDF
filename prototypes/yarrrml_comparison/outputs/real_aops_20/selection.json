@@ -1,0 +1,308 @@
+{
+  "method": "Deterministic varied sample; not a random or statistically representative sample",
+  "source": "data/compat-golden/aop-wiki-xml-2026-06-18.gz",
+  "selected_aops": [
+    {
+      "public_id": "1",
+      "internal_id": "1104b517-0d19-49fc-9a4a-391a1527efac",
+      "ke_links": 4,
+      "ker_links": 3,
+      "shared_kers": 0,
+      "text_characters": 6360,
+      "missing_abstract": false,
+      "missing_background": true,
+      "applicability_records": 1,
+      "biological_event_records": 3,
+      "selection_reasons": [
+        "previously tested AOP",
+        "spread across public IDs"
+      ]
+    },
+    {
+      "public_id": "471",
+      "internal_id": "144f911b-c710-4077-9ee3-18887f64f026",
+      "ke_links": 32,
+      "ker_links": 43,
+      "shared_kers": 8,
+      "text_characters": 8575,
+      "missing_abstract": true,
+      "missing_background": true,
+      "applicability_records": 0,
+      "biological_event_records": 24,
+      "selection_reasons": [
+        "ke_links"
+      ]
+    },
+    {
+      "public_id": "377",
+      "internal_id": "535f778e-a6c9-4d3b-b76e-99227f122071",
+      "ke_links": 30,
+      "ker_links": 7,
+      "shared_kers": 2,
+      "text_characters": 1634,
+      "missing_abstract": true,
+      "missing_background": true,
+      "applicability_records": 4,
+      "biological_event_records": 36,
+      "selection_reasons": [
+        "ke_links"
+      ]
+    },
+    {
+      "public_id": "214",
+      "internal_id": "dbce2440-990d-4fc5-8bc6-941c0fe0ec43",
+      "ke_links": 29,
+      "ker_links": 26,
+      "shared_kers": 17,
+      "text_characters": 2726,
+      "missing_abstract": true,
+      "missing_background": true,
+      "applicability_records": 0,
+      "biological_event_records": 4,
+      "selection_reasons": [
+        "ker_links"
+      ]
+    },
+    {
+      "public_id": "130",
+      "internal_id": "241e5704-4c66-4143-9eae-6fa4666108e9",
+      "ke_links": 11,
+      "ker_links": 25,
+      "shared_kers": 0,
+      "text_characters": 4962,
+      "missing_abstract": false,
+      "missing_background": true,
+      "applicability_records": 6,
+      "biological_event_records": 11,
+      "selection_reasons": [
+        "ker_links"
+      ]
+    },
+    {
+      "public_id": "625",
+      "internal_id": "07a6a8ee-a71b-41ee-9c2f-e4cc6e493e5a",
+      "ke_links": 18,
+      "ker_links": 17,
+      "shared_kers": 17,
+      "text_characters": 16877,
+      "missing_abstract": false,
+      "missing_background": false,
+      "applicability_records": 3,
+      "biological_event_records": 10,
+      "selection_reasons": [
+        "shared_kers"
+      ]
+    },
+    {
+      "public_id": "626",
+      "internal_id": "5225efdc-c0ec-481c-bfe5-c0842b9bd75c",
+      "ke_links": 18,
+      "ker_links": 17,
+      "shared_kers": 17,
+      "text_characters": 16530,
+      "missing_abstract": false,
+      "missing_background": false,
+      "applicability_records": 3,
+      "biological_event_records": 9,
+      "selection_reasons": [
+        "shared_kers"
+      ]
+    },
+    {
+      "public_id": "443",
+      "internal_id": "2e8318d0-a6cc-4ff1-b154-5a198d072e92",
+      "ke_links": 10,
+      "ker_links": 10,
+      "shared_kers": 1,
+      "text_characters": 257960,
+      "missing_abstract": false,
+      "missing_background": false,
+      "applicability_records": 8,
+      "biological_event_records": 10,
+      "selection_reasons": [
+        "text_characters"
+      ]
+    },
+    {
+      "public_id": "272",
+      "internal_id": "8230d4c4-3993-44de-8b54-613cfe2d691b",
+      "ke_links": 7,
+      "ker_links": 14,
+      "shared_kers": 10,
+      "text_characters": 223692,
+      "missing_abstract": false,
+      "missing_background": false,
+      "applicability_records": 5,
+      "biological_event_records": 7,
+      "selection_reasons": [
+        "text_characters"
+      ]
+    },
+    {
+      "public_id": "14",
+      "internal_id": "2a60afa3-308b-487e-b0aa-2d88188c813d",
+      "ke_links": 7,
+      "ker_links": 5,
+      "shared_kers": 0,
+      "text_characters": 1218,
+      "missing_abstract": true,
+      "missing_background": true,
+      "applicability_records": 0,
+      "biological_event_records": 7,
+      "selection_reasons": [
+        "missing_abstract"
+      ]
+    },
+    {
+      "public_id": "28",
+      "internal_id": "e55682eb-918c-46c3-84ed-e0932f58527e",
+      "ke_links": 6,
+      "ker_links": 5,
+      "shared_kers": 0,
+      "text_characters": 3366,
+      "missing_abstract": true,
+      "missing_background": true,
+      "applicability_records": 0,
+      "biological_event_records": 8,
+      "selection_reasons": [
+        "missing_abstract"
+      ]
+    },
+    {
+      "public_id": "5",
+      "internal_id": "9637a3ea-6170-4022-98fe-a69e935ddddf",
+      "ke_links": 0,
+      "ker_links": 0,
+      "shared_kers": 0,
+      "text_characters": 2469,
+      "missing_abstract": false,
+      "missing_background": true,
+      "applicability_records": 0,
+      "biological_event_records": 0,
+      "selection_reasons": [
+        "missing_background"
+      ]
+    },
+    {
+      "public_id": "6",
+      "internal_id": "0a165fd1-423e-46be-ae2f-86d167c927f5",
+      "ke_links": 8,
+      "ker_links": 8,
+      "shared_kers": 0,
+      "text_characters": 45630,
+      "missing_abstract": false,
+      "missing_background": true,
+      "applicability_records": 8,
+      "biological_event_records": 10,
+      "selection_reasons": [
+        "missing_background"
+      ]
+    },
+    {
+      "public_id": "430",
+      "internal_id": "c469e27d-3a44-455f-8468-f03bc9930920",
+      "ke_links": 5,
+      "ker_links": 4,
+      "shared_kers": 3,
+      "text_characters": 25064,
+      "missing_abstract": false,
+      "missing_background": false,
+      "applicability_records": 38,
+      "biological_event_records": 14,
+      "selection_reasons": [
+        "applicability_records"
+      ]
+    },
+    {
+      "public_id": "360",
+      "internal_id": "a673d787-b7fc-4a5a-a7d8-73b1b4d06c74",
+      "ke_links": 4,
+      "ker_links": 3,
+      "shared_kers": 3,
+      "text_characters": 39910,
+      "missing_abstract": false,
+      "missing_background": false,
+      "applicability_records": 26,
+      "biological_event_records": 4,
+      "selection_reasons": [
+        "applicability_records",
+        "spread across public IDs"
+      ]
+    },
+    {
+      "public_id": "468",
+      "internal_id": "ce448814-f5d0-4708-9d33-4a89ee447db5",
+      "ke_links": 8,
+      "ker_links": 8,
+      "shared_kers": 5,
+      "text_characters": 23898,
+      "missing_abstract": false,
+      "missing_background": false,
+      "applicability_records": 0,
+      "biological_event_records": 31,
+      "selection_reasons": [
+        "biological_event_records"
+      ]
+    },
+    {
+      "public_id": "187",
+      "internal_id": "cbf33572-d42c-4673-9561-e5919ec95285",
+      "ke_links": 11,
+      "ker_links": 7,
+      "shared_kers": 0,
+      "text_characters": 1933,
+      "missing_abstract": true,
+      "missing_background": true,
+      "applicability_records": 7,
+      "biological_event_records": 27,
+      "selection_reasons": [
+        "biological_event_records"
+      ]
+    },
+    {
+      "public_id": "37",
+      "internal_id": "43d4d25d-4c90-4148-a29c-2b2c7fdca0e0",
+      "ke_links": 5,
+      "ker_links": 7,
+      "shared_kers": 0,
+      "text_characters": 114929,
+      "missing_abstract": false,
+      "missing_background": false,
+      "applicability_records": 5,
+      "biological_event_records": 6,
+      "selection_reasons": [
+        "spread across public IDs"
+      ]
+    },
+    {
+      "public_id": "73",
+      "internal_id": "fc69fe6d-5d4f-40b6-92d8-9c034afbf9ca",
+      "ke_links": 11,
+      "ker_links": 0,
+      "shared_kers": 0,
+      "text_characters": 450,
+      "missing_abstract": true,
+      "missing_background": true,
+      "applicability_records": 0,
+      "biological_event_records": 13,
+      "selection_reasons": [
+        "spread across public IDs"
+      ]
+    },
+    {
+      "public_id": "108",
+      "internal_id": "07918b72-77e5-4139-aed3-dba4fa1ba862",
+      "ke_links": 6,
+      "ker_links": 5,
+      "shared_kers": 0,
+      "text_characters": 2078,
+      "missing_abstract": false,
+      "missing_background": true,
+      "applicability_records": 3,
+      "biological_event_records": 9,
+      "selection_reasons": [
+        "spread across public IDs"
+      ]
+    }
+  ]
+}

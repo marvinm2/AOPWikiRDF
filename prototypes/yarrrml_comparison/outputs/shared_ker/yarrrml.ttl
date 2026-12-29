@@ -1,0 +1,90 @@
+@prefix : <http://mapping.example.com/> .
+@prefix aopo: <http://aopkb.org/aop_ontology#> .
+@prefix d2rq: <http://www.wiwiss.fu-berlin.de/suhl/bizer/D2RQ/0.1#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fnml: <http://semweb.mmlab.be/ns/fnml#> .
+@prefix fno: <https://w3id.org/function/ontology#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix void: <http://rdfs.org/ns/void#> .
+
+<https://identifiers.org/aop.events/200> a aopo:KeyEvent;
+  dc:description "Description of receptor activation event.";
+  dc:identifier <https://identifiers.org/aop.events/200>;
+  dc:source "AOPWiki";
+  dc:title "Activation of receptor";
+  dcterms:alternative "Receptor activation";
+  rdfs:label "KE 200";
+  rdfs:seeAlso <https://identifiers.org/aop.events/200>;
+  foaf:page <https://identifiers.org/aop.events/200> .
+
+<https://identifiers.org/aop.events/201> a aopo:KeyEvent;
+  dc:description "Description of cell death.";
+  dc:identifier <https://identifiers.org/aop.events/201>;
+  dc:source "AOPWiki";
+  dc:title "Cell death";
+  dcterms:alternative "Apoptosis";
+  rdfs:label "KE 201";
+  rdfs:seeAlso <https://identifiers.org/aop.events/201>;
+  foaf:page <https://identifiers.org/aop.events/201> .
+
+<https://identifiers.org/aop.relationships/500> a aopo:KeyEventRelationship;
+  aopo:has_downstream_key_event <https://identifiers.org/aop.events/201>;
+  aopo:has_upstream_key_event <https://identifiers.org/aop.events/200>;
+  dc:description "Relationship description between KE100 and KE101.";
+  dc:identifier <https://identifiers.org/aop.relationships/500>;
+  dcterms:created "2020-06-01T00:00:00";
+  dcterms:modified "2024-06-01T00:00:00";
+  rdfs:label "KER 500";
+  rdfs:seeAlso <https://identifiers.org/aop.relationships/500>;
+  foaf:page <https://identifiers.org/aop.relationships/500> .
+
+<https://identifiers.org/aop/10> a aopo:AdverseOutcomePathway;
+  aopo:has_adverse_outcome <https://identifiers.org/aop.events/201>;
+  aopo:has_key_event <https://identifiers.org/aop.events/200>, <https://identifiers.org/aop.events/201>;
+  aopo:has_key_event_relationship <https://identifiers.org/aop.relationships/500>;
+  aopo:has_key_event_relationship_assessment <https://identifiers.org/aop/10#ker_500>;
+  aopo:has_molecular_initiating_event <https://identifiers.org/aop.events/200>;
+  dc:description "Background information about this AOP.", "Example adverse outcomes described here.",
+    "Strong chemical evidence.";
+  dc:identifier <https://identifiers.org/aop/10>;
+  dc:source "AOPWiki";
+  dc:title "Test Adverse Outcome Pathway";
+  dcterms:abstract "This is a test abstract for the AOP.";
+  dcterms:alternative "Test AOP";
+  dcterms:created "2020-01-01T00:00:00";
+  dcterms:modified "2024-06-15T12:00:00";
+  rdfs:label "AOP 10";
+  rdfs:seeAlso <https://identifiers.org/aop/10>;
+  foaf:page <https://identifiers.org/aop/10> .
+
+<https://identifiers.org/aop/10#ker_500> a aopo:KeyEventRelationshipAssessment;
+  aopo:assesses_key_event_relationship <https://identifiers.org/aop.relationships/500>;
+  aopo:has_adjacency "adjacent";
+  aopo:has_evidence "Moderate";
+  aopo:has_quantitative_understanding_level "Low";
+  dcterms:isPartOf <https://identifiers.org/aop/10> .
+
+<https://identifiers.org/aop/11> a aopo:AdverseOutcomePathway;
+  aopo:has_key_event_relationship <https://identifiers.org/aop.relationships/500>;
+  aopo:has_key_event_relationship_assessment <https://identifiers.org/aop/11#ker_500>;
+  dc:description "Background for ARR AOP.";
+  dc:identifier <https://identifiers.org/aop/11>;
+  dc:source "AOPWiki";
+  dc:title "ARR-licensed Test AOP";
+  dcterms:abstract "Abstract for an AOP still under All Rights Reserved.";
+  dcterms:alternative "ARR Test AOP";
+  dcterms:created "2026-04-01T00:00:00";
+  dcterms:modified "2026-04-15T12:00:00";
+  rdfs:label "AOP 11";
+  rdfs:seeAlso <https://identifiers.org/aop/11>;
+  foaf:page <https://identifiers.org/aop/11> .
+
+<https://identifiers.org/aop/11#ker_500> a aopo:KeyEventRelationshipAssessment;
+  aopo:assesses_key_event_relationship <https://identifiers.org/aop.relationships/500>;
+  aopo:has_adjacency "non-adjacent";
+  aopo:has_evidence "Low";
+  dcterms:isPartOf <https://identifiers.org/aop/11> .

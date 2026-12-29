@@ -1,0 +1,21 @@
+{
+  "case": "real_aops_20",
+  "input_sha256": "da59acb15d4e8b67cdd75bce2a2fd2f28e61fa5d90adfd5521a90be17aac7cf6",
+  "input_bytes": 6296332,
+  "entities": {
+    "aops": 20,
+    "kes": 194,
+    "kers": 195
+  },
+  "python_full_triples": 11561,
+  "python_scoped_triples": 5691,
+  "yarrrml_triples": 5691,
+  "missing_triples": 187,
+  "extra_triples": 187,
+  "graph_equal": false,
+  "python_parse_write_seconds": 0.2171,
+  "yarrrml_compile_seconds": 0.3082,
+  "mapper_process_seconds_including_jvm_startup": 10.2967,
+  "expected_gap_probe": false,
+  "known_html_and_newline_gap_only": false
+}
