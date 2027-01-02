@@ -131128,6 +131128,92 @@ aop:630 a aopo:AdverseOutcomePathway,
     AOPO:0100027 AOPO:0300017 ;
     AOPO:0100075 ncbitaxon:9606 .
 
+<https://identifiers.org/aop/661#ker_2862> a aopo:KeyEventRelationshipAssessment,
+        AOPO:0000245 ;
+    aopo:assesses_key_event_relationship aop.relationships:2862 ;
+    aopo:has_adjacency AOPO:0300001 ;
+    aopo:has_evidence AOPO:0300020 ;
+    aopo:has_quantitative_understanding_level AOPO:0300029 ;
+    AOPO:0100027 AOPO:0300020 ;
+    AOPO:0100070 AOPO:0300001 ;
+    AOPO:0100071 AOPO:0300029 ;
+    AOPO:0100078 aop.relationships:2862 ;
+    dcterms:isPartOf aop:661 .
+
+<https://identifiers.org/aop/661#ker_3255> a aopo:KeyEventRelationshipAssessment,
+        AOPO:0000245 ;
+    aopo:assesses_key_event_relationship aop.relationships:3255 ;
+    aopo:has_adjacency AOPO:0300001 ;
+    aopo:has_evidence AOPO:0300020 ;
+    aopo:has_quantitative_understanding_level AOPO:0300029 ;
+    AOPO:0100027 AOPO:0300020 ;
+    AOPO:0100070 AOPO:0300001 ;
+    AOPO:0100071 AOPO:0300029 ;
+    AOPO:0100078 aop.relationships:3255 ;
+    dcterms:isPartOf aop:661 .
+
+<https://identifiers.org/aop/661#ker_3903> a aopo:KeyEventRelationshipAssessment,
+        AOPO:0000245 ;
+    aopo:assesses_key_event_relationship aop.relationships:3903 ;
+    aopo:has_adjacency AOPO:0300001 ;
+    aopo:has_evidence AOPO:0300017 ;
+    aopo:has_quantitative_understanding_level AOPO:0300027 ;
+    AOPO:0100027 AOPO:0300017 ;
+    AOPO:0100070 AOPO:0300001 ;
+    AOPO:0100071 AOPO:0300027 ;
+    AOPO:0100078 aop.relationships:3903 ;
+    dcterms:isPartOf aop:661 .
+
+<https://identifiers.org/aop/661#ker_3904> a aopo:KeyEventRelationshipAssessment,
+        AOPO:0000245 ;
+    aopo:assesses_key_event_relationship aop.relationships:3904 ;
+    aopo:has_adjacency AOPO:0300001 ;
+    aopo:has_evidence AOPO:0300017 ;
+    aopo:has_quantitative_understanding_level AOPO:0300027 ;
+    AOPO:0100027 AOPO:0300017 ;
+    AOPO:0100070 AOPO:0300001 ;
+    AOPO:0100071 AOPO:0300027 ;
+    AOPO:0100078 aop.relationships:3904 ;
+    dcterms:isPartOf aop:661 .
+
+<https://identifiers.org/aop/661#stressor_771> a aopo:StressorAssociation,
+        AOPO:0000232 ;
+    aopo:associates_stressor aop.stressor:771 ;
+    aopo:has_evidence AOPO:0300020 ;
+    AOPO:0100027 AOPO:0300020 ;
+    AOPO:0100079 aop.stressor:771 .
+
+<https://identifiers.org/aop/661#stressor_773> a aopo:StressorAssociation,
+        AOPO:0000232 ;
+    aopo:associates_stressor aop.stressor:773 ;
+    aopo:has_evidence AOPO:0300020 ;
+    AOPO:0100027 AOPO:0300020 ;
+    AOPO:0100079 aop.stressor:773 .
+
+<https://identifiers.org/aop/661#taxon_10090> a aopo:ApplicabilityStatement,
+        AOPO:0000231 ;
+    rdfs:label "Mus musculus" ;
+    aopo:applies_to_taxon ncbitaxon:10090 ;
+    aopo:has_evidence AOPO:0300017 ;
+    AOPO:0100027 AOPO:0300017 ;
+    AOPO:0100075 ncbitaxon:10090 .
+
+<https://identifiers.org/aop/661#taxon_7955> a aopo:ApplicabilityStatement,
+        AOPO:0000231 ;
+    rdfs:label "Danio rerio" ;
+    aopo:applies_to_taxon ncbitaxon:7955 ;
+    aopo:has_evidence AOPO:0300017 ;
+    AOPO:0100027 AOPO:0300017 ;
+    AOPO:0100075 ncbitaxon:7955 .
+
+<https://identifiers.org/aop/661#taxon_9606> a aopo:ApplicabilityStatement,
+        AOPO:0000231 ;
+    rdfs:label "Homo sapiens" ;
+    aopo:applies_to_taxon ncbitaxon:9606 ;
+    aopo:has_evidence AOPO:0300014 ;
+    AOPO:0100027 AOPO:0300014 ;
+    AOPO:0100075 ncbitaxon:9606 .
+
 <https://identifiers.org/aop/67#life-stage_adult-reproductively-mature> a aopo:ApplicabilityStatement,
         AOPO:0000231 ;
     rdfs:label "Adult, reproductively mature" ;
@@ -169543,15 +169629,6 @@ aop.stressor:772 a nci:C54571 ;
     dcterms:isPartOf aop:529 ;
     dcterms:modified "2024-05-08T10:22:55"^^xsd:dateTime ;
     foaf:page <https://aopwiki.org/stressors/772> .
-
-aop.stressor:773 a nci:C54571 ;
-    rdfs:label "Stressor 773" ;
-    dc:identifier aop.stressor:773 ;
-    dc:title "Per- and Polyfluorinated Substances (PFAS)" ;
-    dcterms:created "2024-05-08T10:23:40"^^xsd:dateTime ;
-    dcterms:isPartOf aop:529 ;
-    dcterms:modified "2024-05-08T10:23:40"^^xsd:dateTime ;
-    foaf:page <https://aopwiki.org/stressors/773> .
 
 aop.stressor:778 a nci:C54571 ;
     rdfs:label "Stressor 778" ;
@@ -268089,22 +268166,6 @@ aop.relationships:2861 a aopo:KeyEventRelationship,
     rdfs:seeAlso <https://aopwiki.org/relationships/2861> ;
     foaf:page <https://aopwiki.org/relationships/2861> .
 
-aop.relationships:2862 a aopo:KeyEventRelationship,
-        AOPO:0000107 ;
-    rdfs:label "KER 2862" ;
-    aopo:has_downstream_key_event aop.events:188 ;
-    aopo:has_upstream_key_event aop.events:1998 ;
-    AOPO:0000026 aop.events:188 ;
-    AOPO:0000048 aop.events:1998 ;
-    dc:identifier aop.relationships:2862,
-        "aop.relationships:2862" ;
-    dc:source "AOPWiki" ;
-    dcterms:created "2023-04-03T06:06:12"^^xsd:dateTime ;
-    dcterms:isPartOf aop:490 ;
-    dcterms:modified "2023-04-03T06:06:12"^^xsd:dateTime ;
-    rdfs:seeAlso <https://aopwiki.org/relationships/2862> ;
-    foaf:page <https://aopwiki.org/relationships/2862> .
-
 aop.relationships:2864 a aopo:KeyEventRelationship,
         AOPO:0000107 ;
     rdfs:label "KER 2864" ;
@@ -285632,22 +285693,6 @@ aop.relationships:3254 a aopo:KeyEventRelationship,
     dcterms:modified "2024-06-19T20:36:06"^^xsd:dateTime ;
     rdfs:seeAlso <https://aopwiki.org/relationships/3254> ;
     foaf:page <https://aopwiki.org/relationships/3254> .
-
-aop.relationships:3255 a aopo:KeyEventRelationship,
-        AOPO:0000107 ;
-    rdfs:label "KER 3255" ;
-    aopo:has_downstream_key_event aop.events:341 ;
-    aopo:has_upstream_key_event aop.events:188 ;
-    AOPO:0000026 aop.events:341 ;
-    AOPO:0000048 aop.events:188 ;
-    dc:identifier aop.relationships:3255,
-        "aop.relationships:3255" ;
-    dc:source "AOPWiki" ;
-    dcterms:created "2024-06-19T20:36:37"^^xsd:dateTime ;
-    dcterms:isPartOf aop:535 ;
-    dcterms:modified "2024-06-19T20:36:37"^^xsd:dateTime ;
-    rdfs:seeAlso <https://aopwiki.org/relationships/3255> ;
-    foaf:page <https://aopwiki.org/relationships/3255> .
 
 aop.relationships:3256 a aopo:KeyEventRelationship,
         AOPO:0000107 ;
@@ -318698,6 +318743,38 @@ aop.relationships:3902 a aopo:KeyEventRelationship,
     dcterms:modified "2026-12-21T01:37:35"^^xsd:dateTime ;
     rdfs:seeAlso <https://aopwiki.org/relationships/3902> ;
     foaf:page <https://aopwiki.org/relationships/3902> .
+
+aop.relationships:3903 a aopo:KeyEventRelationship,
+        AOPO:0000107 ;
+    rdfs:label "KER 3903" ;
+    aopo:has_downstream_key_event aop.events:87 ;
+    aopo:has_upstream_key_event aop.events:1895 ;
+    AOPO:0000026 aop.events:87 ;
+    AOPO:0000048 aop.events:1895 ;
+    dc:identifier aop.relationships:3903,
+        "aop.relationships:3903" ;
+    dc:source "AOPWiki" ;
+    dcterms:created "2026-12-29T00:26:27"^^xsd:dateTime ;
+    dcterms:isPartOf aop:661 ;
+    dcterms:modified "2026-12-29T00:26:27"^^xsd:dateTime ;
+    rdfs:seeAlso <https://aopwiki.org/relationships/3903> ;
+    foaf:page <https://aopwiki.org/relationships/3903> .
+
+aop.relationships:3904 a aopo:KeyEventRelationship,
+        AOPO:0000107 ;
+    rdfs:label "KER 3904" ;
+    aopo:has_downstream_key_event aop.events:1998 ;
+    aopo:has_upstream_key_event aop.events:87 ;
+    AOPO:0000026 aop.events:1998 ;
+    AOPO:0000048 aop.events:87 ;
+    dc:identifier aop.relationships:3904,
+        "aop.relationships:3904" ;
+    dc:source "AOPWiki" ;
+    dcterms:created "2026-12-29T00:27:22"^^xsd:dateTime ;
+    dcterms:isPartOf aop:661 ;
+    dcterms:modified "2026-12-29T00:27:22"^^xsd:dateTime ;
+    rdfs:seeAlso <https://aopwiki.org/relationships/3904> ;
+    foaf:page <https://aopwiki.org/relationships/3904> .
 
 aop.relationships:392 a aopo:KeyEventRelationship,
         AOPO:0000107 ;
@@ -353343,23 +353420,6 @@ aop.events:1990 a aopo:KeyEvent,
     rdfs:seeAlso <https://aopwiki.org/events/1990> ;
     foaf:page <https://aopwiki.org/events/1990> .
 
-aop.events:1998 a aopo:KeyEvent,
-        AOPO:0000105 ;
-    rdfs:label "KE 1998" ;
-    aopo:has_biological_organization_level AOPO:0300006 ;
-    nci:C25664 "Cellular" ;
-    AOPO:0100065 AOPO:0300006 ;
-    dc:identifier aop.events:1998,
-        "aop.events:1998" ;
-    dc:source "AOPWiki" ;
-    dc:title "Activation, Microglia" ;
-    dcterms:alternative "Microglia activation" ;
-    dcterms:created "2022-04-07T09:25:42"^^xsd:dateTime ;
-    dcterms:isPartOf aop:490 ;
-    dcterms:modified "2022-04-07T09:25:42"^^xsd:dateTime ;
-    rdfs:seeAlso <https://aopwiki.org/events/1998> ;
-    foaf:page <https://aopwiki.org/events/1998> .
-
 aop.events:2005 a aopo:KeyEvent,
         AOPO:0000105 ;
     rdfs:label "KE 2005" ;
@@ -374238,6 +374298,16 @@ aop.stressor:768 a nci:C54571 ;
     dcterms:modified "2023-04-20T20:20:56"^^xsd:dateTime ;
     foaf:page <https://aopwiki.org/stressors/768> .
 
+aop.stressor:773 a nci:C54571 ;
+    rdfs:label "Stressor 773" ;
+    dc:identifier aop.stressor:773 ;
+    dc:title "Per- and Polyfluorinated Substances (PFAS)" ;
+    dcterms:created "2024-05-08T10:23:40"^^xsd:dateTime ;
+    dcterms:isPartOf aop:529,
+        aop:661 ;
+    dcterms:modified "2024-05-08T10:23:40"^^xsd:dateTime ;
+    foaf:page <https://aopwiki.org/stressors/773> .
+
 aop.stressor:795 a nci:C54571 ;
     rdfs:label "Stressor 795" ;
     dc:identifier aop.stressor:795 ;
@@ -375904,20 +375974,6 @@ aop.stressor:74 a nci:C54571 ;
         aop:175 ;
     dcterms:modified "2016-11-29T18:42:26"^^xsd:dateTime ;
     foaf:page <https://aopwiki.org/stressors/74> .
-
-aop.stressor:771 a nci:C54571 ;
-    rdfs:label "Stressor 771" ;
-    aopo:has_chemical_entity cas:1763-23-1 ;
-    aopo:user_term "1763-23-1" ;
-    AOPO:0100021 cas:1763-23-1 ;
-    AOPO:0200015 "1763-23-1" ;
-    dc:identifier aop.stressor:771 ;
-    dc:title "Perfluorooctanesulfonic acid" ;
-    dcterms:created "2024-05-08T10:21:31"^^xsd:dateTime ;
-    dcterms:isPartOf aop:529,
-        aop:626 ;
-    dcterms:modified "2024-05-08T10:21:31"^^xsd:dateTime ;
-    foaf:page <https://aopwiki.org/stressors/771> .
 
 aop.stressor:83 a nci:C54571 ;
     rdfs:label "Stressor 83" ;
@@ -411012,6 +411068,23 @@ aop.relationships:2822 a aopo:KeyEventRelationship,
     rdfs:seeAlso <https://aopwiki.org/relationships/2822> ;
     foaf:page <https://aopwiki.org/relationships/2822> .
 
+aop.relationships:2862 a aopo:KeyEventRelationship,
+        AOPO:0000107 ;
+    rdfs:label "KER 2862" ;
+    aopo:has_downstream_key_event aop.events:188 ;
+    aopo:has_upstream_key_event aop.events:1998 ;
+    AOPO:0000026 aop.events:188 ;
+    AOPO:0000048 aop.events:1998 ;
+    dc:identifier aop.relationships:2862,
+        "aop.relationships:2862" ;
+    dc:source "AOPWiki" ;
+    dcterms:created "2023-04-03T06:06:12"^^xsd:dateTime ;
+    dcterms:isPartOf aop:490,
+        aop:661 ;
+    dcterms:modified "2023-04-03T06:06:12"^^xsd:dateTime ;
+    rdfs:seeAlso <https://aopwiki.org/relationships/2862> ;
+    foaf:page <https://aopwiki.org/relationships/2862> .
+
 aop.relationships:2886 a aopo:KeyEventRelationship,
         AOPO:0000107 ;
     rdfs:label "KER 2886" ;
@@ -414058,6 +414131,23 @@ aop.relationships:3249 a aopo:KeyEventRelationship,
     dcterms:modified "2024-06-19T04:24:02"^^xsd:dateTime ;
     rdfs:seeAlso <https://aopwiki.org/relationships/3249> ;
     foaf:page <https://aopwiki.org/relationships/3249> .
+
+aop.relationships:3255 a aopo:KeyEventRelationship,
+        AOPO:0000107 ;
+    rdfs:label "KER 3255" ;
+    aopo:has_downstream_key_event aop.events:341 ;
+    aopo:has_upstream_key_event aop.events:188 ;
+    AOPO:0000026 aop.events:341 ;
+    AOPO:0000048 aop.events:188 ;
+    dc:identifier aop.relationships:3255,
+        "aop.relationships:3255" ;
+    dc:source "AOPWiki" ;
+    dcterms:created "2024-06-19T20:36:37"^^xsd:dateTime ;
+    dcterms:isPartOf aop:535,
+        aop:661 ;
+    dcterms:modified "2024-06-19T20:36:37"^^xsd:dateTime ;
+    rdfs:seeAlso <https://aopwiki.org/relationships/3255> ;
+    foaf:page <https://aopwiki.org/relationships/3255> .
 
 aop.relationships:3263 a aopo:KeyEventRelationship,
         AOPO:0000107 ;
@@ -436056,6 +436146,24 @@ aop.events:1967 a aopo:KeyEvent,
     rdfs:seeAlso <https://aopwiki.org/events/1967> ;
     foaf:page <https://aopwiki.org/events/1967> .
 
+aop.events:1998 a aopo:KeyEvent,
+        AOPO:0000105 ;
+    rdfs:label "KE 1998" ;
+    aopo:has_biological_organization_level AOPO:0300006 ;
+    nci:C25664 "Cellular" ;
+    AOPO:0100065 AOPO:0300006 ;
+    dc:identifier aop.events:1998,
+        "aop.events:1998" ;
+    dc:source "AOPWiki" ;
+    dc:title "Activation, Microglia" ;
+    dcterms:alternative "Microglia activation" ;
+    dcterms:created "2022-04-07T09:25:42"^^xsd:dateTime ;
+    dcterms:isPartOf aop:490,
+        aop:661 ;
+    dcterms:modified "2022-04-07T09:25:42"^^xsd:dateTime ;
+    rdfs:seeAlso <https://aopwiki.org/events/1998> ;
+    foaf:page <https://aopwiki.org/events/1998> .
+
 aop.events:2008 a aopo:KeyEvent,
         AOPO:0000105 ;
     rdfs:label "KE 2008" ;
@@ -440443,6 +440551,21 @@ aop.stressor:650 a nci:C54571 ;
         aop:561 ;
     dcterms:modified "2021-06-24T18:49:51"^^xsd:dateTime ;
     foaf:page <https://aopwiki.org/stressors/650> .
+
+aop.stressor:771 a nci:C54571 ;
+    rdfs:label "Stressor 771" ;
+    aopo:has_chemical_entity cas:1763-23-1 ;
+    aopo:user_term "1763-23-1" ;
+    AOPO:0100021 cas:1763-23-1 ;
+    AOPO:0200015 "1763-23-1" ;
+    dc:identifier aop.stressor:771 ;
+    dc:title "Perfluorooctanesulfonic acid" ;
+    dcterms:created "2024-05-08T10:21:31"^^xsd:dateTime ;
+    dcterms:isPartOf aop:529,
+        aop:626,
+        aop:661 ;
+    dcterms:modified "2024-05-08T10:21:31"^^xsd:dateTime ;
+    foaf:page <https://aopwiki.org/stressors/771> .
 
 aop.stressor:774 a nci:C54571 ;
     rdfs:label "Stressor 774" ;
@@ -449636,75 +449759,6 @@ aop.events:1892 a aopo:KeyEvent,
     dcterms:modified "2021-05-31T10:54:29"^^xsd:dateTime ;
     rdfs:seeAlso <https://aopwiki.org/events/1892> ;
     foaf:page <https://aopwiki.org/events/1892> .
-
-aop.events:1895 a aopo:KeyEvent,
-        AOPO:0000105 ;
-    rdfs:label "KE 1895" ;
-    aopo:hasBiologicalEvent <https://identifiers.org/aop.events/1895#bioevent_0> ;
-    aopo:has_biological_event <https://identifiers.org/aop.events/1895#bioevent_0> ;
-    aopo:has_biological_organization_level AOPO:0300018 ;
-    aopo:references """Farag NS, Breitinger U, Breitinger HG, El Azizi MA (2020) Viroporins and inflammasomes: A key to understand virus-induced inflammation. Int J Biochem Cell Biol 122: 105738
-
-Guo C, Fu R, Wang S, Huang Y, Li X, Zhou M, Zhao J, Yang N (2018) NLRP3 inflammasome activation contributes to the pathogenesis of rheumatoid arthritis. Clin Exp Immunol 194: 231-243
-
-Martinez GJ, Robertson S, Barraclough J, Xia Q, Mallat Z, Bursill C, Celermajer DS, Patel S (2015) Colchicine Acutely Suppresses Local Cardiac Production of Inflammatory Cytokines in Patients With an Acute Coronary Syndrome. J Am Heart Assoc 4: e002128
-
-Piancone F, Saresella M, Marventano I, La Rosa F, Santangelo MA, Caputo D, Mendozzi L, Rovaris M, Clerici M (2018) Monosodium Urate Crystals Activate the Inflammasome in Primary Progressive Multiple Sclerosis. Front Immunol 9: 983
-
-Shah A (2020) Novel Coronavirus-Induced NLRP3 Inflammasome Activation: A Potential Drug Target in the Treatment of COVID-19. Front Immunol 11: 1021
-
-Shi J, Zhao W, Ying H, Zhang Y, Du J, Chen S, Li J, Shen B (2018) Estradiol inhibits NLRP3 inflammasome in fibroblast-like synoviocytes activated by lipopolysaccharide and adenosine triphosphate. Int J Rheum Dis 21: 2002-2010
-
-Sun X, Hao H, Han Q, Song X, Liu J, Dong L, Han W, Mu Y (2017) Human umbilical cord-derived mesenchymal stem cells ameliorate insulin resistance by suppressing NLRP3 inflammasome-mediated inflammation in type 2 diabetes rats. Stem Cell Res Ther 8: 241
-
-Xu H, Chitre SA, Akinyemi IA, Loeb JC, Lednicky JA, McIntosh MT, Bhaduri-McIntosh S (2020) SARS-CoV-2 viroporin triggers the NLRP3 inflammatory pathway. bioRxiv: 2020.2010.2027.357731
-
-Yaron JR, Gangaraju S, Rao MY, Kong X, Zhang L, Su F, Tian Y, Glenn HL, Meldrum DR (2015) K(+) regulates Ca(2+) to drive inflammasome signaling: dynamic visualization of ion flux in live cells. Cell Death Dis 6: e1954
-
-Zito G, Buscetta M, Cimino M, Dino P, Bucchieri F, Cipollina C (2020) Cellular Models and Assays to Study NLRP3 Inflammasome Biology. Int J Mol Sci 21""" ;
-    nci:C17469 """Most of the studies on NLRP3 inflammasome activation are derived from mouse and human tissue experiments. The NLRP3 inflammasome activation and downstream inflammatory response is comprehensively documented in and thus applicable for Homo sapiens (Zito et al, 2020).
-""" ;
-    nci:C25664 "Molecular" ;
-    AOPO:0100061 <https://identifiers.org/aop.events/1895#bioevent_0> ;
-    AOPO:0100065 AOPO:0300018 ;
-    AOPO:0200008 """Farag NS, Breitinger U, Breitinger HG, El Azizi MA (2020) Viroporins and inflammasomes: A key to understand virus-induced inflammation. Int J Biochem Cell Biol 122: 105738
-
-Guo C, Fu R, Wang S, Huang Y, Li X, Zhou M, Zhao J, Yang N (2018) NLRP3 inflammasome activation contributes to the pathogenesis of rheumatoid arthritis. Clin Exp Immunol 194: 231-243
-
-Martinez GJ, Robertson S, Barraclough J, Xia Q, Mallat Z, Bursill C, Celermajer DS, Patel S (2015) Colchicine Acutely Suppresses Local Cardiac Production of Inflammatory Cytokines in Patients With an Acute Coronary Syndrome. J Am Heart Assoc 4: e002128
-
-Piancone F, Saresella M, Marventano I, La Rosa F, Santangelo MA, Caputo D, Mendozzi L, Rovaris M, Clerici M (2018) Monosodium Urate Crystals Activate the Inflammasome in Primary Progressive Multiple Sclerosis. Front Immunol 9: 983
-
-Shah A (2020) Novel Coronavirus-Induced NLRP3 Inflammasome Activation: A Potential Drug Target in the Treatment of COVID-19. Front Immunol 11: 1021
-
-Shi J, Zhao W, Ying H, Zhang Y, Du J, Chen S, Li J, Shen B (2018) Estradiol inhibits NLRP3 inflammasome in fibroblast-like synoviocytes activated by lipopolysaccharide and adenosine triphosphate. Int J Rheum Dis 21: 2002-2010
-
-Sun X, Hao H, Han Q, Song X, Liu J, Dong L, Han W, Mu Y (2017) Human umbilical cord-derived mesenchymal stem cells ameliorate insulin resistance by suppressing NLRP3 inflammasome-mediated inflammation in type 2 diabetes rats. Stem Cell Res Ther 8: 241
-
-Xu H, Chitre SA, Akinyemi IA, Loeb JC, Lednicky JA, McIntosh MT, Bhaduri-McIntosh S (2020) SARS-CoV-2 viroporin triggers the NLRP3 inflammatory pathway. bioRxiv: 2020.2010.2027.357731
-
-Yaron JR, Gangaraju S, Rao MY, Kong X, Zhang L, Su F, Tian Y, Glenn HL, Meldrum DR (2015) K(+) regulates Ca(2+) to drive inflammasome signaling: dynamic visualization of ion flux in live cells. Cell Death Dis 6: e1954
-
-Zito G, Buscetta M, Cimino M, Dino P, Bucchieri F, Cipollina C (2020) Cellular Models and Assays to Study NLRP3 Inflammasome Biology. Int J Mol Sci 21""" ;
-    go:0008150 go:0044546 ;
-    mmo:0000000 """In activated inflammasome pro-caspase 1 is cleaved into active CASP1 which then cleaves and thus activates IL1B and IL18. A common method of detection of activated inflammasome is the measurement of secreted IL1B and/or IL18 levels with the enzyme-linked immunosorbent assay (ELISA) using specific antibodies (Martinez et al, 2015; Piancone et al, 2018; Shi et al, 2018; Sun et al, 2017; Yaron et al, 2015). Formation of ASC oligomers reflects inflammasome activation thus ASC oligomers are often used to assess NLRP3 activation. Various methods of ASC oligomer or ASC specks detection is described in a thorough review from Zito and co-authors with references to the studies where the discussed methods are used (Zito et al., 2020). For measuring CASP1 activity as a result of inflammasome assembly and activation, Caspase 1 Fluorescein (FLICA) Assay can be used (Guo et al, 2018; Yaron et al., 2015). FLICA allows active CASP1 enzyme fluorescent labelling that can be analyzed using fluorescence microscopy, fluorescence plate reader or flow cytometry. Furthermore, co-immunoprecipitation assays can be used for specific protein interaction detection (e.g. NLRP3 and ASC/PYCARD) as a result of NLRP3 inflammasome assembly (Zito et al., 2020).
-""" ;
-    pato:0000001 "increased" ;
-    pato:0001241 go:0072559 ;
-    dc:description """The NLRP3 inflammasome is a critical component of the innate immune system that mediates Caspase 1 (CASP1) activation. The NLRP3 inflammasome is a multimolecular complex composed of the sensor molecule NLRP3, the adaptor protein PYCARD (commonly called ASC), and pro-caspase 1 (Yang et al, 2019b). In activated inflammasome pro-caspase 1 is cleaved into active CASP1 which subsequently cleaves and thus activates highly pro-inflammatory cytokines interleukin-1B (IL1B) and IL18 leading to increased inflammation (Kelley et al, 2019). NLRP3 inflammasome activation can also induce pyroptosis, an inflammatory form of a cell death (Bergsbaken et al, 2009). Inflammasome activation is associated with COVID-19 disease severity and poor clinical outcome (Rodrigues et al, 2021). NLRP3 inflammasomes can assemble in many cell types, including macrophages, dendritic cells, neutrophils, B cells and T cells, epithelial cells, adipocytes, fibroblasts, astrocytes, cardiomyocytes, hepatocytes, etc (Enni et al, 2020; Ershaid et al, 2019; Wree et al, 2014; Wu et al, 2020; Yang et al, 2019a; Zheng et al, 2020).
-""" ;
-    dc:identifier aop.events:1895,
-        "aop.events:1895" ;
-    dc:source "AOPWiki" ;
-    dc:title "NLRP3 inflammasome activity, increased" ;
-    dcterms:alternative "inflammasome activity, increased" ;
-    dcterms:created "2021-06-25T05:21:29"^^xsd:dateTime ;
-    dcterms:isPartOf aop:377,
-        aop:406,
-        aop:407 ;
-    dcterms:modified "2021-06-25T08:29:40"^^xsd:dateTime ;
-    rdfs:seeAlso <https://aopwiki.org/events/1895> ;
-    foaf:page <https://aopwiki.org/events/1895> .
 
 aop.events:1896 a aopo:KeyEvent,
         AOPO:0000105 ;
@@ -503727,6 +503781,199 @@ aop:652 a aopo:AdverseOutcomePathway,
     rdfs:seeAlso <https://aopwiki.org/aops/652> ;
     foaf:page <https://aopwiki.org/aops/652> .
 
+aop:661 a aopo:AdverseOutcomePathway,
+        AOPO:0000062 ;
+    rdfs:label "AOP 661" ;
+    aopo:AopContext """Microglia of the central nervous system. Unpublished experimental evidence is available from mouse BV2 microglial cells (in vitro) and zebrafish (Danio rerio) larvae (2 hpf&ndash;7 dpf); target-level evidence is human-derived. Taxonomic applicability: mammals (mouse) and fish (zebrafish); extrapolation to other taxa has not been evaluated. Life-stage applicability: the experimental evidence covers an in vitro microglial cell line and larval zebrafish; life-stage-specific extrapolation has not been evaluated. Sex applicability: not specified.
+""" ;
+    aopo:applicability_description """Microglia of the central nervous system. Unpublished experimental evidence is available from mouse BV2 microglial cells (in vitro) and zebrafish (Danio rerio) larvae (2 hpf&ndash;7 dpf); target-level evidence is human-derived. Taxonomic applicability: mammals (mouse) and fish (zebrafish); extrapolation to other taxa has not been evaluated. Life-stage applicability: the experimental evidence covers an in vitro microglial cell line and larval zebrafish; life-stage-specific extrapolation has not been evaluated. Sex applicability: not specified.
+""" ;
+    aopo:development_strategy "The pathway was assembled from an integrated computational and experimental programme: (i) target-based machine-learning models for 389 neurotoxicity-relevant human protein targets; (ii) KEGG pathway enrichment and CTD-based disease annotation of the 86 targets carrying neuro-disease annotations; (iii) systematic comparison with existing AOP-Wiki entries; and (iv) experimental evaluation in mouse BV2 microglial cells and zebrafish larvae exposed to PFOS, including RT-qPCR for inflammasome, cytokine, lipid-metabolism and microglial activation markers. Supporting literature was identified from PubMed-indexed primary studies and reviews. Experimental data from the present study (mouse BV2 microglial cells and zebrafish larvae) are unpublished. Literature searches were performed in PubMed using combinations of terms including PFAS, microglia, NLRP3 inflammasome, neuroinflammation and cognition." ;
+    aopo:handbook_version "2.8" ;
+    aopo:has_adverse_outcome aop.events:341 ;
+    aopo:has_applicability <https://identifiers.org/aop/661#taxon_10090>,
+        <https://identifiers.org/aop/661#taxon_7955>,
+        <https://identifiers.org/aop/661#taxon_9606> ;
+    aopo:has_evidence """Biological plausibility:
+
+
+	NLRP3 inflammasome activity, increased &rarr; Release, Cytokine:&nbsp;High. The NLRP3 inflammasome activates caspase-1, which cleaves pro-IL-1&beta; to its mature, biologically active form (Martinon et al., 2002; Swanson et al., 2019).
+	Release, Cytokine &rarr; Activation, Microglia:&nbsp;High. IL-1&beta;, IL-6 and CCL2 are established drivers of microglial activation and recruitment (Erta et al., 2012; Conductier et al., 2010).
+	Activation, Microglia &rarr; Neuroinflammation:&nbsp;High. Microglial activation is a principal cellular mechanism of neuroinflammation (Kettenmann et al., 2011; Subhramanyam et al., 2019).
+	Neuroinflammation &rarr; Impairment, Learning and memory:&nbsp;Moderate. Neuroinflammation has been repeatedly associated with cognitive impairment and neurodegeneration (Heneka et al., 2015; Subhramanyam et al., 2019).
+
+
+Empirical support:
+
+
+	NLRP3 inflammasome activity, increased &rarr; Release, Cytokine:&nbsp;Moderate. Unpublished data from the present study show that PFOS (0.001&ndash;0.1 &micro;M, 24 h) increased Nlrp3, Il1b, Il6 and Ccl2 mRNA in mouse BV2 microglial cells; the evidence is at the mRNA level and comes from a single PFAS.
+	Release, Cytokine &rarr; Activation, Microglia:&nbsp;Low to moderate. PFOS-induced cytokine up-regulation was accompanied by up-regulation of microglial activation markers (aif1, lgals3bpb, cd68) in zebrafish larvae (unpublished data), but the two endpoints were measured in different models and have not been causally linked.
+	Activation, Microglia &rarr; Neuroinflammation:&nbsp;Moderate&nbsp;(published literature).
+	Neuroinflammation &rarr; Impairment, Learning and memory:&nbsp;Moderate&nbsp;(published literature).
+
+
+Overall weight of evidence: low to moderate. The evidence is limited to a single PFAS (PFOS) and two experimental models. Quantitative understanding is low.
+""" ;
+    aopo:has_key_event aop.events:188,
+        aop.events:1895,
+        aop.events:1998,
+        aop.events:341,
+        aop.events:87 ;
+    aopo:has_key_event_relationship aop.relationships:2862,
+        aop.relationships:3255,
+        aop.relationships:3903,
+        aop.relationships:3904 ;
+    aopo:has_key_event_relationship_assessment <https://identifiers.org/aop/661#ker_2862>,
+        <https://identifiers.org/aop/661#ker_3255>,
+        <https://identifiers.org/aop/661#ker_3903>,
+        <https://identifiers.org/aop/661#ker_3904> ;
+    aopo:has_molecular_initiating_event aop.events:1895 ;
+    aopo:has_stressor_association <https://identifiers.org/aop/661#stressor_771>,
+        <https://identifiers.org/aop/661#stressor_773> ;
+    aopo:has_wiki_license AOPO:0300002 ;
+    aopo:point_of_contact "Xiali Zhong" ;
+    aopo:quantitative_considerations """Quantitative understanding of the KERs is low. No quantitative response&ndash;response model is currently available for any of the KERs, and dose&ndash;response, temporal and incidence concordance across the key events have not yet been formally quantified. In the present study, PFOS exposure (0.001&ndash;0.1 &micro;M for 24 h in BV2 cells; 0.001&ndash;2 &micro;M from 2 hpf to 7 dpf in zebrafish) altered Nlrp3, Il1b, Il6 and Ccl2 mRNA and microglial activation markers; these unpublished data have not yet been used to parameterise a quantitative model.
+""" ;
+    aopo:references "Kettenmann H, Hanisch UK, Noda M, Verkhratsky A. Physiology of microglia.&nbsp;Physiological Reviews.&nbsp;2011;91(2):461&ndash;553. doi:10.1152/physrev.00011.2010 [14] Wolf SA, Boddeke HWGM, Kettenmann H. Microglia in physiology and disease.&nbsp;Annual Review of Physiology.&nbsp;2017;79:619&ndash;643. doi:10.1146/annurev-physiol-022516-034406 [15] Subhramanyam CS, Wang C, Hu Q, Dheen ST. Microglia-mediated neuroinflammation in neurodegenerative diseases.&nbsp;Seminars in Cell &amp; Developmental Biology.&nbsp;2019;94:112&ndash;120. doi:10.1016/j.semcdb.2019.05.004 [16] Heneka MT, Carson MJ, El Khoury J, et al. Neuroinflammation in Alzheimer&#39;s disease.&nbsp;The Lancet Neurology.&nbsp;2015;14(4):388&ndash;405. doi:10.1016/S1474-4422(15)70016-5 [17] Zhou R, Yazdi AS, Menu P, Tschopp J. A role for mitochondria in NLRP3 inflammasome activation.&nbsp;Nature.&nbsp;2011;469(7329):221&ndash;225. doi:10.1038/nature09663 [18] Martinon F, Burns K, Tschopp J. The inflammasome: a molecular platform triggering activation of inflammatory caspases and processing of proIL-beta.&nbsp;Molecular Cell.&nbsp;2002;10(2):417&ndash;426. doi:10.1016/S1097-2765(02)00599-3 [19] Erta M, Quintana A, Hidalgo J. Interleukin-6, a major cytokine in the central nervous system.&nbsp;International Journal of Biological Sciences.&nbsp;2012;8(9):1254&ndash;1266. doi:10.7150/ijbs.4679 [20] Conductier G, Blondeau N, Guyon A, Nahon JL, Rov&egrave;re C. The role of monocyte chemoattractant protein MCP1/CCL2 in neuroinflammatory diseases.&nbsp;Journal of Neuroimmunology.&nbsp;2010;224(1&ndash;2):93&ndash;100. doi:10.1016/j.jneuroim.2010.05.010" ;
+    aopo:weight_of_evidence_summary """Biological plausibility:
+
+
+	NLRP3 inflammasome activity, increased &rarr; Release, Cytokine:&nbsp;High. The NLRP3 inflammasome activates caspase-1, which cleaves pro-IL-1&beta; to its mature, biologically active form (Martinon et al., 2002; Swanson et al., 2019).
+	Release, Cytokine &rarr; Activation, Microglia:&nbsp;High. IL-1&beta;, IL-6 and CCL2 are established drivers of microglial activation and recruitment (Erta et al., 2012; Conductier et al., 2010).
+	Activation, Microglia &rarr; Neuroinflammation:&nbsp;High. Microglial activation is a principal cellular mechanism of neuroinflammation (Kettenmann et al., 2011; Subhramanyam et al., 2019).
+	Neuroinflammation &rarr; Impairment, Learning and memory:&nbsp;Moderate. Neuroinflammation has been repeatedly associated with cognitive impairment and neurodegeneration (Heneka et al., 2015; Subhramanyam et al., 2019).
+
+
+Empirical support:
+
+
+	NLRP3 inflammasome activity, increased &rarr; Release, Cytokine:&nbsp;Moderate. Unpublished data from the present study show that PFOS (0.001&ndash;0.1 &micro;M, 24 h) increased Nlrp3, Il1b, Il6 and Ccl2 mRNA in mouse BV2 microglial cells; the evidence is at the mRNA level and comes from a single PFAS.
+	Release, Cytokine &rarr; Activation, Microglia:&nbsp;Low to moderate. PFOS-induced cytokine up-regulation was accompanied by up-regulation of microglial activation markers (aif1, lgals3bpb, cd68) in zebrafish larvae (unpublished data), but the two endpoints were measured in different models and have not been causally linked.
+	Activation, Microglia &rarr; Neuroinflammation:&nbsp;Moderate&nbsp;(published literature).
+	Neuroinflammation &rarr; Impairment, Learning and memory:&nbsp;Moderate&nbsp;(published literature).
+
+
+Overall weight of evidence: low to moderate. The evidence is limited to a single PFAS (PFOS) and two experimental models. Quantitative understanding is low.
+""" ;
+    edam:operation_3799 """Quantitative understanding of the KERs is low. No quantitative response&ndash;response model is currently available for any of the KERs, and dose&ndash;response, temporal and incidence concordance across the key events have not yet been formally quantified. In the present study, PFOS exposure (0.001&ndash;0.1 &micro;M for 24 h in BV2 cells; 0.001&ndash;2 &micro;M from 2 hpf to 7 dpf in zebrafish) altered Nlrp3, Il1b, Il6 and Ccl2 mRNA and microglial activation markers; these unpublished data have not yet been used to parameterise a quantitative model.
+""" ;
+    nci:C25217 """Overall, the AOP describes a coherent, well-established mechanistic sequence: increased NLRP3 inflammasome activity in microglia leads to the release of pro-inflammatory cytokines, microglial activation and neuroinflammation, and ultimately to impaired learning and memory. Biological plausibility is high for the individual KERs, particularly for the canonical NLRP3&ndash;caspase-1&ndash;IL-1&beta; axis, and the pathway is consistent with the established role of microglia-mediated neuroinflammation in cognitive impairment. However, confidence in the overall weight of evidence is currently low to moderate: empirical support rests on unpublished data from a single PFAS (PFOS) and two experimental models (mouse BV2 microglial cells and zebrafish larvae), a direct PFAS&ndash;NLRP3 interaction has not been demonstrated, and quantitative understanding and concordance across the KERs are incomplete. The domain of applicability currently covers microglia of the central nervous system in mammals and zebrafish; life-stage and sex applicability have not been specified. The AOP is intended to support mechanism-based hazard assessment and the prioritisation of PFAS for neurotoxicity testing.
+""" ;
+    nci:C25725 """The AOP may support mechanism-based hazard assessment and the prioritisation of PFAS for neurotoxicity testing, and may inform the development of in vitro microglial assays for NLRP3 inflammasome activation. It may also aid the interpretation of epidemiological associations between PFAS exposure and cognitive outcomes.
+""" ;
+    nci:C48192 """Essentiality of the key events has not been directly tested in designed experiments; the assessment below is based on indirect literature evidence and unpublished observations from the present study.
+
+
+	KE 1895 (NLRP3 inflammasome activity, increased): the dependence of IL-1&beta; maturation and release on caspase-1 is well established (Martinon et al., 2002; Swanson et al., 2019).
+	KE 87 (Release, Cytokine): IL-1&beta;, IL-6 and CCL2 are established drivers of microglial activation (Erta et al., 2012; Conductier et al., 2010).
+	KE 1998 (Activation, Microglia) and KE 188 (Neuroinflammation): persistent microglial activation and neuroinflammation are implicated in cognitive impairment and neurodegeneration (Heneka et al., 2015; Subhramanyam et al., 2019).
+	AO (Impairment, Learning and memory): terminal adverse outcome of the AOP.
+
+
+Overall, essentiality is supported mainly by indirect literature evidence; direct manipulation data are lacking. Unpublished experimental data from the present study provide indirect support but do not establish essentiality.
+""" ;
+    nci:C54571 aop.stressor:771,
+        aop.stressor:773 ;
+    nci:C68821 """Modulating Factor (MF)
+			Influence or Outcome
+			KER(s) involved
+		
+	
+	
+		
+			
+			Mitochondrial dysfunction (decreased mitochondrial membrane potential; altered mitochondrial fission/fusion)
+
+			Lipid droplet accumulation
+			
+			May amplify NLRP3 inflammasome activation; observed in PFOS-exposed BV2 microglial cells (unpublished data); literature supports a role for mitochondria in NLRP3 activation (Zhou et al., 2011)
+			NLRP3 inflammasome activity, increased &rarr; Release, Cytokine""" ;
+    ncbitaxon:131567 ncbitaxon:10090,
+        ncbitaxon:7955,
+        ncbitaxon:9606 ;
+    AOPO:0100007 aop.events:341 ;
+    AOPO:0100031 aop.events:188,
+        aop.events:1895,
+        aop.events:1998,
+        aop.events:341,
+        aop.events:87 ;
+    AOPO:0100032 aop.relationships:2862,
+        aop.relationships:3255,
+        aop.relationships:3903,
+        aop.relationships:3904 ;
+    AOPO:0100036 aop.events:1895 ;
+    AOPO:0100059 AOPO:0300002 ;
+    AOPO:0100068 <https://identifiers.org/aop/661#taxon_10090>,
+        <https://identifiers.org/aop/661#taxon_7955>,
+        <https://identifiers.org/aop/661#taxon_9606> ;
+    AOPO:0100069 <https://identifiers.org/aop/661#ker_2862>,
+        <https://identifiers.org/aop/661#ker_3255>,
+        <https://identifiers.org/aop/661#ker_3903>,
+        <https://identifiers.org/aop/661#ker_3904> ;
+    AOPO:0100074 <https://identifiers.org/aop/661#stressor_771>,
+        <https://identifiers.org/aop/661#stressor_773> ;
+    AOPO:0200008 "Kettenmann H, Hanisch UK, Noda M, Verkhratsky A. Physiology of microglia.&nbsp;Physiological Reviews.&nbsp;2011;91(2):461&ndash;553. doi:10.1152/physrev.00011.2010 [14] Wolf SA, Boddeke HWGM, Kettenmann H. Microglia in physiology and disease.&nbsp;Annual Review of Physiology.&nbsp;2017;79:619&ndash;643. doi:10.1146/annurev-physiol-022516-034406 [15] Subhramanyam CS, Wang C, Hu Q, Dheen ST. Microglia-mediated neuroinflammation in neurodegenerative diseases.&nbsp;Seminars in Cell &amp; Developmental Biology.&nbsp;2019;94:112&ndash;120. doi:10.1016/j.semcdb.2019.05.004 [16] Heneka MT, Carson MJ, El Khoury J, et al. Neuroinflammation in Alzheimer&#39;s disease.&nbsp;The Lancet Neurology.&nbsp;2015;14(4):388&ndash;405. doi:10.1016/S1474-4422(15)70016-5 [17] Zhou R, Yazdi AS, Menu P, Tschopp J. A role for mitochondria in NLRP3 inflammasome activation.&nbsp;Nature.&nbsp;2011;469(7329):221&ndash;225. doi:10.1038/nature09663 [18] Martinon F, Burns K, Tschopp J. The inflammasome: a molecular platform triggering activation of inflammatory caspases and processing of proIL-beta.&nbsp;Molecular Cell.&nbsp;2002;10(2):417&ndash;426. doi:10.1016/S1097-2765(02)00599-3 [19] Erta M, Quintana A, Hidalgo J. Interleukin-6, a major cytokine in the central nervous system.&nbsp;International Journal of Biological Sciences.&nbsp;2012;8(9):1254&ndash;1266. doi:10.7150/ijbs.4679 [20] Conductier G, Blondeau N, Guyon A, Nahon JL, Rov&egrave;re C. The role of monocyte chemoattractant protein MCP1/CCL2 in neuroinflammatory diseases.&nbsp;Journal of Neuroimmunology.&nbsp;2010;224(1&ndash;2):93&ndash;100. doi:10.1016/j.jneuroim.2010.05.010" ;
+    AOPO:0200033 """Biological plausibility:
+
+
+	NLRP3 inflammasome activity, increased &rarr; Release, Cytokine:&nbsp;High. The NLRP3 inflammasome activates caspase-1, which cleaves pro-IL-1&beta; to its mature, biologically active form (Martinon et al., 2002; Swanson et al., 2019).
+	Release, Cytokine &rarr; Activation, Microglia:&nbsp;High. IL-1&beta;, IL-6 and CCL2 are established drivers of microglial activation and recruitment (Erta et al., 2012; Conductier et al., 2010).
+	Activation, Microglia &rarr; Neuroinflammation:&nbsp;High. Microglial activation is a principal cellular mechanism of neuroinflammation (Kettenmann et al., 2011; Subhramanyam et al., 2019).
+	Neuroinflammation &rarr; Impairment, Learning and memory:&nbsp;Moderate. Neuroinflammation has been repeatedly associated with cognitive impairment and neurodegeneration (Heneka et al., 2015; Subhramanyam et al., 2019).
+
+
+Empirical support:
+
+
+	NLRP3 inflammasome activity, increased &rarr; Release, Cytokine:&nbsp;Moderate. Unpublished data from the present study show that PFOS (0.001&ndash;0.1 &micro;M, 24 h) increased Nlrp3, Il1b, Il6 and Ccl2 mRNA in mouse BV2 microglial cells; the evidence is at the mRNA level and comes from a single PFAS.
+	Release, Cytokine &rarr; Activation, Microglia:&nbsp;Low to moderate. PFOS-induced cytokine up-regulation was accompanied by up-regulation of microglial activation markers (aif1, lgals3bpb, cd68) in zebrafish larvae (unpublished data), but the two endpoints were measured in different models and have not been causally linked.
+	Activation, Microglia &rarr; Neuroinflammation:&nbsp;Moderate&nbsp;(published literature).
+	Neuroinflammation &rarr; Impairment, Learning and memory:&nbsp;Moderate&nbsp;(published literature).
+
+
+Overall weight of evidence: low to moderate. The evidence is limited to a single PFAS (PFOS) and two experimental models. Quantitative understanding is low.
+""" ;
+    AOPO:0200034 """Quantitative understanding of the KERs is low. No quantitative response&ndash;response model is currently available for any of the KERs, and dose&ndash;response, temporal and incidence concordance across the key events have not yet been formally quantified. In the present study, PFOS exposure (0.001&ndash;0.1 &micro;M for 24 h in BV2 cells; 0.001&ndash;2 &micro;M from 2 hpf to 7 dpf in zebrafish) altered Nlrp3, Il1b, Il6 and Ccl2 mRNA and microglial activation markers; these unpublished data have not yet been used to parameterise a quantitative model.
+""" ;
+    AOPO:0200035 """Microglia of the central nervous system. Unpublished experimental evidence is available from mouse BV2 microglial cells (in vitro) and zebrafish (Danio rerio) larvae (2 hpf&ndash;7 dpf); target-level evidence is human-derived. Taxonomic applicability: mammals (mouse) and fish (zebrafish); extrapolation to other taxa has not been evaluated. Life-stage applicability: the experimental evidence covers an in vitro microglial cell line and larval zebrafish; life-stage-specific extrapolation has not been evaluated. Sex applicability: not specified.
+""" ;
+    AOPO:0200037 "The pathway was assembled from an integrated computational and experimental programme: (i) target-based machine-learning models for 389 neurotoxicity-relevant human protein targets; (ii) KEGG pathway enrichment and CTD-based disease annotation of the 86 targets carrying neuro-disease annotations; (iii) systematic comparison with existing AOP-Wiki entries; and (iv) experimental evaluation in mouse BV2 microglial cells and zebrafish larvae exposed to PFOS, including RT-qPCR for inflammasome, cytokine, lipid-metabolism and microglial activation markers. Supporting literature was identified from PubMed-indexed primary studies and reviews. Experimental data from the present study (mouse BV2 microglial cells and zebrafish larvae) are unpublished. Literature searches were performed in PubMed using combinations of terms including PFAS, microglia, NLRP3 inflammasome, neuroinflammation and cognition." ;
+    AOPO:0200039 "Xiali Zhong" ;
+    AOPO:0200043 "2.8" ;
+    dc:creator """Xiali Zhong, Guangdong Provincial Key Laboratory of Food, Nutrition and Health, Department of Toxicology, School of Public Health, Sun Yat-sen University, Guangzhou, China; E-mail:&nbsp;zhongxli3@mail.sysu.edu.cn
+
+Ziqi Li, Guangdong Provincial Key Laboratory of Food, Nutrition and Health, Department of Toxicology, School of Public Health, Sun Yat-sen University, Guangzhou, China; E-mail: liziqi0111@163.com
+
+Zhaoyang Hu, Guangdong Provincial Key Laboratory of Food, Nutrition and Health, Department of Toxicology, School of Public Health, Sun Yat-sen University, Guangzhou, China; E-mail:&nbsp;huzhy35@mail2.sysu.edu.cn
+
+Wende Zhao, Guangdong Provincial Key Laboratory of Food, Nutrition and Health, Department of Toxicology, School of Public Health, Sun Yat-sen University, Guangzhou, China; E-mail:&nbsp;zhaowd6@mail2.sysu.edu.cn
+
+Ying Yang,&nbsp;Guangdong Provincial Key Laboratory of Food, Nutrition and Health, Department of Toxicology, School of Public Health, Sun Yat-sen University, Guangzhou, China; E-mail:&nbsp;yangy979@mail2.sysu.edu.cn
+""" ;
+    dc:description """A prime example of impairments in learning and memory as the adverse outcome for regulatory action is developmental lead exposure and IQ function in children (Bellinger, 2012). Most methods are well established in the published literature and many have been engaged to evaluate the effects of developmental thyroid disruption. The US EPA and OECD Developmental Neurotoxicity (DNT) Guidelines (OCSPP 870.6300 or OECD TG 426) as well as OECD TG 443 (OECD, 2018) both require testing of learning and memory (USEPA, 1998; OECD, 2007) advising to use the following tests passive avoidance, delayed-matching-to-position for the adult rat and for the infant rat, olfactory conditioning, Morris water maze, Biel or Cincinnati maze, radial arm maze, T-maze, and acquisition and retention of schedule-controlled behavior. These DNT Guidelines have been deemed valid to identify developmental neurotoxicity and adverse neurodevelopmental outcomes (Makris et al., 2009).&nbsp;
+
+Also, in the frame of the OECD GD 43 (2008) on reproductive toxicity, learning and memory testing may have potential to be applied in the context of developmental neurotoxicity studies. However, many of the learning and memory tasks used in guideline studies may not readily detect subtle impairments in cognitive function associated with modest degrees of developmental thyroid disruption (Gilbert et al., 2012).&nbsp;
+
+&nbsp;
+""",
+        """The AOP was developed to provide a mechanistic framework for the neurotoxic effects of per- and polyfluoroalkyl substances (PFAS). Epidemiological and experimental evidence indicates that the brain is a target organ for PFAS, but the mechanistic basis of PFAS neurotoxicity has not been organized into a form suitable for regulatory hazard assessment. The pathway links NLRP3 inflammasome activation in microglia to cognitive impairment through pro-inflammatory cytokine release and neuroinflammation, and is intended to support mechanism-based hazard assessment and prioritisation of PFAS for further testing.
+""" ;
+    dc:identifier aop:661,
+        "aop:661" ;
+    dc:source "AOPWiki" ;
+    dc:title "Microglial NLRP3 inflammasome activation leading to cognitive impairment" ;
+    dcterms:abstract """Microglia, the resident innate immune cells of the central nervous system, are increasingly recognized as a cellular target of per- and polyfluoroalkyl substances (PFAS) in the brain. This adverse outcome pathway (AOP) describes how increased NLRP3 inflammasome activity in microglia &mdash; the molecular initiating event (MIE) &mdash; propagates through the release of pro-inflammatory cytokines and the establishment of neuroinflammation to produce impaired learning and memory (adverse outcome).
+
+The proposed pathway is founded on an integrated computational and experimental investigation of PFAS neurotoxicity. Target-based machine-learning models were established for 389 neurotoxicity-relevant human protein targets and, together with KEGG pathway enrichment and Comparative Toxicogenomics Database (CTD)-based disease annotation, identified the NOD-like receptor signaling pathway (hsa04621) as a candidate pathway; eight of the 86 analyzed targets map to this pathway, including NLRP3, CASP1 and CASR. In mouse BV2 microglial cells, exposure to PFOS at non-cytotoxic concentrations (0.001&ndash;0.1 &micro;M, 24 h) up-regulated Nlrp3 mRNA and the downstream pro-inflammatory mediators Il1b, Il6 and Ccl2, and was accompanied by lipid droplet accumulation, reduced mitochondrial&ndash;lipid droplet contacts, decreased mitochondrial membrane potential and impaired phagocytosis of FITC-A&beta;1&ndash;42. In zebrafish larvae exposed to PFOS from 2 hpf to 7 dpf, microglial activation markers (aif1, lgals3bpb, cd68) were up-regulated and recognition memory was impaired.
+
+Several of the key events proposed here already exist in the AOP-Wiki as standalone entries (NLRP3 inflammasome activity, increased; Release, Cytokine; Activation, Microglia; Neuroinflammation; Impairment, Learning and memory), yet no AOP currently links microglial NLRP3 inflammasome activation to cognitive impairment. Major knowledge gaps include the absence of direct evidence for a PFAS&ndash;NLRP3 interaction and the reliance of the current evidence base on a single PFAS (PFOS) and two experimental models. The proposed AOP will assemble these events into a single linear sequence, define the supporting key event relationships, and document the supporting evidence, applicability domain and uncertainties in accordance with the AOP-Wiki Developers&#39; Handbook.
+""" ;
+    dcterms:alternative "Microglial NLRP3 inflammasome activation and cognitive impairment" ;
+    dcterms:created "2026-12-28T22:29:49"^^xsd:dateTime ;
+    dcterms:modified "2026-12-29T11:11:33"^^xsd:dateTime ;
+    rdfs:seeAlso <https://aopwiki.org/aops/661> ;
+    foaf:page <https://aopwiki.org/aops/661> .
+
 edam:data_2291 a owl:Class ;
     rdfs:label "UniProt ID" ;
     dc:description "An identifier of a polypeptide in the UniProt database." ;
@@ -548644,6 +548891,76 @@ Inactivation of Nrf2 causes diminished protective responses to ROS.
     dcterms:modified "2023-10-30T03:36:58"^^xsd:dateTime ;
     rdfs:seeAlso <https://aopwiki.org/events/1869> ;
     foaf:page <https://aopwiki.org/events/1869> .
+
+aop.events:1895 a aopo:KeyEvent,
+        AOPO:0000105 ;
+    rdfs:label "KE 1895" ;
+    aopo:hasBiologicalEvent <https://identifiers.org/aop.events/1895#bioevent_0> ;
+    aopo:has_biological_event <https://identifiers.org/aop.events/1895#bioevent_0> ;
+    aopo:has_biological_organization_level AOPO:0300018 ;
+    aopo:references """Farag NS, Breitinger U, Breitinger HG, El Azizi MA (2020) Viroporins and inflammasomes: A key to understand virus-induced inflammation. Int J Biochem Cell Biol 122: 105738
+
+Guo C, Fu R, Wang S, Huang Y, Li X, Zhou M, Zhao J, Yang N (2018) NLRP3 inflammasome activation contributes to the pathogenesis of rheumatoid arthritis. Clin Exp Immunol 194: 231-243
+
+Martinez GJ, Robertson S, Barraclough J, Xia Q, Mallat Z, Bursill C, Celermajer DS, Patel S (2015) Colchicine Acutely Suppresses Local Cardiac Production of Inflammatory Cytokines in Patients With an Acute Coronary Syndrome. J Am Heart Assoc 4: e002128
+
+Piancone F, Saresella M, Marventano I, La Rosa F, Santangelo MA, Caputo D, Mendozzi L, Rovaris M, Clerici M (2018) Monosodium Urate Crystals Activate the Inflammasome in Primary Progressive Multiple Sclerosis. Front Immunol 9: 983
+
+Shah A (2020) Novel Coronavirus-Induced NLRP3 Inflammasome Activation: A Potential Drug Target in the Treatment of COVID-19. Front Immunol 11: 1021
+
+Shi J, Zhao W, Ying H, Zhang Y, Du J, Chen S, Li J, Shen B (2018) Estradiol inhibits NLRP3 inflammasome in fibroblast-like synoviocytes activated by lipopolysaccharide and adenosine triphosphate. Int J Rheum Dis 21: 2002-2010
+
+Sun X, Hao H, Han Q, Song X, Liu J, Dong L, Han W, Mu Y (2017) Human umbilical cord-derived mesenchymal stem cells ameliorate insulin resistance by suppressing NLRP3 inflammasome-mediated inflammation in type 2 diabetes rats. Stem Cell Res Ther 8: 241
+
+Xu H, Chitre SA, Akinyemi IA, Loeb JC, Lednicky JA, McIntosh MT, Bhaduri-McIntosh S (2020) SARS-CoV-2 viroporin triggers the NLRP3 inflammatory pathway. bioRxiv: 2020.2010.2027.357731
+
+Yaron JR, Gangaraju S, Rao MY, Kong X, Zhang L, Su F, Tian Y, Glenn HL, Meldrum DR (2015) K(+) regulates Ca(2+) to drive inflammasome signaling: dynamic visualization of ion flux in live cells. Cell Death Dis 6: e1954
+
+Zito G, Buscetta M, Cimino M, Dino P, Bucchieri F, Cipollina C (2020) Cellular Models and Assays to Study NLRP3 Inflammasome Biology. Int J Mol Sci 21""" ;
+    nci:C17469 """Most of the studies on NLRP3 inflammasome activation are derived from mouse and human tissue experiments. The NLRP3 inflammasome activation and downstream inflammatory response is comprehensively documented in and thus applicable for Homo sapiens (Zito et al, 2020).
+""" ;
+    nci:C25664 "Molecular" ;
+    AOPO:0100061 <https://identifiers.org/aop.events/1895#bioevent_0> ;
+    AOPO:0100065 AOPO:0300018 ;
+    AOPO:0200008 """Farag NS, Breitinger U, Breitinger HG, El Azizi MA (2020) Viroporins and inflammasomes: A key to understand virus-induced inflammation. Int J Biochem Cell Biol 122: 105738
+
+Guo C, Fu R, Wang S, Huang Y, Li X, Zhou M, Zhao J, Yang N (2018) NLRP3 inflammasome activation contributes to the pathogenesis of rheumatoid arthritis. Clin Exp Immunol 194: 231-243
+
+Martinez GJ, Robertson S, Barraclough J, Xia Q, Mallat Z, Bursill C, Celermajer DS, Patel S (2015) Colchicine Acutely Suppresses Local Cardiac Production of Inflammatory Cytokines in Patients With an Acute Coronary Syndrome. J Am Heart Assoc 4: e002128
+
+Piancone F, Saresella M, Marventano I, La Rosa F, Santangelo MA, Caputo D, Mendozzi L, Rovaris M, Clerici M (2018) Monosodium Urate Crystals Activate the Inflammasome in Primary Progressive Multiple Sclerosis. Front Immunol 9: 983
+
+Shah A (2020) Novel Coronavirus-Induced NLRP3 Inflammasome Activation: A Potential Drug Target in the Treatment of COVID-19. Front Immunol 11: 1021
+
+Shi J, Zhao W, Ying H, Zhang Y, Du J, Chen S, Li J, Shen B (2018) Estradiol inhibits NLRP3 inflammasome in fibroblast-like synoviocytes activated by lipopolysaccharide and adenosine triphosphate. Int J Rheum Dis 21: 2002-2010
+
+Sun X, Hao H, Han Q, Song X, Liu J, Dong L, Han W, Mu Y (2017) Human umbilical cord-derived mesenchymal stem cells ameliorate insulin resistance by suppressing NLRP3 inflammasome-mediated inflammation in type 2 diabetes rats. Stem Cell Res Ther 8: 241
+
+Xu H, Chitre SA, Akinyemi IA, Loeb JC, Lednicky JA, McIntosh MT, Bhaduri-McIntosh S (2020) SARS-CoV-2 viroporin triggers the NLRP3 inflammatory pathway. bioRxiv: 2020.2010.2027.357731
+
+Yaron JR, Gangaraju S, Rao MY, Kong X, Zhang L, Su F, Tian Y, Glenn HL, Meldrum DR (2015) K(+) regulates Ca(2+) to drive inflammasome signaling: dynamic visualization of ion flux in live cells. Cell Death Dis 6: e1954
+
+Zito G, Buscetta M, Cimino M, Dino P, Bucchieri F, Cipollina C (2020) Cellular Models and Assays to Study NLRP3 Inflammasome Biology. Int J Mol Sci 21""" ;
+    go:0008150 go:0044546 ;
+    mmo:0000000 """In activated inflammasome pro-caspase 1 is cleaved into active CASP1 which then cleaves and thus activates IL1B and IL18. A common method of detection of activated inflammasome is the measurement of secreted IL1B and/or IL18 levels with the enzyme-linked immunosorbent assay (ELISA) using specific antibodies (Martinez et al, 2015; Piancone et al, 2018; Shi et al, 2018; Sun et al, 2017; Yaron et al, 2015). Formation of ASC oligomers reflects inflammasome activation thus ASC oligomers are often used to assess NLRP3 activation. Various methods of ASC oligomer or ASC specks detection is described in a thorough review from Zito and co-authors with references to the studies where the discussed methods are used (Zito et al., 2020). For measuring CASP1 activity as a result of inflammasome assembly and activation, Caspase 1 Fluorescein (FLICA) Assay can be used (Guo et al, 2018; Yaron et al., 2015). FLICA allows active CASP1 enzyme fluorescent labelling that can be analyzed using fluorescence microscopy, fluorescence plate reader or flow cytometry. Furthermore, co-immunoprecipitation assays can be used for specific protein interaction detection (e.g. NLRP3 and ASC/PYCARD) as a result of NLRP3 inflammasome assembly (Zito et al., 2020).
+""" ;
+    pato:0000001 "increased" ;
+    pato:0001241 go:0072559 ;
+    dc:description """The NLRP3 inflammasome is a critical component of the innate immune system that mediates Caspase 1 (CASP1) activation. The NLRP3 inflammasome is a multimolecular complex composed of the sensor molecule NLRP3, the adaptor protein PYCARD (commonly called ASC), and pro-caspase 1 (Yang et al, 2019b). In activated inflammasome pro-caspase 1 is cleaved into active CASP1 which subsequently cleaves and thus activates highly pro-inflammatory cytokines interleukin-1B (IL1B) and IL18 leading to increased inflammation (Kelley et al, 2019). NLRP3 inflammasome activation can also induce pyroptosis, an inflammatory form of a cell death (Bergsbaken et al, 2009). Inflammasome activation is associated with COVID-19 disease severity and poor clinical outcome (Rodrigues et al, 2021). NLRP3 inflammasomes can assemble in many cell types, including macrophages, dendritic cells, neutrophils, B cells and T cells, epithelial cells, adipocytes, fibroblasts, astrocytes, cardiomyocytes, hepatocytes, etc (Enni et al, 2020; Ershaid et al, 2019; Wree et al, 2014; Wu et al, 2020; Yang et al, 2019a; Zheng et al, 2020).
+""" ;
+    dc:identifier aop.events:1895,
+        "aop.events:1895" ;
+    dc:source "AOPWiki" ;
+    dc:title "NLRP3 inflammasome activity, increased" ;
+    dcterms:alternative "inflammasome activity, increased" ;
+    dcterms:created "2021-06-25T05:21:29"^^xsd:dateTime ;
+    dcterms:isPartOf aop:377,
+        aop:406,
+        aop:407,
+        aop:661 ;
+    dcterms:modified "2021-06-25T08:29:40"^^xsd:dateTime ;
+    rdfs:seeAlso <https://aopwiki.org/events/1895> ;
+    foaf:page <https://aopwiki.org/events/1895> .
 
 aop.events:1985 a aopo:KeyEvent,
         AOPO:0000105 ;
@@ -703872,89 +704189,6 @@ Most COX inhibitors interfere with COX site via competitive inhibition (compete 
     rdfs:seeAlso <https://aopwiki.org/events/79> ;
     foaf:page <https://aopwiki.org/events/79> .
 
-aop.events:87 a aopo:KeyEvent,
-        AOPO:0000105 ;
-    rdfs:label "KE 87" ;
-    aopo:CellTypeContext cl:0000255 ;
-    aopo:hasBiologicalEvent <https://identifiers.org/aop.events/87#bioevent_0> ;
-    aopo:has_applicability <https://identifiers.org/aop.events/87#taxon_10090>,
-        <https://identifiers.org/aop.events/87#taxon_9606> ;
-    aopo:has_biological_event <https://identifiers.org/aop.events/87#bioevent_0> ;
-    aopo:has_biological_organization_level AOPO:0300006 ;
-    aopo:has_cell_term cl:0000255 ;
-    aopo:references """↑ Zhang JM, An J. Cytokines, inflammation, and pain. Int Anesthesiol Clin. 2007 Spring;45(2):27-37
-
-↑ 2.0 2.1 Braunersreuther V, Viviani GL, Mach F, Montecucco F. Role of cytokines and chemokines in non-alcoholic fatty liver disease. World J Gastroenterol. 2012 Feb  28;18(8):727-35
-
-↑ 3.0 3.1 3.2 3.3 Cullen SP, Henry CM, Kearney CJ, Logue SE, Feoktistova M, Tynan GA, Lavelle EC, Leverkus M, Martin SJ. Fas/CD95-induced chemokines can serve as "find-me" signals for apoptotic cells. Mol Cell. 2013 Mar 28;49(6):1034-48
-
-↑ 4.0 4.1 Cui Y, Liu H, Zhou M, Duan Y, Li N, Gong X, Hu R, Hong M, Hong F. Signaling pathway of inflammatory responses in the mouse liver caused by TiO2 nanoparticles. 2011; J. Biomed. Mater. Res. - Part A 96 A:221–229
-
-↑ 5.0 5.1 Faouzi S, Burckhardt BE, Hanson JC, Campe CB, Schrum LW, Rippe RA, Maher JJ. Anti-Fas induces hepatic chemokines and promotes inflammation by an NF-kappa B-independent, caspase-3-dependent pathway. J Biol Chem. 2001 Dec 28;276(52):49077-82
-
-↑ 6.0 6.1 Ma L, Zhao J, Wang J, Liu J, Duan Y, Liu H, Li N, Yan J, Ruan J, Wang H, Hong F. The Acute Liver Injury in Mice Caused by Nano-Anatase TiO2. Nanoscale Res Lett. 2009 Aug 1;4(11):1275-85
-
-↑ 7.0 7.1 Stiegel MA, Pleil JD, Sobus JR, Morgan MK, Madden MC. Analysis of inflammatory cytokines in human blood, breath condensate, and urine using a multiplex immunoassay platform. Biomarkers. 2015 Feb;20(1):35-46""" ;
-    nci:C17469 """[4][6][5]: mouse 
-[3][7]: human
-
-""" ;
-    nci:C25664 "Cellular" ;
-    ncbitaxon:131567 ncbitaxon:10090,
-        ncbitaxon:9606 ;
-    AOPO:0100061 <https://identifiers.org/aop.events/87#bioevent_0> ;
-    AOPO:0100065 AOPO:0300006 ;
-    AOPO:0100066 cl:0000255 ;
-    AOPO:0100068 <https://identifiers.org/aop.events/87#taxon_10090>,
-        <https://identifiers.org/aop.events/87#taxon_9606> ;
-    AOPO:0200008 """↑ Zhang JM, An J. Cytokines, inflammation, and pain. Int Anesthesiol Clin. 2007 Spring;45(2):27-37
-
-↑ 2.0 2.1 Braunersreuther V, Viviani GL, Mach F, Montecucco F. Role of cytokines and chemokines in non-alcoholic fatty liver disease. World J Gastroenterol. 2012 Feb  28;18(8):727-35
-
-↑ 3.0 3.1 3.2 3.3 Cullen SP, Henry CM, Kearney CJ, Logue SE, Feoktistova M, Tynan GA, Lavelle EC, Leverkus M, Martin SJ. Fas/CD95-induced chemokines can serve as "find-me" signals for apoptotic cells. Mol Cell. 2013 Mar 28;49(6):1034-48
-
-↑ 4.0 4.1 Cui Y, Liu H, Zhou M, Duan Y, Li N, Gong X, Hu R, Hong M, Hong F. Signaling pathway of inflammatory responses in the mouse liver caused by TiO2 nanoparticles. 2011; J. Biomed. Mater. Res. - Part A 96 A:221–229
-
-↑ 5.0 5.1 Faouzi S, Burckhardt BE, Hanson JC, Campe CB, Schrum LW, Rippe RA, Maher JJ. Anti-Fas induces hepatic chemokines and promotes inflammation by an NF-kappa B-independent, caspase-3-dependent pathway. J Biol Chem. 2001 Dec 28;276(52):49077-82
-
-↑ 6.0 6.1 Ma L, Zhao J, Wang J, Liu J, Duan Y, Liu H, Li N, Yan J, Ruan J, Wang H, Hong F. The Acute Liver Injury in Mice Caused by Nano-Anatase TiO2. Nanoscale Res Lett. 2009 Aug 1;4(11):1275-85
-
-↑ 7.0 7.1 Stiegel MA, Pleil JD, Sobus JR, Morgan MK, Madden MC. Analysis of inflammatory cytokines in human blood, breath condensate, and urine using a multiplex immunoassay platform. Biomarkers. 2015 Feb;20(1):35-46""" ;
-    go:0008150 go:0050663 ;
-    mmo:0000000 """
-Methods that have been previously reviewed and approved by a recognized authority should be included in the Overview section above.
-All other methods, including those well established in the published literature, should be described here. 
-Consider the following criteria when describing each method:
-1. Is the assay fit for purpose?
-2. Is the assay directly or indirectly (i.e. a surrogate) related to a key event relevant to the final
-adverse effect in question?
-3. Is the assay repeatable?
-4. Is the assay reproducible?
-
-mRNA expression levels of inflammatory cytokines can be determined by using real-time PCR as described in [4]. Equally, In Situ Hybridization of mRNA in liver tissue can be used [5].
-Plasma levels of pro-inflammatory cytokines, or levels in cell supernatants can be analysed by enzyme linked immunosorbent assay (ELISA) using commercial kits [6][3]. A more advanced system was described recently by using a multiplex immunoassay platform. In a 96 well plate format the authors describe the analysis of blood, urine and breath samples of human volunteers in a Meso Scale Discovery (MSD) multiplex electrochemiluminescent immunoassay system [7].
-""" ;
-    pato:0000001 "increased" ;
-    pato:0001241 fma:84050 ;
-    dc:description """Cytokines are small, soluble molecules secreted by cells to enable intercellular communication. Cytokines may act on the cells that secrete them (autocrine action), on nearby cells (paracrine action), as well as on distant cells (endocrine action). Cytokines can act synergistically or antagonistically, and secretion from one cell can trigger upregulation of a further range of cytokines from the same cell or others [1]. Most cells in the body are able to secrete them, and several subfamilies belong to the group of cytokines, such as chemokines, interferons, interleukins, tumor necrosis factors (TNF), transforming growth factors (TGF) and colony-stimulating factors. They are important players in modulating fundamental biological processes, including body growth, adiposity, lactation, hematopoiesis, and also inflammation and immunity[2]. Damaged cells, such as apoptotic cells, can trigger the upregulation and release of cytokines to induce the inflammatory response. An important receptor responsible for cell death-related cytokine regulation is Fas, a cell surface glycoprotein which belongs to the tumor necrosis factor (TNF) receptor family. The role of Fas in the onset of inflammation by upregulating inflammatory cytokines is increasingly discussed. Fas-activation can trigger the production of MCP-1 and IL-8 and its associated chemotaxis of phagocytes toward apoptotic cells[3].
-TNF-α is an inflammatory mediator that can be secreted by many cell types, including hepatocytes and Kupffer cells. TNF-induced cytokines and chemokines, such as IL-6, IL-8, GMCSF, CXCL1, and RANTES, can trigger immune responses by producing acute phase proteins and recruitment of inflammatory cells such as neutrophils, macrophages, and basophils to the site of inflammation. Moreover, an increased production of monocytes/macrophages from bone marrow is triggered[3]. 
-On the other hand, inflammation can be suppressed by cytokines and mediators such as IL-10 and TGF-β. In the liver, TGF-β1 is the most abundant isoform and is secreted by immune cells, stellate cells, and epithelial cells. IL-10 inhibits T cell-, monocyte-, and macrophage-mediated functions and has been detected in several liver cells, in¬cluding hepatocytes, stellate cells, and Kupffer cells [2].
-""" ;
-    dc:identifier aop.events:87,
-        "aop.events:87" ;
-    dc:source "AOPWiki" ;
-    dc:title "Release, Cytokine" ;
-    dcterms:alternative "Release, Cytokine" ;
-    dcterms:created "2016-11-29T18:41:22"^^xsd:dateTime ;
-    dcterms:isPartOf aop:27,
-        aop:303,
-        aop:377,
-        aop:412,
-        aop:638 ;
-    dcterms:modified "2017-09-16T10:14:42"^^xsd:dateTime ;
-    rdfs:seeAlso <https://aopwiki.org/events/87> ;
-    foaf:page <https://aopwiki.org/events/87> .
-
 aop.events:885 a aopo:KeyEvent,
         AOPO:0000105 ;
     rdfs:label "KE 885" ;
@@ -734675,6 +734909,90 @@ A line of transgenic zebrafish employing green fluorescence protein under contro
     rdfs:seeAlso <https://aopwiki.org/events/219> ;
     foaf:page <https://aopwiki.org/events/219> .
 
+aop.events:87 a aopo:KeyEvent,
+        AOPO:0000105 ;
+    rdfs:label "KE 87" ;
+    aopo:CellTypeContext cl:0000255 ;
+    aopo:hasBiologicalEvent <https://identifiers.org/aop.events/87#bioevent_0> ;
+    aopo:has_applicability <https://identifiers.org/aop.events/87#taxon_10090>,
+        <https://identifiers.org/aop.events/87#taxon_9606> ;
+    aopo:has_biological_event <https://identifiers.org/aop.events/87#bioevent_0> ;
+    aopo:has_biological_organization_level AOPO:0300006 ;
+    aopo:has_cell_term cl:0000255 ;
+    aopo:references """↑ Zhang JM, An J. Cytokines, inflammation, and pain. Int Anesthesiol Clin. 2007 Spring;45(2):27-37
+
+↑ 2.0 2.1 Braunersreuther V, Viviani GL, Mach F, Montecucco F. Role of cytokines and chemokines in non-alcoholic fatty liver disease. World J Gastroenterol. 2012 Feb  28;18(8):727-35
+
+↑ 3.0 3.1 3.2 3.3 Cullen SP, Henry CM, Kearney CJ, Logue SE, Feoktistova M, Tynan GA, Lavelle EC, Leverkus M, Martin SJ. Fas/CD95-induced chemokines can serve as "find-me" signals for apoptotic cells. Mol Cell. 2013 Mar 28;49(6):1034-48
+
+↑ 4.0 4.1 Cui Y, Liu H, Zhou M, Duan Y, Li N, Gong X, Hu R, Hong M, Hong F. Signaling pathway of inflammatory responses in the mouse liver caused by TiO2 nanoparticles. 2011; J. Biomed. Mater. Res. - Part A 96 A:221–229
+
+↑ 5.0 5.1 Faouzi S, Burckhardt BE, Hanson JC, Campe CB, Schrum LW, Rippe RA, Maher JJ. Anti-Fas induces hepatic chemokines and promotes inflammation by an NF-kappa B-independent, caspase-3-dependent pathway. J Biol Chem. 2001 Dec 28;276(52):49077-82
+
+↑ 6.0 6.1 Ma L, Zhao J, Wang J, Liu J, Duan Y, Liu H, Li N, Yan J, Ruan J, Wang H, Hong F. The Acute Liver Injury in Mice Caused by Nano-Anatase TiO2. Nanoscale Res Lett. 2009 Aug 1;4(11):1275-85
+
+↑ 7.0 7.1 Stiegel MA, Pleil JD, Sobus JR, Morgan MK, Madden MC. Analysis of inflammatory cytokines in human blood, breath condensate, and urine using a multiplex immunoassay platform. Biomarkers. 2015 Feb;20(1):35-46""" ;
+    nci:C17469 """[4][6][5]: mouse 
+[3][7]: human
+
+""" ;
+    nci:C25664 "Cellular" ;
+    ncbitaxon:131567 ncbitaxon:10090,
+        ncbitaxon:9606 ;
+    AOPO:0100061 <https://identifiers.org/aop.events/87#bioevent_0> ;
+    AOPO:0100065 AOPO:0300006 ;
+    AOPO:0100066 cl:0000255 ;
+    AOPO:0100068 <https://identifiers.org/aop.events/87#taxon_10090>,
+        <https://identifiers.org/aop.events/87#taxon_9606> ;
+    AOPO:0200008 """↑ Zhang JM, An J. Cytokines, inflammation, and pain. Int Anesthesiol Clin. 2007 Spring;45(2):27-37
+
+↑ 2.0 2.1 Braunersreuther V, Viviani GL, Mach F, Montecucco F. Role of cytokines and chemokines in non-alcoholic fatty liver disease. World J Gastroenterol. 2012 Feb  28;18(8):727-35
+
+↑ 3.0 3.1 3.2 3.3 Cullen SP, Henry CM, Kearney CJ, Logue SE, Feoktistova M, Tynan GA, Lavelle EC, Leverkus M, Martin SJ. Fas/CD95-induced chemokines can serve as "find-me" signals for apoptotic cells. Mol Cell. 2013 Mar 28;49(6):1034-48
+
+↑ 4.0 4.1 Cui Y, Liu H, Zhou M, Duan Y, Li N, Gong X, Hu R, Hong M, Hong F. Signaling pathway of inflammatory responses in the mouse liver caused by TiO2 nanoparticles. 2011; J. Biomed. Mater. Res. - Part A 96 A:221–229
+
+↑ 5.0 5.1 Faouzi S, Burckhardt BE, Hanson JC, Campe CB, Schrum LW, Rippe RA, Maher JJ. Anti-Fas induces hepatic chemokines and promotes inflammation by an NF-kappa B-independent, caspase-3-dependent pathway. J Biol Chem. 2001 Dec 28;276(52):49077-82
+
+↑ 6.0 6.1 Ma L, Zhao J, Wang J, Liu J, Duan Y, Liu H, Li N, Yan J, Ruan J, Wang H, Hong F. The Acute Liver Injury in Mice Caused by Nano-Anatase TiO2. Nanoscale Res Lett. 2009 Aug 1;4(11):1275-85
+
+↑ 7.0 7.1 Stiegel MA, Pleil JD, Sobus JR, Morgan MK, Madden MC. Analysis of inflammatory cytokines in human blood, breath condensate, and urine using a multiplex immunoassay platform. Biomarkers. 2015 Feb;20(1):35-46""" ;
+    go:0008150 go:0050663 ;
+    mmo:0000000 """
+Methods that have been previously reviewed and approved by a recognized authority should be included in the Overview section above.
+All other methods, including those well established in the published literature, should be described here. 
+Consider the following criteria when describing each method:
+1. Is the assay fit for purpose?
+2. Is the assay directly or indirectly (i.e. a surrogate) related to a key event relevant to the final
+adverse effect in question?
+3. Is the assay repeatable?
+4. Is the assay reproducible?
+
+mRNA expression levels of inflammatory cytokines can be determined by using real-time PCR as described in [4]. Equally, In Situ Hybridization of mRNA in liver tissue can be used [5].
+Plasma levels of pro-inflammatory cytokines, or levels in cell supernatants can be analysed by enzyme linked immunosorbent assay (ELISA) using commercial kits [6][3]. A more advanced system was described recently by using a multiplex immunoassay platform. In a 96 well plate format the authors describe the analysis of blood, urine and breath samples of human volunteers in a Meso Scale Discovery (MSD) multiplex electrochemiluminescent immunoassay system [7].
+""" ;
+    pato:0000001 "increased" ;
+    pato:0001241 fma:84050 ;
+    dc:description """Cytokines are small, soluble molecules secreted by cells to enable intercellular communication. Cytokines may act on the cells that secrete them (autocrine action), on nearby cells (paracrine action), as well as on distant cells (endocrine action). Cytokines can act synergistically or antagonistically, and secretion from one cell can trigger upregulation of a further range of cytokines from the same cell or others [1]. Most cells in the body are able to secrete them, and several subfamilies belong to the group of cytokines, such as chemokines, interferons, interleukins, tumor necrosis factors (TNF), transforming growth factors (TGF) and colony-stimulating factors. They are important players in modulating fundamental biological processes, including body growth, adiposity, lactation, hematopoiesis, and also inflammation and immunity[2]. Damaged cells, such as apoptotic cells, can trigger the upregulation and release of cytokines to induce the inflammatory response. An important receptor responsible for cell death-related cytokine regulation is Fas, a cell surface glycoprotein which belongs to the tumor necrosis factor (TNF) receptor family. The role of Fas in the onset of inflammation by upregulating inflammatory cytokines is increasingly discussed. Fas-activation can trigger the production of MCP-1 and IL-8 and its associated chemotaxis of phagocytes toward apoptotic cells[3].
+TNF-α is an inflammatory mediator that can be secreted by many cell types, including hepatocytes and Kupffer cells. TNF-induced cytokines and chemokines, such as IL-6, IL-8, GMCSF, CXCL1, and RANTES, can trigger immune responses by producing acute phase proteins and recruitment of inflammatory cells such as neutrophils, macrophages, and basophils to the site of inflammation. Moreover, an increased production of monocytes/macrophages from bone marrow is triggered[3]. 
+On the other hand, inflammation can be suppressed by cytokines and mediators such as IL-10 and TGF-β. In the liver, TGF-β1 is the most abundant isoform and is secreted by immune cells, stellate cells, and epithelial cells. IL-10 inhibits T cell-, monocyte-, and macrophage-mediated functions and has been detected in several liver cells, in¬cluding hepatocytes, stellate cells, and Kupffer cells [2].
+""" ;
+    dc:identifier aop.events:87,
+        "aop.events:87" ;
+    dc:source "AOPWiki" ;
+    dc:title "Release, Cytokine" ;
+    dcterms:alternative "Release, Cytokine" ;
+    dcterms:created "2016-11-29T18:41:22"^^xsd:dateTime ;
+    dcterms:isPartOf aop:27,
+        aop:303,
+        aop:377,
+        aop:412,
+        aop:638,
+        aop:661 ;
+    dcterms:modified "2017-09-16T10:14:42"^^xsd:dateTime ;
+    rdfs:seeAlso <https://aopwiki.org/events/87> ;
+    foaf:page <https://aopwiki.org/events/87> .
+
 aop.relationships:2124 a aopo:KeyEventRelationship,
         AOPO:0000107 ;
     rdfs:label "KER 2124" ;
@@ -747426,332 +747744,6 @@ ncbitaxon:9823 a ncbitaxon:131567 ;
         "pigs",
         "swine" .
 
-aop.events:188 a aopo:KeyEvent,
-        AOPO:0000105 ;
-    rdfs:label "KE 188" ;
-    aopo:LifeStageContext "During brain development, adulthood and aging" ;
-    aopo:OrganContext uberon:0000955 ;
-    aopo:hasBiologicalEvent <https://identifiers.org/aop.events/188#bioevent_0>,
-        <https://identifiers.org/aop.events/188#bioevent_1> ;
-    aopo:has_applicability <https://identifiers.org/aop.events/188#life-stage_during-brain-development-adulthood-and-aging>,
-        <https://identifiers.org/aop.events/188#sex_mixed>,
-        <https://identifiers.org/aop.events/188#taxon_10090>,
-        <https://identifiers.org/aop.events/188#taxon_10116>,
-        <https://identifiers.org/aop.events/188#taxon_7955>,
-        <https://identifiers.org/aop.events/188#taxon_9541>,
-        <https://identifiers.org/aop.events/188#taxon_9606> ;
-    aopo:has_biological_event <https://identifiers.org/aop.events/188#bioevent_0>,
-        <https://identifiers.org/aop.events/188#bioevent_1> ;
-    aopo:has_biological_organization_level AOPO:0300032 ;
-    aopo:has_organ_term uberon:0000955 ;
-    aopo:references """Aguzzi, A., Barres, B.A., Bennett, M.L., 2013. Microglia: scapegoat, saboteur, or something else? Science 339(6116), 156-161.
-
-Aloisi, F., 2001. Immune function of microglia. Glia 36, 165-179.
-
-Aschner M (1998) Immune and inflammatory responses in the CNS: modulation by astrocytes. ToxicolLett 103: 283-287
-
-Banati, R. B. (2002). &quot;Visualising microglial activation in vivo.&quot; Glia 40: 206-217.&nbsp; &nbsp;
-
-Baburamani AA, Supramaniam VG, Hagberg H, Mallard C (2014) Microglia toxicity in preterm brain injury. Reprod Toxicol 48: 106-112
-
-Brown GC, Bal-Price A (2003) Inflammatory neurodegeneration mediated by nitric oxide, glutamate, and mitochondria. Mol Neurobiol 27: 325-355
-
-Carson, M.J., Thrash, J.C., Walter, B., 2006. The cellular response in neuroinflammation: The role of leukocytes, microglia and astrocytes in neuronal death and survival. Clin Neurosci Res 6(5), 237-245.
-
-Charleston JS, Body RL, Bolender RP, Mottet NK, Vahter ME, Burbacher TM. 1996. Changes in the number of astrocytes and microglia in the thalamus of the monkey Macaca fascicularis following long-term subclinical methylmercury exposure. NeuroToxicology 17: 127-138.
-
-Charleston JS, Bolender RP, Mottet NK, Body RL, Vahter ME, Burbacher TM. 1994. Increases in the number of reactive glia in the visual cortex of Macaca fascicularis following subclinical long-term methyl mercury exposure. ToxicolApplPharmacol 129: 196-206.
-
-Claycomb, K.I., Johnson, K.M., Winokur, P.N., Sacino, A.V., Crocker, S.J., 2013. Astrocyte regulation of CNS inflammation and remyelination. Brain Sci 3(3), 1109-1127.
-
-Dong Y, Benveniste EN (2001) Immune Function of Astrocytes. Glia 36: 180-190
-
-Eng LF, Ghirnikar RS, Lee YL (2000) Glial Fibrillary Acidic Protein: GFAP-Thirty-One Years (1969-2000). NeurochemRes 25: 1439-1451
-
-Eskes C, Honegger P, Juillerat-Jeanneret L, Monnet-Tschudi F. 2002. Microglial reaction induced by noncytotoxic methylmercury treatment leads to neuroprotection via interactions with astrocytes and IL-6 release. Glia 37(1): 43-52.
-
-Falsig J, Latta M, Leist M. Defined inflammatory states in astrocyte cultures correlation with susceptibility towards CD95-driven apoptosis. J Neurochem. 2004 &nbsp;Jan;88(1):181-93.
-
-Falsig J, P&ouml;rzgen P, Lund S, Schrattenholz A, Leist M. The inflammatory transcriptome of reactive murine astrocytes and implications for their innate immune function. J Neurochem. 2006 Feb;96(3):893-907.
-
-Falsig J, van Beek J, Hermann C, Leist M. Molecular basis for detection of invading pathogens in the brain. J Neurosci Res. 2008 May 15;86(7):1434-47.
-
-Glass CK, Saijo K, Winner B, Marchetto MC, Gage FH (2010). Mechanisms underlying inflammation in neurodegeneration. Cell. 2010 Mar 19;140(6):918-34.
-
-Gordon S (2003) Alternative activation of macrophages. Nat Rev Immunol 3: 23-35
-
-Graeber MB, Streit WJ (1990) Microglia: immune network in the CNS. Brain Pathol 1: 2-5
-
-Harry GJ and Kraft AD (2012) Microglia in the developing brain: apotential target with lifetime effects. Neurotoxicology. (https://www.ncbi.nlm.nih.gov/pubmed/22322212)&nbsp;33(2):191-206.
-
-Harry GJ (2013) Microglia during development and aging. Pharmacology &amp; therapeutics 139: 313-326
-
-Kanberg N, et al. Neurochemical evidence of astrocytic and neuronal injury commonly found in COVID-19. Neurology. 2020 Sep 22;95(12):e1754-e1759
-
-Kigerl KA, Gensel JC, Ankeny DP, Alexander JK, Donnelly DJ, Popovich PG (2009) Identification of two distinct macrophage subsets with divergent effects causing either neurotoxicity or regeneration in the injured mouse spinal cord. J Neurosci 29: 13435-13444
-
-Kraft AD, Harry GJ., Features of microglia and neuroinflammation relevant to environmental exposure and neurotoxicity. International Journal of Environmental research and Public Health., 2011, 8(7): 2980-3018.
-
-Kreutzberg GW (1995) Microglia, the first line of defence in brain pathologies. Arzneimttelforsch 45: 357-360
-
-Kreutzberg GW (1996) Microglia : a sensor for pathological events in the CNS. Trends Neurosci 19: 312-318
-
-Kuegler PB, Zimmer B, Waldmann T, Baudis B, Ilmj&auml;rv S, Hescheler J, Gaughwin P, Brundin P, Mundy W, Bal-Price AK, Schrattenholz A, Krause KH, van Thriel C, Rao MS, Kadereit S, Leist M. Markers of murine embryonic and neural stem cells, neurons and astrocytes: reference points for developmental neurotoxicity testing. ALTEX. 2010;27(1):17-42
-
-Leonardo CC, Pennypacker KR (2009) Neuroinflammation and MMPs: potential therapeutic targets in neonatal hypoxic-ischemic injury. J Neuroinflammation 6: 13
-
-Liddelow SA, Guttenplan KA, Clarke LE, Bennett FC, Bohlen CJ, Schirmer L, et al. 2017. Neurotoxic reactive astrocytes are induced by activated microglia. Nature 541(7638): 481-487.
-
-Little AR, Miller DB, Li S, Kashon ML, O&#39;Callaghan JP. 2012. Trimethyltin-induced neurotoxicity: gene expression pathway analysis, q-RT-PCR and immunoblotting reveal early effects associated with hippocampal damage and gliosis. Neurotoxicol Teratol 34(1): 72-82.
-
-Liu Y, Hu J, Wu J, Zhu C, Hui Y, Han Y, et al. 2012. alpha7 nicotinic acetylcholine receptor-mediated neuroprotection against dopaminergic neuron loss in an MPTP mouse model via inhibition of astrocyte activation. J Neuroinflammation 9: 98.
-
-Lund S, Christensen KV, Hedtj&auml;rn M, Mortensen AL, Hagberg H, Falsig J, Hasseldam H, Schrattenholz A, P&ouml;rzgen P, Leist M. The dynamics of the LPS triggered inflammatory response of murine microglia under different culture and in vivo conditions. J Neuroimmunol. 2006 Nov;180(1-2):71-87.
-
-Maresz K, Ponomarev ED, Barteneva N, Tan Y, Mann MK, Dittel BN (2008) IL-13 induces the expression of the alternative activation marker Ym1 in a subset of testicular macrophages. J Reprod Immunol 78: 140-148
-
-Moehle MS, West AB (2015) M1 and M2 immune activation in Parkinson&#39;s Disease: Foe and ally? Neuroscience 302:59-73 doi:10.1016/j.neuroscience.2014.11.018
-
-Monnet-Tschudi F, Zurich MG, Honegger P (2007) Neurotoxicant-induced inflammatory response in three-dimensional brain cell cultures. Hum Exp Toxicol 26: 339-346
-
-Monnet-Tschudi, F., A. Defaux, et al. (2011). &quot;Methods to assess neuroinflammation.&quot; Curr Protoc Toxicol Chapter 12: Unit12 19.&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
-
-Mosser DM, Edwards JP (2008) Exploring the full spectrum of macrophage activation. Nat Rev Immunol 8: 958-969
-
-Nakajima K, Kohsaka S. 2004. Microglia: Neuroprotective and neurotrophic cells in the central nervous system. Current Drug Targets-Cardiovasc &amp; Haematol Disorders 4: 65-84.
-
-Perego C, Fumagalli S, De Simoni MG (2011) Temporal pattern of expression and colocalization of microglia/macrophage phenotype markers following brain ischemic injury in mice. J Neuroinflammation 8: 174
-
-Ponomarev ED, Maresz K, Tan Y, Dittel BN (2007) CNS-derived interleukin-4 is essential for the regulation of autoimmune inflammation and induces a state of alternative activation in microglial cells. J Neurosci 27: 10714-10721
-
-Ponomarev ED, Shriver LP, Maresz K, Dittel BN (2005) Microglial cell activation and proliferation precedes the onset of CNS autoimmunity. J Neurosci Res 81: 374-389
-
-Rajendran&nbsp;L (https://www.ncbi.nlm.nih.gov/pubmed/?term=Rajendran%20L%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=29563239)1,&nbsp;Paolicelli&nbsp;RC (https://www.ncbi.nlm.nih.gov/pubmed/?term=Paolicelli%20RC%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=29563239) (2018). Microglia-Mediated Synapse Loss in Alzheimer&#39;s Disease. J Neurosci. (https://www.ncbi.nlm.nih.gov/pubmed/29563239)&nbsp; 38:2911-2919.
-
-Ransohoff RM. 2016. A polarizing question: do M1 and M2 microglia exist? Nat Neurosci 19(8): 987-991.
-
-Reemst K (https://www.ncbi.nlm.nih.gov/pubmed/?term=Reemst%20K%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=27877121),&nbsp;Noctor SC (https://www.ncbi.nlm.nih.gov/pubmed/?term=Noctor%20SC%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=27877121),&nbsp;Lucassen PJ (https://www.ncbi.nlm.nih.gov/pubmed/?term=Lucassen%20PJ%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=27877121),&nbsp;Hol EM (https://www.ncbi.nlm.nih.gov/pubmed/?term=Hol%20EM%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=27877121). (2016) The Indispensable Roles of Microglia and&nbsp;Astrocytes&nbsp;during&nbsp;Brain Development. Front Hum Neurosci. (https://www.ncbi.nlm.nih.gov/pubmed/27877121)&nbsp; 10:566. DOI:10.3389/fnhum.2016.00566
-
-Rivest, S., 2009. Regulation of innate immune responses in the brain. Nat Rev Immunol 9(6), 429-439.
-
-Sandstrom von Tobel, J., D. Zoia, et al. (2014). &quot;Immediate and delayed effects of subchronic Paraquat exposure during an early differentiation stage in 3D-rat brain cell cultures.&quot; Toxicol Lett. DOI : 10.1016/j.toxlet.2014.02.001
-
-Sandstrom J, Broyer A, Zoia D, et al. (2017a) Potential mechanisms of development-dependent adverse effects of the herbicide paraquat in 3D rat brain cell cultures. Neurotoxicology 60:116-124 doi:10.1016/j.neuro.2017.04.010
-
-Sandstrom J, Eggermann E, Charvet I, et al. (2017b) Development and characterization of a human embryonic stem cell-derived 3D neural tissue model for neurotoxicity testing. Toxicol In Vitro 38:124-135 doi:10.1016/j.tiv.2016.10.001
-
-Streit, W.J., Walter, S.A., Pennell, N.A., 1999. Reactive microgliosis. Progress in Neurobiol. 57, 563-581.
-
-Struzynska L, Dabrowska-Bouta B, Koza K, Sulkowski G (2007) Inflammation-Like Glial Response in Lead-Exposed Immature Rat Brain. Toxicol Sc 95:156-162
-
-Venneti S, Lopresti BJ, Wiley CA. 2006. The peripheral benzodiazepine receptor (Translocator protein 18kDa) in microglia: from pathology to imaging. Prog Neurobiol 80(6): 308-322.
-
-von Tobel, J. S., P. Antinori, et al. (2014). &quot;Repeated exposure to Ochratoxin A generates a neuroinflammatory response, characterized by neurodegenerative M1 microglial phenotype.&quot; Neurotoxicology 44C: 61-70.
-
-Xu DP, Zhang K, Zhang ZJ, Sun YW, Guo BJ, Wang YQ, et al. 2014. A novel tetramethylpyrazine bis-nitrone (TN-2) protects against 6-hydroxyldopamine-induced neurotoxicity via modulation of the NF-kappaB and the PKCalpha/PI3-K/Akt pathways. Neurochem Int 78: 76-85.
-
-Zurich M-G, Eskes C, Honegger P, B&eacute;rode M, Monnet-Tschudi F. 2002. Maturation-dependent neurotoxicity of lead aceate in vitro: Implication of glial reactions. J Neurosc Res 70: 108-116.""" ;
-    nci:C17469 """Neuroinflammation is observed in human, monkey, rat, mouse, and zebrafish, in association with neurodegeneration or following toxicant exposure, or SARS-CoV-2 and other coronavirus infection. Some references (non-exhaustive list) are given below for illustration:
-
-Human: Vennetti et al., 2006
-
-Monkey (Macaca fascicularis): Charleston et al., 1994, 1996
-
-Rat: Little et al., 2012; Zurich et al., 2002; Eskes et al., 2002
-
-Mouse: Liu et al., 2012
-
-Zebrafish: Xu et al., 2014.
-""" ;
-    nci:C25664 "Tissue" ;
-    ncbitaxon:131567 ncbitaxon:10090,
-        ncbitaxon:10116,
-        ncbitaxon:7955,
-        ncbitaxon:9541,
-        ncbitaxon:9606 ;
-    AOPO:0100061 <https://identifiers.org/aop.events/188#bioevent_0>,
-        <https://identifiers.org/aop.events/188#bioevent_1> ;
-    AOPO:0100065 AOPO:0300032 ;
-    AOPO:0100067 uberon:0000955 ;
-    AOPO:0100068 <https://identifiers.org/aop.events/188#life-stage_during-brain-development-adulthood-and-aging>,
-        <https://identifiers.org/aop.events/188#sex_mixed>,
-        <https://identifiers.org/aop.events/188#taxon_10090>,
-        <https://identifiers.org/aop.events/188#taxon_10116>,
-        <https://identifiers.org/aop.events/188#taxon_7955>,
-        <https://identifiers.org/aop.events/188#taxon_9541>,
-        <https://identifiers.org/aop.events/188#taxon_9606> ;
-    AOPO:0200008 """Aguzzi, A., Barres, B.A., Bennett, M.L., 2013. Microglia: scapegoat, saboteur, or something else? Science 339(6116), 156-161.
-
-Aloisi, F., 2001. Immune function of microglia. Glia 36, 165-179.
-
-Aschner M (1998) Immune and inflammatory responses in the CNS: modulation by astrocytes. ToxicolLett 103: 283-287
-
-Banati, R. B. (2002). &quot;Visualising microglial activation in vivo.&quot; Glia 40: 206-217.&nbsp; &nbsp;
-
-Baburamani AA, Supramaniam VG, Hagberg H, Mallard C (2014) Microglia toxicity in preterm brain injury. Reprod Toxicol 48: 106-112
-
-Brown GC, Bal-Price A (2003) Inflammatory neurodegeneration mediated by nitric oxide, glutamate, and mitochondria. Mol Neurobiol 27: 325-355
-
-Carson, M.J., Thrash, J.C., Walter, B., 2006. The cellular response in neuroinflammation: The role of leukocytes, microglia and astrocytes in neuronal death and survival. Clin Neurosci Res 6(5), 237-245.
-
-Charleston JS, Body RL, Bolender RP, Mottet NK, Vahter ME, Burbacher TM. 1996. Changes in the number of astrocytes and microglia in the thalamus of the monkey Macaca fascicularis following long-term subclinical methylmercury exposure. NeuroToxicology 17: 127-138.
-
-Charleston JS, Bolender RP, Mottet NK, Body RL, Vahter ME, Burbacher TM. 1994. Increases in the number of reactive glia in the visual cortex of Macaca fascicularis following subclinical long-term methyl mercury exposure. ToxicolApplPharmacol 129: 196-206.
-
-Claycomb, K.I., Johnson, K.M., Winokur, P.N., Sacino, A.V., Crocker, S.J., 2013. Astrocyte regulation of CNS inflammation and remyelination. Brain Sci 3(3), 1109-1127.
-
-Dong Y, Benveniste EN (2001) Immune Function of Astrocytes. Glia 36: 180-190
-
-Eng LF, Ghirnikar RS, Lee YL (2000) Glial Fibrillary Acidic Protein: GFAP-Thirty-One Years (1969-2000). NeurochemRes 25: 1439-1451
-
-Eskes C, Honegger P, Juillerat-Jeanneret L, Monnet-Tschudi F. 2002. Microglial reaction induced by noncytotoxic methylmercury treatment leads to neuroprotection via interactions with astrocytes and IL-6 release. Glia 37(1): 43-52.
-
-Falsig J, Latta M, Leist M. Defined inflammatory states in astrocyte cultures correlation with susceptibility towards CD95-driven apoptosis. J Neurochem. 2004 &nbsp;Jan;88(1):181-93.
-
-Falsig J, P&ouml;rzgen P, Lund S, Schrattenholz A, Leist M. The inflammatory transcriptome of reactive murine astrocytes and implications for their innate immune function. J Neurochem. 2006 Feb;96(3):893-907.
-
-Falsig J, van Beek J, Hermann C, Leist M. Molecular basis for detection of invading pathogens in the brain. J Neurosci Res. 2008 May 15;86(7):1434-47.
-
-Glass CK, Saijo K, Winner B, Marchetto MC, Gage FH (2010). Mechanisms underlying inflammation in neurodegeneration. Cell. 2010 Mar 19;140(6):918-34.
-
-Gordon S (2003) Alternative activation of macrophages. Nat Rev Immunol 3: 23-35
-
-Graeber MB, Streit WJ (1990) Microglia: immune network in the CNS. Brain Pathol 1: 2-5
-
-Harry GJ and Kraft AD (2012) Microglia in the developing brain: apotential target with lifetime effects. Neurotoxicology. (https://www.ncbi.nlm.nih.gov/pubmed/22322212)&nbsp;33(2):191-206.
-
-Harry GJ (2013) Microglia during development and aging. Pharmacology &amp; therapeutics 139: 313-326
-
-Kanberg N, et al. Neurochemical evidence of astrocytic and neuronal injury commonly found in COVID-19. Neurology. 2020 Sep 22;95(12):e1754-e1759
-
-Kigerl KA, Gensel JC, Ankeny DP, Alexander JK, Donnelly DJ, Popovich PG (2009) Identification of two distinct macrophage subsets with divergent effects causing either neurotoxicity or regeneration in the injured mouse spinal cord. J Neurosci 29: 13435-13444
-
-Kraft AD, Harry GJ., Features of microglia and neuroinflammation relevant to environmental exposure and neurotoxicity. International Journal of Environmental research and Public Health., 2011, 8(7): 2980-3018.
-
-Kreutzberg GW (1995) Microglia, the first line of defence in brain pathologies. Arzneimttelforsch 45: 357-360
-
-Kreutzberg GW (1996) Microglia : a sensor for pathological events in the CNS. Trends Neurosci 19: 312-318
-
-Kuegler PB, Zimmer B, Waldmann T, Baudis B, Ilmj&auml;rv S, Hescheler J, Gaughwin P, Brundin P, Mundy W, Bal-Price AK, Schrattenholz A, Krause KH, van Thriel C, Rao MS, Kadereit S, Leist M. Markers of murine embryonic and neural stem cells, neurons and astrocytes: reference points for developmental neurotoxicity testing. ALTEX. 2010;27(1):17-42
-
-Leonardo CC, Pennypacker KR (2009) Neuroinflammation and MMPs: potential therapeutic targets in neonatal hypoxic-ischemic injury. J Neuroinflammation 6: 13
-
-Liddelow SA, Guttenplan KA, Clarke LE, Bennett FC, Bohlen CJ, Schirmer L, et al. 2017. Neurotoxic reactive astrocytes are induced by activated microglia. Nature 541(7638): 481-487.
-
-Little AR, Miller DB, Li S, Kashon ML, O&#39;Callaghan JP. 2012. Trimethyltin-induced neurotoxicity: gene expression pathway analysis, q-RT-PCR and immunoblotting reveal early effects associated with hippocampal damage and gliosis. Neurotoxicol Teratol 34(1): 72-82.
-
-Liu Y, Hu J, Wu J, Zhu C, Hui Y, Han Y, et al. 2012. alpha7 nicotinic acetylcholine receptor-mediated neuroprotection against dopaminergic neuron loss in an MPTP mouse model via inhibition of astrocyte activation. J Neuroinflammation 9: 98.
-
-Lund S, Christensen KV, Hedtj&auml;rn M, Mortensen AL, Hagberg H, Falsig J, Hasseldam H, Schrattenholz A, P&ouml;rzgen P, Leist M. The dynamics of the LPS triggered inflammatory response of murine microglia under different culture and in vivo conditions. J Neuroimmunol. 2006 Nov;180(1-2):71-87.
-
-Maresz K, Ponomarev ED, Barteneva N, Tan Y, Mann MK, Dittel BN (2008) IL-13 induces the expression of the alternative activation marker Ym1 in a subset of testicular macrophages. J Reprod Immunol 78: 140-148
-
-Moehle MS, West AB (2015) M1 and M2 immune activation in Parkinson&#39;s Disease: Foe and ally? Neuroscience 302:59-73 doi:10.1016/j.neuroscience.2014.11.018
-
-Monnet-Tschudi F, Zurich MG, Honegger P (2007) Neurotoxicant-induced inflammatory response in three-dimensional brain cell cultures. Hum Exp Toxicol 26: 339-346
-
-Monnet-Tschudi, F., A. Defaux, et al. (2011). &quot;Methods to assess neuroinflammation.&quot; Curr Protoc Toxicol Chapter 12: Unit12 19.&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
-
-Mosser DM, Edwards JP (2008) Exploring the full spectrum of macrophage activation. Nat Rev Immunol 8: 958-969
-
-Nakajima K, Kohsaka S. 2004. Microglia: Neuroprotective and neurotrophic cells in the central nervous system. Current Drug Targets-Cardiovasc &amp; Haematol Disorders 4: 65-84.
-
-Perego C, Fumagalli S, De Simoni MG (2011) Temporal pattern of expression and colocalization of microglia/macrophage phenotype markers following brain ischemic injury in mice. J Neuroinflammation 8: 174
-
-Ponomarev ED, Maresz K, Tan Y, Dittel BN (2007) CNS-derived interleukin-4 is essential for the regulation of autoimmune inflammation and induces a state of alternative activation in microglial cells. J Neurosci 27: 10714-10721
-
-Ponomarev ED, Shriver LP, Maresz K, Dittel BN (2005) Microglial cell activation and proliferation precedes the onset of CNS autoimmunity. J Neurosci Res 81: 374-389
-
-Rajendran&nbsp;L (https://www.ncbi.nlm.nih.gov/pubmed/?term=Rajendran%20L%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=29563239)1,&nbsp;Paolicelli&nbsp;RC (https://www.ncbi.nlm.nih.gov/pubmed/?term=Paolicelli%20RC%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=29563239) (2018). Microglia-Mediated Synapse Loss in Alzheimer&#39;s Disease. J Neurosci. (https://www.ncbi.nlm.nih.gov/pubmed/29563239)&nbsp; 38:2911-2919.
-
-Ransohoff RM. 2016. A polarizing question: do M1 and M2 microglia exist? Nat Neurosci 19(8): 987-991.
-
-Reemst K (https://www.ncbi.nlm.nih.gov/pubmed/?term=Reemst%20K%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=27877121),&nbsp;Noctor SC (https://www.ncbi.nlm.nih.gov/pubmed/?term=Noctor%20SC%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=27877121),&nbsp;Lucassen PJ (https://www.ncbi.nlm.nih.gov/pubmed/?term=Lucassen%20PJ%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=27877121),&nbsp;Hol EM (https://www.ncbi.nlm.nih.gov/pubmed/?term=Hol%20EM%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=27877121). (2016) The Indispensable Roles of Microglia and&nbsp;Astrocytes&nbsp;during&nbsp;Brain Development. Front Hum Neurosci. (https://www.ncbi.nlm.nih.gov/pubmed/27877121)&nbsp; 10:566. DOI:10.3389/fnhum.2016.00566
-
-Rivest, S., 2009. Regulation of innate immune responses in the brain. Nat Rev Immunol 9(6), 429-439.
-
-Sandstrom von Tobel, J., D. Zoia, et al. (2014). &quot;Immediate and delayed effects of subchronic Paraquat exposure during an early differentiation stage in 3D-rat brain cell cultures.&quot; Toxicol Lett. DOI : 10.1016/j.toxlet.2014.02.001
-
-Sandstrom J, Broyer A, Zoia D, et al. (2017a) Potential mechanisms of development-dependent adverse effects of the herbicide paraquat in 3D rat brain cell cultures. Neurotoxicology 60:116-124 doi:10.1016/j.neuro.2017.04.010
-
-Sandstrom J, Eggermann E, Charvet I, et al. (2017b) Development and characterization of a human embryonic stem cell-derived 3D neural tissue model for neurotoxicity testing. Toxicol In Vitro 38:124-135 doi:10.1016/j.tiv.2016.10.001
-
-Streit, W.J., Walter, S.A., Pennell, N.A., 1999. Reactive microgliosis. Progress in Neurobiol. 57, 563-581.
-
-Struzynska L, Dabrowska-Bouta B, Koza K, Sulkowski G (2007) Inflammation-Like Glial Response in Lead-Exposed Immature Rat Brain. Toxicol Sc 95:156-162
-
-Venneti S, Lopresti BJ, Wiley CA. 2006. The peripheral benzodiazepine receptor (Translocator protein 18kDa) in microglia: from pathology to imaging. Prog Neurobiol 80(6): 308-322.
-
-von Tobel, J. S., P. Antinori, et al. (2014). &quot;Repeated exposure to Ochratoxin A generates a neuroinflammatory response, characterized by neurodegenerative M1 microglial phenotype.&quot; Neurotoxicology 44C: 61-70.
-
-Xu DP, Zhang K, Zhang ZJ, Sun YW, Guo BJ, Wang YQ, et al. 2014. A novel tetramethylpyrazine bis-nitrone (TN-2) protects against 6-hydroxyldopamine-induced neurotoxicity via modulation of the NF-kappaB and the PKCalpha/PI3-K/Akt pathways. Neurochem Int 78: 76-85.
-
-Zurich M-G, Eskes C, Honegger P, B&eacute;rode M, Monnet-Tschudi F. 2002. Maturation-dependent neurotoxicity of lead aceate in vitro: Implication of glial reactions. J Neurosc Res 70: 108-116.""" ;
-    AOPO:0200048 "During brain development, adulthood and aging" ;
-    go:0008150 mp:0001847 ;
-    mmo:0000000 """Neuroinflammation, i.e. the activation of glial cells can be measured by quantification of cellular markers (most commonly), or of released mediators (less common). As multiple activation states exist for the two main cell types involved, it is necessary to measure several markers of neuroinflammation:
-
-
-	Microglial activation can be detected based on the increased numbers of labeled microglia per volume element of brain tissue (due to increase of binding sites, proliferation, and immigration of cells) or on morphological changes. A specific microglial marker, used across different species, is CD11b. Alternatively various specific carbohydrate structures can be stained by lectins (e.g. IB4). Beyond that, various well-established antibodies are available to detect microglia in mouse tissue (F4/80), phagocytic microglia in rat tissue (ED1) or more generally microglia across species (Iba1). Transgenic mice are available with fluorescent proteins under the control of the CD11b promoter to easily quantify microglia without the need for specific stains.
-	The most frequently used astrocyte marker is GFAP (99% of all studies) (Eng et al., 2000). This protein is highly specific for astrocytes in the brain, and antibodies are available for immunocytochemical detection. In neuroinflammatory brain regions, the stain becomes more prominent, due to an upregulation of the protein, a shape change/proliferation of the cells, and/or better accessibility of the antibody. Various histological quantification approaches can be used. Occasionally, alternative astrocytic markers, such as vimentin of the S100beta protein, have been used for staining of astrocytes (Struzynska et al., 2007). Antibodies for complement component 3 (C3), the most characteristic and highly upregulated marker of A1 neurotoxic reactive astrocytes are commercially available.
-	All immunocytochemical methods can also be applied to cell culture models.
-	In patients, microglial accumulation can be monitored by PET imaging, using [11C]-PK 11195 as a microglial marker (Banati et al., 2002).
-	Activation of glial cells can be assessed in tissue or cell culture models also by quantification of sets of activation markers. This can for instance be done by PCR quantification of inflammatory factors, by measurement of the respective mediators, e.g. by ELISA-related immuno-quantification. Such markers include:
-	Pro- and anti-inflammatory cytokine expression (IL-1&beta;; TNF-&alpha;, Il-6, IL-4); or expression of immunostimmulatory proteins (e.g. MHC-II)
-	Itgam, CD86 expression as markers of M1 microglial phenotype
-	Arg1, MRC1, as markers of M2 microglial phenotype
-
-
-For descriptions of techniques, see Falsig 2004; Lund 2006&nbsp;; Kuegler 2010; Monnet-Tschudi et al., 2011; Sandstr&ouml;m et al., 2014; von Tobel et al.,&nbsp; 2014
-
-&nbsp;
-
-Regulatory example using the KE
-
-Measurement of glial fibrillary acidic protein (GFAP) in brain tissue, whose increase is a marker of astrocyte reactivity, is required by the US EPA in rodent toxicity studies for fuel additives (40 CFR 79.67). It has been used on rare occasions for other toxicant evaluations.
-""" ;
-    pato:0000001 "pathological" ;
-    pato:0000047 "Mixed" ;
-    pato:0001241 cl:0000127,
-        cl:0000129 ;
-    dc:description """Neuroinflammation or brain inflammation differs from peripheral inflammation in that the vascular response and the role of peripheral bone marrow-derived cells are less conspicuous. The most easily detectable feature of neuroinflammation is activation of microglial cells and astrocytes. It is evidenced by changes in shape, increased expression of certain antigens, and accumulation and proliferation of the glial cells in affected regions (Aschner, 1998; Graeber &amp; Streit, 1990; Monnet-Tschudi et al, 2007; Streit et al, 1999; Kraft and Harry, 2011; Claycomb et al., 2013). Upon stimulation by cytokines or inflammogens (e.g. from pathogens or from damaged neurons), both glial cell types activate inflammatory signalling pathways, which result in increased expression and/or release of inflammatory mediators such as cytokines, eicosanoids, and metalloproteinases (Dong &amp; Benveniste, 2001), as well as in the production of reactive oxygen (ROS) and nitrogen species (RNS) (Brown &amp; Bal-Price, 2003). Different types of activation states are possible for microglia and astrocytes, resulting in pro-inflammatory or anti-inflammatory signalling and other cellular functions (such as phagocytosis) (Streit et al., 1999; Nakajima and Kohsaka, 2004).
-
-Therefore, neuroinflammation can have both neuroprotective/neuroreparative and neurodegenerative consequences (Carson et al., 2006&nbsp;; Monnet-Tschudi et al, 2007; Aguzzi et al., 2013&nbsp;; Glass et al., 2010). Under normal physiological conditions, microglial cells scan the nervous system for neuronal integrity (Nimmerjahn et al, 2005) and for invading pathogens (Aloisi, 2001; Kreutzberg, 1995; Kreutzberg, 1996; Rivest, 2009). They are the first type of cell activated (first line of defence), and can subsequently induce astrocyte activation (Falsig, 2008). Two distinct states of microglial activation have been described (Gordon, 2003; Kigerl et al, 2009; Maresz et al, 2008; Mosser &amp; Edwards, 2008; Perego et al; Ponomarev et al, 2005; Moehle and West, 2015): The M1 state is classically triggered by interferon-gamma and/or other pro-inflammatory cytokines, and this state is characterized by increased expression of integrin alpha M (Itgam) and CD86, as well as the release of pro-inflammatory cytokines (TNF-alpha, IL-1beta, IL-6), and it is mostly associated with neurodegeneration. The M2 state is triggered by IL-4 and IL-13 (Maresz et al, 2008; Perego et al, 2011; Ponomarev et al, 2007) and induces the expression of mannose receptor 1 (MRC1), arginase1 (Arg 1) and Ym1/2; it is involved in repair processes. The activation of astrocytes by microglia-derived cytokines or TLR agonists resembles the microglial M1 state (Falsig 2006). Although classification of the M1/M2 polarization of microglial cells may be considered as a simplification of authentic microglial reaction states (Ransohoff, 2016), a similar polarization of reactive astrocytes has been descibed recently Liddlelow et al., 2017): Interleukin-1 alpha (IL-1alpha), TNF and subcomponent q (C1q) released by activated microglial cells induce A1-reactive astrocytes, which lose the ability to promote neuronal survival, outgrowth, synaptogenesis and phagocytosis and induce the death of neurons and oligodendrocytes.
-
-&nbsp;
-
-Neuroinflammation and Brain development
-
-During brain development, microglia are known to play a critical role as shapers of neural circuits, by providing trophic factors and by remodeling and pruning synapses (Rajendran and Paolicelli, 2018). In addition to playing a role in synaptic management, microglia are important for the pruning of dying neurons and in the clearance of debris (Harry, 2013). Microglia seem to affect also processes associated with neuronal proliferation and differentiation (Harry and Kraft, 2012). Similarly to microglia, astrocytes have instructive roles in neurogenesis, gliogenesis, angiogenesis, axonal outgrowth, synaptogenesis, and synaptic pruning (Reemst et al., 2016).
-
-The development-dependent reactivity of microglial cells and astrocytes is not well known. Ischemic insult appears to elicit similar microglial reactivity both during brain development and in adulthood (Baburamani et al, 2014; Leonardo &amp; Pennypacker, 2009). In contrast, treatment with lead acetate was previously shown to result in a more pronounced microglial and astrocyte reactivity in immature 3D rat brain cell cultures as compared to mature ones (Zurich et al, 2002). Astrocyte reactivity was also more pronounced in immature 3D rat brain cell cultures following paraquat exposure, whereas development-dependent differences in the phenotype of reactive microglia were observed (Sandstr&ouml;m et al., 2017). This suggests that neuroinflammation is occurring during brain development and may express a different phenotype than in adulthood, and that dysfunction of microglia and astrocyte during brain development could contribute to neurodevelopmental disorders and potentially to late-onset neuropathology (Reemst et al., 2016).
-
-&nbsp;
-
-Neuroinflammation in relation to COVID19
-
-SARS-CoV-2 patients with moderate and severe COVID-19 presented an elevated plasma levels of glial fibrillary acidic protein (GFAP), which is known as biochemical indicator of glial activation (Kanberg et al., 2020).
-""" ;
-    dc:identifier aop.events:188,
-        "aop.events:188" ;
-    dc:source "AOPWiki" ;
-    dc:title "Neuroinflammation" ;
-    dcterms:alternative "Neuroinflammation" ;
-    dcterms:created "2016-11-29T18:41:23"^^xsd:dateTime ;
-    dcterms:isPartOf aop:12,
-        aop:17,
-        aop:3,
-        aop:374,
-        aop:429,
-        aop:471,
-        aop:48,
-        aop:490,
-        aop:535,
-        aop:636 ;
-    dcterms:modified "2022-07-15T09:54:27"^^xsd:dateTime ;
-    rdfs:seeAlso <https://aopwiki.org/events/188> ;
-    foaf:page <https://aopwiki.org/events/188> .
-
 aop.events:344 a aopo:KeyEvent,
         AOPO:0000105 ;
     rdfs:label "KE 344" ;
@@ -747993,11 +747985,6 @@ Also, in the frame of the OECD GD 43 (2008) on reproductive toxicity, learning a
     dcterms:modified "2025-10-08T08:04:23"^^xsd:dateTime ;
     rdfs:seeAlso <https://aopwiki.org/aops/610> ;
     foaf:page <https://aopwiki.org/aops/610> .
-
-AOPO:0300002 a AOPO:0000240 ;
-    rdfs:label "all rights reserved" ;
-    dc:source "AOPO" ;
-    skos:altLabel "All rights reserved" .
 
 go:0008219 a go:0008150 ;
     rdfs:label "cell death" ;
@@ -752121,6 +752108,333 @@ It is suggested that Sp1, a transcription factor involved in cell growth and met
     rdfs:seeAlso <https://aopwiki.org/events/1457> ;
     foaf:page <https://aopwiki.org/events/1457> .
 
+aop.events:188 a aopo:KeyEvent,
+        AOPO:0000105 ;
+    rdfs:label "KE 188" ;
+    aopo:LifeStageContext "During brain development, adulthood and aging" ;
+    aopo:OrganContext uberon:0000955 ;
+    aopo:hasBiologicalEvent <https://identifiers.org/aop.events/188#bioevent_0>,
+        <https://identifiers.org/aop.events/188#bioevent_1> ;
+    aopo:has_applicability <https://identifiers.org/aop.events/188#life-stage_during-brain-development-adulthood-and-aging>,
+        <https://identifiers.org/aop.events/188#sex_mixed>,
+        <https://identifiers.org/aop.events/188#taxon_10090>,
+        <https://identifiers.org/aop.events/188#taxon_10116>,
+        <https://identifiers.org/aop.events/188#taxon_7955>,
+        <https://identifiers.org/aop.events/188#taxon_9541>,
+        <https://identifiers.org/aop.events/188#taxon_9606> ;
+    aopo:has_biological_event <https://identifiers.org/aop.events/188#bioevent_0>,
+        <https://identifiers.org/aop.events/188#bioevent_1> ;
+    aopo:has_biological_organization_level AOPO:0300032 ;
+    aopo:has_organ_term uberon:0000955 ;
+    aopo:references """Aguzzi, A., Barres, B.A., Bennett, M.L., 2013. Microglia: scapegoat, saboteur, or something else? Science 339(6116), 156-161.
+
+Aloisi, F., 2001. Immune function of microglia. Glia 36, 165-179.
+
+Aschner M (1998) Immune and inflammatory responses in the CNS: modulation by astrocytes. ToxicolLett 103: 283-287
+
+Banati, R. B. (2002). &quot;Visualising microglial activation in vivo.&quot; Glia 40: 206-217.&nbsp; &nbsp;
+
+Baburamani AA, Supramaniam VG, Hagberg H, Mallard C (2014) Microglia toxicity in preterm brain injury. Reprod Toxicol 48: 106-112
+
+Brown GC, Bal-Price A (2003) Inflammatory neurodegeneration mediated by nitric oxide, glutamate, and mitochondria. Mol Neurobiol 27: 325-355
+
+Carson, M.J., Thrash, J.C., Walter, B., 2006. The cellular response in neuroinflammation: The role of leukocytes, microglia and astrocytes in neuronal death and survival. Clin Neurosci Res 6(5), 237-245.
+
+Charleston JS, Body RL, Bolender RP, Mottet NK, Vahter ME, Burbacher TM. 1996. Changes in the number of astrocytes and microglia in the thalamus of the monkey Macaca fascicularis following long-term subclinical methylmercury exposure. NeuroToxicology 17: 127-138.
+
+Charleston JS, Bolender RP, Mottet NK, Body RL, Vahter ME, Burbacher TM. 1994. Increases in the number of reactive glia in the visual cortex of Macaca fascicularis following subclinical long-term methyl mercury exposure. ToxicolApplPharmacol 129: 196-206.
+
+Claycomb, K.I., Johnson, K.M., Winokur, P.N., Sacino, A.V., Crocker, S.J., 2013. Astrocyte regulation of CNS inflammation and remyelination. Brain Sci 3(3), 1109-1127.
+
+Dong Y, Benveniste EN (2001) Immune Function of Astrocytes. Glia 36: 180-190
+
+Eng LF, Ghirnikar RS, Lee YL (2000) Glial Fibrillary Acidic Protein: GFAP-Thirty-One Years (1969-2000). NeurochemRes 25: 1439-1451
+
+Eskes C, Honegger P, Juillerat-Jeanneret L, Monnet-Tschudi F. 2002. Microglial reaction induced by noncytotoxic methylmercury treatment leads to neuroprotection via interactions with astrocytes and IL-6 release. Glia 37(1): 43-52.
+
+Falsig J, Latta M, Leist M. Defined inflammatory states in astrocyte cultures correlation with susceptibility towards CD95-driven apoptosis. J Neurochem. 2004 &nbsp;Jan;88(1):181-93.
+
+Falsig J, P&ouml;rzgen P, Lund S, Schrattenholz A, Leist M. The inflammatory transcriptome of reactive murine astrocytes and implications for their innate immune function. J Neurochem. 2006 Feb;96(3):893-907.
+
+Falsig J, van Beek J, Hermann C, Leist M. Molecular basis for detection of invading pathogens in the brain. J Neurosci Res. 2008 May 15;86(7):1434-47.
+
+Glass CK, Saijo K, Winner B, Marchetto MC, Gage FH (2010). Mechanisms underlying inflammation in neurodegeneration. Cell. 2010 Mar 19;140(6):918-34.
+
+Gordon S (2003) Alternative activation of macrophages. Nat Rev Immunol 3: 23-35
+
+Graeber MB, Streit WJ (1990) Microglia: immune network in the CNS. Brain Pathol 1: 2-5
+
+Harry GJ and Kraft AD (2012) Microglia in the developing brain: apotential target with lifetime effects. Neurotoxicology. (https://www.ncbi.nlm.nih.gov/pubmed/22322212)&nbsp;33(2):191-206.
+
+Harry GJ (2013) Microglia during development and aging. Pharmacology &amp; therapeutics 139: 313-326
+
+Kanberg N, et al. Neurochemical evidence of astrocytic and neuronal injury commonly found in COVID-19. Neurology. 2020 Sep 22;95(12):e1754-e1759
+
+Kigerl KA, Gensel JC, Ankeny DP, Alexander JK, Donnelly DJ, Popovich PG (2009) Identification of two distinct macrophage subsets with divergent effects causing either neurotoxicity or regeneration in the injured mouse spinal cord. J Neurosci 29: 13435-13444
+
+Kraft AD, Harry GJ., Features of microglia and neuroinflammation relevant to environmental exposure and neurotoxicity. International Journal of Environmental research and Public Health., 2011, 8(7): 2980-3018.
+
+Kreutzberg GW (1995) Microglia, the first line of defence in brain pathologies. Arzneimttelforsch 45: 357-360
+
+Kreutzberg GW (1996) Microglia : a sensor for pathological events in the CNS. Trends Neurosci 19: 312-318
+
+Kuegler PB, Zimmer B, Waldmann T, Baudis B, Ilmj&auml;rv S, Hescheler J, Gaughwin P, Brundin P, Mundy W, Bal-Price AK, Schrattenholz A, Krause KH, van Thriel C, Rao MS, Kadereit S, Leist M. Markers of murine embryonic and neural stem cells, neurons and astrocytes: reference points for developmental neurotoxicity testing. ALTEX. 2010;27(1):17-42
+
+Leonardo CC, Pennypacker KR (2009) Neuroinflammation and MMPs: potential therapeutic targets in neonatal hypoxic-ischemic injury. J Neuroinflammation 6: 13
+
+Liddelow SA, Guttenplan KA, Clarke LE, Bennett FC, Bohlen CJ, Schirmer L, et al. 2017. Neurotoxic reactive astrocytes are induced by activated microglia. Nature 541(7638): 481-487.
+
+Little AR, Miller DB, Li S, Kashon ML, O&#39;Callaghan JP. 2012. Trimethyltin-induced neurotoxicity: gene expression pathway analysis, q-RT-PCR and immunoblotting reveal early effects associated with hippocampal damage and gliosis. Neurotoxicol Teratol 34(1): 72-82.
+
+Liu Y, Hu J, Wu J, Zhu C, Hui Y, Han Y, et al. 2012. alpha7 nicotinic acetylcholine receptor-mediated neuroprotection against dopaminergic neuron loss in an MPTP mouse model via inhibition of astrocyte activation. J Neuroinflammation 9: 98.
+
+Lund S, Christensen KV, Hedtj&auml;rn M, Mortensen AL, Hagberg H, Falsig J, Hasseldam H, Schrattenholz A, P&ouml;rzgen P, Leist M. The dynamics of the LPS triggered inflammatory response of murine microglia under different culture and in vivo conditions. J Neuroimmunol. 2006 Nov;180(1-2):71-87.
+
+Maresz K, Ponomarev ED, Barteneva N, Tan Y, Mann MK, Dittel BN (2008) IL-13 induces the expression of the alternative activation marker Ym1 in a subset of testicular macrophages. J Reprod Immunol 78: 140-148
+
+Moehle MS, West AB (2015) M1 and M2 immune activation in Parkinson&#39;s Disease: Foe and ally? Neuroscience 302:59-73 doi:10.1016/j.neuroscience.2014.11.018
+
+Monnet-Tschudi F, Zurich MG, Honegger P (2007) Neurotoxicant-induced inflammatory response in three-dimensional brain cell cultures. Hum Exp Toxicol 26: 339-346
+
+Monnet-Tschudi, F., A. Defaux, et al. (2011). &quot;Methods to assess neuroinflammation.&quot; Curr Protoc Toxicol Chapter 12: Unit12 19.&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+
+Mosser DM, Edwards JP (2008) Exploring the full spectrum of macrophage activation. Nat Rev Immunol 8: 958-969
+
+Nakajima K, Kohsaka S. 2004. Microglia: Neuroprotective and neurotrophic cells in the central nervous system. Current Drug Targets-Cardiovasc &amp; Haematol Disorders 4: 65-84.
+
+Perego C, Fumagalli S, De Simoni MG (2011) Temporal pattern of expression and colocalization of microglia/macrophage phenotype markers following brain ischemic injury in mice. J Neuroinflammation 8: 174
+
+Ponomarev ED, Maresz K, Tan Y, Dittel BN (2007) CNS-derived interleukin-4 is essential for the regulation of autoimmune inflammation and induces a state of alternative activation in microglial cells. J Neurosci 27: 10714-10721
+
+Ponomarev ED, Shriver LP, Maresz K, Dittel BN (2005) Microglial cell activation and proliferation precedes the onset of CNS autoimmunity. J Neurosci Res 81: 374-389
+
+Rajendran&nbsp;L (https://www.ncbi.nlm.nih.gov/pubmed/?term=Rajendran%20L%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=29563239)1,&nbsp;Paolicelli&nbsp;RC (https://www.ncbi.nlm.nih.gov/pubmed/?term=Paolicelli%20RC%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=29563239) (2018). Microglia-Mediated Synapse Loss in Alzheimer&#39;s Disease. J Neurosci. (https://www.ncbi.nlm.nih.gov/pubmed/29563239)&nbsp; 38:2911-2919.
+
+Ransohoff RM. 2016. A polarizing question: do M1 and M2 microglia exist? Nat Neurosci 19(8): 987-991.
+
+Reemst K (https://www.ncbi.nlm.nih.gov/pubmed/?term=Reemst%20K%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=27877121),&nbsp;Noctor SC (https://www.ncbi.nlm.nih.gov/pubmed/?term=Noctor%20SC%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=27877121),&nbsp;Lucassen PJ (https://www.ncbi.nlm.nih.gov/pubmed/?term=Lucassen%20PJ%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=27877121),&nbsp;Hol EM (https://www.ncbi.nlm.nih.gov/pubmed/?term=Hol%20EM%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=27877121). (2016) The Indispensable Roles of Microglia and&nbsp;Astrocytes&nbsp;during&nbsp;Brain Development. Front Hum Neurosci. (https://www.ncbi.nlm.nih.gov/pubmed/27877121)&nbsp; 10:566. DOI:10.3389/fnhum.2016.00566
+
+Rivest, S., 2009. Regulation of innate immune responses in the brain. Nat Rev Immunol 9(6), 429-439.
+
+Sandstrom von Tobel, J., D. Zoia, et al. (2014). &quot;Immediate and delayed effects of subchronic Paraquat exposure during an early differentiation stage in 3D-rat brain cell cultures.&quot; Toxicol Lett. DOI : 10.1016/j.toxlet.2014.02.001
+
+Sandstrom J, Broyer A, Zoia D, et al. (2017a) Potential mechanisms of development-dependent adverse effects of the herbicide paraquat in 3D rat brain cell cultures. Neurotoxicology 60:116-124 doi:10.1016/j.neuro.2017.04.010
+
+Sandstrom J, Eggermann E, Charvet I, et al. (2017b) Development and characterization of a human embryonic stem cell-derived 3D neural tissue model for neurotoxicity testing. Toxicol In Vitro 38:124-135 doi:10.1016/j.tiv.2016.10.001
+
+Streit, W.J., Walter, S.A., Pennell, N.A., 1999. Reactive microgliosis. Progress in Neurobiol. 57, 563-581.
+
+Struzynska L, Dabrowska-Bouta B, Koza K, Sulkowski G (2007) Inflammation-Like Glial Response in Lead-Exposed Immature Rat Brain. Toxicol Sc 95:156-162
+
+Venneti S, Lopresti BJ, Wiley CA. 2006. The peripheral benzodiazepine receptor (Translocator protein 18kDa) in microglia: from pathology to imaging. Prog Neurobiol 80(6): 308-322.
+
+von Tobel, J. S., P. Antinori, et al. (2014). &quot;Repeated exposure to Ochratoxin A generates a neuroinflammatory response, characterized by neurodegenerative M1 microglial phenotype.&quot; Neurotoxicology 44C: 61-70.
+
+Xu DP, Zhang K, Zhang ZJ, Sun YW, Guo BJ, Wang YQ, et al. 2014. A novel tetramethylpyrazine bis-nitrone (TN-2) protects against 6-hydroxyldopamine-induced neurotoxicity via modulation of the NF-kappaB and the PKCalpha/PI3-K/Akt pathways. Neurochem Int 78: 76-85.
+
+Zurich M-G, Eskes C, Honegger P, B&eacute;rode M, Monnet-Tschudi F. 2002. Maturation-dependent neurotoxicity of lead aceate in vitro: Implication of glial reactions. J Neurosc Res 70: 108-116.""" ;
+    nci:C17469 """Neuroinflammation is observed in human, monkey, rat, mouse, and zebrafish, in association with neurodegeneration or following toxicant exposure, or SARS-CoV-2 and other coronavirus infection. Some references (non-exhaustive list) are given below for illustration:
+
+Human: Vennetti et al., 2006
+
+Monkey (Macaca fascicularis): Charleston et al., 1994, 1996
+
+Rat: Little et al., 2012; Zurich et al., 2002; Eskes et al., 2002
+
+Mouse: Liu et al., 2012
+
+Zebrafish: Xu et al., 2014.
+""" ;
+    nci:C25664 "Tissue" ;
+    ncbitaxon:131567 ncbitaxon:10090,
+        ncbitaxon:10116,
+        ncbitaxon:7955,
+        ncbitaxon:9541,
+        ncbitaxon:9606 ;
+    AOPO:0100061 <https://identifiers.org/aop.events/188#bioevent_0>,
+        <https://identifiers.org/aop.events/188#bioevent_1> ;
+    AOPO:0100065 AOPO:0300032 ;
+    AOPO:0100067 uberon:0000955 ;
+    AOPO:0100068 <https://identifiers.org/aop.events/188#life-stage_during-brain-development-adulthood-and-aging>,
+        <https://identifiers.org/aop.events/188#sex_mixed>,
+        <https://identifiers.org/aop.events/188#taxon_10090>,
+        <https://identifiers.org/aop.events/188#taxon_10116>,
+        <https://identifiers.org/aop.events/188#taxon_7955>,
+        <https://identifiers.org/aop.events/188#taxon_9541>,
+        <https://identifiers.org/aop.events/188#taxon_9606> ;
+    AOPO:0200008 """Aguzzi, A., Barres, B.A., Bennett, M.L., 2013. Microglia: scapegoat, saboteur, or something else? Science 339(6116), 156-161.
+
+Aloisi, F., 2001. Immune function of microglia. Glia 36, 165-179.
+
+Aschner M (1998) Immune and inflammatory responses in the CNS: modulation by astrocytes. ToxicolLett 103: 283-287
+
+Banati, R. B. (2002). &quot;Visualising microglial activation in vivo.&quot; Glia 40: 206-217.&nbsp; &nbsp;
+
+Baburamani AA, Supramaniam VG, Hagberg H, Mallard C (2014) Microglia toxicity in preterm brain injury. Reprod Toxicol 48: 106-112
+
+Brown GC, Bal-Price A (2003) Inflammatory neurodegeneration mediated by nitric oxide, glutamate, and mitochondria. Mol Neurobiol 27: 325-355
+
+Carson, M.J., Thrash, J.C., Walter, B., 2006. The cellular response in neuroinflammation: The role of leukocytes, microglia and astrocytes in neuronal death and survival. Clin Neurosci Res 6(5), 237-245.
+
+Charleston JS, Body RL, Bolender RP, Mottet NK, Vahter ME, Burbacher TM. 1996. Changes in the number of astrocytes and microglia in the thalamus of the monkey Macaca fascicularis following long-term subclinical methylmercury exposure. NeuroToxicology 17: 127-138.
+
+Charleston JS, Bolender RP, Mottet NK, Body RL, Vahter ME, Burbacher TM. 1994. Increases in the number of reactive glia in the visual cortex of Macaca fascicularis following subclinical long-term methyl mercury exposure. ToxicolApplPharmacol 129: 196-206.
+
+Claycomb, K.I., Johnson, K.M., Winokur, P.N., Sacino, A.V., Crocker, S.J., 2013. Astrocyte regulation of CNS inflammation and remyelination. Brain Sci 3(3), 1109-1127.
+
+Dong Y, Benveniste EN (2001) Immune Function of Astrocytes. Glia 36: 180-190
+
+Eng LF, Ghirnikar RS, Lee YL (2000) Glial Fibrillary Acidic Protein: GFAP-Thirty-One Years (1969-2000). NeurochemRes 25: 1439-1451
+
+Eskes C, Honegger P, Juillerat-Jeanneret L, Monnet-Tschudi F. 2002. Microglial reaction induced by noncytotoxic methylmercury treatment leads to neuroprotection via interactions with astrocytes and IL-6 release. Glia 37(1): 43-52.
+
+Falsig J, Latta M, Leist M. Defined inflammatory states in astrocyte cultures correlation with susceptibility towards CD95-driven apoptosis. J Neurochem. 2004 &nbsp;Jan;88(1):181-93.
+
+Falsig J, P&ouml;rzgen P, Lund S, Schrattenholz A, Leist M. The inflammatory transcriptome of reactive murine astrocytes and implications for their innate immune function. J Neurochem. 2006 Feb;96(3):893-907.
+
+Falsig J, van Beek J, Hermann C, Leist M. Molecular basis for detection of invading pathogens in the brain. J Neurosci Res. 2008 May 15;86(7):1434-47.
+
+Glass CK, Saijo K, Winner B, Marchetto MC, Gage FH (2010). Mechanisms underlying inflammation in neurodegeneration. Cell. 2010 Mar 19;140(6):918-34.
+
+Gordon S (2003) Alternative activation of macrophages. Nat Rev Immunol 3: 23-35
+
+Graeber MB, Streit WJ (1990) Microglia: immune network in the CNS. Brain Pathol 1: 2-5
+
+Harry GJ and Kraft AD (2012) Microglia in the developing brain: apotential target with lifetime effects. Neurotoxicology. (https://www.ncbi.nlm.nih.gov/pubmed/22322212)&nbsp;33(2):191-206.
+
+Harry GJ (2013) Microglia during development and aging. Pharmacology &amp; therapeutics 139: 313-326
+
+Kanberg N, et al. Neurochemical evidence of astrocytic and neuronal injury commonly found in COVID-19. Neurology. 2020 Sep 22;95(12):e1754-e1759
+
+Kigerl KA, Gensel JC, Ankeny DP, Alexander JK, Donnelly DJ, Popovich PG (2009) Identification of two distinct macrophage subsets with divergent effects causing either neurotoxicity or regeneration in the injured mouse spinal cord. J Neurosci 29: 13435-13444
+
+Kraft AD, Harry GJ., Features of microglia and neuroinflammation relevant to environmental exposure and neurotoxicity. International Journal of Environmental research and Public Health., 2011, 8(7): 2980-3018.
+
+Kreutzberg GW (1995) Microglia, the first line of defence in brain pathologies. Arzneimttelforsch 45: 357-360
+
+Kreutzberg GW (1996) Microglia : a sensor for pathological events in the CNS. Trends Neurosci 19: 312-318
+
+Kuegler PB, Zimmer B, Waldmann T, Baudis B, Ilmj&auml;rv S, Hescheler J, Gaughwin P, Brundin P, Mundy W, Bal-Price AK, Schrattenholz A, Krause KH, van Thriel C, Rao MS, Kadereit S, Leist M. Markers of murine embryonic and neural stem cells, neurons and astrocytes: reference points for developmental neurotoxicity testing. ALTEX. 2010;27(1):17-42
+
+Leonardo CC, Pennypacker KR (2009) Neuroinflammation and MMPs: potential therapeutic targets in neonatal hypoxic-ischemic injury. J Neuroinflammation 6: 13
+
+Liddelow SA, Guttenplan KA, Clarke LE, Bennett FC, Bohlen CJ, Schirmer L, et al. 2017. Neurotoxic reactive astrocytes are induced by activated microglia. Nature 541(7638): 481-487.
+
+Little AR, Miller DB, Li S, Kashon ML, O&#39;Callaghan JP. 2012. Trimethyltin-induced neurotoxicity: gene expression pathway analysis, q-RT-PCR and immunoblotting reveal early effects associated with hippocampal damage and gliosis. Neurotoxicol Teratol 34(1): 72-82.
+
+Liu Y, Hu J, Wu J, Zhu C, Hui Y, Han Y, et al. 2012. alpha7 nicotinic acetylcholine receptor-mediated neuroprotection against dopaminergic neuron loss in an MPTP mouse model via inhibition of astrocyte activation. J Neuroinflammation 9: 98.
+
+Lund S, Christensen KV, Hedtj&auml;rn M, Mortensen AL, Hagberg H, Falsig J, Hasseldam H, Schrattenholz A, P&ouml;rzgen P, Leist M. The dynamics of the LPS triggered inflammatory response of murine microglia under different culture and in vivo conditions. J Neuroimmunol. 2006 Nov;180(1-2):71-87.
+
+Maresz K, Ponomarev ED, Barteneva N, Tan Y, Mann MK, Dittel BN (2008) IL-13 induces the expression of the alternative activation marker Ym1 in a subset of testicular macrophages. J Reprod Immunol 78: 140-148
+
+Moehle MS, West AB (2015) M1 and M2 immune activation in Parkinson&#39;s Disease: Foe and ally? Neuroscience 302:59-73 doi:10.1016/j.neuroscience.2014.11.018
+
+Monnet-Tschudi F, Zurich MG, Honegger P (2007) Neurotoxicant-induced inflammatory response in three-dimensional brain cell cultures. Hum Exp Toxicol 26: 339-346
+
+Monnet-Tschudi, F., A. Defaux, et al. (2011). &quot;Methods to assess neuroinflammation.&quot; Curr Protoc Toxicol Chapter 12: Unit12 19.&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+
+Mosser DM, Edwards JP (2008) Exploring the full spectrum of macrophage activation. Nat Rev Immunol 8: 958-969
+
+Nakajima K, Kohsaka S. 2004. Microglia: Neuroprotective and neurotrophic cells in the central nervous system. Current Drug Targets-Cardiovasc &amp; Haematol Disorders 4: 65-84.
+
+Perego C, Fumagalli S, De Simoni MG (2011) Temporal pattern of expression and colocalization of microglia/macrophage phenotype markers following brain ischemic injury in mice. J Neuroinflammation 8: 174
+
+Ponomarev ED, Maresz K, Tan Y, Dittel BN (2007) CNS-derived interleukin-4 is essential for the regulation of autoimmune inflammation and induces a state of alternative activation in microglial cells. J Neurosci 27: 10714-10721
+
+Ponomarev ED, Shriver LP, Maresz K, Dittel BN (2005) Microglial cell activation and proliferation precedes the onset of CNS autoimmunity. J Neurosci Res 81: 374-389
+
+Rajendran&nbsp;L (https://www.ncbi.nlm.nih.gov/pubmed/?term=Rajendran%20L%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=29563239)1,&nbsp;Paolicelli&nbsp;RC (https://www.ncbi.nlm.nih.gov/pubmed/?term=Paolicelli%20RC%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=29563239) (2018). Microglia-Mediated Synapse Loss in Alzheimer&#39;s Disease. J Neurosci. (https://www.ncbi.nlm.nih.gov/pubmed/29563239)&nbsp; 38:2911-2919.
+
+Ransohoff RM. 2016. A polarizing question: do M1 and M2 microglia exist? Nat Neurosci 19(8): 987-991.
+
+Reemst K (https://www.ncbi.nlm.nih.gov/pubmed/?term=Reemst%20K%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=27877121),&nbsp;Noctor SC (https://www.ncbi.nlm.nih.gov/pubmed/?term=Noctor%20SC%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=27877121),&nbsp;Lucassen PJ (https://www.ncbi.nlm.nih.gov/pubmed/?term=Lucassen%20PJ%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=27877121),&nbsp;Hol EM (https://www.ncbi.nlm.nih.gov/pubmed/?term=Hol%20EM%5BAuthor%5D&amp;cauthor=true&amp;cauthor_uid=27877121). (2016) The Indispensable Roles of Microglia and&nbsp;Astrocytes&nbsp;during&nbsp;Brain Development. Front Hum Neurosci. (https://www.ncbi.nlm.nih.gov/pubmed/27877121)&nbsp; 10:566. DOI:10.3389/fnhum.2016.00566
+
+Rivest, S., 2009. Regulation of innate immune responses in the brain. Nat Rev Immunol 9(6), 429-439.
+
+Sandstrom von Tobel, J., D. Zoia, et al. (2014). &quot;Immediate and delayed effects of subchronic Paraquat exposure during an early differentiation stage in 3D-rat brain cell cultures.&quot; Toxicol Lett. DOI : 10.1016/j.toxlet.2014.02.001
+
+Sandstrom J, Broyer A, Zoia D, et al. (2017a) Potential mechanisms of development-dependent adverse effects of the herbicide paraquat in 3D rat brain cell cultures. Neurotoxicology 60:116-124 doi:10.1016/j.neuro.2017.04.010
+
+Sandstrom J, Eggermann E, Charvet I, et al. (2017b) Development and characterization of a human embryonic stem cell-derived 3D neural tissue model for neurotoxicity testing. Toxicol In Vitro 38:124-135 doi:10.1016/j.tiv.2016.10.001
+
+Streit, W.J., Walter, S.A., Pennell, N.A., 1999. Reactive microgliosis. Progress in Neurobiol. 57, 563-581.
+
+Struzynska L, Dabrowska-Bouta B, Koza K, Sulkowski G (2007) Inflammation-Like Glial Response in Lead-Exposed Immature Rat Brain. Toxicol Sc 95:156-162
+
+Venneti S, Lopresti BJ, Wiley CA. 2006. The peripheral benzodiazepine receptor (Translocator protein 18kDa) in microglia: from pathology to imaging. Prog Neurobiol 80(6): 308-322.
+
+von Tobel, J. S., P. Antinori, et al. (2014). &quot;Repeated exposure to Ochratoxin A generates a neuroinflammatory response, characterized by neurodegenerative M1 microglial phenotype.&quot; Neurotoxicology 44C: 61-70.
+
+Xu DP, Zhang K, Zhang ZJ, Sun YW, Guo BJ, Wang YQ, et al. 2014. A novel tetramethylpyrazine bis-nitrone (TN-2) protects against 6-hydroxyldopamine-induced neurotoxicity via modulation of the NF-kappaB and the PKCalpha/PI3-K/Akt pathways. Neurochem Int 78: 76-85.
+
+Zurich M-G, Eskes C, Honegger P, B&eacute;rode M, Monnet-Tschudi F. 2002. Maturation-dependent neurotoxicity of lead aceate in vitro: Implication of glial reactions. J Neurosc Res 70: 108-116.""" ;
+    AOPO:0200048 "During brain development, adulthood and aging" ;
+    go:0008150 mp:0001847 ;
+    mmo:0000000 """Neuroinflammation, i.e. the activation of glial cells can be measured by quantification of cellular markers (most commonly), or of released mediators (less common). As multiple activation states exist for the two main cell types involved, it is necessary to measure several markers of neuroinflammation:
+
+
+	Microglial activation can be detected based on the increased numbers of labeled microglia per volume element of brain tissue (due to increase of binding sites, proliferation, and immigration of cells) or on morphological changes. A specific microglial marker, used across different species, is CD11b. Alternatively various specific carbohydrate structures can be stained by lectins (e.g. IB4). Beyond that, various well-established antibodies are available to detect microglia in mouse tissue (F4/80), phagocytic microglia in rat tissue (ED1) or more generally microglia across species (Iba1). Transgenic mice are available with fluorescent proteins under the control of the CD11b promoter to easily quantify microglia without the need for specific stains.
+	The most frequently used astrocyte marker is GFAP (99% of all studies) (Eng et al., 2000). This protein is highly specific for astrocytes in the brain, and antibodies are available for immunocytochemical detection. In neuroinflammatory brain regions, the stain becomes more prominent, due to an upregulation of the protein, a shape change/proliferation of the cells, and/or better accessibility of the antibody. Various histological quantification approaches can be used. Occasionally, alternative astrocytic markers, such as vimentin of the S100beta protein, have been used for staining of astrocytes (Struzynska et al., 2007). Antibodies for complement component 3 (C3), the most characteristic and highly upregulated marker of A1 neurotoxic reactive astrocytes are commercially available.
+	All immunocytochemical methods can also be applied to cell culture models.
+	In patients, microglial accumulation can be monitored by PET imaging, using [11C]-PK 11195 as a microglial marker (Banati et al., 2002).
+	Activation of glial cells can be assessed in tissue or cell culture models also by quantification of sets of activation markers. This can for instance be done by PCR quantification of inflammatory factors, by measurement of the respective mediators, e.g. by ELISA-related immuno-quantification. Such markers include:
+	Pro- and anti-inflammatory cytokine expression (IL-1&beta;; TNF-&alpha;, Il-6, IL-4); or expression of immunostimmulatory proteins (e.g. MHC-II)
+	Itgam, CD86 expression as markers of M1 microglial phenotype
+	Arg1, MRC1, as markers of M2 microglial phenotype
+
+
+For descriptions of techniques, see Falsig 2004; Lund 2006&nbsp;; Kuegler 2010; Monnet-Tschudi et al., 2011; Sandstr&ouml;m et al., 2014; von Tobel et al.,&nbsp; 2014
+
+&nbsp;
+
+Regulatory example using the KE
+
+Measurement of glial fibrillary acidic protein (GFAP) in brain tissue, whose increase is a marker of astrocyte reactivity, is required by the US EPA in rodent toxicity studies for fuel additives (40 CFR 79.67). It has been used on rare occasions for other toxicant evaluations.
+""" ;
+    pato:0000001 "pathological" ;
+    pato:0000047 "Mixed" ;
+    pato:0001241 cl:0000127,
+        cl:0000129 ;
+    dc:description """Neuroinflammation or brain inflammation differs from peripheral inflammation in that the vascular response and the role of peripheral bone marrow-derived cells are less conspicuous. The most easily detectable feature of neuroinflammation is activation of microglial cells and astrocytes. It is evidenced by changes in shape, increased expression of certain antigens, and accumulation and proliferation of the glial cells in affected regions (Aschner, 1998; Graeber &amp; Streit, 1990; Monnet-Tschudi et al, 2007; Streit et al, 1999; Kraft and Harry, 2011; Claycomb et al., 2013). Upon stimulation by cytokines or inflammogens (e.g. from pathogens or from damaged neurons), both glial cell types activate inflammatory signalling pathways, which result in increased expression and/or release of inflammatory mediators such as cytokines, eicosanoids, and metalloproteinases (Dong &amp; Benveniste, 2001), as well as in the production of reactive oxygen (ROS) and nitrogen species (RNS) (Brown &amp; Bal-Price, 2003). Different types of activation states are possible for microglia and astrocytes, resulting in pro-inflammatory or anti-inflammatory signalling and other cellular functions (such as phagocytosis) (Streit et al., 1999; Nakajima and Kohsaka, 2004).
+
+Therefore, neuroinflammation can have both neuroprotective/neuroreparative and neurodegenerative consequences (Carson et al., 2006&nbsp;; Monnet-Tschudi et al, 2007; Aguzzi et al., 2013&nbsp;; Glass et al., 2010). Under normal physiological conditions, microglial cells scan the nervous system for neuronal integrity (Nimmerjahn et al, 2005) and for invading pathogens (Aloisi, 2001; Kreutzberg, 1995; Kreutzberg, 1996; Rivest, 2009). They are the first type of cell activated (first line of defence), and can subsequently induce astrocyte activation (Falsig, 2008). Two distinct states of microglial activation have been described (Gordon, 2003; Kigerl et al, 2009; Maresz et al, 2008; Mosser &amp; Edwards, 2008; Perego et al; Ponomarev et al, 2005; Moehle and West, 2015): The M1 state is classically triggered by interferon-gamma and/or other pro-inflammatory cytokines, and this state is characterized by increased expression of integrin alpha M (Itgam) and CD86, as well as the release of pro-inflammatory cytokines (TNF-alpha, IL-1beta, IL-6), and it is mostly associated with neurodegeneration. The M2 state is triggered by IL-4 and IL-13 (Maresz et al, 2008; Perego et al, 2011; Ponomarev et al, 2007) and induces the expression of mannose receptor 1 (MRC1), arginase1 (Arg 1) and Ym1/2; it is involved in repair processes. The activation of astrocytes by microglia-derived cytokines or TLR agonists resembles the microglial M1 state (Falsig 2006). Although classification of the M1/M2 polarization of microglial cells may be considered as a simplification of authentic microglial reaction states (Ransohoff, 2016), a similar polarization of reactive astrocytes has been descibed recently Liddlelow et al., 2017): Interleukin-1 alpha (IL-1alpha), TNF and subcomponent q (C1q) released by activated microglial cells induce A1-reactive astrocytes, which lose the ability to promote neuronal survival, outgrowth, synaptogenesis and phagocytosis and induce the death of neurons and oligodendrocytes.
+
+&nbsp;
+
+Neuroinflammation and Brain development
+
+During brain development, microglia are known to play a critical role as shapers of neural circuits, by providing trophic factors and by remodeling and pruning synapses (Rajendran and Paolicelli, 2018). In addition to playing a role in synaptic management, microglia are important for the pruning of dying neurons and in the clearance of debris (Harry, 2013). Microglia seem to affect also processes associated with neuronal proliferation and differentiation (Harry and Kraft, 2012). Similarly to microglia, astrocytes have instructive roles in neurogenesis, gliogenesis, angiogenesis, axonal outgrowth, synaptogenesis, and synaptic pruning (Reemst et al., 2016).
+
+The development-dependent reactivity of microglial cells and astrocytes is not well known. Ischemic insult appears to elicit similar microglial reactivity both during brain development and in adulthood (Baburamani et al, 2014; Leonardo &amp; Pennypacker, 2009). In contrast, treatment with lead acetate was previously shown to result in a more pronounced microglial and astrocyte reactivity in immature 3D rat brain cell cultures as compared to mature ones (Zurich et al, 2002). Astrocyte reactivity was also more pronounced in immature 3D rat brain cell cultures following paraquat exposure, whereas development-dependent differences in the phenotype of reactive microglia were observed (Sandstr&ouml;m et al., 2017). This suggests that neuroinflammation is occurring during brain development and may express a different phenotype than in adulthood, and that dysfunction of microglia and astrocyte during brain development could contribute to neurodevelopmental disorders and potentially to late-onset neuropathology (Reemst et al., 2016).
+
+&nbsp;
+
+Neuroinflammation in relation to COVID19
+
+SARS-CoV-2 patients with moderate and severe COVID-19 presented an elevated plasma levels of glial fibrillary acidic protein (GFAP), which is known as biochemical indicator of glial activation (Kanberg et al., 2020).
+""" ;
+    dc:identifier aop.events:188,
+        "aop.events:188" ;
+    dc:source "AOPWiki" ;
+    dc:title "Neuroinflammation" ;
+    dcterms:alternative "Neuroinflammation" ;
+    dcterms:created "2016-11-29T18:41:23"^^xsd:dateTime ;
+    dcterms:isPartOf aop:12,
+        aop:17,
+        aop:3,
+        aop:374,
+        aop:429,
+        aop:471,
+        aop:48,
+        aop:490,
+        aop:535,
+        aop:636,
+        aop:661 ;
+    dcterms:modified "2022-07-15T09:54:27"^^xsd:dateTime ;
+    rdfs:seeAlso <https://aopwiki.org/events/188> ;
+    foaf:page <https://aopwiki.org/events/188> .
+
 aop.relationships:2013 a aopo:KeyEventRelationship,
         AOPO:0000107 ;
     rdfs:label "KER 2013" ;
@@ -752270,6 +752584,11 @@ Stige, L.C., Rogers, L.A., Neuheimer, A.B., Hunsicker, M.E., Yaragina, N.A., Ott
     dcterms:modified "2022-07-08T08:29:35"^^xsd:dateTime ;
     rdfs:seeAlso <https://aopwiki.org/relationships/2013> ;
     foaf:page <https://aopwiki.org/relationships/2013> .
+
+AOPO:0300002 a AOPO:0000240 ;
+    rdfs:label "all rights reserved" ;
+    dc:source "AOPO" ;
+    skos:altLabel "All rights reserved" .
 
 aop.events:1825 a aopo:KeyEvent,
         AOPO:0000105 ;
@@ -761137,6 +761456,182 @@ Dissimilarities of chemical induced animal models to human disease are also impo
     rdfs:seeAlso <https://aopwiki.org/aops/471> ;
     foaf:page <https://aopwiki.org/aops/471> .
 
+aop.events:1521 a aopo:KeyEvent,
+        AOPO:0000105 ;
+    rdfs:label "KE 1521" ;
+    aopo:LifeStageContext "Embryo",
+        "Juvenile" ;
+    aopo:hasBiologicalEvent <https://identifiers.org/aop.events/1521#bioevent_0> ;
+    aopo:has_applicability <https://identifiers.org/aop.events/1521#life-stage_embryo>,
+        <https://identifiers.org/aop.events/1521#life-stage_juvenile>,
+        <https://identifiers.org/aop.events/1521#sex_unspecific>,
+        <https://identifiers.org/aop.events/1521#taxon_10090>,
+        <https://identifiers.org/aop.events/1521#taxon_10116>,
+        <https://identifiers.org/aop.events/1521#taxon_35525>,
+        <https://identifiers.org/aop.events/1521#taxon_4472>,
+        <https://identifiers.org/aop.events/1521#taxon_7955>,
+        <https://identifiers.org/aop.events/1521#taxon_90988>,
+        <https://identifiers.org/aop.events/1521#taxon_9606> ;
+    aopo:has_biological_event <https://identifiers.org/aop.events/1521#bioevent_0> ;
+    aopo:has_biological_organization_level AOPO:0300013 ;
+    aopo:references "ADDIN EN.REFLIST Conlon I, Raff M. 1999. Size control in animal development. Cell 96:235-244. DOI: 10.1016/s0092-8674(00)80563-2." ;
+    nci:C17469 """Taxonomic applicability domain
+
+This key event is in general applicable to all eukaryotes.
+
+&nbsp;
+
+Life stage applicability domain
+
+This key event is applicable to early life stages such as embryo and juvenile.
+
+&nbsp;
+
+Sex applicability domain
+
+This key event is sex-unspecific.
+""" ;
+    nci:C25664 "Individual" ;
+    ncbitaxon:131567 ncbitaxon:10090,
+        ncbitaxon:10116,
+        ncbitaxon:35525,
+        ncbitaxon:4472,
+        ncbitaxon:7955,
+        ncbitaxon:90988,
+        ncbitaxon:9606 ;
+    AOPO:0100061 <https://identifiers.org/aop.events/1521#bioevent_0> ;
+    AOPO:0100065 AOPO:0300013 ;
+    AOPO:0100068 <https://identifiers.org/aop.events/1521#life-stage_embryo>,
+        <https://identifiers.org/aop.events/1521#life-stage_juvenile>,
+        <https://identifiers.org/aop.events/1521#sex_unspecific>,
+        <https://identifiers.org/aop.events/1521#taxon_10090>,
+        <https://identifiers.org/aop.events/1521#taxon_10116>,
+        <https://identifiers.org/aop.events/1521#taxon_35525>,
+        <https://identifiers.org/aop.events/1521#taxon_4472>,
+        <https://identifiers.org/aop.events/1521#taxon_7955>,
+        <https://identifiers.org/aop.events/1521#taxon_90988>,
+        <https://identifiers.org/aop.events/1521#taxon_9606> ;
+    AOPO:0200008 "ADDIN EN.REFLIST Conlon I, Raff M. 1999. Size control in animal development. Cell 96:235-244. DOI: 10.1016/s0092-8674(00)80563-2." ;
+    AOPO:0200048 "Embryo",
+        "Juvenile" ;
+    go:0008150 go:0040007 ;
+    mmo:0000000 """Growth can be indicated by measuring weight, length, total volume, and/or total area of a tissue, organ or individual organism. &nbsp;
+
+Revised version (non-endorsed, added by You Song, 02/09/2026)
+
+Growth can be measured as a change in size, mass, biomass, length, area, volume, or growth rate of a tissue, organ, or whole organism over a defined exposure period. The appropriate measurement depends on the biological system, life stage, and test species.
+
+At the organism level, growth is commonly assessed by measuring body weight, wet weight, dry weight, body length, standard length, total length, shell length, shoot height, root length, frond number, frond area, cell density, biomass, or relative growth rate. Growth inhibition is typically expressed as a statistically significant reduction relative to the control, or as an effect concentration causing a defined percentage reduction in growth, such as ECx, ErCx, EyCx, LOEC, NOEC, or benchmark concentration/dose values.
+
+For unicellular algae and cyanobacteria, growth is commonly quantified from changes in biomass over time. Biomass may be estimated using direct cell counts, electronic particle counters, microscopy, optical density, fluorescence, chlorophyll-related measurements, or other validated biomass proxies. Growth inhibition is commonly calculated from average specific growth rate and yield.
+
+For aquatic macrophytes such as Lemna spp., growth is typically quantified using frond number and at least one additional growth-related variable, such as total frond area, dry weight, fresh weight, or image-based area measurements. Digital imaging, flatbed scanning, stereomicroscopy, or automated image-analysis tools can be used to quantify frond area and related morphological endpoints.
+
+For terrestrial plants, growth can be measured using seedling emergence, survival, shoot height, root length, fresh or dry biomass, leaf area, and visual signs of phytotoxicity such as chlorosis, necrosis, deformation, or delayed development. Measurements may be made using rulers or calipers, analytical balances, scanners, digital imaging, or plant image-analysis software.
+
+For aquatic invertebrates, growth may be assessed using body length, body area, wet weight, dry weight, developmental stage, or size at defined time points. In small organisms such as Daphnia, body length is often measured from microscope or stereomicroscope images using calibrated image-analysis software.
+
+For fish and amphibians, growth is commonly assessed using wet weight, dry weight, standard length, total length, snout&ndash;vent length, condition factor, developmental stage, and specific growth rate. Measurements may be obtained using balances, calipers, digital imaging, or stereomicroscopy, depending on organism size and life stage.
+
+For mammals and other vertebrates in repeated-dose or reproductive/developmental toxicity studies, growth-related endpoints are typically evaluated using body weight, body-weight gain, food and water consumption, pup or offspring weight, litter growth, organ weight, and developmental landmarks. These endpoints are usually interpreted together with clinical observations, survival, pathology, and reproductive or developmental parameters.
+
+Because growth is an integrative apical endpoint, measurement should be performed over a biologically appropriate time window and interpreted in relation to survival, developmental delay, nutritional status, reproductive output, and general toxicity. Direct measurements of organismal size, biomass, or growth rate provide the strongest evidence for this key event, whereas indirect indicators such as altered morphology, reduced condition factor, or reduced organ weight may provide supporting evidence depending on biological context.
+
+Relevant OECD Test Guidelines include, but are not limited to:
+
+
+	
+	OECD TG 201: Freshwater Alga and Cyanobacteria, Growth Inhibition Test. This guideline directly assesses inhibition of algal or cyanobacterial growth, typically using average specific growth rate and yield as response variables.
+	
+	
+	OECD TG 208: Terrestrial Plant Test: Seedling Emergence and Seedling Growth Test. This guideline assesses effects on seedling emergence and early growth of terrestrial plants, including biomass, shoot height, and visible phytotoxic effects.
+	
+	
+	OECD TG 211: Daphnia magna Reproduction Test. Although the primary endpoint is reproductive output, the test can provide chronic organism-level information relevant to population performance, and growth-related observations such as body size may be reported as supporting endpoints when included in the study design.
+	
+	
+	OECD TG 212: Fish, Short-term Toxicity Test on Embryo and Sac-Fry Stages. This guideline assesses toxicity during early fish development from fertilized egg to the end of the sac-fry stage. Growth-related developmental observations may support interpretation of early-life-stage impairment.
+	
+	
+	OECD TG 215: Fish, Juvenile Growth Test. This guideline directly evaluates effects on juvenile fish growth. Effects are expressed using growth rate, and concentration-response analysis can be used to estimate concentrations causing a defined percentage change in growth rate.
+	
+	
+	OECD TG 221: Lemna sp. Growth Inhibition Test. This guideline directly assesses effects on vegetative growth of Lemna spp. using average specific growth rate and yield, commonly based on frond number and additional variables such as frond area or biomass.
+	
+	
+	OECD TG 228: Determination of Developmental Toxicity to Dipteran Dung Flies. This guideline is relevant where chemical exposure affects development and growth-related performance in terrestrial invertebrates.
+	
+	
+	OECD TG 241: Larval Amphibian Growth and Development Assay. This guideline evaluates growth and development in amphibians from fertilization through the early juvenile period.
+	
+	
+	OECD TG 407: Repeated Dose 28-day Oral Toxicity Study in Rodents. This guideline includes body weight and food/water consumption measurements as part of the assessment of repeated-dose systemic toxicity.
+	
+	
+	OECD TG 408: Repeated Dose 90-day Oral Toxicity Study in Rodents. This guideline includes body weight and related clinical observations as part of subchronic systemic toxicity assessment.
+	
+	
+	OECD TG 416: Two-Generation Reproduction Toxicity. This guideline evaluates effects on reproduction as well as growth and development of offspring across generations.
+	
+	
+	OECD TG 422: Combined Repeated Dose Toxicity Study with the Reproduction/Developmental Toxicity Screening Test. This guideline includes body weight, food/water consumption, offspring observations and measurements, and developmental parameters.
+	
+	
+	OECD TG 443: Extended One-Generation Reproductive Toxicity Study. This guideline evaluates reproductive and developmental effects, including health, growth, development, and function of offspring following pre- and postnatal exposure.
+	
+	
+	OECD TG 453: Combined Chronic Toxicity/Carcinogenicity Studies. This guideline includes body weight and body-weight gain as part of the evaluation of chronic systemic toxicity and carcinogenicity.
+	
+
+""" ;
+    pato:0000001 "decreased" ;
+    pato:0000047 "Unspecific" ;
+    pato:0001241 uberon:0000468 ;
+    dc:description """Decreased growth refers to a reduction in size and/or weight of a tissue, organ or individual organism. Growth is normally controlled by growth factors and mainly achieved through cell proliferation (Conlon 1999).
+""" ;
+    dc:identifier aop.events:1521,
+        "aop.events:1521" ;
+    dc:source "AOPWiki" ;
+    dc:title "Decrease, Growth" ;
+    dcterms:alternative "Decrease, Growth" ;
+    dcterms:created "2018-05-24T15:24:11"^^xsd:dateTime ;
+    dcterms:isPartOf aop:245,
+        aop:263,
+        aop:264,
+        aop:265,
+        aop:266,
+        aop:267,
+        aop:268,
+        aop:286,
+        aop:287,
+        aop:290,
+        aop:291,
+        aop:324,
+        aop:325,
+        aop:326,
+        aop:331,
+        aop:332,
+        aop:333,
+        aop:473,
+        aop:567,
+        aop:596,
+        aop:598,
+        aop:599,
+        aop:600,
+        aop:601,
+        aop:602,
+        aop:603,
+        aop:647 ;
+    dcterms:modified "2026-09-02T03:23:17"^^xsd:dateTime ;
+    rdfs:seeAlso <https://aopwiki.org/events/1521> ;
+    foaf:page <https://aopwiki.org/events/1521> .
+
+AOPO:0300054 a AOPO:0000242 ;
+    rdfs:label "fetal" ;
+    dc:source "AOPO" ;
+    skos:altLabel "Fetal",
+        "Foetal" .
+
 aop.events:341 a aopo:KeyEvent,
         AOPO:0000105 ;
     rdfs:label "KE 341" ;
@@ -761422,6 +761917,7 @@ For the purposes of this KE (AO), impaired learning and memory is defined as an 
         aop:535,
         aop:54,
         aop:610,
+        aop:661,
         aop:77,
         aop:78,
         aop:87,
@@ -761432,182 +761928,6 @@ For the purposes of this KE (AO), impaired learning and memory is defined as an 
     dcterms:modified "2026-04-27T05:48:07"^^xsd:dateTime ;
     rdfs:seeAlso <https://aopwiki.org/events/341> ;
     foaf:page <https://aopwiki.org/events/341> .
-
-aop.events:1521 a aopo:KeyEvent,
-        AOPO:0000105 ;
-    rdfs:label "KE 1521" ;
-    aopo:LifeStageContext "Embryo",
-        "Juvenile" ;
-    aopo:hasBiologicalEvent <https://identifiers.org/aop.events/1521#bioevent_0> ;
-    aopo:has_applicability <https://identifiers.org/aop.events/1521#life-stage_embryo>,
-        <https://identifiers.org/aop.events/1521#life-stage_juvenile>,
-        <https://identifiers.org/aop.events/1521#sex_unspecific>,
-        <https://identifiers.org/aop.events/1521#taxon_10090>,
-        <https://identifiers.org/aop.events/1521#taxon_10116>,
-        <https://identifiers.org/aop.events/1521#taxon_35525>,
-        <https://identifiers.org/aop.events/1521#taxon_4472>,
-        <https://identifiers.org/aop.events/1521#taxon_7955>,
-        <https://identifiers.org/aop.events/1521#taxon_90988>,
-        <https://identifiers.org/aop.events/1521#taxon_9606> ;
-    aopo:has_biological_event <https://identifiers.org/aop.events/1521#bioevent_0> ;
-    aopo:has_biological_organization_level AOPO:0300013 ;
-    aopo:references "ADDIN EN.REFLIST Conlon I, Raff M. 1999. Size control in animal development. Cell 96:235-244. DOI: 10.1016/s0092-8674(00)80563-2." ;
-    nci:C17469 """Taxonomic applicability domain
-
-This key event is in general applicable to all eukaryotes.
-
-&nbsp;
-
-Life stage applicability domain
-
-This key event is applicable to early life stages such as embryo and juvenile.
-
-&nbsp;
-
-Sex applicability domain
-
-This key event is sex-unspecific.
-""" ;
-    nci:C25664 "Individual" ;
-    ncbitaxon:131567 ncbitaxon:10090,
-        ncbitaxon:10116,
-        ncbitaxon:35525,
-        ncbitaxon:4472,
-        ncbitaxon:7955,
-        ncbitaxon:90988,
-        ncbitaxon:9606 ;
-    AOPO:0100061 <https://identifiers.org/aop.events/1521#bioevent_0> ;
-    AOPO:0100065 AOPO:0300013 ;
-    AOPO:0100068 <https://identifiers.org/aop.events/1521#life-stage_embryo>,
-        <https://identifiers.org/aop.events/1521#life-stage_juvenile>,
-        <https://identifiers.org/aop.events/1521#sex_unspecific>,
-        <https://identifiers.org/aop.events/1521#taxon_10090>,
-        <https://identifiers.org/aop.events/1521#taxon_10116>,
-        <https://identifiers.org/aop.events/1521#taxon_35525>,
-        <https://identifiers.org/aop.events/1521#taxon_4472>,
-        <https://identifiers.org/aop.events/1521#taxon_7955>,
-        <https://identifiers.org/aop.events/1521#taxon_90988>,
-        <https://identifiers.org/aop.events/1521#taxon_9606> ;
-    AOPO:0200008 "ADDIN EN.REFLIST Conlon I, Raff M. 1999. Size control in animal development. Cell 96:235-244. DOI: 10.1016/s0092-8674(00)80563-2." ;
-    AOPO:0200048 "Embryo",
-        "Juvenile" ;
-    go:0008150 go:0040007 ;
-    mmo:0000000 """Growth can be indicated by measuring weight, length, total volume, and/or total area of a tissue, organ or individual organism. &nbsp;
-
-Revised version (non-endorsed, added by You Song, 02/09/2026)
-
-Growth can be measured as a change in size, mass, biomass, length, area, volume, or growth rate of a tissue, organ, or whole organism over a defined exposure period. The appropriate measurement depends on the biological system, life stage, and test species.
-
-At the organism level, growth is commonly assessed by measuring body weight, wet weight, dry weight, body length, standard length, total length, shell length, shoot height, root length, frond number, frond area, cell density, biomass, or relative growth rate. Growth inhibition is typically expressed as a statistically significant reduction relative to the control, or as an effect concentration causing a defined percentage reduction in growth, such as ECx, ErCx, EyCx, LOEC, NOEC, or benchmark concentration/dose values.
-
-For unicellular algae and cyanobacteria, growth is commonly quantified from changes in biomass over time. Biomass may be estimated using direct cell counts, electronic particle counters, microscopy, optical density, fluorescence, chlorophyll-related measurements, or other validated biomass proxies. Growth inhibition is commonly calculated from average specific growth rate and yield.
-
-For aquatic macrophytes such as Lemna spp., growth is typically quantified using frond number and at least one additional growth-related variable, such as total frond area, dry weight, fresh weight, or image-based area measurements. Digital imaging, flatbed scanning, stereomicroscopy, or automated image-analysis tools can be used to quantify frond area and related morphological endpoints.
-
-For terrestrial plants, growth can be measured using seedling emergence, survival, shoot height, root length, fresh or dry biomass, leaf area, and visual signs of phytotoxicity such as chlorosis, necrosis, deformation, or delayed development. Measurements may be made using rulers or calipers, analytical balances, scanners, digital imaging, or plant image-analysis software.
-
-For aquatic invertebrates, growth may be assessed using body length, body area, wet weight, dry weight, developmental stage, or size at defined time points. In small organisms such as Daphnia, body length is often measured from microscope or stereomicroscope images using calibrated image-analysis software.
-
-For fish and amphibians, growth is commonly assessed using wet weight, dry weight, standard length, total length, snout&ndash;vent length, condition factor, developmental stage, and specific growth rate. Measurements may be obtained using balances, calipers, digital imaging, or stereomicroscopy, depending on organism size and life stage.
-
-For mammals and other vertebrates in repeated-dose or reproductive/developmental toxicity studies, growth-related endpoints are typically evaluated using body weight, body-weight gain, food and water consumption, pup or offspring weight, litter growth, organ weight, and developmental landmarks. These endpoints are usually interpreted together with clinical observations, survival, pathology, and reproductive or developmental parameters.
-
-Because growth is an integrative apical endpoint, measurement should be performed over a biologically appropriate time window and interpreted in relation to survival, developmental delay, nutritional status, reproductive output, and general toxicity. Direct measurements of organismal size, biomass, or growth rate provide the strongest evidence for this key event, whereas indirect indicators such as altered morphology, reduced condition factor, or reduced organ weight may provide supporting evidence depending on biological context.
-
-Relevant OECD Test Guidelines include, but are not limited to:
-
-
-	
-	OECD TG 201: Freshwater Alga and Cyanobacteria, Growth Inhibition Test. This guideline directly assesses inhibition of algal or cyanobacterial growth, typically using average specific growth rate and yield as response variables.
-	
-	
-	OECD TG 208: Terrestrial Plant Test: Seedling Emergence and Seedling Growth Test. This guideline assesses effects on seedling emergence and early growth of terrestrial plants, including biomass, shoot height, and visible phytotoxic effects.
-	
-	
-	OECD TG 211: Daphnia magna Reproduction Test. Although the primary endpoint is reproductive output, the test can provide chronic organism-level information relevant to population performance, and growth-related observations such as body size may be reported as supporting endpoints when included in the study design.
-	
-	
-	OECD TG 212: Fish, Short-term Toxicity Test on Embryo and Sac-Fry Stages. This guideline assesses toxicity during early fish development from fertilized egg to the end of the sac-fry stage. Growth-related developmental observations may support interpretation of early-life-stage impairment.
-	
-	
-	OECD TG 215: Fish, Juvenile Growth Test. This guideline directly evaluates effects on juvenile fish growth. Effects are expressed using growth rate, and concentration-response analysis can be used to estimate concentrations causing a defined percentage change in growth rate.
-	
-	
-	OECD TG 221: Lemna sp. Growth Inhibition Test. This guideline directly assesses effects on vegetative growth of Lemna spp. using average specific growth rate and yield, commonly based on frond number and additional variables such as frond area or biomass.
-	
-	
-	OECD TG 228: Determination of Developmental Toxicity to Dipteran Dung Flies. This guideline is relevant where chemical exposure affects development and growth-related performance in terrestrial invertebrates.
-	
-	
-	OECD TG 241: Larval Amphibian Growth and Development Assay. This guideline evaluates growth and development in amphibians from fertilization through the early juvenile period.
-	
-	
-	OECD TG 407: Repeated Dose 28-day Oral Toxicity Study in Rodents. This guideline includes body weight and food/water consumption measurements as part of the assessment of repeated-dose systemic toxicity.
-	
-	
-	OECD TG 408: Repeated Dose 90-day Oral Toxicity Study in Rodents. This guideline includes body weight and related clinical observations as part of subchronic systemic toxicity assessment.
-	
-	
-	OECD TG 416: Two-Generation Reproduction Toxicity. This guideline evaluates effects on reproduction as well as growth and development of offspring across generations.
-	
-	
-	OECD TG 422: Combined Repeated Dose Toxicity Study with the Reproduction/Developmental Toxicity Screening Test. This guideline includes body weight, food/water consumption, offspring observations and measurements, and developmental parameters.
-	
-	
-	OECD TG 443: Extended One-Generation Reproductive Toxicity Study. This guideline evaluates reproductive and developmental effects, including health, growth, development, and function of offspring following pre- and postnatal exposure.
-	
-	
-	OECD TG 453: Combined Chronic Toxicity/Carcinogenicity Studies. This guideline includes body weight and body-weight gain as part of the evaluation of chronic systemic toxicity and carcinogenicity.
-	
-
-""" ;
-    pato:0000001 "decreased" ;
-    pato:0000047 "Unspecific" ;
-    pato:0001241 uberon:0000468 ;
-    dc:description """Decreased growth refers to a reduction in size and/or weight of a tissue, organ or individual organism. Growth is normally controlled by growth factors and mainly achieved through cell proliferation (Conlon 1999).
-""" ;
-    dc:identifier aop.events:1521,
-        "aop.events:1521" ;
-    dc:source "AOPWiki" ;
-    dc:title "Decrease, Growth" ;
-    dcterms:alternative "Decrease, Growth" ;
-    dcterms:created "2018-05-24T15:24:11"^^xsd:dateTime ;
-    dcterms:isPartOf aop:245,
-        aop:263,
-        aop:264,
-        aop:265,
-        aop:266,
-        aop:267,
-        aop:268,
-        aop:286,
-        aop:287,
-        aop:290,
-        aop:291,
-        aop:324,
-        aop:325,
-        aop:326,
-        aop:331,
-        aop:332,
-        aop:333,
-        aop:473,
-        aop:567,
-        aop:596,
-        aop:598,
-        aop:599,
-        aop:600,
-        aop:601,
-        aop:602,
-        aop:603,
-        aop:647 ;
-    dcterms:modified "2026-09-02T03:23:17"^^xsd:dateTime ;
-    rdfs:seeAlso <https://aopwiki.org/events/1521> ;
-    foaf:page <https://aopwiki.org/events/1521> .
-
-AOPO:0300054 a AOPO:0000242 ;
-    rdfs:label "fetal" ;
-    dc:source "AOPO" ;
-    skos:altLabel "Fetal",
-        "Foetal" .
 
 edam:data_2298 a owl:Class ;
     rdfs:label "Gene ID (HGNC)" ;
@@ -775468,6 +775788,10 @@ dcterms:bibliographicCitation	rdfs:label	"citation text" .
 	rdfs:label	"doi:10.1016/j.jneuroim.2006.07.007" ;
 	dcterms:bibliographicCitation	"Lund, S. et al. (2006), “The dynamics of the LPS triggered inflammatory response of murine microglia under different culture and in vivo conditions”, Journal of Neuroimmunology, Vol. 180/1–2, Elsevier, Amsterdam, https://doi.org/10.1016/j.jneuroim.2006.07.007." .
 
+<https://doi.org/10.1016/j.jneuroim.2010.05.010>	a	bibo:Document ;
+	bibo:doi	"10.1016/j.jneuroim.2010.05.010" ;
+	rdfs:label	"doi:10.1016/j.jneuroim.2010.05.010" .
+
 <https://doi.org/10.1016/j.jneuroim.2010.08.005>	a	bibo:Document ;
 	bibo:doi	"10.1016/j.jneuroim.2010.08.005" ;
 	rdfs:label	"doi:10.1016/j.jneuroim.2010.08.005" ;
@@ -777722,6 +778046,10 @@ dcterms:bibliographicCitation	rdfs:label	"citation text" .
 	bibo:doi	"10.1016/j.semcdb.2018.05.011" ;
 	rdfs:label	"doi:10.1016/j.semcdb.2018.05.011" ;
 	dcterms:bibliographicCitation	"Barberan, S. and Cebria, F. (2018), The role of the EGFR signaling pathway in stem cell differentiation during planarian regeneration and homeostasis. Semin Cell Dev Biol, 10.1016/j.semcdb.2018.05.011." .
+
+<https://doi.org/10.1016/j.semcdb.2019.05.004>	a	bibo:Document ;
+	bibo:doi	"10.1016/j.semcdb.2019.05.004" ;
+	rdfs:label	"doi:10.1016/j.semcdb.2019.05.004" .
 
 <https://doi.org/10.1016/j.semcdb.2022.05.028>	a	bibo:Document ;
 	bibo:doi	"10.1016/j.semcdb.2022.05.028" ;
@@ -780794,6 +781122,10 @@ dcterms:bibliographicCitation	rdfs:label	"citation text" .
 	rdfs:label	"doi:10.1016/s1097-2765(02)00471-9" ;
 	dcterms:bibliographicCitation	"Shang, Y., Myers, M., & Brown, M. (2002). Formation of the androgen receptor transcription complex. Molecular Cell, 9(3), 601-610. https://doi.org/10.1016/s1097-2765(02)00471-9" .
 
+<https://doi.org/10.1016/s1097-2765(02)00599-3>	a	bibo:Document ;
+	bibo:doi	"10.1016/s1097-2765(02)00599-3" ;
+	rdfs:label	"doi:10.1016/s1097-2765(02)00599-3" .
+
 <https://doi.org/10.1016/s1097-2765(04)00124-8>	a	bibo:Document ;
 	bibo:doi	"10.1016/s1097-2765(04)00124-8" ;
 	rdfs:label	"doi:10.1016/s1097-2765(04)00124-8" ;
@@ -780853,6 +781185,10 @@ dcterms:bibliographicCitation	rdfs:label	"citation text" .
 	bibo:doi	"10.1016/s1474-4422(13)70278-3" ;
 	rdfs:label	"doi:10.1016/s1474-4422(13)70278-3" ;
 	dcterms:bibliographicCitation	"Grandjean, P. and Landrigan, P. J. (2014) ‘Neurobehavioural effects of developmental toxicity’, The Lancet Neurology, 13(3), pp. 330–338. doi: 10.1016/S1474-4422(13)70278-3." .
+
+<https://doi.org/10.1016/s1474-4422(15)70016-5>	a	bibo:Document ;
+	bibo:doi	"10.1016/s1474-4422(15)70016-5" ;
+	rdfs:label	"doi:10.1016/s1474-4422(15)70016-5" .
 
 <https://doi.org/10.1016/s1476-5586(03)80028-3>	a	bibo:Document ;
 	bibo:doi	"10.1016/s1476-5586(03)80028-3" ;
@@ -782240,6 +782576,10 @@ dcterms:bibliographicCitation	rdfs:label	"citation text" .
 	bibo:doi	"10.1038/nature08467" ;
 	rdfs:label	"doi:10.1038/nature08467" ;
 	dcterms:bibliographicCitation	"Jackson SP, Bartek J. 2009. The DNA-damage response in human biology and disease. Nature 461:1071-1078. https://doi.org/10.1038/nature08467." .
+
+<https://doi.org/10.1038/nature09663>	a	bibo:Document ;
+	bibo:doi	"10.1038/nature09663" ;
+	rdfs:label	"doi:10.1038/nature09663" .
 
 <https://doi.org/10.1038/nature09907>	a	bibo:Document ;
 	bibo:doi	"10.1038/nature09907" ;
@@ -793321,6 +793661,10 @@ dcterms:bibliographicCitation	rdfs:label	"citation text" .
 	rdfs:label	"doi:10.1146/annurev-physiol-022516-034356" ;
 	dcterms:bibliographicCitation	"Vannella KM, Wynn TA. Mechanisms of Organ Injury and Repair by Macrophages. Annu Rev Physiol. 2017 Feb 10;79:593-617. doi:10.1146/annurev-physiol-022516-034356." .
 
+<https://doi.org/10.1146/annurev-physiol-022516-034406>	a	bibo:Document ;
+	bibo:doi	"10.1146/annurev-physiol-022516-034406" ;
+	rdfs:label	"doi:10.1146/annurev-physiol-022516-034406" .
+
 <https://doi.org/10.1146/annurev-physiol-030212-183708>	a	bibo:Document ;
 	bibo:doi	"10.1146/annurev-physiol-030212-183708" ;
 	rdfs:label	"doi:10.1146/annurev-physiol-030212-183708" ;
@@ -793865,6 +794209,10 @@ dcterms:bibliographicCitation	rdfs:label	"citation text" .
 	bibo:doi	"10.1152/physrev.00010.2005" ;
 	rdfs:label	"doi:10.1152/physrev.00010.2005" ;
 	dcterms:bibliographicCitation	"Rose, M. C., and J. A. Voynow. 2006. \"Respiratory tract mucin genes and mucin glycoproteins in health and disease.\" Physiol Rev 86 (1): 245-78. https://doi.org/10.1152/physrev.00010.2005." .
+
+<https://doi.org/10.1152/physrev.00011.2010>	a	bibo:Document ;
+	bibo:doi	"10.1152/physrev.00011.2010" ;
+	rdfs:label	"doi:10.1152/physrev.00011.2010" .
 
 <https://doi.org/10.1152/physrev.00013.2015>	a	bibo:Document ;
 	bibo:doi	"10.1152/physrev.00013.2015" ;
@@ -806004,6 +806352,10 @@ dcterms:bibliographicCitation	rdfs:label	"citation text" .
 	rdfs:label	"doi:10.7150/ijbs.46627" ;
 	dcterms:bibliographicCitation	"Wang, S. et al. (2020a), “The Role of Autophagy and Mitophagy in Bone Metabolic Disorders”, International journal of biological sciences, Vol. 16/14, Ivyspring International Publisher, https://doi.org/10.7150/ijbs.46627" .
 
+<https://doi.org/10.7150/ijbs.4679>	a	bibo:Document ;
+	bibo:doi	"10.7150/ijbs.4679" ;
+	rdfs:label	"doi:10.7150/ijbs.4679" .
+
 <https://doi.org/10.7150/ijbs.6022>	a	bibo:Document ;
 	bibo:doi	"10.7150/ijbs.6022" ;
 	rdfs:label	"doi:10.7150/ijbs.6022" ;
@@ -806735,6 +807087,8 @@ aop:655	dcterms:references	<https://doi.org/10.1007/s00018-024-05219-x>, <https:
 aop:657	dcterms:references	<https://doi.org/10.1002/etc.5620150105>, <https://doi.org/10.1002/ps.1473>, <https://doi.org/10.1002/ps.4267>, <https://doi.org/10.1007/s11120-007-9213-x>, <https://doi.org/10.1016/j.jhazmat.2024.135172> .
 
 aop:658	dcterms:references	<https://doi.org/10.1038/srep46381>, <https://doi.org/10.1590/s0102-311x2002000200014>, <https://doi.org/10.5653/cerm.2011.38.2.75> .
+
+aop:661	dcterms:references	<https://doi.org/10.1016/j.jneuroim.2010.05.010>, <https://doi.org/10.1016/j.semcdb.2019.05.004>, <https://doi.org/10.1016/s1097-2765(02)00599-3>, <https://doi.org/10.1016/s1474-4422(15)70016-5>, <https://doi.org/10.1038/nature09663>, <https://doi.org/10.1146/annurev-physiol-022516-034406>, <https://doi.org/10.1152/physrev.00011.2010>, <https://doi.org/10.7150/ijbs.4679> .
 
 aop.events:888	dcterms:references	<https://doi.org/10.1016/j.bbabio.2008.04.033>, <https://doi.org/10.1016/j.bbabio.2011.08.010>, <https://doi.org/10.1016/s0005-2728(01)00183-9>, <https://doi.org/10.1074/jbc.274.5.2625> .
 
